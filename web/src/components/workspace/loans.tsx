@@ -10,7 +10,7 @@ import type { DebtLoad, Obligation, ScoreEstimate } from '@/lib/money'
 import { cn } from '@/lib/utils'
 import { shortDate, useWorkspaceData } from '@/lib/workspace'
 import { viewPath } from './nav'
-import { Card, Empty, OfferRow, ProposalRow, ViewHead } from './parts'
+import { Card, Empty, Few, OfferRow, ProposalRow, ViewHead } from './parts'
 
 function Load({ debt }: { debt: DebtLoad }) {
   const { t } = useTranslation()
@@ -144,11 +144,9 @@ export default function Loans() {
       <div className="mt-4">
         <Card title={t('ws.loan.offers')}>
           {loans.length ? (
-            <ul className="space-y-2">
-              {loans.map((offer, index) => (
-                <OfferRow key={offer.id} offer={offer} best={index === 0} />
-              ))}
-            </ul>
+            <Few items={loans} first={3} className="space-y-2">
+              {(offer, index) => <OfferRow key={offer.id} offer={offer} best={index === 0} />}
+            </Few>
           ) : (
             <Empty>{t('ws.loan.offers.none')}</Empty>
           )}

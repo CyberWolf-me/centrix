@@ -1,8 +1,8 @@
 // The few surfaces every workspace view is made of: the head of a view, a white card, a big
 // figure, a share bar, an offer row and a proposal as one line.
 
-import { ArrowRight, ExternalLink } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { ArrowRight, ExternalLink, Lock, LockOpen } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { compactParts, money, number } from '@/lib/format'
@@ -12,19 +12,16 @@ import { cn } from '@/lib/utils'
 import { shortDate } from '@/lib/workspace'
 
 /** The head of a view: its icon and name, a title in the owner's words, a lead line. */
-export function ViewHead({ icon, kicker, title, lead, actions }: { icon: ReactNode; kicker: string; title: string; lead?: ReactNode; actions?: ReactNode }) {
+export function ViewHead({ icon, title, actions }: { icon: ReactNode; kicker?: string; title: string; lead?: ReactNode; actions?: ReactNode }) {
+  // The icon and the title, nothing else: the view below speaks for itself.
   return (
-    <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pb-7 sm:pb-9">
-      <div className="max-w-[46rem]">
-        <p className="flex items-center gap-2.5 text-[0.84rem] font-medium text-quiet">
-          <span className="grid size-8 place-items-center rounded-[10px] bg-ink text-brand [&_svg]:size-4" aria-hidden="true">
-            {icon}
-          </span>
-          {kicker}
-        </p>
-        <h1 className="mt-4 text-[clamp(1.75rem,3.2vw,2.6rem)] leading-[1.05] font-semibold text-ink">{title}</h1>
-        {lead && <p className="mt-3 text-[1.02rem] leading-relaxed text-quiet">{lead}</p>}
-      </div>
+    <header className="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 pb-5 sm:pb-6">
+      <h1 className="flex min-w-0 items-center gap-3 text-[clamp(1.45rem,2.4vw,1.95rem)] leading-[1.1] font-semibold text-ink">
+        <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-ink text-brand [&_svg]:size-[1.15rem]" aria-hidden="true">
+          {icon}
+        </span>
+        <span className="min-w-0">{title}</span>
+      </h1>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </header>
   )
@@ -152,37 +149,39 @@ export function ProposalRow({ proposal, to }: { proposal: Proposal; to: string }
 export function OfferRow({ offer, best }: { offer: Offer; best?: boolean }) {
   const { t } = useTranslation()
   const lang = useLang()
+  const term = offer.term_months ? t('ws.offer.term.months', { count: offer.term_months }) : t('ws.offer.term.none')
+  const how = offer.kind === 'deposit' ? t(offer.flexible ? 'ws.offer.flexible' : 'ws.offer.locked') : undefined
+  const day = shortDate(offer.as_of, lang, true)
+  // Where the rate comes from stays one hover (or tap on the link) away.
+  const source = `${t(offer.source === 'web' ? 'ws.offer.web' : 'ws.offer.file')}, ${t('ws.offer.asof', { date: day })}`
   return (
-    <li className={cn('flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[14px] border px-4 py-3', best ? 'border-brand-strong/40 bg-brand-wash' : 'border-line bg-white')}>
-      <div className="min-w-0 flex-1 basis-48">
-        <p className="truncate text-[0.98rem] font-semibold text-ink">{offer.bank}</p>
-        <p className="truncate text-[0.84rem] text-quiet">{offer.name}</p>
+    <li className={cn('flex items-center gap-3 rounded-[14px] border px-4 py-2.5', best ? 'border-brand-strong/40 bg-brand-wash' : 'border-line bg-white')}>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[0.96rem] font-semibold text-ink">{offer.bank}</p>
+        <p className="truncate text-[0.8rem] text-quiet">
+          {offer.name} · {day}
+        </p>
       </div>
-      <p className="figure shrink-0 text-[1.25rem] leading-none font-semibold text-ink">
-        {number(offer.rate, Number.isInteger(offer.rate) ? 0 : 1)}%
-        <span className="ml-1 text-[0.76rem] font-medium text-quiet">{t('ws.offer.rate').toLowerCase()}</span>
-      </p>
-      <p className="shrink-0 basis-40 text-[0.84rem] leading-snug text-quiet">
-        {offer.term_months ? t('ws.offer.term.months', { count: offer.term_months }) : t('ws.offer.term.none')}
-        {offer.kind === 'deposit' && (
-          <>
-            <br />
-            {t(offer.flexible ? 'ws.offer.flexible' : 'ws.offer.locked')}
-          </>
-        )}
-      </p>
-      <p className="shrink-0 text-[0.8rem] leading-snug text-quiet">
-        {t(offer.source === 'web' ? 'ws.offer.web' : 'ws.offer.file')}
-        <br />
-        {offer.url ? (
-          <a href={offer.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">
-            {t('ws.offer.asof', { date: shortDate(offer.as_of, lang, true) })}
-            <ExternalLink className="size-3" aria-label={t('ws.offer.open')} />
-          </a>
-        ) : (
-          t('ws.offer.asof', { date: shortDate(offer.as_of, lang, true) })
-        )}
-      </p>
+      <span title={how} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2 py-1 text-[0.76rem] font-medium whitespace-nowrap text-quiet ring-1 ring-line">
+        {offer.kind === 'deposit' && (offer.flexible ? <LockOpen className="size-3 text-profit" aria-hidden="true" /> : <Lock className="size-3" aria-hidden="true" />)}
+        {how && <span className="sr-only">{how}, </span>}
+        {term}
+      </span>
+      <p className="figure w-[3.4rem] shrink-0 text-right text-[1.2rem] leading-none font-semibold text-ink">{number(offer.rate, Number.isInteger(offer.rate) ? 0 : 1)}%</p>
+      {offer.url ? (
+        <a
+          href={offer.url}
+          target="_blank"
+          rel="noreferrer"
+          title={source}
+          aria-label={`${t('ws.offer.open')}: ${source}`}
+          className="grid size-8 shrink-0 place-items-center rounded-full text-quiet hover:bg-cloud hover:text-ink"
+        >
+          <ExternalLink className="size-4" aria-hidden="true" />
+        </a>
+      ) : (
+        <span className="size-8 shrink-0" aria-hidden="true" />
+      )}
     </li>
   )
 }
@@ -190,4 +189,26 @@ export function OfferRow({ offer, best }: { offer: Offer; best?: boolean }) {
 /** A quiet line for "nothing here yet". */
 export function Empty({ children }: { children: ReactNode }) {
   return <p className="rounded-[14px] border border-dashed border-line bg-cloud px-4 py-5 text-[0.92rem] text-quiet">{children}</p>
+}
+
+/** The first few rows of a long list, and a button for the rest. */
+export function Few<T>({ items, first = 4, children, className }: { items: T[]; first?: number; children: (item: T, index: number) => ReactNode; className?: string }) {
+  const { t } = useTranslation()
+  const [all, setAll] = useState(false)
+  const shown = all ? items : items.slice(0, first)
+  return (
+    <>
+      <ul className={className}>{shown.map(children)}</ul>
+      {items.length > first && (
+        <button
+          type="button"
+          onClick={() => setAll(!all)}
+          aria-expanded={all}
+          className="mt-3 inline-flex h-9 items-center rounded-full border border-line bg-white px-3.5 text-[0.84rem] font-medium text-ink hover:border-ink/40"
+        >
+          {all ? t('ws.few.less') : t('ws.few.all', { n: items.length })}
+        </button>
+      )}
+    </>
+  )
 }

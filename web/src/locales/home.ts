@@ -1,13 +1,9 @@
 // The home page: one card, three paths. Each entry is [Uzbek, Russian, English].
 const home: Record<string, [string, string, string]> = {
   'home.badge': ['Moliyaviy salomatlik uchun AI agent', 'AI-агент для финансового здоровья', 'An AI agent for your financial health'],
-  'home.title.a': ['Pulingizga nima yetishmayotganini topadi.', 'Находит, чего не хватает вашим деньгам.', 'It finds what your money is missing.'],
-  'home.title.b': ['Siz hal qilasiz. Qolganini o‘zi bajaradi.', 'Решаете вы. Остальное сделает он.', 'You decide. It does the rest.'],
-  'home.lead': [
-    'Mizon ko‘chirmangizni o‘qiydi, banklarning bugungi takliflari va soliq qoidalarini tekshiradi va aniq qadamlarni taklif qiladi. Sizning ruxsatingizsiz hech narsa o‘zgarmaydi.',
-    'Mizon читает вашу выписку, сверяет сегодняшние предложения банков и налоговые правила и предлагает конкретные шаги. Без вашего разрешения ничего не меняется.',
-    'Mizon reads your statement, checks banks’ offers today and the tax rules, and proposes concrete steps. Nothing moves without your OK.',
-  ],
+  'home.title.a': ['Pulingiz ko‘proq ishlasin.', 'Пусть деньги работают.', 'Make your money work.'],
+  'home.title.b': ['Qaror sizdan, ish Mizondan.', 'Решаете вы. Делает Mizon.', 'You decide. Mizon does it.'],
+  'home.lead': ['Ko‘chirmangizni bering. Mizon aniq qadamlarni topadi va faqat ruxsatingiz bilan bajaradi.', 'Дайте выписку. Mizon найдёт конкретные шаги и выполнит их только с вашего разрешения.', 'Give it a statement. Mizon finds clear steps and takes them only with your OK.'],
   'home.card.q': ['Kimning pulini ko‘rib chiqamiz?', 'Чьи деньги смотрим?', 'Whose money shall we look at?'],
   'home.tab.personal': ['Meniki', 'Мои', 'Mine'],
   'home.tab.business': ['Biznesim', 'Бизнес', 'Business'],
@@ -51,11 +47,7 @@ const home: Record<string, [string, string, string]> = {
     'Не смог прочитать этот файл. Попробуйте выписку в CSV или XLSX.',
     'I couldn’t read this file. Try a CSV or XLSX statement.',
   ],
-  'home.say.personal': [
-    'Salom, men Mizon! Ko‘chirmangizni bering, pulingiz qayerda ko‘proq ishlashi mumkinligini topaman.',
-    'Привет, я Mizon! Дайте выписку, и я найду, где ваши деньги могут работать лучше.',
-    'Hi, I’m Mizon! Give me your statement and I’ll find where your money could work harder.',
-  ],
+  'home.say.personal': ['Salom, men Mizon! Ko‘chirmangizni bering.', 'Привет, я Mizon! Дайте мне выписку.', 'Hi, I’m Mizon! Give me your statement.'],
   'home.say.business': [
     'Biznesingiz hisobini yuritaman: tushum, xarajat, soliq va kassadagi uzilishlar.',
     'Веду учёт вашего бизнеса: выручка, расходы, налоги и кассовые разрывы.',
@@ -71,32 +63,16 @@ const home: Record<string, [string, string, string]> = {
   'home.say.starting': ['Ko‘chirmani ochyapman…', 'Открываю выписку…', 'Opening the statement…'],
 
   'home.steps.kicker': ['Qanday ishlaydi', 'Как это работает', 'How it works'],
-  'home.steps.title': ['Tahlildan harakatgacha: to‘rt qadam', 'От анализа к действию: четыре шага', 'From analysis to action, in four steps'],
+  'home.steps.title': ['Tahlildan harakatgacha', 'От анализа к действию', 'From analysis to action'],
   'home.step.1': ['Tahlil', 'Анализ', 'Analysis'],
-  'home.step.1.text': [
-    'Daromad, xarajat va doimiy to‘lovlarni o‘qiyman va saralayman.',
-    'Читаю и раскладываю доходы, расходы и регулярные платежи.',
-    'I read and sort your income, spending and regular payments.',
-  ],
+  'home.step.1.text': ['Ko‘chirmani o‘qib, saralayman.', 'Читаю и раскладываю выписку.', 'I read and sort your statement.'],
   'home.step.2': ['Tushunish', 'Понимание', 'Understanding'],
-  'home.step.2.text': [
-    'Maqsadingiz va qarz yukingizni hisobga olaman, kerak bo‘lsa so‘rayman.',
-    'Учитываю вашу цель и долговую нагрузку; если нужно, спрашиваю.',
-    'I take your goal and your debt load into account, and ask when I’m not sure.',
-  ],
+  'home.step.2.text': ['Maqsad va qarzlaringizni hisobga olaman.', 'Учитываю вашу цель и долги.', 'I weigh your goal and your debts.'],
   'home.step.3': ['Qaror', 'Решение', 'Decision'],
-  'home.step.3.text': [
-    'Banklarning bugungi shartlarini topaman va aniq taklif beraman: daromad, xatar, manba.',
-    'Нахожу сегодняшние условия банков и даю точное предложение: доход, риски, источник.',
-    'I find banks’ terms today and make one concrete proposal: income, risks, source.',
-  ],
+  'home.step.3.text': ['Manbasi bilan bitta aniq taklif.', 'Одно ясное предложение с источником.', 'One clear proposal, with its source.'],
   'home.step.4': ['Harakat', 'Действие', 'Action'],
-  'home.step.4.text': [
-    'Siz tasdiqlaysiz, men bajaraman. Chek qoladi, 15 daqiqa ichida bekor qilish mumkin.',
-    'Вы подтверждаете, я выполняю. Остаётся квитанция, 15 минут можно отменить.',
-    'You approve, I carry it out. You get a receipt and 15 minutes to undo.',
-  ],
-  'home.step.4.tag': ['faqat ruxsatingiz bilan', 'только с вашего разрешения', 'only with your permission'],
+  'home.step.4.text': ['Siz tasdiqlaysiz, men bajaraman.', 'Вы подтверждаете, я выполняю.', 'You approve, I carry it out.'],
+  'home.step.4.tag': ['bekor qilish: 15 daqiqa', 'отмена: 15 минут', '15 minutes to undo'],
 
   'home.tracks.kicker': ['Nima qila oladi', 'Что умеет', 'What it does'],
   'home.tracks.title': ['Bitta agent, uchta ish', 'Один агент, три работы', 'One agent, three jobs'],
@@ -117,17 +93,9 @@ const home: Record<string, [string, string, string]> = {
   'home.track.voice.2': ['Pul oqimi va majburiyatlar nazorati', 'Контроль денежных потоков и обязательств', 'Cash flow and what you owe, watched'],
   'home.track.voice.3': ['Savollarga ovoz yoki matn bilan javob', 'Ответы голосом или текстом', 'Answers by voice or text'],
 
-  'home.trust.1': [
-    'AI hisoblamaydi: har bir raqamni kalkulyator chiqaradi',
-    'AI не считает: каждую цифру даёт калькулятор',
-    'The AI never calculates: every figure comes from a calculator',
-  ],
-  'home.trust.2': [
-    'Har bir raqamning ochib ko‘rsa bo‘ladigan manbasi bor',
-    'У каждой цифры есть источник, который можно открыть',
-    'Every figure has a source you can open',
-  ],
-  'home.trust.3': ['Ruxsatingizsiz pul joyidan qimirlamaydi', 'Без вашего разрешения деньги не двигаются', 'No money moves without your OK'],
+  'home.trust.1': ['Har bir raqam kalkulyatordan', 'Каждая цифра из калькулятора', 'Every figure from a calculator'],
+  'home.trust.2': ['Har bir raqamning manbasi bor', 'У каждой цифры есть источник', 'Every figure has a source'],
+  'home.trust.3': ['Ruxsatsiz hech narsa o‘zgarmaydi', 'Без разрешения ничего не меняется', 'Nothing moves without your OK'],
   'home.foot': [
     'Ma’lumotlaringiz va ochiq manbalar asosidagi taxmin, moliyaviy maslahat emas.',
     'Оценка по вашим данным и открытым источникам, не финансовая консультация.',

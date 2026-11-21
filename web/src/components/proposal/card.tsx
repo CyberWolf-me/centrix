@@ -1,6 +1,7 @@
 // The proposal card: one thing Mizon suggests, written as the chain the product is built on
-// (Analysis, Understanding, Decision, Action), with what it rests on, the one risk worth
-// knowing and the gesture that lets Mizon do it. After approval the same card shows the steps
+// (Analysis, Understanding, Decision, Action). The chain is four small tabs with one sentence
+// on screen at a time (the decision by default), what it rests on sits under Analysis, the one
+// risk worth knowing under Decision, and below is the gesture that lets Mizon do it. After approval the same card shows the steps
 // in the practice bank, then the receipt with a way back.
 //
 // It works on its own: give it `workspaceId` and it calls the server itself, or pass
@@ -8,13 +9,13 @@
 // (`proposal.status`, `action`), from the event stream or from the workspace view.
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronDown, CircleSlash, Globe, Loader2, ReceiptText, RotateCcw, ShieldCheck, ShieldOff, TriangleAlert, Undo2 } from 'lucide-react'
 import type { Lang } from '@/lib/api'
 import { moneyApi, type Proposal, type Receipt } from '@/lib/money'
 import { clock, figureText, fullDate } from '@/lib/money-text'
-import { number } from '@/lib/format'
+import { money, number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { HoldButton } from './hold-button'
 
@@ -61,6 +62,7 @@ export interface ProposalCardProps {
 }
 
 const STEPS = ['analysis', 'understanding', 'decision', 'action'] as const
+type Step = (typeof STEPS)[number]
 
 function site(url: string): string {
   try {
@@ -167,12 +169,27 @@ export function ProposalCard({
   const [attempt, setAttempt] = useState(0)
   const [busy, setBusy] = useState(false)
   const [answered, setAnswered] = useState<string | null>(null)
+  // One step of the chain shows at a time. A card that has just landed walks through the
+  // first three by itself; a tap on a step takes over.
+  const [picked, setPicked] = useState<Step | null>(null)
+  const [walked, setWalked] = useState<Step>('analysis')
+  useEffect(() => {
+    if (!fresh || still || picked) return
+    const timers = [window.setTimeout(() => setWalked('understanding'), 2400), window.setTimeout(() => setWalked('decision'), 4800)]
+    return () => timers.forEach((timer) => window.clearTimeout(timer))
+  }, [fresh, still, picked])
+  const step: Step = picked ?? (fresh && !still ? walked : 'decision')
   const until = undoUntil ?? action?.undo_until ?? answered
   const left = useTimeLeft(proposal.status === 'done' ? until : null)
 
   const status = proposal.status
   const blocked = proposal.tier === 'never' && status === 'proposed'
   const neutral = proposal.impact_monthly === 0 && proposal.impact_yearly === 0
+  // What it is worth: the proposal's own label, else its effect in money a month (or a year).
+  const gain = proposal.impact_monthly !== 0 ? proposal.impact_monthly : proposal.impact_yearly
+  const worth =
+    proposal.impact_label ||
+    (neutral ? '' : `${gain > 0 ? '+' : ''}${money(gain, lang)} ${t(proposal.impact_monthly !== 0 ? 'ws.impact.month' : 'ws.impact.year')}`)
 
   const approve = async () => {
     setProblem(false)
@@ -240,15 +257,18 @@ export function ProposalCard({
           </span>
         )}
         {!open && badge}
-        <span
-          className={cn(
-            'num ml-auto shrink-0 rounded-full px-2.5 py-1 text-[0.76rem] leading-none font-semibold',
-            neutral ? 'bg-cloud text-ink ring-1 ring-line' : 'bg-brand-wash text-brand-ink ring-1 ring-brand-strong/25',
-            (status === 'declined' || status === 'undone') && 'opacity-60',
-          )}
-        >
-          {proposal.impact_label}
-        </span>
+        <span className="ml-auto" />
+        {worth && (
+          <span
+            className={cn(
+              'num min-w-0 truncate rounded-full px-2.5 py-1 text-[0.76rem] leading-none font-semibold',
+              neutral ? 'bg-cloud text-ink ring-1 ring-line' : 'bg-brand-wash text-brand-ink ring-1 ring-brand-strong/25',
+              (status === 'declined' || status === 'undone') && 'opacity-60',
+            )}
+          >
+            {worth}
+          </span>
+        )}
         {onToggle && <ChevronDown className={cn('size-4 shrink-0 text-quiet transition-transform duration-300', open && 'rotate-180')} aria-hidden="true" />}
       </div>
       <h3 className={cn('mt-2 font-heading text-[0.98rem] leading-snug font-semibold text-ink', !open && 'truncate')}>{proposal.title}</h3>
@@ -283,82 +303,79 @@ export function ProposalCard({
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            {/* The chain. */}
-            <ol className="relative mx-4 border-t border-line pt-2.5">
-              {STEPS.map((key, index) => (
-                <li key={key} className="relative grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-2.5 pb-2 sm:grid-cols-[1.25rem_6.2rem_minmax(0,1fr)]">
-                  {index < STEPS.length - 1 && <span aria-hidden="true" className="absolute top-5 bottom-0 left-[0.6rem] w-px bg-line" />}
-                  <span
-                    className={cn(
-                      'num relative grid size-5 place-items-center rounded-full text-[0.68rem] leading-none font-semibold',
-                      key === 'action' ? 'bg-brand text-ink' : 'bg-ink text-white',
-                    )}
-                  >
-                    {index + 1}
-                  </span>
-                  <span className="text-[0.8rem] leading-5 font-semibold text-ink">{t(`money.card.step.${key}`)}</span>
-                  <p className="col-start-2 text-[0.78rem] leading-[1.4] text-ink/85 sm:col-start-3 sm:pt-[1.5px]">{proposal.steps[key]}</p>
-                </li>
-              ))}
-            </ol>
-
-            {/* What it rests on, and the one risk. */}
-            <div className="mx-4 space-y-2 border-t border-line pt-2.5 pb-2.5">
-              <ul className="flex flex-wrap items-center gap-1.5" aria-label={t('money.card.evidence')}>
-                {proposal.evidence.txn_ids.length > 0 && (
-                  <li className={chip}>
-                    <ReceiptText className="size-3" aria-hidden="true" />
-                    {t('money.card.txns', { n: proposal.evidence.txn_ids.length })}
-                  </li>
-                )}
-                {named.map((offer) => (
-                  <li key={offer.id}>
-                    <a href={offer.url} target="_blank" rel="noreferrer" className={cn(chip, 'hover:text-ink')}>
-                      <Globe className="size-3 text-sky" aria-hidden="true" />
-                      <span className="mono truncate text-[0.66rem]">{site(offer.url)}</span>
-                      <span className="num">{fullDate(offer.as_of)}</span>
-                    </a>
-                  </li>
-                ))}
-                {unnamed > 0 && (
-                  <li className={chip}>
-                    <Globe className="size-3" aria-hidden="true" />
-                    {t('money.card.sources', { n: unnamed })}
-                  </li>
-                )}
-                {proposal.evidence.figures.slice(0, 2).map((figure) => (
-                  <li key={figure.label} className={chip}>
-                    <span className="truncate">{figure.label}</span>
-                    <span className="num font-medium text-ink">{figureText(figure, lang)}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="flex items-start gap-3 text-[0.74rem] leading-snug text-quiet">
-                {proposal.risks.length > 0 && (
-                  <p className="flex min-w-0 flex-1 items-start gap-1.5">
-                    <TriangleAlert className="mt-[1px] size-3.5 shrink-0 text-gold" aria-hidden="true" />
-                    <span>
-                      <span className="font-medium text-ink">{t('money.card.risk')}: </span>
-                      {proposal.risks.join(' ')}
-                    </span>
-                  </p>
-                )}
-                <p className="ml-auto flex shrink-0 items-center gap-1.5 whitespace-nowrap">
-                  <span aria-hidden="true" className="flex items-end gap-[2px]">
-                    {[0, 1, 2].map((i) => (
-                      <span
-                        key={i}
+            {/* The chain, one step at a time: four small tabs and one sentence. */}
+            <div className="mx-4 border-t border-line pt-3 pb-3">
+              <div role="tablist" aria-label={t('money.card.chain')} className="flex items-center">
+                {STEPS.map((key, index) => {
+                  const active = key === step
+                  return (
+                    <Fragment key={key}>
+                      {index > 0 && <span aria-hidden="true" className={cn('h-px min-w-2 flex-1', index <= STEPS.indexOf(step) ? 'bg-ink/35' : 'bg-line')} />}
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        title={t(`money.card.step.${key}`)}
+                        onClick={() => setPicked(key)}
                         className={cn(
-                          'w-[3px] rounded-full',
-                          i === 0 ? 'h-1.5' : i === 1 ? 'h-2.5' : 'h-3.5',
-                          i <= ['low', 'medium', 'high'].indexOf(proposal.confidence) ? 'bg-brand-strong' : 'bg-line',
+                          'flex shrink-0 items-center gap-1.5 rounded-full py-1 pl-1 transition-colors',
+                          active ? 'bg-cloud pr-3 ring-1 ring-line' : 'pr-1 hover:bg-cloud',
                         )}
-                      />
-                    ))}
-                  </span>
-                  {t('money.card.confidence')}: {t(`money.card.confidence.${proposal.confidence}`)}
-                </p>
+                      >
+                        <span
+                          className={cn(
+                            'num grid size-5 place-items-center rounded-full text-[0.68rem] leading-none font-semibold',
+                            active ? (key === 'action' ? 'bg-brand text-ink' : 'bg-ink text-white') : 'bg-white text-quiet ring-1 ring-line',
+                          )}
+                        >
+                          {index + 1}
+                        </span>
+                        <span className={cn('text-[0.78rem] leading-none font-semibold text-ink', !active && 'sr-only')}>{t(`money.card.step.${key}`)}</span>
+                      </button>
+                    </Fragment>
+                  )
+                })}
               </div>
+              <p role="tabpanel" className="mt-2.5 min-h-[2.5rem] text-[0.88rem] leading-snug text-ink">
+                {proposal.steps[step]}
+              </p>
+              {step === 'analysis' && (
+                <ul className="mt-2 flex flex-wrap items-center gap-1.5" aria-label={t('money.card.evidence')}>
+                  {proposal.evidence.txn_ids.length > 0 && (
+                    <li className={chip}>
+                      <ReceiptText className="size-3" aria-hidden="true" />
+                      {t('money.card.txns', { n: proposal.evidence.txn_ids.length })}
+                    </li>
+                  )}
+                  {named.map((offer) => (
+                    <li key={offer.id}>
+                      <a href={offer.url} target="_blank" rel="noreferrer" className={cn(chip, 'hover:text-ink')}>
+                        <Globe className="size-3 text-sky" aria-hidden="true" />
+                        <span className="mono truncate text-[0.66rem]">{site(offer.url)}</span>
+                        <span className="num">{fullDate(offer.as_of)}</span>
+                      </a>
+                    </li>
+                  ))}
+                  {unnamed > 0 && (
+                    <li className={chip}>
+                      <Globe className="size-3" aria-hidden="true" />
+                      {t('money.card.sources', { n: unnamed })}
+                    </li>
+                  )}
+                  {proposal.evidence.figures.slice(0, 2).map((figure) => (
+                    <li key={figure.label} className={chip}>
+                      <span className="truncate">{figure.label}</span>
+                      <span className="num font-medium text-ink">{figureText(figure, lang)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {step === 'decision' && proposal.risks.length > 0 && (
+                <p className="mt-2 flex items-start gap-1.5 text-[0.76rem] leading-snug text-quiet">
+                  <TriangleAlert className="mt-[1px] size-3.5 shrink-0 text-gold" aria-hidden="true" />
+                  <span className="line-clamp-2">{proposal.risks[0]}</span>
+                </p>
+              )}
             </div>
 
             {/* The pen, or what happened after it. */}

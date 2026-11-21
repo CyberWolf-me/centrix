@@ -98,6 +98,8 @@ const workspace: Record<string, [string, string, string]> = {
   'ws.txns.search': ['Qidirish: do‘kon, izoh', 'Поиск: магазин, комментарий', 'Search: shop, note'],
   'ws.txns.all': ['Barcha toifalar', 'Все категории', 'All categories'],
   'ws.txns.none': ['Hech narsa topilmadi.', 'Ничего не найдено.', 'Nothing found.'],
+  'ws.few.all': ['Hammasi · {n}', 'Все · {n}', 'Show all · {n}'],
+  'ws.few.less': ['Yig‘ish', 'Свернуть', 'Show fewer'],
   'ws.txns.more': ['Yana ko‘rsatish', 'Показать ещё', 'Show more'],
   'ws.txns.count': ['{shown} / {total}', '{shown} из {total}', '{shown} of {total}'],
   'ws.txns.review': ['aniqlashtirish kerak', 'нужно уточнить', 'needs a look'],

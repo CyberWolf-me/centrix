@@ -2,7 +2,7 @@
 // of what was carried out in the practice bank, and what Mizon may do alone.
 
 import { useMutation } from '@tanstack/react-query'
-import { Check, ShieldCheck } from 'lucide-react'
+import { Check, ChevronDown, ShieldCheck, SlidersHorizontal } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
@@ -24,6 +24,7 @@ function Mandate({ workspace }: { workspace: WorkspaceData }) {
   // The owner's edits on top of what the server has; cleared once the server has them.
   const [edits, setEdits] = useState<Partial<Record<ActionType, MandateRule>>>({})
   const [saved, setSaved] = useState(false)
+  const [shown, setShown] = useState(false)
   const rules = workspace.mandate.map((rule) => edits[rule.action_type] ?? rule)
   const save = useMutation({
     mutationFn: (next: MandateRule[]) => moneyApi.setMandate(id, next, lang),
@@ -40,10 +41,33 @@ function Mandate({ workspace }: { workspace: WorkspaceData }) {
     save.mutate(workspace.mandate.map((item) => next[item.action_type] ?? item))
   }
 
+  const count = (tier: MandateRule['tier']) => rules.filter((rule) => rule.tier === tier).length
+  if (!shown)
+    return (
+      <button
+        type="button"
+        onClick={() => setShown(true)}
+        aria-expanded={false}
+        className="flex w-full items-center gap-3 rounded-[20px] border border-line bg-white p-5 text-left shadow-card hover:border-ink/25"
+      >
+        <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-cloud text-ink ring-1 ring-line">
+          <SlidersHorizontal className="size-4" aria-hidden="true" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[1.02rem] font-semibold text-ink">{t('ws.mandate')}</span>
+          <span className="mt-1 flex flex-wrap gap-1.5 text-[0.76rem] font-medium">
+            <span className="rounded-full bg-brand px-2 py-0.5 text-ink">{t('ws.mandate.auto')} · {count('auto')}</span>
+            <span className="rounded-full bg-cloud px-2 py-0.5 text-ink ring-1 ring-line">{t('ws.mandate.ask')} · {count('ask')}</span>
+            <span className="rounded-full bg-ink px-2 py-0.5 text-white">{t('ws.mandate.never')} · {count('never')}</span>
+          </span>
+        </span>
+        <ChevronDown className="size-4 shrink-0 text-quiet" aria-hidden="true" />
+      </button>
+    )
+
   return (
     <Card
       title={t('ws.mandate')}
-      hint={t('ws.mandate.lead')}
       action={
         saved ? (
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-profit-wash px-2.5 py-1 text-[0.78rem] font-semibold text-profit" role="status">
@@ -145,6 +169,9 @@ export default function Actions() {
   const decided = workspace.proposals.filter((proposal) => proposal.status !== 'proposed').sort((a, b) => (b.decided_at ?? '').localeCompare(a.decided_at ?? ''))
   const [shown, setShown] = useState<Record<number, boolean>>({})
   const [now] = useState(() => Date.now())
+  // One waiting proposal is open at a time: the one a link names, else the first (0: none).
+  const [chosen, setOpenId] = useState<number | null>(null)
+  const openId = chosen ?? (location.hash.startsWith('#p') ? Number(location.hash.slice(2)) : (open[0]?.id ?? 0))
   const actionOf = (proposalId: number) => workspace.actions.filter((action) => action.proposal_id === proposalId).sort((a, b) => b.id - a.id)[0] ?? null
   // Done a moment ago and still undoable: these stay open, above everything else.
   const undoable = (proposalId: number) => {
@@ -191,7 +218,15 @@ export default function Actions() {
               <ul className="space-y-3">
                 {open.map((proposal) => (
                   <li key={proposal.id} id={`p${proposal.id}`} className="scroll-mt-24">
-                    <ProposalCard proposal={proposal} lang={lang} workspaceId={id} action={actionOf(proposal.id)} offers={workspace.offers} fresh={target === proposal.id} />
+                    <ProposalCard
+                      proposal={proposal}
+                      lang={lang}
+                      workspaceId={id}
+                      action={actionOf(proposal.id)}
+                      offers={workspace.offers}
+                      open={proposal.id === openId}
+                      onToggle={() => setOpenId(proposal.id === openId ? 0 : proposal.id)}
+                    />
                   </li>
                 ))}
               </ul>

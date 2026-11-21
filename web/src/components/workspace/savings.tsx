@@ -8,7 +8,7 @@ import { useLang } from '@/lib/i18n'
 import type { ActionType } from '@/lib/money'
 import { useWorkspaceData } from '@/lib/workspace'
 import { viewPath } from './nav'
-import { Card, Empty, OfferRow, ProposalRow, Stat, ViewHead } from './parts'
+import { Card, Empty, Few, OfferRow, ProposalRow, Stat, ViewHead } from './parts'
 
 const RELATED: ActionType[] = ['open_deposit', 'set_sweep', 'open_pot', 'transfer']
 
@@ -80,11 +80,9 @@ export default function Savings() {
 
         <Card title={t('ws.save.offers')}>
           {deposits.length ? (
-            <ul className="space-y-2">
-              {deposits.map((offer, index) => (
-                <OfferRow key={offer.id} offer={offer} best={index === 0} />
-              ))}
-            </ul>
+            <Few items={deposits} className="space-y-2">
+              {(offer, index) => <OfferRow key={offer.id} offer={offer} best={index === 0} />}
+            </Few>
           ) : (
             <Empty>{t('ws.save.offers.none')}</Empty>
           )}

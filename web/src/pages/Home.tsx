@@ -348,64 +348,55 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="mx-auto max-w-[76rem] px-4 pb-20 sm:px-8">
+          <section className="mx-auto max-w-[76rem] px-4 pb-16 sm:px-8">
             <SectionHead kicker={t('home.steps.kicker')} title={t('home.steps.title')} />
-            <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {/* The four steps as one strip: a number, a word and one short line each. */}
+            <ol className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((n) => (
                 <li
                   key={n}
-                  className={cn(
-                    'relative rounded-[1.25rem] border p-5 shadow-card',
-                    n === 4 ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink',
-                  )}
+                  className={cn('flex items-start gap-3 rounded-[1.1rem] border p-4 shadow-card', n === 4 ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink')}
                 >
                   <span
                     className={cn(
-                      'figure grid size-9 place-items-center rounded-full text-[1rem] font-semibold',
+                      'figure grid size-8 shrink-0 place-items-center rounded-full text-[0.95rem] font-semibold',
                       n === 4 ? 'bg-brand text-ink' : 'bg-violet-wash text-violet-ink',
                     )}
                   >
                     {n}
                   </span>
-                  <h3 className="mt-4 text-[1.2rem] font-semibold">{t(`home.step.${n}`)}</h3>
-                  <p className={cn('mt-1.5 text-[0.95rem] leading-relaxed', n === 4 ? 'text-white/75' : 'text-quiet')}>{t(`home.step.${n}.text`)}</p>
-                  {n === 4 && (
-                    <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[0.8rem] font-semibold text-brand">
-                      <ShieldCheck className="size-3.5" aria-hidden="true" />
-                      {t('home.step.4.tag')}
-                    </p>
-                  )}
+                  <div className="min-w-0">
+                    <h3 className="text-[1.05rem] leading-tight font-semibold">{t(`home.step.${n}`)}</h3>
+                    <p className={cn('mt-1 text-[0.88rem] leading-snug', n === 4 ? 'text-white/75' : 'text-quiet')}>{t(`home.step.${n}.text`)}</p>
+                    {n === 4 && (
+                      <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-0.5 text-[0.76rem] font-semibold text-brand">
+                        <ShieldCheck className="size-3.5" aria-hidden="true" />
+                        {t('home.step.4.tag')}
+                      </p>
+                    )}
+                  </div>
                 </li>
               ))}
             </ol>
-          </section>
-
-          <section className="mx-auto max-w-[76rem] px-4 pb-20 sm:px-8">
-            <SectionHead kicker={t('home.tracks.kicker')} title={t('home.tracks.title')} />
-            <ul className="mt-8 grid gap-3 lg:grid-cols-3">
-              {tracks.map((track) => (
-                <li key={track.id} className="rounded-[1.25rem] border border-line bg-white p-6 shadow-card">
-                  <span className="grid size-10 place-items-center rounded-full bg-brand-wash text-brand-ink">{track.icon}</span>
-                  <h3 className="mt-4 text-[1.2rem] font-semibold text-ink">{t(`home.track.${track.id}`)}</h3>
-                  <ul className="mt-3 space-y-2">
-                    {[1, 2, 3].map((n) => (
-                      <li key={n} className="flex gap-2.5 text-[0.95rem] leading-snug text-quiet">
-                        <Check className="mt-0.5 size-4 shrink-0 text-brand-strong" aria-hidden="true" />
-                        {t(`home.track.${track.id}.${n}`)}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-3 grid gap-3 rounded-[1.25rem] border border-line bg-cloud p-5 sm:grid-cols-3">
-              {[1, 2, 3].map((n) => (
-                <li key={n} className="flex items-start gap-2.5 text-[0.92rem] font-medium text-ink">
-                  <ShieldCheck className="mt-0.5 size-4 shrink-0 text-violet-ink" aria-hidden="true" />
-                  {t(`home.trust.${n}`)}
-                </li>
-              ))}
-            </ul>
+            {/* What it covers and why to trust it: names and three short lines, no paragraphs. */}
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-[1.1rem] border border-line bg-cloud px-5 py-4">
+              <ul className="flex flex-wrap gap-2">
+                {tracks.map((track) => (
+                  <li key={track.id} className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pr-3.5 pl-1.5 text-[0.88rem] font-semibold text-ink ring-1 ring-line">
+                    <span className="grid size-7 place-items-center rounded-full bg-brand-wash text-brand-ink [&_svg]:size-4">{track.icon}</span>
+                    {t(`home.track.${track.id}`)}
+                  </li>
+                ))}
+              </ul>
+              <ul className="flex flex-wrap gap-x-5 gap-y-1.5 lg:ml-auto">
+                {[1, 2, 3].map((n) => (
+                  <li key={n} className="flex items-center gap-1.5 text-[0.84rem] font-medium text-quiet">
+                    <ShieldCheck className="size-4 shrink-0 text-violet-ink" aria-hidden="true" />
+                    {t(`home.trust.${n}`)}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         </main>
 

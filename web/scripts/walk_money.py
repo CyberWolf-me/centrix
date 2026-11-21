@@ -179,15 +179,22 @@ with sync_playwright() as p:
     if (before.get("run") or {}).get("status") != "done":
         problem(f"the review did not finish: {before.get('run')}")
 
-    # 3. Hold to approve, on the Actions view (every proposal is in sight there).
+    # 3. Hold to approve, on the Actions view: every waiting proposal is listed there, one open
+    # at a time (the first by default), so exactly one approve button is in sight.
     page.goto(f"{base}/w/{wid}/actions", wait_until="domcontentloaded")
     buttons = page.get_by_role("button", name=HOLD)
     buttons.first.wait_for(timeout=30000)
-    if buttons.count() != len(waiting):
-        problem(f"{len(waiting)} proposals wait, {buttons.count()} approve buttons are shown")
+    listed = sum(page.locator(f"#p{x['id']}").count() for x in waiting)
+    if listed != len(waiting):
+        problem(f"{len(waiting)} proposals wait, {listed} are listed")
+    if buttons.count() != 1:
+        problem(f"{buttons.count()} approve buttons are shown, expected the open card's one")
     # A deposit when there is one (money moves, so the amounts can be checked), else the first.
     target = next((x for x in waiting if (x.get("action") or {}).get("type") == "open_deposit"), waiting[0])
-    hold(page, page.locator(f"#p{target['id']}").get_by_role("button", name=HOLD))
+    card = page.locator(f"#p{target['id']}")
+    if card.get_by_role("button", name=HOLD).count() == 0:
+        card.locator("button[aria-expanded]").first.click()
+    hold(page, card.get_by_role("button", name=HOLD))
     done = wait_for(
         page,
         lambda: next((a for a in workspace(page, wid)["actions"] if a["status"] == "done" and a["proposal_id"] == target["id"]), None),

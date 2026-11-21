@@ -13,7 +13,7 @@ import { categoryName, shortDate, useWorkspaceData, type WorkspaceData } from '@
 import { Card, Empty, ShareBar, ViewHead } from './parts'
 
 const SWATCHES = ['bg-ink', 'bg-violet', 'bg-sky', 'bg-brand-strong', 'bg-rose', 'bg-gold', 'bg-quiet']
-const PAGE = 30
+const PAGE = 10
 
 function TxnRow({ txn, workspace }: { txn: Txn; workspace: WorkspaceData }) {
   const { t } = useTranslation()
