@@ -11,9 +11,9 @@ const start: Record<string, [string, string, string]> = {
   'start.title.a': ['Ochishdan oldin', 'Перед открытием', 'Before you open,'],
   'start.title.b': ['Mizon bilan maslahatlashing', 'посоветуйтесь с Mizon', 'ask Mizon'],
   'start.lead': [
-    'Nima va qayerda ochmoqchi ekaningizni ayting. Men joyni o‘rganaman, stat.uz va soliq.uz’ni o‘qiyman, foyda, soliq va kreditni hisoblayman va bankka olib boradigan reja yozaman.',
-    'Скажите, что и где вы открываете. Я изучу место, прочитаю stat.uz и soliq.uz, посчитаю прибыль, налоги и кредит и напишу план, с которым можно идти в банк.',
-    'Tell me what you’re opening and where. I’ll study the spot, read stat.uz and soliq.uz, work out profit, taxes and a loan, and write a plan you can take to the bank.',
+    'Nima va qayerda ochishingizni ayting. Joy, bozor, soliq va kreditni tekshirib, bankka tayyor reja yozaman.',
+    'Скажите, что и где открываете. Проверю место, рынок, налоги и кредит и напишу план для банка.',
+    'Tell me what you’re opening and where. I check the spot, the market, taxes and a loan, and write a plan for the bank.',
   ],
   'start.prompt.q': ['Nima ochmoqchisiz va qayerda?', 'Что вы открываете и где?', 'What are you opening, and where?'],
   'start.prompt.where': ['Qayerda', 'Где', 'Where'],
