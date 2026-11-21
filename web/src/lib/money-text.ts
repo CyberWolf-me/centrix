@@ -57,3 +57,14 @@ export function clock(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000))
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
+
+/** A percentage as its source writes it: 14%, 6,5%, 11,62%. */
+export function pct(value: number): string {
+  const digits = Number.isInteger(value) ? 0 : Math.abs(value * 10 - Math.round(value * 10)) < 1e-6 ? 1 : 2
+  return `${number(value, digits)}%`
+}
+
+/** A change with its sign: +7%, −14,6%. */
+export function signed(value: number): string {
+  return `${value < 0 ? '−' : '+'}${pct(Math.abs(value))}`
+}

@@ -1,15 +1,16 @@
 // The review canvas's model. The server's events are the facts (what Mizon did to the statement,
-// what it read, counted and proposed, in order). The reducer keeps them; the player (the same
-// one as the research screen's, with this screen's timings) decides when the viewer sees each
-// step; `reviewAt` says what is on screen after that many steps. Nothing here invents a step.
+// what it read, counted and proposed, in order). The reducer keeps them; the player decides when
+// the viewer sees each step, lane by lane, so work that does not wait for other work is seen
+// side by side; `reviewAt` says what is on screen then. Nothing here invents a step.
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Beat as BrowserBeat } from '@/components/run/model'
 import type {
   ActionStart,
   LabelledFigure,
   OfferFact,
   RecurringSeries,
+  InvestOption,
   ReviewActivity,
   ReviewEvent,
   RunStep,
@@ -61,6 +62,7 @@ export const EMPTY: Feed = {
 }
 
 export const STEP_ORDER = ['read', 'sort', 'research', 'calc', 'propose'] as const
+export type Step = (typeof STEP_ORDER)[number]
 
 export function reduce(feed: Feed, event: ReviewEvent): Feed {
   switch (event.type) {
@@ -164,6 +166,8 @@ export function dwell(beat: Beat): number {
     case 'offer':
       // A rate read on a page flies into the table; one from the saved list just appears.
       return act.offer.source === 'web' ? 3200 : 1400
+    case 'invest':
+      return 1500
     case 'calc':
       return 2300
     case 'tax':
@@ -196,6 +200,7 @@ export function tempo(beat: Beat, backlog: number): number {
     case 'propose':
       return 1
     case 'offer':
+    case 'invest':
       return Math.max(hurry, 0.7)
     case 'read':
     case 'search':
@@ -205,14 +210,104 @@ export function tempo(beat: Beat, backlog: number): number {
   }
 }
 
+// ---------------------------------------------------------------- lanes
+// The work is done side by side: the statement is sorted while the banks' pages are read and
+// the tax rules checked. Each lane plays its own beats in the order the server reported them;
+// a beat that needs another lane's work (a figure counted from the offers, a proposal) waits
+// for it. Nothing is reordered within a lane, and nothing is shown that did not happen.
+
+export type Lane = 'statement' | 'web' | 'calc' | 'tax' | 'propose'
+
+function ownLane(type: BeatType): Lane | null {
+  switch (type) {
+    case 'scan':
+    case 'classify':
+    case 'recurring':
+    case 'ask':
+      return 'statement'
+    case 'search':
+    case 'read':
+    case 'offer':
+    case 'invest':
+      return 'web'
+    case 'calc':
+      return 'calc'
+    case 'tax':
+      return 'tax'
+    case 'propose':
+      return 'propose'
+    default:
+      return null
+  }
+}
+
+/** Each beat's lane; a remark belongs to the lane it was made in. */
+export function lanesOf(beats: Beat[]): Lane[] {
+  let last: Lane = 'statement'
+  return beats.map((beat) => {
+    last = ownLane(beat.type) ?? last
+    return last
+  })
+}
+
+/** Whether a beat in `lane` needs the earlier beat `other` (of another lane) to be over. */
+function waitsFor(lane: Lane, other: Beat, otherLane: Lane): boolean {
+  switch (lane) {
+    case 'statement':
+      return false
+    // The pages are looked for once the statement has been read.
+    case 'web':
+      return other.type === 'scan'
+    // A figure is counted from the sorted statement and from the offers found before it.
+    case 'calc':
+      return otherLane === 'statement' || otherLane === 'web'
+    // The tax rules are checked against the sorted statement alone.
+    case 'tax':
+      return otherLane === 'statement'
+    case 'propose':
+      return true
+  }
+}
+
+/** Results Mizon says aloud: one at a time, so each gets its sentence. */
+const SPOKEN = new Set<BeatType>(['calc', 'tax', 'propose', 'ask', 'recurring'])
+
+/** Which beat Mizon talks about when several are at work: a result, then the research, then the sorting. */
+function weight(type: BeatType): number {
+  if (type === 'propose') return 5
+  if (SPOKEN.has(type)) return 4
+  if (type === 'note') return 3
+  if (type === 'search' || type === 'read' || type === 'offer' || type === 'invest') return 2
+  return 1
+}
+
 // ---------------------------------------------------------------- the player
-// The research screen's player (components/run/model.ts `usePlayer`), with the dwell time
-// passed in so it can pace this screen's beats; that file keeps its own for its own beats.
+
+interface Slot {
+  /** When the beat came on screen (clock ms), and how long it works. */
+  start: number
+  dur: number
+}
+
+export interface LaneNow {
+  beat: Beat
+  /** ms since it appeared. */
+  age: number
+  /** Still at work (false once its time is up and it only waits for what comes next). */
+  busy: boolean
+}
 
 export interface Player {
-  /** Index of the beat on screen; -1 before the first. */
-  index: number
-  /** ms since the beat on screen appeared. */
+  /** How many beats have come on screen. */
+  started: number
+  /** ms each beat on screen has been there. */
+  ages: Map<string, number>
+  /** The beats at work just now, by key. */
+  latest: Set<string>
+  /** The newest beat of each lane. */
+  lanes: Partial<Record<Lane, LaneNow>>
+  /** The beat Mizon talks about, and ms since it appeared. */
+  lead: Beat | null
   inBeat: number
   /** ms since the first beat appeared (frozen at the end). */
   elapsed: number
@@ -228,33 +323,114 @@ export interface Player {
 /** The longest a beat waits for Mizon to finish saying its line, in ms. */
 export const HOLD_MAX = 7000
 
-export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: boolean, hold = false, speed = 1): Player {
-  const [index, setIndex] = useState(-1)
-  const [since, setSince] = useState(() => Date.now())
+const NO_SLOTS: Map<string, Slot> = new Map()
+
+/** Start every beat that can start at `t`; returns `slots` itself when none can. */
+function schedule(beats: Beat[], lanes: Lane[], slots: Map<string, Slot>, t: number, held: string | null, speed: number): Map<string, Slot> {
+  let out = slots
+  const put = (key: string, slot: Slot) => {
+    if (out === slots) out = new Map(slots)
+    out.set(key, slot)
+  }
+  const over = (index: number) => {
+    const key = beats[index].key
+    const slot = out.get(key)
+    return slot !== undefined && t >= slot.start + slot.dur + (key === held ? HOLD_MAX : 0)
+  }
+  const tried = new Set<Lane>()
+  for (let i = 0; i < beats.length; i++) {
+    const beat = beats[i]
+    const lane = lanes[i]
+    if (out.has(beat.key) || tried.has(lane)) continue
+    tried.add(lane) // only the next beat of each lane may start
+    let free = true
+    for (let j = i - 1; j >= 0 && free; j--) {
+      if (lanes[j] === lane) {
+        free = over(j)
+        break
+      }
+    }
+    if (!free) continue
+    let clear = true
+    for (let j = 0; j < i && clear; j++) {
+      if (lanes[j] !== lane && waitsFor(lane, beats[j], lanes[j]) && !over(j)) clear = false
+    }
+    if (!clear) continue
+    if (SPOKEN.has(beat.type) && beats.some((other, j) => j !== i && SPOKEN.has(other.type) && out.has(other.key) && !over(j))) continue
+    // A remark made in passing is shown only when nothing newer waits behind it.
+    if (beat.type === 'note' && i < beats.length - 1) {
+      put(beat.key, { start: t, dur: 0 })
+      tried.delete(lane)
+      continue
+    }
+    let backlog = 0
+    for (let j = i + 1; j < beats.length; j++) if (lanes[j] === lane) backlog++
+    put(beat.key, { start: t, dur: (dwell(beat) * tempo(beat, backlog)) / speed })
+  }
+  return out
+}
+
+/** `saying`: the beat whose line Mizon is saying aloud just now, if any; it stays on screen meanwhile. */
+export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: boolean, saying: string | null = null, speed = 1): Player {
+  const [slots, setSlots] = useState<Map<string, Slot>>(NO_SLOTS)
   const [first, setFirst] = useState<number | null>(null)
   const [stopped, setStopped] = useState<number | null>(null)
   const [now, setNow] = useState(() => Date.now())
   const jumped = useRef(false)
   const [opening, setOpening] = useState(false)
   const over = status === 'done' || status === 'failed' || status === 'stopped'
+  const lanes = useMemo(() => lanesOf(beats), [beats])
 
   // A run that ended before the screen opened starts at its end, and stays there while the
   // rest of its events arrive (they come one by one).
   useEffect(() => {
     if (!openAtEnd || !beats.length || (jumped.current && !opening)) return
     const t = Date.now()
-    setIndex(beats.length - 1)
-    setSince(t - 60_000)
+    setSlots(new Map(beats.map((beat) => [beat.key, { start: t - 60_000, dur: 0 }])))
     if (!jumped.current) {
       jumped.current = true
       setOpening(true)
       setFirst(t)
       setStopped(t)
     }
-  }, [openAtEnd, beats.length, opening])
+  }, [openAtEnd, beats, opening])
 
-  const atEnd = index >= beats.length - 1
-  const ended = over && ((atEnd && beats.length > 0 && stopped !== null) || beats.length === 0)
+  const t = stopped ?? now
+  // The beat on screen in each lane, and the one Mizon talks about.
+  const ages = new Map<string, number>()
+  const current: Partial<Record<Lane, LaneNow & { end: number }>> = {}
+  let lastEnd = 0
+  let started = 0
+  beats.forEach((beat, index) => {
+    const slot = slots.get(beat.key)
+    if (!slot) return
+    started++
+    ages.set(beat.key, Math.max(0, t - slot.start))
+    lastEnd = Math.max(lastEnd, slot.start + slot.dur)
+    if (beat.type === 'note' && slot.dur === 0) return
+    current[lanes[index]] = { beat, age: Math.max(0, t - slot.start), busy: t < slot.start + slot.dur, end: slot.start + slot.dur }
+  })
+  // While Mizon says a beat's line, that beat stays (a little longer at most), unless much is
+  // waiting behind it.
+  const held = saying !== null && beats.length - started <= 6 ? saying : null
+  const atWork = (item: LaneNow & { end: number }) => t < item.end + (item.beat.key === held ? HOLD_MAX : 0)
+  for (const item of Object.values(current)) item.busy = atWork(item)
+  // A beat is staged and marked as new only while it is at work.
+  const latest = new Set(Object.values(current).filter((item) => item.busy).map((item) => item.beat.key))
+  let lead: (LaneNow & { end: number }) | null = null
+  for (const item of Object.values(current)) {
+    if (!lead) lead = item
+    else if (item.busy !== lead.busy) lead = item.busy ? item : lead
+    else if (item.busy) {
+      // Of the beats at work: the weightier, then the one that began first.
+      const more = weight(item.beat.type) - weight(lead.beat.type)
+      if (more > 0 || (more === 0 && item.age > lead.age)) lead = item
+    } else if (item.age < lead.age) lead = item // at rest: the newest
+  }
+  const resting = Object.values(current).every((item) => !item.busy)
+
+  const allShown = beats.length > 0 && started === beats.length
+  const ended = over && ((allShown && resting && stopped !== null) || beats.length === 0)
   useEffect(() => {
     if (ended) return
     const timer = window.setInterval(() => setNow(Date.now()), 100)
@@ -262,45 +438,31 @@ export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: bool
   }, [ended])
 
   useEffect(() => {
-    if (ended) return
-    const t = now
-    if (index < beats.length - 1) {
-      const current = index >= 0 ? beats[index] : null
-      const backlog = beats.length - 1 - index
-      const need = current ? (dwell(current) * tempo(current, backlog)) / speed : 400
-      const held = hold && current !== null && backlog <= 6 && t - since < need + HOLD_MAX
-      if (t - since >= need && !held) {
-        // A remark made in passing is shown only when nothing newer waits behind it.
-        let next = index + 1
-        while (next < beats.length - 1 && beats[next].type === 'note') next++
-        setIndex(next)
-        setSince(t)
-        if (first === null) setFirst(t)
-      }
-    } else if (
-      over &&
-      beats.length &&
-      index >= 0 &&
-      t - since >= dwell(beats[index]) / speed + 900 &&
-      !(hold && t - since < dwell(beats[index]) + 900 + HOLD_MAX)
-    ) {
-      setStopped(t)
+    if (ended || stopped !== null) return
+    const next = schedule(beats, lanes, slots, now, held, speed)
+    if (next !== slots) {
+      setSlots(next)
+      if (first === null) setFirst(now)
+    } else if (over && allShown && now - lastEnd >= 900 && !(held !== null && now - lastEnd < 900 + HOLD_MAX)) {
+      setStopped(now)
     }
-  }, [now, index, beats, since, first, over, ended, hold, speed])
+  }, [now, beats, lanes, slots, held, speed, first, over, ended, stopped, allShown, lastEnd])
 
-  const t = stopped ?? now
   return {
-    index,
-    inBeat: Math.max(0, t - since),
+    started,
+    ages,
+    latest,
+    lanes: current,
+    lead: lead?.beat ?? null,
+    inBeat: lead?.age ?? 0,
     elapsed: first === null ? 0 : Math.max(0, t - first),
-    waiting: !over && index >= beats.length - 1 && index >= 0 && now - since >= (beats[index] ? dwell(beats[index]) : 0),
+    waiting: !over && allShown && resting,
     ended,
     opening: opening && !ended,
     restart: () => {
       const t0 = Date.now()
       setOpening(false)
-      setIndex(-1)
-      setSince(t0)
+      setSlots(NO_SLOTS)
       setFirst(null)
       setStopped(null)
       setNow(t0)
@@ -323,6 +485,7 @@ export function windowOf(type: BeatType): WindowId | null {
     case 'read':
       return 'browser'
     case 'offer':
+    case 'invest':
       return 'offers'
     case 'calc':
     case 'tax':
@@ -382,6 +545,9 @@ export interface ReviewState {
   browserFor: number
   offers: OfferRow[]
   freshOffer: string | null
+  /** Places for money besides a deposit, as they landed. */
+  investments: InvestOption[]
+  freshInvest: string | null
   /** One tile per calculator; a later run of the same calculator replaces the earlier. */
   calcs: CalcTile[]
   freshCalc: string | null
@@ -411,11 +577,11 @@ export function rateInQuote(quote: string, rate: number): string | null {
 }
 
 /**
- * The screen after `shown` beats. The beat on screen is applied as far as `inBeat` allows: its
- * rows arrive one by one, its page loads before it shows, its rate lands when the flight ends.
- * `still`: no staging (reduced motion).
+ * The screen with the beats in `ages` on it. A beat still at work (`latest`) is applied
+ * as far as its age allows: its rows arrive one by one, its page loads before it shows, its
+ * rate lands when the flight ends. `still`: no staging (reduced motion).
  */
-export function reviewAt(beats: Beat[], shown: number, inBeat: number, still: boolean, fly = true): ReviewState {
+export function reviewAt(beats: Beat[], ages: Map<string, number>, latest: Set<string>, still: boolean, fly = true): ReviewState {
   const rows = new Map<number, StatementRow>()
   const state: ReviewState = {
     rows: [],
@@ -429,6 +595,8 @@ export function reviewAt(beats: Beat[], shown: number, inBeat: number, still: bo
     browserFor: 99_999,
     offers: [],
     freshOffer: null,
+    investments: [],
+    freshInvest: null,
     calcs: [],
     freshCalc: null,
     taxes: [],
@@ -441,9 +609,11 @@ export function reviewAt(beats: Beat[], shown: number, inBeat: number, still: bo
   const titles = new Map<string, string>()
   const calcs = new Map<string, CalcTile>()
 
-  beats.slice(0, shown).forEach((beat, index) => {
+  beats.forEach((beat) => {
+    const inBeat = ages.get(beat.key)
+    if (inBeat === undefined) return
     const act = beat.act
-    const current = index === shown - 1
+    const current = latest.has(beat.key)
     const staged = current && !still
     switch (act.kind) {
       case 'scan': {
@@ -554,6 +724,10 @@ export function reviewAt(beats: Beat[], shown: number, inBeat: number, still: bo
         }
         break
       }
+      case 'invest':
+        state.investments = [...state.investments.filter((o) => o.key !== act.option.key), act.option]
+        if (current) state.freshInvest = act.option.key
+        break
       case 'calc': {
         calcs.delete(act.tool)
         calcs.set(act.tool, { key: beat.key, tool: act.tool, text: act.text, figures: act.figures })

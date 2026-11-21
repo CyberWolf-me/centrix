@@ -135,6 +135,11 @@ const workspace: Record<string, [string, string, string]> = {
   'ws.save.idle.cushion': ['Zaxira sifatida qoladi', 'Остаётся как подушка', 'Kept as your cushion'],
   'ws.save.idle.free': ['Ishlatish mumkin', 'Можно задействовать', 'Free to put to work'],
   'ws.save.offers': ['Omonatlar', 'Вклады', 'Deposits'],
+  'ws.save.invest.note': [
+    'Raqamlar o‘z sahifalaridan, {date}. Bu maslahat emas.',
+    'Цифры с их собственных страниц, {date}. Это не совет.',
+    'Figures from their own pages, {date}. Not advice.',
+  ],
   'ws.save.offers.none': [
     'Hali omonatlar topilmagan. Tahlilni boshlang.',
     'Вклады ещё не найдены. Запустите разбор.',

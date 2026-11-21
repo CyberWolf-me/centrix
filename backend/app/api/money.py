@@ -32,6 +32,7 @@ from app.db import Business, InputSet, get_db
 from app.lang import Lang, normal
 from app.mandate import service as mandate
 from app.money.models import Offer, Txn
+from app.money.rules import load_investments
 from app.proposals import service as proposals
 
 router = APIRouter(prefix="/api")
@@ -172,6 +173,7 @@ def get_workspace(workspace_id: str, db: Db, lang: str | None = None) -> dict:
                 "cancelled": bank.cancelled(db, business.id),
             },
             "offers": [offer_view(o) for o in offers],
+            "investments": [o.view(language) for o in load_investments().options],
             "proposals": proposals.list(db, business.id),
             "actions": runner.views(db, business.id),
             "mandate": mandate.rules(db, business.id),

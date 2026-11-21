@@ -3,7 +3,7 @@
 // Amounts are whole so'm; dates are ISO `YYYY-MM-DD`.
 
 import { ApiError, call, json, type Lang } from './api'
-import type { LabelledFigure, RecurringSeries, RunStep } from './events'
+import type { InvestOption, LabelledFigure, RecurringSeries, RunStep } from './events'
 
 export type WorkspaceKind = 'startup' | 'personal' | 'business'
 export type Lane = 'personal' | 'business'
@@ -311,6 +311,8 @@ export interface Workspace {
   months?: MonthRow[]
   obligations: Obligation[]
   offers: Offer[]
+  /** Places for money besides a deposit, from the rules file. */
+  investments?: InvestOption[]
   proposals: Proposal[]
   actions: Action[]
   mandate: MandateRule[]

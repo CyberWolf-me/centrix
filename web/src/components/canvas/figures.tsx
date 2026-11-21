@@ -10,13 +10,14 @@ import { TickMeter } from '@/components/watermelon/credit-usage-card'
 import type { Lang } from '@/lib/api'
 import type { LabelledFigure } from '@/lib/events'
 import { money, number, percent } from '@/lib/format'
-import { figureText, fullDate } from '@/lib/money-text'
+import { figureText, fullDate, pct, signed } from '@/lib/money-text'
 import { cn } from '@/lib/utils'
 import { type CalcTile, host, type TaxRow } from './model'
 import { Empty, Window } from './window'
 
 /** Calculators that have a tile of their own; the others show on the readout. */
-const OWN = ['idle.idle_balance', 'debt.load', 'score.estimate']
+const INVEST = 'invest.compare'
+const OWN = ['idle.idle_balance', 'debt.load', 'score.estimate', INVEST]
 
 function byKey(figures: LabelledFigure[], key: string): LabelledFigure | undefined {
   return figures.find((f) => f.key === key)
@@ -129,6 +130,52 @@ function Score({ tile, lang, fresh }: { tile: CalcTile; lang: Lang; fresh: boole
   )
 }
 
+/** A year for the idle money in each place that publishes a yearly figure, beside inflation. */
+function Invest({ tile, lang, fresh }: { tile: CalcTile; lang: Lang; fresh: boolean }) {
+  const { t } = useTranslation()
+  const amount = byKey(tile.figures, 'amount')
+  const groups: string[] = []
+  for (const f of tile.figures) {
+    const group = f.key?.split('.')[0]
+    if (group && group !== 'amount' && !groups.includes(group)) groups.push(group)
+  }
+  return (
+    <Tile title={amount ? t('money.figures.invest.amount', { amount: money(amount.value, lang) }) : t('money.figures.invest')} fresh={fresh} anchor={fresh}>
+      <dl className="mt-1.5 space-y-1">
+        {groups.map((group) => {
+          const yearly = byKey(tile.figures, `${group}.rate`)
+          const year = byKey(tile.figures, `${group}.year`)
+          const price = byKey(tile.figures, `${group}.price`)
+          const back = byKey(tile.figures, `${group}.back`)
+          const label = (yearly ?? price)?.label
+          if (!label) return null
+          const loss = group === 'inflation'
+          return (
+            <div key={group} className="flex items-baseline justify-between gap-2 text-[0.72rem] leading-tight">
+              <dt className="min-w-0 truncate text-quiet">
+                {label}
+                {yearly && year && <span className="num ml-1 text-ink">{pct(yearly.value)}</span>}
+              </dt>
+              <dd className={cn('num shrink-0 font-semibold whitespace-nowrap', loss || (back && back.value < 0) ? 'text-rose-ink' : 'text-ink')}>
+                {year ? (
+                  <>
+                    {loss ? '−' : '+'}
+                    <Som value={year.value} lang={lang} />
+                  </>
+                ) : price && back ? (
+                  t('money.figures.invest.gold', { price: signed(price.value), back: signed(back.value) })
+                ) : yearly ? (
+                  `${loss ? '−' : '+'}${pct(yearly.value)}`
+                ) : null}
+              </dd>
+            </div>
+          )
+        })}
+      </dl>
+    </Tile>
+  )
+}
+
 /** The newest calculation without a tile of its own, as a calculator's readout. */
 function Readout({ tile, lang, fresh }: { tile: CalcTile; lang: Lang; fresh: boolean }) {
   const figures = tile.figures.slice(0, 4)
@@ -222,7 +269,10 @@ export function FiguresWindow({
   className?: string
 }) {
   const { t } = useTranslation()
-  const own = OWN.map((tool) => calcs.find((c) => c.tool === tool)).filter((c): c is CalcTile => Boolean(c))
+  const own = OWN.filter((tool) => tool !== INVEST)
+    .map((tool) => calcs.find((c) => c.tool === tool))
+    .filter((c): c is CalcTile => Boolean(c))
+  const invest = calcs.find((c) => c.tool === INVEST)
   const others = calcs.filter((c) => !OWN.includes(c.tool))
   const readout = others[others.length - 1]
   const empty = calcs.length === 0 && taxes.length === 0
@@ -241,6 +291,7 @@ export function FiguresWindow({
       ) : (
         <div className="@container flex h-full flex-col gap-2 overflow-y-auto overscroll-contain p-2.5 [scrollbar-width:thin]">
           {readout && <Readout tile={readout} lang={lang} fresh={freshCalc === readout.tool} />}
+          {invest && <Invest tile={invest} lang={lang} fresh={freshCalc === INVEST} />}
           <div className="grid min-h-0 grid-cols-1 items-start gap-2 @[25rem]:grid-cols-2">
             <div className="space-y-2">
               {own.map((tile) =>

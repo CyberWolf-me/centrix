@@ -564,7 +564,7 @@ def first_figures(log: RunLog, ctx: ToolContext, analysis: Analysis, pause: floa
 def count(
     log: RunLog, ctx: ToolContext, analysis: Analysis, offers: list[Offer], pause: float
 ) -> None:
-    """After the research: the deposits compared for the idle money, and the taxes."""
+    """After the research: the deposits compared for the idle money, and the cashback."""
     lang = ctx.lang
     log.step("calc")
     # The user may have answered a question meanwhile (is this rent?): count from the ledger
@@ -575,6 +575,7 @@ def count(
     over = analysis.overview
     business = ctx.business.kind == "business"
     idle = over.get("idle")
+    ranked: list[dict] = []
     if idle and (idle["idle"] > 0 or not business):
         ranked = ranked_deposits(analysis, offers)
         if ranked:
@@ -598,6 +599,7 @@ def count(
                 ],
             )
             _pause(pause)
+    compare_investments(log, ctx, analysis, ranked, pause)
     back = over.get("cashback")
     if back:
         product = back["product"]
@@ -632,6 +634,72 @@ def count(
             ],
         )
         _pause(pause)
+
+
+def investments(log: RunLog, ctx: ToolContext, pause: float) -> None:
+    """Where else money can be put, from the rules file: each option as its own page describes
+    it, with no return where the page promises none."""
+    for option in rules.load_investments().options:
+        view = option.view(ctx.lang)
+        log.activity(
+            "invest",
+            f"{view['name']}: {view['chip'][:1].lower()}{view['chip'][1:]}.",
+            url=option.url,
+            topic="offers",
+            option=view,
+        )
+        _pause(pause * 0.6)
+
+
+def compare_investments(
+    log: RunLog, ctx: ToolContext, analysis: Analysis, ranked: list[dict], pause: float
+) -> None:
+    """A year for the idle money in each place that publishes a yearly figure, beside prices."""
+    lang = ctx.lang
+    book = rules.load_investments()
+    amount = float((analysis.overview.get("idle") or {}).get("idle") or 0)
+    figures: list[dict] = []
+    if amount > 0:
+        figures.append(_figure(pick(lang, "Summa", "Сумма", "Amount"), amount, "som", "amount"))
+    if ranked:
+        best = ranked[0]
+        figures.append(_figure(best["bank"], best["rate"], "percent", "deposit.rate"))
+        figures.append(_figure(best["bank"], best["yearly_interest"], "som", "deposit.year"))
+    for option in book.options:
+        name = pick(lang, *option.name)
+        if option.rate is not None:
+            figures.append(_figure(name, option.rate, "percent", f"{option.key}.rate"))
+            if amount > 0:
+                yearly = round(amount * option.rate / 100)
+                figures.append(_figure(name, yearly, "som", f"{option.key}.year"))
+        if option.price_change is not None and option.sold_back is not None:
+            figures.append(_figure(name, option.price_change, "percent", f"{option.key}.price"))
+            figures.append(_figure(name, option.sold_back, "percent", f"{option.key}.back"))
+    inflation = pick(lang, "Inflyatsiya", "Инфляция", "Inflation")
+    figures.append(_figure(inflation, book.inflation.value, "percent", "inflation.rate"))
+    if amount > 0:
+        lost = round(amount * book.inflation.value / 100)
+        figures.append(_figure(inflation, lost, "som", "inflation.year"))
+    log.activity(
+        "calc",
+        pick(
+            lang,
+            "Pul yana qayerda ishlashi mumkinligini solishtirdim.",
+            "Сравнил, где ещё могут работать деньги.",
+            "I compared where else the money could work.",
+        ),
+        url=book.inflation.url,
+        topic="calc",
+        tool="invest.compare",
+        figures=figures,
+    )
+    _pause(pause)
+
+
+def taxes(log: RunLog, ctx: ToolContext, analysis: Analysis, pause: float) -> None:
+    """The tax rules checked against the sorted statement. They need nothing from the banks'
+    pages, so this is reported before the research and shown alongside it."""
+    lang = ctx.lang
     for finding in analysis.findings:
         rule = finding.get("rule")
         if not isinstance(rule, dict):
@@ -1441,7 +1509,9 @@ def run_review(log: RunLog, ctx: ToolContext) -> None:
     scan(log, ctx, analysis, pause)
     sort(log, ctx, analysis, pause)
     first_figures(log, ctx, analysis, pause)
+    taxes(log, ctx, analysis, pause)
     offers = offers_from_file(log, ctx, pause)
+    investments(log, ctx, pause)
     count(log, ctx, analysis, offers, pause)
     made = propose(log, ctx, candidates(ctx, analysis, offers), pause)
     log.finish("done", closing(ctx.lang, made))

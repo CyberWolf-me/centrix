@@ -125,6 +125,31 @@ export interface TaxFinding {
   due: string | null
 }
 
+/** A place for money besides a deposit, as the rules file gives it (money/rules/investments.yaml). */
+export interface InvestOption {
+  key: string
+  kind: 'bond' | 'gold' | 'shares' | 'business' | 'crypto'
+  provider: string
+  name: string
+  /** % a year, only where the source publishes one. */
+  rate: number | null
+  term_months: number | null
+  /** What the money risks, by the source's own words. */
+  tone: 'low' | 'medium' | 'high'
+  chip: string
+  note: string
+  tax: string
+  url: string
+  as_of: string | null
+  /** Gold: the smallest bar's price and weight; how the price moved since `before`, and what
+   * buying then and selling back today gives (both in percent). */
+  price: number | null
+  price_grams: number | null
+  price_change: number | null
+  sold_back: number | null
+  before: string | null
+}
+
 export type ReviewActivity = { run_id: number; text: string } & (
   | { kind: 'scan'; topic: 'statement'; rows: ScanRow[]; done: number; total: number }
   | { kind: 'classify'; topic: 'statement'; rows: ClassifiedRow[]; sorted_share: number }
@@ -133,6 +158,7 @@ export type ReviewActivity = { run_id: number; text: string } & (
   | { kind: 'search'; topic: 'web'; query: string; sites?: string[] }
   | { kind: 'read'; topic: 'web'; url: string; domain: string; title: string; excerpt: string; trusted: boolean }
   | { kind: 'offer'; topic: 'offers'; offer: OfferFact; quote: string }
+  | { kind: 'invest'; topic: 'offers'; option: InvestOption }
   | { kind: 'calc'; topic: 'calc'; tool: string; figures: LabelledFigure[] }
   | { kind: 'tax'; topic: 'tax'; finding: TaxFinding; rule: { label: string; source: string } }
   | { kind: 'propose'; topic: 'proposals'; proposal_id: number }

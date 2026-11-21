@@ -1,18 +1,18 @@
-// The review's five steps in the top bar: done ones ticked, the current one on a violet pill.
+// The review's five steps in the top bar: done ones ticked, the ones under way on a violet pill
+// (two or three at once while the agents work side by side).
 
 import { useTranslation } from 'react-i18next'
 import { Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { STEP_ORDER } from './model'
+import { type Step, STEP_ORDER } from './model'
 
-export function StepTrack({ step, finished, className }: { step: string | null; finished: boolean; className?: string }) {
+export function StepTrack({ now: under, done: over, finished, className }: { now: Set<Step>; done: Set<Step>; finished: boolean; className?: string }) {
   const { t } = useTranslation()
-  const at = finished ? STEP_ORDER.length : STEP_ORDER.indexOf(step as (typeof STEP_ORDER)[number])
   return (
     <ol aria-label={t('money.steps')} className={cn('flex items-center', className)}>
       {STEP_ORDER.map((id, index) => {
-        const done = index < at
-        const now = index === at
+        const now = !finished && under.has(id)
+        const done = finished || (!now && over.has(id))
         return (
           <li key={id} aria-current={now ? 'step' : undefined} className="flex items-center">
             {index > 0 && <span aria-hidden="true" className={cn('mx-1.5 h-px w-3 xl:w-5', done || now ? 'bg-ink/35' : 'bg-line')} />}

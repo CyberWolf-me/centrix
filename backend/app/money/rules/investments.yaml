@@ -1,0 +1,100 @@
+# Places for spare so'm besides a bank deposit. Read on 2026-11-21 on the regulator's, the
+# provider's or the law's own page (`url`), through an automated reader, so `quote` is the text as
+# relayed by it. Nothing here is estimated, and nothing here is a promised return: an option whose
+# page gives no yearly figure has no `rate`. Labels are [uz, ru, en].
+# `tone`: how safe the money is by the page's own words (low risk | medium | high).
+as_of: 2026-11-21
+inflation:
+  value: 6.5
+  period: 2026-10
+  url: https://cbu.uz/ru/monetary-policy/annual-inflation/indicators/
+  quote: "10.2026 / 0.6 / 6.5 / 0.5 / 5.6"
+options:
+  - key: gov_bill
+    kind: bond
+    provider: [Davlat, Государство, Government]
+    name: ["Davlat qimmatli qog'ozi, 1 yil", "Гособлигация, 1 год", "Government bill, 1 year"]
+    rate: 11.62
+    term_months: 12
+    tone: low
+    chip: ["Davlat qarzi", "Госдолг", "State debt"]
+    note:
+      - "Bank-diler yoki broker orqali olinadi."
+      - "Покупается через банк-дилера или брокера."
+      - "Bought through a dealer bank or a broker."
+    tax: ["Foizi soliqsiz", "Проценты без налога", "Interest is tax-free"]
+    tax_url: https://lex.uz/ru/docs/4674893
+    url: https://cbu.uz/ru/monetary-policy/operations/fiscal-agent/
+    quote: "Auction of 05.11.2026, 364-day discount bill: weighted average yield 11.62"
+    verified: true
+  - key: gold_bar
+    kind: gold
+    provider: [Markaziy bank, Центральный банк, Central Bank]
+    name: ["Oltin quyma, 999,9", "Золотой слиток, 999,9", "Gold bar, 999.9"]
+    tone: medium
+    # Prices of the 10 g bar in so'm: sold today, bought back today (packaging intact), sold a
+    # year ago (the page as archived on 14.11.2025). The smallest bar is 5 g.
+    price: 8901000
+    price_grams: 5
+    sale: 17803000
+    buy_back: 14213000
+    sale_before: 16634000
+    before: 2025-11-14
+    chip: ["Qaytarib sotish arzonroq", "Обратный выкуп дешевле", "Sells back for less"]
+    note:
+      - "Banklarda sotiladi, 5 grammdan. Narx har kuni o'zgaradi."
+      - "Продаётся в банках, от 5 граммов. Цена меняется каждый день."
+      - "Sold at banks, from 5 grams. The price changes every day."
+    tax: ["QQSsiz", "Без НДС", "No VAT"]
+    tax_url: https://lex.uz/ru/docs/4674893
+    url: https://cbu.uz/uz/banknotes-coins/gold-bars/prices/
+    quote: "10 gramm / 17803000 so'm / 14213000 so'm / 14070000 so'm"
+    verified: true
+  - key: shares
+    kind: shares
+    provider: [Toshkent fond birjasi, Ташкентская фондовая биржа, Tashkent Stock Exchange]
+    name: [Aksiyalar, Акции, Shares]
+    tone: medium
+    chip: ["Daromad kafolatlanmagan", "Доход не гарантирован", "Return not guaranteed"]
+    note:
+      - "Broker orqali olinadi. Narx tushishi ham mumkin."
+      - "Покупаются через брокера. Цена может и упасть."
+      - "Bought through a broker. The price can fall too."
+    tax:
+      - "Dividend 2028-yil oxirigacha soliqsiz"
+      - "Дивиденды без налога до конца 2028 года"
+      - "Dividends tax-free to the end of 2028"
+    tax_url: https://lex.uz/ru/docs/5825751
+    url: https://uzse.uz/exchange/how_to_start_investing
+    quote: "Доходность не гарантируется"
+    verified: true
+  - key: iman
+    kind: business
+    provider: [IMANUM, IMANUM, IMANUM]
+    name: [Biznesga sheriklik, Доля в бизнесе, A share in businesses]
+    tone: high
+    chip: ["Kafolat yo'q", "Без гарантии", "No guarantee"]
+    note:
+      - "Omonat emas: foyda prognoz, pul yo'qotilishi mumkin. Shartlar ilovada."
+      - "Не вклад: доход прогнозный, деньги можно потерять. Условия в приложении."
+      - "Not a deposit: income is a forecast and the money can be lost. Terms are in the app."
+    tax: ["Foydadan 5% soliq", "С прибыли 5% налога", "5% tax on profit"]
+    tax_url: https://imanum.app/ru/investment-offer
+    url: https://imanum.app/ru/investment-offer
+    quote: "доход не гарантирован и носит прогнозный характер; возможна полная или частичная потеря вклада; банковская гарантия и страхование вклада отсутствуют"
+    verified: true
+  - key: crypto
+    kind: crypto
+    provider: [Litsenziyali kripto-birja, Лицензированная криптобиржа, A licensed crypto exchange]
+    name: [Kripto-aktivlar, Криптоактивы, Crypto assets]
+    tone: high
+    chip: ["Daromad va'da qilinmaydi", "Доход не обещают", "No return promised"]
+    note:
+      - "Faqat milliy litsenziyali provayder orqali. To'lov vositasi emas."
+      - "Только через национального лицензированного провайдера. Платить ими нельзя."
+      - "Only through a licensed national provider. Not a means of payment."
+    tax: ["2029-yilgacha soliqsiz", "Без налога до 2029 года", "Not taxed until 2029"]
+    tax_url: https://lex.uz/ru/docs/3806048
+    url: https://lex.uz/ru/docs/3806048
+    quote: "граждане и юридические лица Республики Узбекистан могут осуществлять операции по покупке, продаже и (или) обмену крипто-активов исключительно через национальных провайдеров услуг"
+    verified: true

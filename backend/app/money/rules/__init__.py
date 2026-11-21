@@ -240,3 +240,91 @@ def load_loans() -> list[Product]:
 @lru_cache
 def load_cashback() -> list[Product]:
     return _products("cashback.yaml")
+
+
+# ---------------------------------------------------------------- investments
+
+
+class Investment(_Model):
+    """A place for spare money besides a deposit, as its own page describes it. `rate` (percent a
+    year) is set only where the page publishes one; nothing here is a promised return."""
+
+    key: str
+    kind: Literal["bond", "gold", "shares", "business", "crypto"]
+    provider: Label
+    name: Label
+    rate: float | None = None
+    term_months: int | None = None
+    tone: Literal["low", "medium", "high"]
+    chip: Label
+    note: Label
+    tax: Label
+    tax_url: str = ""
+    url: str
+    quote: str = ""
+    verified: bool
+    as_of: date | None = None
+    # Gold: the smallest bar's price, and a 10 g bar sold today, bought back today, sold before.
+    price: int | None = None
+    price_grams: int | None = None
+    sale: int | None = None
+    buy_back: int | None = None
+    sale_before: int | None = None
+    before: date | None = None
+
+    @property
+    def price_change(self) -> float | None:
+        """Percent the sale price moved since `before`."""
+        if not self.sale or not self.sale_before:
+            return None
+        return round((self.sale / self.sale_before - 1) * 100, 1)
+
+    @property
+    def sold_back(self) -> float | None:
+        """Percent gained or lost by buying at the earlier sale price and selling back today."""
+        if not self.buy_back or not self.sale_before:
+            return None
+        return round((self.buy_back / self.sale_before - 1) * 100, 1)
+
+    def view(self, lang: str | None) -> dict:
+        from app.lang import pick
+
+        return {
+            "key": self.key,
+            "kind": self.kind,
+            "provider": pick(lang, *self.provider),
+            "name": pick(lang, *self.name),
+            "rate": self.rate,
+            "term_months": self.term_months,
+            "tone": self.tone,
+            "chip": pick(lang, *self.chip),
+            "note": pick(lang, *self.note),
+            "tax": pick(lang, *self.tax),
+            "url": self.url,
+            "as_of": self.as_of.isoformat() if self.as_of else None,
+            "price": self.price,
+            "price_grams": self.price_grams,
+            "price_change": self.price_change,
+            "sold_back": self.sold_back,
+            "before": self.before.isoformat() if self.before else None,
+        }
+
+
+class Inflation(_Model):
+    value: float
+    period: str
+    url: str
+    quote: str = ""
+
+
+class InvestmentRules(_Model):
+    as_of: date
+    inflation: Inflation
+    options: list[Investment] = []
+
+
+@lru_cache
+def load_investments() -> InvestmentRules:
+    rules = InvestmentRules.model_validate(_read("investments.yaml"))
+    options = [o.model_copy(update={"as_of": o.as_of or rules.as_of}) for o in rules.options]
+    return rules.model_copy(update={"options": [o for o in options if o.verified]})

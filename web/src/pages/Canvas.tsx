@@ -15,7 +15,7 @@ import { Logo, Mark } from '@/components/brand/logo'
 import { Mizon, type MizonMood, MizonSays } from '@/components/brand/mizon'
 import { BankWindow } from '@/components/canvas/bank'
 import { FiguresWindow } from '@/components/canvas/figures'
-import { type Beat, beatsOf, EMPTY, type Feed, FLY_FROM, FLY_LANDS, PAGE_OPENS, reduce, reviewAt, STEP_ORDER, usePlayer, type WindowId, windowOf } from '@/components/canvas/model'
+import { type Beat, beatsOf, EMPTY, type Feed, FLY_FROM, FLY_LANDS, PAGE_OPENS, reduce, reviewAt, type Step, STEP_ORDER, usePlayer, type WindowId, windowOf } from '@/components/canvas/model'
 import { OffersWindow } from '@/components/canvas/offers'
 import { ProposalsWindow } from '@/components/canvas/proposals'
 import { StatementWindow } from '@/components/canvas/statement'
@@ -93,6 +93,7 @@ const ANCHORS: [name: string, selector: string][] = [
   ['url', '[data-anchor="browser-url"]'],
   ['figure', '[data-anchor="browser-figure"]'],
   ['next', '[data-anchor="offers-next"]'],
+  ['invest', '[data-anchor="invest-fresh"]'],
   ['calc', '[data-anchor="calc-fresh"]'],
   ['tax', '[data-anchor="tax-fresh"]'],
   ['proposal', '[data-anchor="proposal-fresh"]'],
@@ -108,6 +109,7 @@ const MOOD: Record<Beat['type'], MizonMood> = {
   search: 'search',
   read: 'read',
   offer: 'happy',
+  invest: 'happy',
   calc: 'count',
   tax: 'count',
   propose: 'write',
@@ -157,10 +159,11 @@ export default function Canvas() {
   const beats = useMemo(() => beatsOf(feed), [feed])
   const openAtEnd = !local && target === null && known !== null && known.status !== 'running'
   const voice = useVoice()
-  // While Mizon says a line, its beat stays on screen (a little longer at most).
-  const player = usePlayer(beats, feed.status, openAtEnd, voice.on && voice.speaking, speed)
+  // While Mizon says a beat's line, that beat stays on screen (a little longer at most).
+  const [said, setSaid] = useState<{ text: string; key: string | null }>({ text: '', key: null })
+  const player = usePlayer(beats, feed.status, openAtEnd, voice.on && voice.speaking ? said.key : null, speed)
 
-  const backlog = beats.length - 1 - player.index
+  const backlog = beats.length - player.started
   const { pump, ready, released } = fixture
   useEffect(() => {
     if (local && ready && backlog <= 1) pump()
@@ -201,17 +204,25 @@ export default function Canvas() {
 
   // ---------------------------------------------------------------- what is on screen
 
-  const shown = player.index + 1
-  const beat: Beat | null = player.index >= 0 ? beats[player.index] : null
-  const inBeat = player.inBeat
+  // The work goes on side by side; `beat` is the one Mizon talks about, and each lane (the
+  // statement, the web, the figures, the taxes, the proposals) has its own newest beat.
+  const beat: Beat | null = player.lead
   const type = beat?.type
   const ended = player.ended
-  const view = useMemo(() => reviewAt(beats, shown, inBeat, still, wide), [beats, shown, inBeat, still, wide])
+  const lanes = player.lanes
+  const view = reviewAt(beats, player.ages, player.latest, still, wide)
   const lastWindow =
-    [...beats.slice(0, shown)]
+    [...beats]
       .reverse()
+      .filter((b) => player.ages.has(b.key))
       .map((b) => windowOf(b.type))
       .find(Boolean) ?? null
+  /** The windows where something is being done right now. */
+  const busy = new Set<WindowId>()
+  for (const lane of Object.values(lanes)) {
+    const win = lane.busy ? windowOf(lane.beat.type) : null
+    if (win) busy.add(win)
+  }
 
   // Proposals as they landed; once the run is over, any the stream reported without a step too.
   const proposals = useMemo(() => {
@@ -246,11 +257,12 @@ export default function Canvas() {
   }, [runningId])
   useEffect(() => () => window.clearTimeout(flashTimer.current), [])
   // The scout needs its browser back when the run goes on to read another page.
-  const beatKey = beat?.key
+  const web = lanes.web ?? null
+  const webKey = web?.beat.key
   useEffect(() => {
-    if (runningId === null && (type === 'search' || type === 'read' || type === 'offer')) setBankFor(null)
+    if (runningId === null && webKey) setBankFor(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [beatKey])
+  }, [webKey])
   const closeBank = () => {
     window.clearTimeout(flashTimer.current)
     setBankFor(null)
@@ -375,10 +387,12 @@ export default function Canvas() {
     if (running || flash || ended || !beat) return say
     if (player.waiting) return ''
     if (type === 'scan' || type === 'classify') return t(`money.say.${type}.voice`)
-    if (type === 'search' || type === 'read' || type === 'offer' || (type === 'note' && beat.step === 'research')) return t('money.say.research.voice')
+    if (type === 'search' || type === 'read' || type === 'offer' || type === 'invest' || (type === 'note' && beat.step === 'research')) return t('money.say.research.voice')
     return say
   })()
   const speakable = spoken !== '' && fits(spoken, lang)
+  // The beat this sentence is about stays on screen while it is said.
+  if (said.text !== spoken) setSaid({ text: spoken, key: beat?.key ?? null })
   useEffect(() => {
     if (!voice.available || !voice.on || silent || !speakable) return
     speak(spoken, lang, moodNow.current)
@@ -390,10 +404,12 @@ export default function Canvas() {
   const canvas = useRef<HTMLDivElement>(null)
   const [spots, setSpots] = useState<Record<string, Box>>({})
   // A rate flies from the page to the table only where both are in sight (not on a phone).
-  const flying = wide && type === 'offer' && !still && beat?.act.kind === 'offer' && beat.act.offer.source === 'web'
-  const landed = !flying || inBeat >= FLY_LANDS
-  const opened = type !== 'read' || still || inBeat >= PAGE_OPENS
-  const measureKey = [player.index, landed, opened, wide, bankOpen, view.rows.length, view.freshRow, ended, runningId, running?.at, flash?.id, openId, proposals.length].join(':')
+  const webType = web?.beat.type
+  const webAge = web?.age ?? 0
+  const flying = wide && !still && web?.beat.act.kind === 'offer' && web.beat.act.offer.source === 'web'
+  const landed = !flying || webAge >= FLY_LANDS
+  const opened = webType !== 'read' || still || webAge >= PAGE_OPENS
+  const measureKey = [player.started, [...player.latest].join(','), landed, opened, wide, bankOpen, view.rows.length, view.freshRow, view.investments.length, ended, runningId, running?.at, flash?.id, openId, proposals.length].join(':')
   useLayoutEffect(() => {
     const root = canvas.current
     if (!root || !wide) return
@@ -436,26 +452,29 @@ export default function Canvas() {
     p ? { x: Math.min(p.x, (spots.canvas?.w ?? 9999) - 150), y: Math.min(p.y, (spots.canvas?.h ?? 9999) - 34) } : null
 
   const calcSeen = view.calcs.length > 0 || view.taxes.length > 0
-  const onStatement = type === 'scan' || type === 'classify' || type === 'recurring' || type === 'ask'
-  const analystBusy = acting || (flash !== null && bankOpen) || onStatement || type === 'calc' || type === 'propose'
+  const onStatement = lanes.statement?.busy ?? false
+  const counting = lanes.calc?.busy ?? false
+  const proposing = lanes.propose?.busy === true && lanes.propose.beat.type === 'propose'
+  const analystBusy = acting || (flash !== null && bankOpen) || onStatement || counting || proposing
   const proposalBox = spots.proposal
   const analyst: Point | null = fit(
     (acting && (inside('step', 'bank', 0.74, 0.75) ?? at('bank', 0.5, 0.55))) ||
       (flash !== null && bankOpen && (inside('receipt', 'bank', 0.34, spots.receipt ? 54 / Math.max(spots.receipt.h, 1) : 0.4) ?? at('bank', 0.5, 0.6))) ||
+      (proposing && proposalBox && inside('proposal', 'proposals', 0.42, Math.min(0.5, 8 / Math.max(proposalBox.h, 1)))) ||
+      (counting && (inside('calc', 'figures', 0.88, 0.82) ?? at('figures', 0.3, 0.3))) ||
       (onStatement && (inside('row', 'statement', 0.56, 0.4) ?? at('statement', 0.6, 0.2))) ||
-      (type === 'calc' && (inside('calc', 'figures', 0.88, 0.82) ?? at('figures', 0.3, 0.3))) ||
-      (type === 'propose' && proposalBox && inside('proposal', 'proposals', 0.42, Math.min(0.5, 8 / Math.max(proposalBox.h, 1)))) ||
       // At rest: on the title bar of the window it last worked in.
       at(proposals.length ? 'proposals' : calcSeen ? 'figures' : 'statement', proposals.length ? 0.6 : calcSeen ? 0.26 : 0.3, proposals.length ? 0.03 : calcSeen ? 0.035 : 0.02),
   )
-  const scoutBusy = !acting && (type === 'search' || type === 'read' || type === 'offer')
+  const scoutBusy = !acting && (web?.busy ?? false)
   const scout: Point | null = fit(
-    (scoutBusy && type === 'search' && at('search', 0.78, 0.62)) ||
-      (scoutBusy && type === 'read' && (opened ? at('browser', 0.46, 0.56) : at('url', 0.35, 0.5))) ||
-      (scoutBusy && type === 'offer' && (landed ? (at('next', 0.5, -0.1) ?? at('offers', 0.5, 0.4)) : (at('figure', 0.85, 0.85) ?? at('browser', 0.46, 0.5)))) ||
+    (scoutBusy && webType === 'search' && at('search', 0.78, 0.62)) ||
+      (scoutBusy && webType === 'read' && (opened ? at('browser', 0.46, 0.56) : at('url', 0.35, 0.5))) ||
+      (scoutBusy && webType === 'offer' && (landed ? (at('next', 0.5, -0.1) ?? at('offers', 0.5, 0.4)) : (at('figure', 0.85, 0.85) ?? at('browser', 0.46, 0.5)))) ||
+      (scoutBusy && webType === 'invest' && (inside('invest', 'offers', 0.3, 0.6) ?? at('offers', 0.4, 0.75))) ||
       at('browser', 0.6, 0.2),
   )
-  const taxBusy = !acting && type === 'tax'
+  const taxBusy = !acting && (lanes.tax?.busy ?? false)
   // Its resting place stays clear of Mizon's bubble, which opens over the top of this window during research.
   const tax: Point | null = fit(
     (taxBusy && (inside('tax', 'figures', 0.9, 0.88) ?? at('figures', 0.75, 0.4))) ||
@@ -493,18 +512,42 @@ export default function Canvas() {
 
   // ---------------------------------------------------------------- render
 
-  const stepAt = ended ? null : (beat?.step ?? feed.step)
-  const stepIndex = STEP_ORDER.indexOf(stepAt as (typeof STEP_ORDER)[number])
+  // The steps in the top bar: one is under way while a beat of its kind works (several can be,
+  // side by side); it is done once its beats are shown and a later step has begun.
+  const stepOf = (kind: Beat['type']): Step | null =>
+    kind === 'scan' ? 'read' : kind === 'classify' || kind === 'recurring' || kind === 'ask' ? 'sort' : kind === 'search' || kind === 'read' || kind === 'offer' || kind === 'invest' ? 'research' : kind === 'calc' || kind === 'tax' ? 'calc' : kind === 'propose' ? 'propose' : null
+  const stepsNow = new Set<Step>()
+  if (!ended) {
+    for (const lane of Object.values(lanes)) {
+      const step = lane.busy ? stepOf(lane.beat.type) : null
+      if (step) stepsNow.add(step)
+    }
+    const leading = beat ? stepOf(beat.type) : null
+    if (leading && !stepsNow.size) stepsNow.add(leading)
+  }
+  // Done: the run has moved past it, and all of its work has been shown.
+  const serverAt = STEP_ORDER.indexOf(feed.step as Step)
+  const pending = new Set<Step>()
+  let reached = -1
+  for (const b of beats) {
+    const step = stepOf(b.type)
+    if (!step) continue
+    if (player.ages.has(b.key)) reached = Math.max(reached, STEP_ORDER.indexOf(step))
+    else pending.add(step)
+  }
+  const stepsDone = new Set<Step>(STEP_ORDER.filter((step, index) => !stepsNow.has(step) && !pending.has(step) && index < serverAt && index <= reached))
+  const stepAt: Step | null = ended ? null : (beat && stepOf(beat.type)) || (reached >= 0 ? STEP_ORDER[reached] : null)
+  const stepIndex = stepAt ? STEP_ORDER.indexOf(stepAt) : -1
   const finished = ended && feed.status === 'done'
   const monthly = proposals.reduce((sum, p) => sum + p.impact_monthly, 0)
   const yearly = proposals.reduce((sum, p) => sum + p.impact_yearly, 0)
   const unit = money(0, lang).replace(/^0\s?/, '')
 
   const windows: Record<WindowId, (cls: string) => React.ReactNode> = {
-    statement: (cls) => <StatementWindow state={view} active={active === 'statement'} category={category} unit={unit} answers={answers} onAnswer={onAnswer} className={cls} />,
-    browser: (cls) => <BrowserWindow beat={view.browser} inBeat={view.browserFor} active={active === 'browser' || (active === 'offers' && !landed)} waiting={player.waiting} className={cls} />,
-    offers: (cls) => <OffersWindow offers={view.offers} freshKey={view.freshOffer} active={active === 'offers' && landed} className={cls} />,
-    figures: (cls) => <FiguresWindow calcs={view.calcs} taxes={view.taxes} freshCalc={view.freshCalc} freshTax={view.freshTax} lang={lang} active={active === 'figures'} className={cls} />,
+    statement: (cls) => <StatementWindow state={view} active={active === 'statement' || busy.has('statement')} category={category} unit={unit} answers={answers} onAnswer={onAnswer} className={cls} />,
+    browser: (cls) => <BrowserWindow beat={view.browser} inBeat={view.browserFor} active={active === 'browser' || busy.has('browser') || ((active === 'offers' || busy.has('offers')) && !landed)} waiting={player.waiting} className={cls} />,
+    offers: (cls) => <OffersWindow offers={view.offers} freshKey={view.freshOffer} investments={view.investments} freshInvest={view.freshInvest} active={(active === 'offers' || busy.has('offers')) && landed} className={cls} />,
+    figures: (cls) => <FiguresWindow calcs={view.calcs} taxes={view.taxes} freshCalc={view.freshCalc} freshTax={view.freshTax} lang={lang} active={active === 'figures' || busy.has('figures')} className={cls} />,
     proposals: (cls) => (
       <ProposalsWindow
         proposals={proposals}
@@ -552,7 +595,7 @@ export default function Canvas() {
           <Logo className="hidden sm:inline-flex" />
           <Mark className="sm:hidden" />
         </Link>
-        <StepTrack step={stepAt} finished={finished} className="hidden md:flex" />
+        <StepTrack now={stepsNow} done={stepsDone} finished={finished} className="hidden md:flex" />
         {stepIndex >= 0 && (
           <span className="num min-w-0 truncate rounded-full bg-violet-wash px-2.5 py-1 text-[0.72rem] font-semibold whitespace-nowrap text-violet-ink md:hidden">
             {t('money.stat.step', { n: stepIndex + 1, total: STEP_ORDER.length, name: t(`money.step.${stepAt}`) })}
@@ -646,16 +689,16 @@ export default function Canvas() {
 
           {/* The rate flies from the page into the offers table. */}
           <AnimatePresence>
-            {flying && flyFrom && flyTo && inBeat > FLY_FROM && inBeat < FLY_LANDS + 100 && beat?.act.kind === 'offer' && (
+            {flying && flyFrom && flyTo && webAge > FLY_FROM && webAge < FLY_LANDS + 100 && web?.beat.act.kind === 'offer' && (
               <motion.div
-                key={beat.key}
+                key={web.beat.key}
                 className="num pointer-events-none absolute top-0 left-0 z-30 rounded-lg bg-violet px-2.5 py-1 text-[0.85rem] font-semibold text-white shadow-lift"
                 initial={{ x: flyFrom.x - 24, y: flyFrom.y - 14, scale: 1, opacity: 1 }}
                 animate={{ x: flyTo.x - 24, y: flyTo.y - 14, scale: 0.9, opacity: 0.95 }}
                 exit={{ opacity: 0, transition: { duration: 0.12 } }}
                 transition={{ duration: (FLY_LANDS - FLY_FROM) / 1000, ease: [0.4, 0, 0.2, 1] }}
               >
-                {rate(beat.act.offer.rate)}
+                {rate(web.beat.act.offer.rate)}
               </motion.div>
             )}
           </AnimatePresence>
