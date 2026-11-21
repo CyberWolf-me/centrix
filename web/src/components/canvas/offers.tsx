@@ -71,7 +71,7 @@ export function OffersWindow({
                     <Favicon domain={domain || offer.bank} size={18} />
                   </span>
                   <p className="min-w-0 flex-1 text-[0.84rem] leading-tight text-quiet">
-                    <span className="font-semibold text-ink">{offer.bank}</span> · {productName(offer, lang)}
+                    <span translate="no" className="font-semibold text-ink">{offer.bank}</span> · <span translate="no">{productName(offer, lang)}</span>
                   </p>
                   <span className="figure shrink-0 text-[1rem] leading-none font-semibold text-ink">{rate(offer.rate)}</span>
                 </div>
@@ -151,7 +151,7 @@ export function OffersWindow({
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-[0.82rem] leading-tight text-quiet">
-                          <span className="font-semibold text-ink">{offer.bank}</span> · {productName(offer, lang)}
+                          <span translate="no" className="font-semibold text-ink">{offer.bank}</span> · <span translate="no">{productName(offer, lang)}</span>
                         </p>
                         {best?.id === offer.id && (
                           <p className="mt-1.5 inline-flex max-w-full items-center gap-1 rounded-full bg-brand-wash px-1.5 py-[2px] text-[0.64rem] leading-none font-medium text-brand-ink">

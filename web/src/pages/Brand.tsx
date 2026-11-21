@@ -57,7 +57,7 @@ export default function Brand() {
             {MOODS.map((mood) => (
               <li key={mood} className="flex flex-col items-center rounded-[1.25rem] border border-line bg-white px-3 pt-4 pb-3 shadow-card">
                 <Mizon mood={mood} size={132} />
-                <p className="mono mt-1 text-[0.8rem] text-quiet">{mood}</p>
+                <p translate="no" className="mono mt-1 text-[0.8rem] text-quiet">{mood}</p>
                 <p className="text-center text-[0.85rem] font-medium text-ink">{t(`brand.mood.${mood}`)}</p>
               </li>
             ))}
@@ -80,10 +80,10 @@ export default function Brand() {
 
         <Section title={t('brand.cursors')}>
           <div className="dotgrid relative h-44 overflow-hidden rounded-[1.25rem] border border-line bg-cloud">
-            <AgentCursor role="scout" label="Mizon · Scout" x={40} y={30} />
-            <AgentCursor role="analyst" label="Mizon · Analyst" x={260} y={80} />
-            <AgentCursor role="tax" label="Mizon · Tax" x={120} y={110} />
-            <AgentCursor role="writer" label="Mizon · Writer" x={380} y={40} />
+            <AgentCursor role="scout" label={t('money.cursor.scout')} x={40} y={30} />
+            <AgentCursor role="analyst" label={t('money.cursor.analyst')} x={260} y={80} />
+            <AgentCursor role="tax" label={t('money.cursor.tax')} x={120} y={110} />
+            <AgentCursor role="writer" label={t('money.cursor.writer')} x={380} y={40} />
           </div>
         </Section>
 
@@ -112,7 +112,7 @@ export default function Brand() {
                 <div className="h-16" style={{ background: hex }} />
                 <div className="px-3 py-2.5">
                   <p className="flex items-baseline justify-between text-[0.9rem] font-semibold text-ink">
-                    {name} <span className="mono text-[0.75rem] font-normal text-quiet">{hex}</span>
+                    <span translate="no">{name}</span> <span className="mono text-[0.75rem] font-normal text-quiet">{hex}</span>
                   </p>
                   <p className="text-[0.8rem] text-quiet">{t(use)}</p>
                 </div>
@@ -126,7 +126,7 @@ export default function Brand() {
             <div className="rounded-[1.25rem] border border-line bg-white p-5">
               <p className="mono text-[0.75rem] text-quiet">Geologica</p>
               <p className="figure mt-2 text-[3rem] leading-none font-semibold text-ink">16,4</p>
-              <p className="mt-2 font-heading text-[1.4rem] font-semibold text-ink">O‘zbekcha · Русский</p>
+              <p translate="no" className="mt-2 font-heading text-[1.4rem] font-semibold text-ink">O‘zbekcha · Русский</p>
             </div>
             <div className="rounded-[1.25rem] border border-line bg-white p-5">
               <p className="mono text-[0.75rem] text-quiet">Golos Text</p>
@@ -135,7 +135,7 @@ export default function Brand() {
             </div>
             <div className="rounded-[1.25rem] bg-ink p-5">
               <p className="mono text-[0.75rem] text-white/60">JetBrains Mono</p>
-              <p className="mono mt-2 text-[0.9rem] leading-relaxed text-brand-bright">GET stat.uz/en/statistics</p>
+              <p translate="no" className="mono mt-2 text-[0.9rem] leading-relaxed text-brand-bright">GET stat.uz/en/statistics</p>
               <p className="mono text-[0.9rem] leading-relaxed text-white/80">200 · 0.42 s · 12 rows</p>
             </div>
           </div>

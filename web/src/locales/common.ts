@@ -16,6 +16,7 @@ const common: Record<string, [string, string, string]> = {
   'common.perMonth': ['oyiga', 'в месяц', 'a month'],
   'common.perYear': ['yiliga', 'в год', 'a year'],
   'common.source': ['Manba', 'Источник', 'Source'],
+  'common.close': ['Yopish', 'Закрыть', 'Close'],
   'common.retry': ['Qayta urinish', 'Повторить', 'Try again'],
   'common.loadFailed': [
     "Ma'lumotni yuklab bo'lmadi. Internet aloqasini tekshirib, qayta urining.",

@@ -57,6 +57,7 @@ function LangSwitch() {
         <button
           key={code}
           type="button"
+          lang={code}
           onClick={() => void i18n.changeLanguage(code)}
           aria-pressed={lang === code}
           className={cn('rounded-full px-2.5 py-1 font-medium', lang === code ? 'bg-ink text-white' : 'text-quiet hover:text-ink')}
@@ -178,6 +179,49 @@ export default function Canvas() {
       player.restart()
     },
   })
+
+  // One language on the desk. The review's lines stay in the language it was made in, so when
+  // the screen's language changes, a review that costs nothing to make again (a recorded one,
+  // or one made by the calculators alone) is made again in the new language: from the start
+  // while it was still being shown, at its end when it was over. A live AI review is not made
+  // again unasked: the note in the top bar offers it.
+  const written = feed.lang ?? (known && feed.runId === known.id ? (known.language ?? null) : null)
+  const free = feed.replay || feed.mode === 'example'
+  const otherLanguage = !local && written !== null && written !== lang
+  const redoing = useRef(false)
+  const shownOver = player.ended
+  useEffect(() => {
+    if (!otherLanguage || !free || redoing.current) return
+    redoing.current = true
+    const finished = async () => {
+      for (let i = 0; i < 60; i++) {
+        const { run } = await moneyApi.latestRun(id)
+        if (!run || run.status !== 'running') return
+        await new Promise((resolve) => setTimeout(resolve, 300))
+      }
+    }
+    void (async () => {
+      try {
+        stopVoice()
+        await moneyApi.skipRun(id)
+        await finished()
+        const run = await moneyApi.startRun(id, lang, true)
+        if (shownOver) {
+          // It was over: the same review in the new language, opened at its end.
+          await moneyApi.skipRun(id)
+          await finished()
+          setTarget(null)
+        } else {
+          setTarget(run.id)
+        }
+        player.restart()
+        await client.invalidateQueries({ queryKey: ['workspace', id] })
+      } finally {
+        redoing.current = false
+      }
+    })()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [otherLanguage, free, lang])
 
   // "Skip": the server finishes the review at once (same work, no pacing), then the app opens
   // with its suggestions in place.
@@ -600,6 +644,17 @@ export default function Canvas() {
           <span className="num min-w-0 truncate rounded-full bg-violet-wash px-2.5 py-1 text-[0.72rem] font-semibold whitespace-nowrap text-violet-ink md:hidden">
             {t('money.stat.step', { n: stepIndex + 1, total: STEP_ORDER.length, name: t(`money.step.${stepAt}`) })}
           </span>
+        )}
+        {otherLanguage && !free && feed.status !== 'running' && (
+          <button
+            type="button"
+            onClick={() => start.mutate(undefined)}
+            disabled={start.isPending}
+            title={t('ws.lang.note', { in: t(`ws.lang.in.${written}`) })}
+            className="inline-flex shrink-0 items-center rounded-full bg-ink px-3 py-1 text-[0.72rem] font-semibold text-white first-letter:uppercase hover:bg-ink-soft disabled:opacity-60"
+          >
+            {t('ws.lang.redo', { in: t(`ws.lang.in.${lang}`) })}
+          </button>
         )}
         {feed.replay && (
           <span title={t('money.replay.title')} className="hidden shrink-0 items-center gap-1.5 rounded-full bg-cloud py-1 pr-1 pl-2.5 text-[0.72rem] text-quiet ring-1 ring-line lg:inline-flex">

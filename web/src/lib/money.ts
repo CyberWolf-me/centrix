@@ -286,6 +286,8 @@ export interface ReviewRun {
   status: 'running' | 'done' | 'failed' | 'stopped'
   /** The language the review was written in. */
   language?: Lang
+  /** 'example': made from the calculators and the rules alone, without the AI. */
+  mode?: 'ai' | 'example'
   steps?: RunStep[]
   replay?: boolean
 }

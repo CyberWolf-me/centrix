@@ -37,6 +37,9 @@ export interface ActionRun extends ActionStart {
 export interface Feed {
   runId: number | null
   replay: boolean
+  /** The language the run's lines are written in, and whether the AI made it. */
+  lang: 'uz' | 'ru' | 'en' | null
+  mode: 'ai' | 'example' | null
   steps: RunStep[]
   step: string | null
   acts: Act[]
@@ -51,6 +54,8 @@ export interface Feed {
 export const EMPTY: Feed = {
   runId: null,
   replay: false,
+  lang: null,
+  mode: null,
   steps: [],
   step: null,
   acts: [],
@@ -73,6 +78,8 @@ export function reduce(feed: Feed, event: ReviewEvent): Feed {
         accounts: feed.accounts,
         runId: event.data.run_id,
         replay: Boolean(event.data.replay),
+        lang: event.data.lang ?? null,
+        mode: event.data.mode,
         steps: event.data.steps,
         status: 'running',
       }
@@ -461,6 +468,7 @@ export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: bool
     opening: opening && !ended,
     restart: () => {
       const t0 = Date.now()
+      jumped.current = false
       setOpening(false)
       setSlots(NO_SLOTS)
       setFirst(null)

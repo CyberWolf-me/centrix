@@ -37,7 +37,7 @@ import { useBusinessEvents } from '@/lib/events'
 import { compactParts, count, number, tidy } from '@/lib/format'
 import { LANGUAGES, useLang } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { speak, speakable, stop as stopVoice, useVoice, useVoiceLevel } from '@/lib/voice'
+import { otherScript, speak, speakable, stop as stopVoice, useVoice, useVoiceLevel } from '@/lib/voice'
 import i18n from 'i18next'
 
 const RADIUS = 500
@@ -70,6 +70,7 @@ function LangSwitch() {
         <button
           key={code}
           type="button"
+          lang={code}
           onClick={() => void i18n.changeLanguage(code)}
           aria-pressed={lang === code}
           className={cn('rounded-full px-2.5 py-1 font-medium', lang === code ? 'bg-ink text-white' : 'text-quiet hover:text-ink')}
@@ -224,7 +225,8 @@ export default function Run() {
       case 'calc':
         return foreign ? t(`run.say.${beat.type}.any`) : fix(act!.text)
       case 'search':
-        return t('run.say.search', { q: act!.query ?? act!.text })
+        // A query in another alphabet stays in the browser window; Mizon says it plainly.
+        return otherScript(act!.query ?? act!.text, lang) ? t('run.voice.search') : t('run.say.search', { q: act!.query ?? act!.text })
       case 'results':
         return act!.results?.length ? t('run.say.results', { n: act!.results.length }) : t('run.say.noresults')
       case 'open':
@@ -546,7 +548,7 @@ export default function Run() {
                 transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
               >
                 {beat.type === 'fact'
-                  ? (beat.act?.fact?.figure ?? number(beat.act?.fact?.value ?? 0))
+                  ? (beat.act?.fact?.figure && !otherScript(beat.act.fact.figure, lang) ? beat.act.fact.figure : number(beat.act?.fact?.value ?? 0))
                   : (() => {
                       const f = beat.act?.figures?.[0]
                       return f ? number(f.value, f.value < 1000 && !Number.isInteger(f.value) ? 1 : 0) : ''
@@ -558,9 +560,9 @@ export default function Run() {
           {/* The three cursors. */}
           {!idle && !finale && (
             <div className="pointer-events-none absolute inset-0 z-20">
-              {scout && <AgentCursor role="scout" label="Mizon · Scout" x={scout.x} y={scout.y} />}
-              {analyst && <AgentCursor role="analyst" label="Mizon · Analyst" x={analyst.x} y={analyst.y} className={cn(!(type === 'calc' || type === 'fact' || type === 'stat') && 'opacity-60')} />}
-              {writer && <AgentCursor role="writer" label="Mizon · Writer" x={writer.x} y={writer.y} className={cn(!(type === 'write' || type === 'saved') && 'opacity-60')} />}
+              {scout && <AgentCursor role="scout" label={t('money.cursor.scout')} x={scout.x} y={scout.y} />}
+              {analyst && <AgentCursor role="analyst" label={t('money.cursor.analyst')} x={analyst.x} y={analyst.y} className={cn(!(type === 'calc' || type === 'fact' || type === 'stat') && 'opacity-60')} />}
+              {writer && <AgentCursor role="writer" label={t('money.cursor.writer')} x={writer.x} y={writer.y} className={cn(!(type === 'write' || type === 'saved') && 'opacity-60')} />}
             </div>
           )}
 

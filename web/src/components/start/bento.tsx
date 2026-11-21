@@ -195,7 +195,7 @@ export function Bento() {
               </span>
               <span className="min-w-0">
                 <span className="block truncate text-[0.82rem] font-semibold text-ink">{loan.bank}</span>
-                <span className="block truncate text-[0.75rem] text-quiet">{loan.product}</span>
+                <span translate="no" className="block truncate text-[0.75rem] text-quiet">{loan.product}</span>
               </span>
             </li>
           ))}
@@ -256,7 +256,7 @@ export function Bento() {
               animate={hot === 'plan' ? { x: 36, y: 14 } : { x: 0, y: 0 }}
               transition={{ duration: 0.7, ease: 'easeOut' }}
             >
-              <AgentCursor role="writer" label="Mizon · Writer" />
+              <AgentCursor role="writer" label={t('money.cursor.writer')} />
             </motion.div>
             <motion.div
               className="absolute right-[22%] bottom-12"
@@ -264,7 +264,7 @@ export function Bento() {
               animate={hot === 'plan' ? { x: -28, y: -16 } : { x: 0, y: 0 }}
               transition={{ duration: 0.7, ease: 'easeOut' }}
             >
-              <AgentCursor role="analyst" label="Mizon · Analyst" />
+              <AgentCursor role="analyst" label={t('money.cursor.analyst')} />
             </motion.div>
           </div>
         </div>

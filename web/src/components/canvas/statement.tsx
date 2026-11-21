@@ -43,7 +43,7 @@ function Row({
         <span className="num text-[0.7rem] text-quiet">{dayMonth(row.date)}</span>
         <span className="flex min-w-0 items-center gap-1.5 self-center">
           <MerchantLogo name={row.counterparty} size={20} letter />
-          <span className="truncate text-[0.82rem] font-medium text-ink">{row.counterparty}</span>
+          <span translate="no" className="truncate text-[0.82rem] font-medium text-ink">{row.counterparty}</span>
           {row.recurring && (
             <motion.span
               initial={still ? false : { scale: 0.3, opacity: 0 }}

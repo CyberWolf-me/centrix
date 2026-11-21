@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next'
 import { Check, CircleDashed, FileText, Loader2, Sparkles, SquareTerminal } from 'lucide-react'
 import type { CalcFigure, StatFigure } from '@/lib/events'
 import type { Lang } from '@/lib/api'
+import { useLang } from '@/lib/i18n'
+import { otherScript } from '@/lib/voice'
 import { compactParts, count, number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { type Act, type Beat, type Finding, host, STEP_ORDER, type WindowId } from './model'
@@ -184,16 +186,26 @@ export function ConsoleWindow({
 /** A console line. A search query and a page's title are somebody else's words, often in
  * another language than the screen: they are set apart as quotes. */
 function ConsoleText({ beat }: { beat: Beat }) {
+  const lang = useLang()
   const act = beat.act!
   const quote = beat.type === 'search' ? act.query : beat.type === 'page' ? act.title : undefined
   if (!quote) return <>{act.text}</>
   const at = act.text.indexOf(': ')
   const lead = at > -1 && at < 40 ? act.text.slice(0, at + 2) : ''
   const where = beat.type === 'search' ? (act.sites ?? []).join(', ') : (act.domain ?? host(act.url))
+  // One language in a line: words in another alphabet are left to the browser window, which
+  // shows the page as it is, and the line names the site instead.
+  if (where && otherScript(quote, lang))
+    return (
+      <>
+        {lead}
+        <span className="text-white/60">{where}</span>
+      </>
+    )
   return (
     <>
       {lead}
-      <span className="text-white/60 italic">«{quote}»</span>
+      <span translate="no" className="text-white/60 italic">«{quote}»</span>
       {where && <span className="text-white/45"> · {where}</span>}
     </>
   )

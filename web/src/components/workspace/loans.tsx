@@ -85,7 +85,7 @@ export function ObligationRow({ item }: { item: Obligation }) {
     <li className="flex items-center gap-3 py-2.5">
       <MerchantLogo name={item.counterparty || '·'} size={36} letter />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[0.94rem] font-medium text-ink">{item.counterparty || t(`ws.ob.${item.kind}`)}</span>
+        <span translate="no" className="block truncate text-[0.94rem] font-medium text-ink">{item.counterparty || t(`ws.ob.${item.kind}`)}</span>
         <span className="block truncate text-[0.8rem] text-quiet">
           {[
             t(`ws.ob.${item.kind}`),

@@ -28,7 +28,7 @@ function TxnRow({ txn, workspace }: { txn: Txn; workspace: WorkspaceData }) {
     <li className="flex items-center gap-3 py-3">
       <MerchantLogo name={txn.counterparty || txn.note} size={40} fallback={<CategoryBadge category={txn.category} size={40} />} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[0.94rem] font-medium text-ink">{txn.counterparty || txn.note || categoryName(workspace, txn.category)}</span>
+        <span translate="no" className="block truncate text-[0.94rem] font-medium text-ink">{txn.counterparty || txn.note || categoryName(workspace, txn.category)}</span>
         <span className="flex flex-wrap items-center gap-x-2 text-[0.8rem] text-quiet">
           <span>{shortDate(txn.date, lang)}</span>
           <span aria-hidden="true">·</span>
@@ -139,7 +139,7 @@ function RecurringRow({ series }: { series: Recurring }) {
         }
       />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[0.94rem] font-medium text-ink">{series.counterparty}</span>
+        <span translate="no" className="block truncate text-[0.94rem] font-medium text-ink">{series.counterparty}</span>
         <span className="block truncate text-[0.8rem] text-quiet">
           {[
             t(`ws.recurring.${series.kind}`, { defaultValue: series.kind }),

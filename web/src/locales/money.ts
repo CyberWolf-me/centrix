@@ -54,6 +54,7 @@ const money: Record<string, [string, string, string]> = {
   'money.cursor.analyst': ['Mizon · Tahlilchi', 'Mizon · Аналитик', 'Mizon · Analyst'],
   'money.cursor.scout': ['Mizon · Izlovchi', 'Mizon · Разведчик', 'Mizon · Scout'],
   'money.cursor.tax': ['Mizon · Soliq', 'Mizon · Налоги', 'Mizon · Tax'],
+  'money.cursor.writer': ['Mizon · Yozuvchi', 'Mizon · Автор', 'Mizon · Writer'],
 
   // The statement.
   'money.statement.empty': [
@@ -118,7 +119,7 @@ const money: Record<string, [string, string, string]> = {
   'money.offers.term.none': ['Muddatsiz', 'Без срока', 'No term'],
   'money.offers.term.months': ['{n} oy', '{n} мес.', '{n} mo.'],
   'money.offers.flexible.yes': ['Istalgan kuni', 'В любой день', 'Any day'],
-  'money.offers.flexible.no': ['Muddat oxirida', 'В конце срока', 'At the end'],
+  'money.offers.flexible.no': ['Muddat oxirida', 'В конце', 'At the end'],
   'money.offers.best': ['Eng yuqori erkin stavka', 'Высшая гибкая ставка', 'Highest flexible rate'],
   'money.offers.file': ['Mahsulotlar fayli', 'Файл продуктов', 'Products file'],
   'money.offers.open': ['{site} sahifasini ochish', 'Открыть страницу {site}', 'Open the page on {site}'],
@@ -130,6 +131,12 @@ const money: Record<string, [string, string, string]> = {
     'Figures from the calculators and the tax rules appear here.',
   ],
   'money.figures.calc': ['kalkulyator', 'калькулятор', 'calculator'],
+  // A calculator's name on its readout (the id it runs under stays out of sight).
+  'money.tool.deposit.rank': ['Omonatlar solishtiruvi', 'Сравнение вкладов', 'Deposits compared'],
+  'money.tool.cashback.estimate': ['Keshbek hisobi', 'Расчёт кешбэка', 'Cashback estimate'],
+  'money.tool.cashflow.forecast': ['Qoldiq prognozi', 'Прогноз остатка', 'Balance forecast'],
+  'money.tool.tax_business.compare': ['Soliq rejimlari solishtiruvi', 'Сравнение налоговых режимов', 'Tax regimes compared'],
+  'money.tool.tax_business.turnover': ['Aylanma solig‘i', 'Налог с оборота', 'Turnover tax'],
   'money.figures.invest': ['Bir yilda', 'За год', 'Over a year'],
   'money.figures.invest.amount': ['{amount} bir yilda', '{amount} за год', '{amount} over a year'],
   'money.figures.invest.gold': ['narx {price} · qaytarib sotilsa {back}', 'цена {price} · при выкупе {back}', 'price {price} · sold back {back}'],

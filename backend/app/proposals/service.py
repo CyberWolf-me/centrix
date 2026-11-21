@@ -17,7 +17,7 @@ from app.actions import registry
 from app.actions.base import ActionError
 from app.db import Business
 from app.events import publish
-from app.lang import normal
+from app.lang import at_home, normal
 from app.mandate import service as mandate
 from app.money.models import Offer, Proposal
 
@@ -134,17 +134,19 @@ def create(
     if action["type"] == "prepare_declaration" and not action["params"].get("txn_ids"):
         # The pack lists the very rows the proposal points at.
         action["params"]["txn_ids"] = [int(i) for i in evidence.get("txn_ids") or []]
+    # One language in every sentence: a name quoted in another alphabet is left out.
+    language = normal(lang, normal(business.language))
     fields = {
         "run_id": run_id,
         "kind": kind,
         "lane": lane or ("business" if business.kind == "business" else "personal"),
-        "language": normal(lang, normal(business.language)),
-        "title": title.strip(),
-        "steps": {key: str((steps or {}).get(key) or "") for key in STEP_KEYS},
+        "language": language,
+        "title": at_home(title.strip(), language),
+        "steps": {key: at_home(str((steps or {}).get(key) or ""), language) for key in STEP_KEYS},
         "impact_monthly": int(impact_monthly or 0),
         "impact_yearly": int(impact_yearly or 0),
-        "impact_label": impact_label or "",
-        "risks": [str(r) for r in risks or []],
+        "impact_label": at_home(impact_label or "", language),
+        "risks": [at_home(str(r), language) for r in risks or []],
         "evidence": evidence,
         "action": action,
         "tier": mandate.tier(db, business.id, action["type"], registry.amount_of(action)),

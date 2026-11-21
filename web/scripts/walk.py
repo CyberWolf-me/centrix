@@ -19,6 +19,11 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from langcheck import on_screen
+
+sys.stdout.reconfigure(encoding="utf-8")
+
 base = next((a for a in sys.argv[1:] if a.startswith("http")), "http://localhost:5173").rstrip("/")
 lang = sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "uz"
 existing = sys.argv[sys.argv.index("--business") + 1] if "--business" in sys.argv else None
@@ -74,6 +79,20 @@ def watch(page) -> None:
     page.on("console", lambda m: errors.append(f"{page.url}: {m.text}") if m.type == "error" else None)
     page.on("pageerror", lambda e: errors.append(f"{page.url}: {e}"))
     page.add_init_script(f"localStorage.setItem('lang', '{lang}')")
+    # The walk never spends speech credits.
+    page.add_init_script("localStorage.setItem('mizon.voice', 'off')")
+
+
+mixed: set[str] = set()
+
+
+def one_language(page, where: str) -> None:
+    """Every line on screen is in the screen's language (names and quoted pages aside)."""
+    for line, hits in on_screen(page, lang):
+        if line not in mixed:
+            mixed.add(line)
+            errors.append(f"{where}: another language ({', '.join(hits[:5])}): {line[:140]}")
+            print("  OTHER LANGUAGE", where, hits[:5], line[:140], flush=True)
 
 
 def business_view(page, business: str) -> dict:
@@ -113,6 +132,7 @@ with sync_playwright() as p:
     def shot(name: str, full: bool = False) -> None:
         page.wait_for_timeout(700)
         page.screenshot(path=str(shots / f"walk-{lang}-{name}.png"), full_page=full)
+        one_language(page, name)
         print("shot", name, page.url)
 
     if existing:
@@ -121,7 +141,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(3000)
         shot("4-report")
     else:
-        page.goto(base, wait_until="load")
+        page.goto(base + "/open", wait_until="load")
         page.wait_for_timeout(1500)
         shot("1-landing")
 
@@ -133,7 +153,13 @@ with sync_playwright() as p:
         shot("2-run-later")
 
         opener = page.get_by_role("button", name=OPEN).or_(page.get_by_role("link", name=OPEN)).first
-        expect(opener).to_be_visible(timeout=480_000)
+        # While the research goes on, what it shows is read every second and a half.
+        for _ in range(320):
+            if opener.is_visible():
+                break
+            one_language(page, "run")
+            page.wait_for_timeout(1500)
+        expect(opener).to_be_visible(timeout=10_000)
         shot("3-run-done")
         opener.click()
         page.wait_for_url(re.compile(r".*/b/[^/]+/?$"), timeout=10_000)
@@ -213,7 +239,9 @@ with sync_playwright() as p:
     phone.wait_for_timeout(3500)
     phone.screenshot(path=str(shots / f"walk-{lang}-8-phone-report.png"))
     no_sideways(phone, "report")
-    if not phone.locator("input[placeholder]").last.is_visible():
+    try:
+        expect(phone.locator("input[placeholder]").last).to_be_visible(timeout=15_000)
+    except AssertionError:
         errors.append("the Ask Mizon bar is not on screen on the phone")
     phone.get_by_role("button", name=OPEN_MENU).click()
     phone.wait_for_timeout(800)

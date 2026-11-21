@@ -616,9 +616,9 @@ export function MoneyCanvas() {
               )}
               <Mizon mood={mood} size={layout.mizon.size} />
             </div>
-            <AgentCursor role="analyst" label="Mizon · Analyst" x={layout.cursors.analyst[phase][0]} y={layout.cursors.analyst[phase][1]} />
-            <AgentCursor role="scout" label="Mizon · Scout" x={layout.cursors.scout[phase][0]} y={layout.cursors.scout[phase][1]} />
-            <AgentCursor role="tax" label="Mizon · Tax" x={layout.cursors.tax[phase][0]} y={layout.cursors.tax[phase][1]} />
+            <AgentCursor role="analyst" label={t('money.cursor.analyst')} x={layout.cursors.analyst[phase][0]} y={layout.cursors.analyst[phase][1]} />
+            <AgentCursor role="scout" label={t('money.cursor.scout')} x={layout.cursors.scout[phase][0]} y={layout.cursors.scout[phase][1]} />
+            <AgentCursor role="tax" label={t('money.cursor.tax')} x={layout.cursors.tax[phase][0]} y={layout.cursors.tax[phase][1]} />
           </div>
         )}
       </div>
@@ -843,10 +843,10 @@ export function MoneyBento({ onExample, exampleBusy }: { onExample: () => void; 
               </div>
             </div>
             <motion.div className="absolute top-14 right-[16%]" initial={false} animate={hot === 'approve' ? { x: -30, y: 18 } : { x: 0, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
-              <AgentCursor role="analyst" label="Mizon · Analyst" />
+              <AgentCursor role="analyst" label={t('money.cursor.analyst')} />
             </motion.div>
             <motion.div className="absolute right-[30%] bottom-8" initial={false} animate={hot === 'approve' ? { x: 26, y: -14 } : { x: 0, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
-              <AgentCursor role="tax" label="Mizon · Tax" />
+              <AgentCursor role="tax" label={t('money.cursor.tax')} />
             </motion.div>
           </div>
         </div>

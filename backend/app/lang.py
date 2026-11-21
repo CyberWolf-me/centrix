@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Literal
 
 Lang = Literal["uz", "ru", "en"]
@@ -20,3 +21,16 @@ def pick[T](lang: str | None, uz: T, ru: T, en: T | None = None) -> T:
     if lang == "en":
         return uz if en is None else en
     return uz
+
+
+_QUOTED = re.compile(r"\s*[«“\"]([^«»“”\"]{1,80})[»”\"]")
+_CYRILLIC = re.compile(r"[\u0400-\u04ff]")
+
+
+def at_home(text: str, lang: str | None) -> str:
+    """`text`, written in `lang`, without a name quoted in another alphabet: a bank's product
+    called «Для всех» on its Russian page is named by its bank and its rate in an Uzbek or an
+    English sentence. Russian keeps every name (Latin names are at home everywhere)."""
+    if lang == "ru" or not text:
+        return text
+    return _QUOTED.sub(lambda m: "" if _CYRILLIC.search(m.group(1)) else m.group(0), text).strip()

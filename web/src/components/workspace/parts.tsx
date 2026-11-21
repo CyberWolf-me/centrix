@@ -168,7 +168,7 @@ export function OfferRow({ offer, best }: { offer: Offer; best?: boolean }) {
         <p className="truncate text-[0.8rem] text-quiet">
           {/* On a phone the term sits here, so the bank's name keeps its room. */}
           <span className="sm:hidden">{term} · </span>
-          {productName(offer, lang)} · {day}
+          <span translate="no">{productName(offer, lang)}</span> · {day}
         </p>
       </div>
       <span title={how} className="hidden shrink-0 items-center gap-1 rounded-full bg-white px-2 py-1 text-[0.76rem] font-medium whitespace-nowrap text-quiet ring-1 ring-line sm:inline-flex">

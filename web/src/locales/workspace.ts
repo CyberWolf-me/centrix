@@ -14,6 +14,7 @@ const workspace: Record<string, [string, string, string]> = {
   // The review was written in one language, the screen is in another.
   'ws.lang.note': ['Bu tahlil {in} yozilgan.', 'Этот разбор написан {in}.', 'This review was written {in}.'],
   'ws.lang.redo': ['{in} qayta tahlil qilish', 'Повторить {in}', 'Redo it {in}'],
+  'ws.lang.redoing': ['{in} qayta yozyapman…', 'Переписываю {in}…', 'Rewriting it {in}…'],
   'ws.lang.in.uz': ['o‘zbek tilida', 'на узбекском', 'in Uzbek'],
   'ws.lang.in.ru': ['rus tilida', 'на русском', 'in Russian'],
   'ws.lang.in.en': ['ingliz tilida', 'на английском', 'in English'],

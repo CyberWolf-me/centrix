@@ -178,15 +178,16 @@ function Invest({ tile, lang, fresh }: { tile: CalcTile; lang: Lang; fresh: bool
 
 /** The newest calculation without a tile of its own, as a calculator's readout. */
 function Readout({ tile, lang, fresh }: { tile: CalcTile; lang: Lang; fresh: boolean }) {
+  const { t } = useTranslation()
   const figures = tile.figures.slice(0, 4)
   return (
     <div
       data-anchor={fresh ? 'calc-fresh' : undefined}
       className={cn('rounded-xl border bg-cloud px-3 py-2 transition-[box-shadow,border-color] duration-500', fresh ? 'border-violet/50 ring-2 ring-violet/15' : 'border-line')}
     >
-      <p className="mono flex items-center gap-1.5 text-[0.66rem] leading-none text-quiet">
+      <p className="flex items-center gap-1.5 text-[0.68rem] leading-none font-medium text-quiet">
         <Calculator className="size-3 text-ink" aria-hidden="true" />
-        {tile.tool}
+        {t(`money.tool.${tile.tool}`, { defaultValue: t('money.figures.calc') })}
       </p>
       <dl className={cn('mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1.5', figures.length === 3 && '@[25rem]:grid-cols-3', figures.length > 3 && '@[25rem]:grid-cols-4')}>
         {figures.map((f) => (

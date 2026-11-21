@@ -4,24 +4,36 @@ Landing -> Personal (salary) or Business (how it works) -> the sample -> "Start 
 hold to approve the first waiting proposal (the practice bank must change by exactly what the
 receipt says; a deposit lowers the card by exactly its amount) -> Undo (the action is undone
 and the bank is back as it was) -> "Open my workspace" -> each view by its own address (its heading shows, nothing
-scrolls sideways, no raw placeholder or locale key is on screen) -> ask Mizon a question ->
+scrolls sideways, no raw placeholder or locale key is on screen, no words of another language)
+-> ask Mizon a question ->
 the ledger: an expense typed in words is read, confirmed and written down. Button and field
 names are read from the locale files, so the walk follows the copy. Saves a screenshot of each
 step to web/.shots/money-<persona>-<lang>-<width>-*.png and reports every problem it met.
 
 Usage (from backend/):
     uv run python ../web/scripts/walk_money.py [base-url] [--lang uz|ru|en]
-        [--persona sardor|shirin|aziza] [--width 1440|390] [--live]
+        [--persona sardor|shirin|aziza] [--width 1440|390] [--live] [--voice]
 
 --live asks for a fresh review instead of the recorded one (slower; needs the keys).
+--voice turns Mizon's voice on with the speech answered by the walk itself (a moment of
+silence, so no speech credit is spent): every line Mizon would say is checked to be in the
+screen's language.
 Exit code 0 when there were no problems.
 """
 
+import io
+import json
 import re
 import sys
+import wave
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from langcheck import foreign, on_screen
+
+sys.stdout.reconfigure(encoding="utf-8")
 
 
 def arg(name: str, default: str) -> str:
@@ -33,6 +45,7 @@ lang = arg("--lang", "uz")
 persona = arg("--persona", "sardor")
 width = int(arg("--width", "1440"))
 live = "--live" in sys.argv
+voiced = "--voice" in sys.argv
 if lang not in ("uz", "ru", "en") or persona not in ("sardor", "shirin", "aziza"):
     sys.exit("usage: --lang uz|ru|en --persona sardor|shirin|aziza")
 business = persona in ("shirin", "aziza")
@@ -116,11 +129,57 @@ def bank(data: dict) -> dict:
     return {f"{a['kind']}:{a['name']}": a["balance"] for a in data["accounts"] if a["status"] == "open"}
 
 
+mixed: set[str] = set()
+
+def one_language(page, where: str) -> None:
+    """Every line on screen is in the screen's language (names and quoted pages aside). A line
+    is reported once."""
+    for line, hits in on_screen(page, lang):
+        if line in mixed or QUESTION in line or ENTRY in line:
+            continue
+        mixed.add(line)
+        problem(f"{where}: another language ({', '.join(hits[:5])}): {line[:140]}")
+
+
+spoken: list[tuple[str, str]] = []
+
+
+def silence() -> bytes:
+    out = io.BytesIO()
+    with wave.open(out, "wb") as wav:
+        wav.setnchannels(1)
+        wav.setsampwidth(2)
+        wav.setframerate(24000)
+        wav.writeframes(b"\x00\x00" * 4800)
+    return out.getvalue()
+
+
+def voice_on(page) -> None:
+    """Mizon's voice, answered here: the line it would say is kept and checked, nothing is
+    sent to the speech service."""
+    quiet = silence()
+
+    def say(route) -> None:
+        body = json.loads(route.request.post_data or "{}")
+        line, said_in = str(body.get("text", "")), str(body.get("lang", ""))
+        if (line, said_in) not in spoken:
+            spoken.append((line, said_in))
+            if said_in != lang:
+                problem(f"voice: a line said in {said_in} on a {lang} screen: {line[:120]}")
+            for _, hits in foreign(line, lang):
+                problem(f"voice: another language ({', '.join(hits[:5])}): {line[:140]}")
+        route.fulfill(status=200, content_type="audio/wav", body=quiet)
+
+    page.route("**/api/meta/voice", lambda route: route.fulfill(json={"available": True, "languages": list(LANGS)}))
+    page.route("**/api/voice", say)
+
+
 def look(page, where: str) -> None:
-    """Nothing scrolls sideways, and no raw placeholder or key is on screen."""
+    """Nothing scrolls sideways, no raw placeholder or key is on screen, one language."""
     wide = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
     if wide > 1:
         problem(f"{where}: the page is {wide} px wider than the screen")
+    one_language(page, where)
     text = page.inner_text("body")
     for found in sorted({m.group(0) for m in RAW.finditer(text)}):
         if "." in found and re.search(r"\.(uz|ru|com|org|net)\b", found):
@@ -155,8 +214,10 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: problem(f"page error: {str(e)[:200]}"))
     page.on("response", lambda r: problem(f"{r.status} from {r.url.replace(base, '')[:120]}") if r.status >= 500 else None)
     page.add_init_script(f"localStorage.setItem('lang', '{lang}')")
-    # The walk never spends speech credits: the voice stays off.
-    page.add_init_script("localStorage.setItem('mizon.voice', 'off')")
+    # The walk never spends speech credits: the voice stays off, or is answered by the walk.
+    page.add_init_script(f"localStorage.setItem('mizon.voice', '{'on' if voiced else 'off'}')")
+    if voiced:
+        voice_on(page)
 
     # 1. The landing: the path's tab, the sample, start.
     print(f"{persona} / {lang} / {width} px", flush=True)
@@ -178,7 +239,13 @@ with sync_playwright() as p:
     page.get_by_role("button", name=START, exact=True).click()
     if live:
         page.get_by_role("button", name=LIVE).click(timeout=20000)
-    page.get_by_text(OPEN).first.wait_for(timeout=420000)
+    # While it works, what it shows and says is read every second and a half.
+    for _ in range(280):
+        if page.get_by_text(OPEN).count():
+            break
+        one_language(page, "desk")
+        page.wait_for_timeout(1500)
+    page.get_by_text(OPEN).first.wait_for(timeout=10000)
     page.wait_for_timeout(1500)
     look(page, "desk")
     shot(page, "2-desk-end")
@@ -289,5 +356,8 @@ with sync_playwright() as p:
     shot(page, "7-ledger")
     browser.close()
 
+if voiced:
+    print(f"  Mizon said {len(spoken)} lines", flush=True)
+    (shots / f"money-{persona}-{lang}-{width}-said.txt").write_text("\n".join(f"[{l}] {t}" for t, l in spoken), encoding="utf-8")
 print(f"{persona} / {lang} / {width}: {len(problems)} problems", flush=True)
 sys.exit(1 if problems else 0)

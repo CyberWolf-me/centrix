@@ -152,7 +152,7 @@ function Owed({ item, today }: { item: Obligation; today: string }) {
     <li className="flex items-center gap-3 py-2.5">
       <MerchantLogo name={item.counterparty} size={38} fallback={<Monogram name={item.counterparty || '?'} size={38} />} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[0.92rem] font-medium text-ink">{item.counterparty}</span>
+        <span translate="no" className="block truncate text-[0.92rem] font-medium text-ink">{item.counterparty}</span>
         <span className={cn('block truncate text-[0.78rem]', late ? 'font-medium text-loss' : 'text-quiet')}>
           {t(item.kind === 'receivable' || item.kind === 'lent' ? 'ws.biz.owes_you' : 'ws.biz.you_owe')}
           {item.due && ` · ${shortDate(item.due, lang)}`}

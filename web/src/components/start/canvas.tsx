@@ -495,14 +495,14 @@ export function AgentCanvas() {
               <Mizon mood={mood} size={layout.mizon.size} />
             </div>
 
-            <AgentCursor role="scout" label="Mizon · Scout" x={layout.cursors.scout[phase][0]} y={layout.cursors.scout[phase][1]} />
+            <AgentCursor role="scout" label={t('money.cursor.scout')} x={layout.cursors.scout[phase][0]} y={layout.cursors.scout[phase][1]} />
             <AgentCursor
               role="analyst"
-              label="Mizon · Analyst"
+              label={t('money.cursor.analyst')}
               x={layout.cursors.analyst[phase][0]}
               y={layout.cursors.analyst[phase][1]}
             />
-            <AgentCursor role="writer" label="Mizon · Writer" x={layout.cursors.writer[phase][0]} y={layout.cursors.writer[phase][1]} />
+            <AgentCursor role="writer" label={t('money.cursor.writer')} x={layout.cursors.writer[phase][0]} y={layout.cursors.writer[phase][1]} />
           </div>
         )}
       </div>

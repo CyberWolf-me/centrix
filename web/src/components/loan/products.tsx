@@ -123,7 +123,7 @@ function ProductRow({ product, scale, yours }: { product: LoanProduct; scale: nu
           <MerchantLogo name={product.bank} size={28} />
           {tidy(product.bank)}
         </p>
-        <p className="mt-0.5 text-[0.92rem] text-quiet">{tidy(product.product)}</p>
+        <p translate="no" className="mt-0.5 text-[0.92rem] text-quiet">{tidy(product.product)}</p>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.85rem]">
           {product.state_programme && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-wash px-2.5 py-0.5 font-medium text-ink">
