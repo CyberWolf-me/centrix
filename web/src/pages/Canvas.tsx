@@ -321,9 +321,10 @@ export default function Canvas() {
       case 'scan':
         return view.linesRead >= act.total
           ? t('money.say.scanDone', { total: number(act.total) })
-          : t('money.say.scan', { n: number(view.linesRead), total: number(act.total) })
+          : t('money.say.scan.voice')
       case 'classify':
-        return t('money.say.classify', { p: percent(view.sortedShare) })
+        // One steady line while it sorts; the statement window counts.
+        return t('money.say.classify.voice')
       case 'recurring':
         return t('money.say.recurring', { n: act.series.length })
       case 'search':

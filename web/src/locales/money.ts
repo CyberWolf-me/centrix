@@ -230,19 +230,9 @@ const money: Record<string, [string, string, string]> = {
 
   // What Mizon says.
   'money.say.start': ['Qani, pulingizni birga ko‘rib chiqamiz.', 'Давайте посмотрим на ваши деньги.', 'Let’s look at your money.'],
-  'money.say.scan': [
-    'Ko‘chirmangizni o‘qiyapman: {total} qatordan {n} tasi.',
-    'Читаю вашу выписку: {n} из {total} строк.',
-    'I’m reading your statement: {n} of {total} lines.',
-  ],
   'money.say.scanDone': ['Ko‘chirmangizni o‘qib chiqdim: {total} qator.', 'Я прочитал вашу выписку: {total} строк.', 'I’ve read your statement: {total} lines.'],
-  'money.say.classify': [
-    'Har bir qatorni o‘z toifasiga qo‘yyapman: {p} saralandi.',
-    'Раскладываю каждую строку по категориям: разобрано {p}.',
-    'I’m putting each line in its category: {p} sorted.',
-  ],
-  'money.say.scan.voice': ['Ko‘chirmangizni o‘qiyapman.', 'Читаю вашу выписку.', 'I’m reading your statement.'],
-  'money.say.classify.voice': ['Har bir qatorni o‘z toifasiga qo‘yyapman.', 'Раскладываю каждую строку по категориям.', 'I’m putting each line in its category.'],
+  'money.say.scan.voice': ['Ko‘chirmangizni o‘qiyapman…', 'Читаю вашу выписку…', 'I’m reading your statement…'],
+  'money.say.classify.voice': ['Har bir qatorni o‘z toifasiga qo‘yyapman…', 'Раскладываю каждую строку по категориям…', 'I’m putting each line in its category…'],
   'money.say.recurring': [
     'Har oy takrorlanadigan {n} ta to‘lovni topdim.',
     'Нашёл платежи, которые повторяются каждый месяц: {n}.',
