@@ -11,6 +11,7 @@ import { useLang } from '@/lib/i18n'
 import type { BusinessProfile, MonthRow, Obligation } from '@/lib/money'
 import { cn } from '@/lib/utils'
 import { profileName, shortDate, useWorkspaceData, waiting } from '@/lib/workspace'
+import { MerchantLogo } from '@/components/brand/merchant'
 import { BigMoney, InsightCard, Monogram, Orb } from './kit'
 import { viewPath } from './nav'
 
@@ -149,7 +150,7 @@ function Owed({ item, today }: { item: Obligation; today: string }) {
   const late = item.due ? item.due < today : false
   return (
     <li className="flex items-center gap-3 py-2.5">
-      <Monogram name={item.counterparty || '?'} size={38} />
+      <MerchantLogo name={item.counterparty} size={38} fallback={<Monogram name={item.counterparty || '?'} size={38} />} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[0.92rem] font-medium text-ink">{item.counterparty}</span>
         <span className={cn('block truncate text-[0.78rem]', late ? 'font-medium text-loss' : 'text-quiet')}>
@@ -222,7 +223,7 @@ export default function BusinessHome() {
           to={viewPath(id, 'ledger')}
           className="group relative flex min-h-64 flex-col self-stretch overflow-hidden rounded-[24px] bg-ink p-5 text-white shadow-lift"
         >
-          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-20 size-64 rounded-full bg-[radial-gradient(circle,rgb(79_143_255/0.45),transparent_65%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-20 size-64 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand-bright)_45%,transparent),transparent_65%)]" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-10 -left-10 size-48 rounded-full bg-[radial-gradient(circle,rgb(167_139_250/0.3),transparent_65%)]" />
           <p className="relative text-[0.78rem] font-semibold tracking-[0.12em] text-white/55 uppercase">{t('ws.biz.voice.kicker')}</p>
           <p className="relative mt-2 max-w-[16rem] text-[1.3rem] leading-snug font-semibold">{t('ws.biz.voice.title')}</p>

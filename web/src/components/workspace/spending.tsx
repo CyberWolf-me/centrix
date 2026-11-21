@@ -6,6 +6,7 @@ import { ArrowLeftRight, Mic, Repeat, Search } from 'lucide-react'
 import { useDeferredValue, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { money } from '@/lib/format'
+import { MerchantLogo } from '@/components/brand/merchant'
 import { useLang } from '@/lib/i18n'
 import { moneyApi, type ActionType, type Recurring, type Txn } from '@/lib/money'
 import { cn } from '@/lib/utils'
@@ -25,7 +26,7 @@ function TxnRow({ txn, workspace }: { txn: Txn; workspace: WorkspaceData }) {
   const incoming = txn.direction === 'in'
   return (
     <li className="flex items-center gap-3 py-3">
-      <CategoryBadge category={txn.category} size={40} />
+      <MerchantLogo name={txn.counterparty || txn.note} size={40} fallback={<CategoryBadge category={txn.category} size={40} />} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[0.94rem] font-medium text-ink">{txn.counterparty || txn.note || categoryName(workspace, txn.category)}</span>
         <span className="flex flex-wrap items-center gap-x-2 text-[0.8rem] text-quiet">
@@ -128,9 +129,15 @@ function RecurringRow({ series }: { series: Recurring }) {
   const lang = useLang()
   return (
     <li className="flex items-center gap-3 py-2.5">
-      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-violet-wash text-violet-ink" aria-hidden="true">
-        <Repeat className="size-4" />
-      </span>
+      <MerchantLogo
+        name={series.counterparty}
+        size={32}
+        fallback={
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-violet-wash text-violet-ink" aria-hidden="true">
+            <Repeat className="size-4" />
+          </span>
+        }
+      />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[0.94rem] font-medium text-ink">{series.counterparty}</span>
         <span className="block truncate text-[0.8rem] text-quiet">

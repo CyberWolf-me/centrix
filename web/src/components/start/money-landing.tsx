@@ -30,6 +30,7 @@ import { useTranslation } from 'react-i18next'
 import { AgentCursor, type CursorRole } from '@/components/brand/cursor'
 import { Logo } from '@/components/brand/logo'
 import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { MerchantLogo } from '@/components/brand/merchant'
 import { FluidTabs } from '@/components/watermelon/fluid-tabs'
 import { compact, compactParts, money, number } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
@@ -425,6 +426,11 @@ function StatementBody({ on, done, compactView }: { on: boolean; done: boolean; 
       <ul className="min-h-0 flex-1 divide-y divide-line/70 overflow-hidden">
         {rows.map((line, i) => (
           <li key={i} className="flex items-center gap-2.5 px-3 py-[7px]">
+            <MerchantLogo
+              name={line.who}
+              size={26}
+              fallback={<span className="grid size-[26px] shrink-0 place-items-center rounded-[30%] bg-cloud text-[10px] font-semibold text-quiet">{line.who.slice(0, 1)}</span>}
+            />
             <span className="w-full min-w-0 flex-1">
               <span className="block truncate text-[11.5px] font-medium text-ink">{line.who}</span>
               <span className="mt-0.5 flex h-3.5 items-center">

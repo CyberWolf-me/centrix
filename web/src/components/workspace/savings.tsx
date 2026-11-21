@@ -3,6 +3,7 @@
 
 import { PiggyBank } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { MerchantLogo } from '@/components/brand/merchant'
 import { money } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 import type { ActionType } from '@/lib/money'
@@ -65,8 +66,9 @@ export default function Savings() {
             <Card title={t('ws.save.mine')}>
               <ul className="space-y-2">
                 {mine.map((account) => (
-                  <li key={account.id} className="flex items-center justify-between gap-3 rounded-[14px] border border-line bg-cloud px-3.5 py-3">
-                    <span className="min-w-0">
+                  <li key={account.id} className="flex items-center gap-3 rounded-[14px] border border-line bg-cloud px-3.5 py-3">
+                    <MerchantLogo name={account.bank} size={36} />
+                    <span className="min-w-0 flex-1">
                       <span className="block truncate text-[0.94rem] font-semibold text-ink">{account.name || t(`ws.account.${account.kind}`)}</span>
                       <span className="block truncate text-[0.8rem] text-quiet">{account.bank}</span>
                     </span>

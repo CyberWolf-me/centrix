@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, Lock, LockOpen } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { MerchantLogo } from '@/components/brand/merchant'
 import { compactParts, money, number } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 import type { Offer, Proposal, ProposalStatus } from '@/lib/money'
@@ -157,6 +158,7 @@ export function OfferRow({ offer, best }: { offer: Offer; best?: boolean }) {
   const source = `${t(offer.source === 'web' ? 'ws.offer.web' : 'ws.offer.file')}, ${t('ws.offer.asof', { date: day })}`
   return (
     <li className={cn('flex items-center gap-3 rounded-[14px] border px-4 py-2.5', best ? 'border-brand-strong/40 bg-brand-wash' : 'border-line bg-white')}>
+      <MerchantLogo name={offer.bank} size={36} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-[0.96rem] font-semibold text-ink">{offer.bank}</p>
         <p className="truncate text-[0.8rem] text-quiet">
