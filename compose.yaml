@@ -1,0 +1,32 @@
+# Run Mizon locally or on a server:  docker compose up --build
+# Settings (AI key and so on) are read from backend/.env when that file exists.
+#
+# Optional key-free web search for the AI's research:  docker compose --profile search up --build
+# then set in backend/.env:  APP_SEARCH_PROVIDER=searxng  and  APP_SEARXNG_URL=http://searxng:8080
+services:
+  mizon:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: backend/.env
+        required: false
+    volumes:
+      - mizon-data:/app/data
+    restart: unless-stopped
+
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    profiles: [search]
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-change-me-local-only}
+      FORCE_OWNERSHIP: "false"
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    # Only on this machine: for a backend run outside Docker use APP_SEARXNG_URL=http://localhost:8888
+    ports:
+      - "127.0.0.1:8888:8080"
+    restart: unless-stopped
+
+volumes:
+  mizon-data:

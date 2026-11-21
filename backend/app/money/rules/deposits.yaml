@@ -1,0 +1,117 @@
+# So'm deposits for individuals, as published by the banks. Read on 2026-11-21.
+# `verified: true` means the rate was read on the bank's own page (`url`); `verified: false` means
+# it was seen only on an aggregator and must be labelled as such. Nothing here is estimated.
+# The pages were read through an automated reader, so `quote` is the text as relayed by it.
+# `flexible`: the page says money can be taken out at any time. `term_months: null`: open-ended.
+as_of: 2026-11-21
+products:
+  - kind: deposit
+    bank: O'zbekiston Milliy banki (NBU)
+    name: Для всех
+    rate: 18
+    term_months: 13
+    min_amount: 100000
+    flexible: false
+    capitalised: false
+    url: https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh
+    verified: true
+    quote: "1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%"
+    note: Rate for the 13-month term. Top-ups allowed, no partial withdrawal; interest paid monthly; closing early lowers the rate.
+  - kind: deposit
+    bank: O'zbekiston Milliy banki (NBU)
+    name: Возможно всё
+    rate: 15
+    term_months: 18
+    min_amount: 100000
+    flexible: false
+    capitalised: false
+    url: https://nbu.uz/ru/fizicheskim-litsam-vklady/vozmozno-vse
+    verified: true
+    quote: "Процентная ставка при открытии в приложении Milliy 15%"
+    note: Rate when opened in the Milliy app. Money can be added and taken out while 100 000 so'm stays on the deposit; closing early lowers the rate.
+  - kind: deposit
+    bank: TBC Bank Uzbekistan
+    name: Odat
+    rate: 13
+    term_months: null
+    min_amount: 1000
+    flexible: true
+    capitalised: false
+    url: https://tbcbank.uz/ru/product/depozity/
+    verified: true
+    quote: "Пополнять вклад и снимать с него деньги можно когда угодно, без перерасчётов и комиссий"
+    note: Open-ended; opened in the app, one per customer.
+  - kind: deposit
+    bank: TBC Bank Uzbekistan
+    name: Срочный вклад в сумах
+    rate: 17
+    term_months: 6
+    min_amount: 1000
+    max_amount: 5000000000
+    flexible: false
+    capitalised: false
+    url: https://tbcbank.uz/uz/product/depozity/
+    verified: true
+    quote: "6 oy (17%)"
+    note: Rate for the 6-month term (3 months 17%, 13 months 16%, 24 months 15%). Options chosen at opening can change the rate.
+  - kind: deposit
+    bank: Hamkorbank
+    name: Omad
+    rate: 16
+    term_months: 12
+    min_amount: 100000
+    flexible: false
+    capitalised: false
+    url: https://hamkorbank.uz/physical/deposits/omad/
+    verified: true
+    quote: "Годовая процентная ставка 16%"
+    note: Top-ups allowed, no withdrawals; interest paid monthly.
+  - kind: deposit
+    bank: Ipak Yo'li banki
+    name: Kelajak-16
+    rate: 16
+    term_months: 18
+    min_amount: 1000000
+    max_amount: 10000000000
+    flexible: false
+    capitalised: false
+    url: https://ipakyulibank.uz/physical/omonatlar/somli-omonatlar/kelajak-16-omonati
+    verified: true
+    quote: "Har oy barqaror daromad — 16% yillik stavka bilan"
+    note: No top-ups and no partial withdrawal; interest paid monthly.
+  - kind: deposit
+    bank: Anorbank
+    name: MILLIY HAR KUNLIK
+    rate: 20
+    term_months: 24
+    min_amount: 1000000
+    flexible: false
+    capitalised: false
+    url: https://anorbank.uz/deposit/milliy-har-kunlik/
+    verified: true
+    quote: "Получайте 20% годовых"
+    note: Top-ups without limits; part can be withdrawn while 1 000 000 so'm stays. Interest is paid to a Mastercard Milliy card.
+  - kind: deposit
+    bank: ABB Davr Bank
+    name: Надёжные сбережения
+    rate: 17
+    term_months: null
+    min_amount: 1000
+    flexible: true
+    capitalised: false
+    url: https://abbdavr-bank.uz/ru/deposits/individual-reliable-savings
+    verified: true
+    quote: "17% годовых"
+    note: Open-ended; the page says top-ups and partial withdrawal are possible and interest is paid once a month. It does not say in words what happens to interest for the days before a withdrawal.
+  - kind: deposit
+    bank: Kapitalbank
+    name: Kapital Ziynat
+    rate: 20
+    term_months: 25
+    min_amount: 100000
+    flexible: false
+    capitalised: false
+    url: https://depozit.uz/ru/deposits
+    verified: false
+    quote: "Ставка 20%"
+    note: Seen only on the aggregator (the bank's site did not open); the aggregator was out of date for other banks.

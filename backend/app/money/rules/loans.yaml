@@ -1,0 +1,70 @@
+# So'm loans for individuals, as published by the banks. Read on 2026-11-21. `rate` is the lowest
+# published yearly rate, `rate_max` the highest; which one a borrower gets is the bank's decision.
+# Same rules as deposits.yaml: nothing estimated, `verified` = read on the bank's own page.
+as_of: 2026-11-21
+products:
+  - kind: loan
+    purpose: consumer
+    bank: O'zbekiston Milliy banki (NBU)
+    name: Микрозайм
+    rate: 24
+    rate_max: 28
+    term_months: 60
+    min_amount: 0
+    max_amount: 100000000
+    url: https://nbu.uz/ru/fizicheskim-litsam-kredity/mikrozaym
+    verified: true
+    quote: "Для лиц с официальным доходом – 28% годовых"
+    note: 28% with official income, 25% for public-sector and salary-project clients, 24% under the "bank at work" programme. Needs collateral, a guarantor or insurance.
+  - kind: loan
+    purpose: auto
+    bank: O'zbekiston Milliy banki (NBU)
+    name: Автокредит на новые авто
+    rate: 20
+    rate_max: 22
+    term_months: 60
+    min_amount: 0
+    max_amount: 1000000000
+    url: https://nbu.uz/ru/fizicheskim-litsam-kredity/standartnyy-avtokredit-na-novye-avto
+    verified: true
+    quote: "при оплате первоначального взноса в 30% – 20% годовых"
+    note: 20% with a 30% down payment, 21% with 20% down, 22% for the self-employed with 30% down. New cars only.
+  - kind: loan
+    purpose: consumer
+    bank: Hamkorbank
+    name: Потребительский кредит
+    rate: 26
+    rate_max: 30
+    term_months: 36
+    min_amount: 0
+    max_amount: 200000000
+    url: https://hamkorbank.uz/physical/credits/personal-loan/
+    verified: true
+    quote: "До 12 месяцев — 26%"
+    note: 26% up to 12 months, 28% up to 24, 30% up to 36. Guarantor up to 100 mln so'm, collateral above.
+  - kind: loan
+    purpose: consumer
+    bank: Hamkorbank
+    name: Онлайн-кредит
+    rate: 23
+    rate_max: 38
+    term_months: 36
+    min_amount: 1000000
+    max_amount: 100000000
+    url: https://hamkorbank.uz/physical/credits/online-credit/
+    verified: true
+    quote: "От 23% до 38%"
+    note: From 6 months to 3 years.
+  - kind: loan
+    purpose: auto
+    bank: Ipak Yo'li banki
+    name: Birlamchi bozor avtokrediti
+    rate: 20.9
+    rate_max: 24.9
+    term_months: 60
+    min_amount: 0
+    max_amount: 800000000
+    url: https://www.ipakyulibank.uz/physical/kreditlar/avtokreditlar/birlamchi-bozor-avtokreditlari
+    verified: true
+    quote: "Yangi avtomobillar uchun avtokredit - 20,9% dan boshlab"
+    note: 20.9% only up to 12 months with 25% down; 22.9-24.9% for longer terms. Down payment at least 25%.

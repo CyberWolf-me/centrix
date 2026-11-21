@@ -1,0 +1,48 @@
+// How the money screens write dates, calculator figures and time left.
+
+import i18n from 'i18next'
+import type { Lang } from './api'
+import type { LabelledFigure } from './events'
+import { money, number, percent } from './format'
+
+/** "2026-09-05" -> "05.09": a statement's day. */
+export function dayMonth(iso: string): string {
+  const [, month, day] = iso.slice(0, 10).split('-')
+  return day && month ? `${day}.${month}` : iso
+}
+
+/** "2026-11-18" -> "18.11.2026". */
+export function fullDate(iso: string): string {
+  const [year, month, day] = iso.slice(0, 10).split('-')
+  return day && month && year ? `${day}.${month}.${year}` : iso
+}
+
+/** A rate as a page would write it: 20%, 20,5%. */
+export function rate(value: number): string {
+  return `${number(value, Number.isInteger(value) ? 0 : 1)}%`
+}
+
+/** A calculator's figure by its unit: so'm in full, a share as a percentage, days and months in words. */
+export function figureText(figure: LabelledFigure, lang: Lang): string {
+  const n = number(figure.value, Number.isInteger(figure.value) ? 0 : 1)
+  switch (figure.unit) {
+    case 'som':
+      return money(figure.value, lang)
+    case 'share':
+      return percent(figure.value, 1)
+    case 'percent':
+      return rate(figure.value)
+    case 'days':
+    case 'months':
+    case 'points':
+      return i18n.t(`money.unit.${figure.unit}`, { n })
+    default:
+      return figure.unit && figure.unit !== 'count' ? `${n} ${figure.unit}` : n
+  }
+}
+
+/** ms as m:ss, for a countdown. */
+export function clock(ms: number): string {
+  const s = Math.max(0, Math.ceil(ms / 1000))
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+}

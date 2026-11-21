@@ -1,0 +1,95 @@
+# Tax rules for small businesses in Uzbekistan.
+# Every value carries the legal source. "TC" = Tax Code, https://lex.uz/ru/docs/4674893
+# "UP-100" = Presidential Decree of 26.05.2026, https://lex.uz/docs/8237115
+version: "2026-11-17"
+checked: 2026-11-17
+
+# BHM: base calculation amount, so'm. Fees, fines and thresholds are multiples of it.
+bhm:
+  - from: 2025-08-01
+    value: 412000
+    source: https://buxgalter.uz/ru/publish/doc/text189777_razmery_brv_mrot_bvip_i_mpr_v_uzbekistane
+    note: start date of this value is not verified
+  - from: 2026-09-01
+    value: 440000
+    source: Decree UP-115 of 23.06.2026, via buxgalter.uz
+
+# MROT: minimum monthly wage, so'm.
+mrot:
+  - from: 2025-08-01
+    value: 1271000
+    source: https://buxgalter.uz/ru/publish/doc/text189777_razmery_brv_mrot_bvip_i_mpr_v_uzbekistane
+    note: start date of this value is not verified
+  - from: 2026-09-01
+    value: 1360000
+    source: Decree UP-115 of 23.06.2026, via buxgalter.uz
+
+turnover_tax:
+  rate_company: 0.04
+  rate_sole_trader: 0.01
+  source: TC Art. 467
+  note: >-
+    Retail has 4/2/1% rates by location. The location table is not encoded yet,
+    so retail is computed at 4%.
+  # The law currently gives two different ceilings. Reading A is the default.
+  ceiling_reading_a:
+    bhm_multiple: 12000
+    from: 2026-06-01
+    source: UP-100 p.2
+  ceiling_reading_b:
+    amount: 1000000000
+    source: TC Art. 461 (as amended by ZRU-1108, from 01.01.2026)
+  near_ceiling_share: 0.8
+
+simplified_vat:
+  rate: 0.06
+  valid_from: 2026-06-01
+  valid_to: 2030-01-01
+  activities: [catering, trade, services]
+  source: UP-100 pp.5-7
+  note: >-
+    6% of all sales, no profit tax, no input VAT credit, no 40% catering refund.
+    Computed as gross x 6/106 because consumer prices already include VAT.
+
+vat:
+  rate: 0.12
+  catering_refund_share: 0.40
+  catering_refund_from: 2026-06-01
+  source: TC Arts. 258, 266; UP-100 p.3
+
+profit_tax:
+  rate: 0.15
+  source: TC Art. 337
+
+social_tax:
+  employer_rate: 0.12
+  young_worker_rate: 0.01
+  young_worker_until: 2028-01-01
+  young_worker_min_wage_mrot_multiple: 2.5
+  sole_trader_own_bhm_per_month: 1
+  sole_trader_employee_bhm_per_year: 1
+  source: TC Arts. 405, 408, 483
+
+pit:
+  rate: 0.12
+  dividends_rate: 0.05
+  source: TC Art. 381
+
+sole_trader:
+  max_employees: 5
+  source: secondary (Kursiv, 16.08.2026)
+
+uzqr:
+  merchant_fee: 0.0065
+  from: 2026-07-01
+  source: Kun.uz, 23.06.2026
+
+deadlines:
+  turnover_tax: monthly, by the 15th; annual return by 15 February
+  vat: monthly, by the 20th
+  profit_tax: quarterly, by the 20th; annual return by 1 March
+  social_tax: monthly, by the 15th
+
+not_confirmed:
+  - INPS pension contribution rate (withheld out of PIT, not an extra cost)
+  - Tax Committee clarification on which turnover ceiling applies

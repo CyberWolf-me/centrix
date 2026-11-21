@@ -1,0 +1,427 @@
+{
+ "snapshot": "20261011-2",
+ "snapshot_created": "2026-10-10T21:59:17Z",
+ "built": "2026-11-17",
+ "sources": {
+  "osm": {
+   "release": "geofabrik uzbekistan-261009.osm.pbf, replication timestamp 2026-10-09T20:21:04Z",
+   "retrieved": "2026-10-10",
+   "url": "https://download.geofabrik.de/asia/uzbekistan-latest.osm.pbf"
+  },
+  "overture_places": {
+   "release": "2026-09-23.1",
+   "retrieved": "2026-10-10",
+   "url": "s3://overturemaps-us-west-2/release/2026-09-23.1/theme=places/type=place/*"
+  },
+  "fsq_os_places": {
+   "release": "dt=2026-09-15",
+   "retrieved": "2026-10-10",
+   "url": "hf://datasets/foursquare/fsq-os-places/release/dt=2026-09-15/places/parquet/*.parquet"
+  },
+  "worldpop_2025": {
+   "release": "R2025A 2025 constrained 100 m",
+   "retrieved": "2026-10-10",
+   "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/UZB/v1/100m/constrained/uzb_pop_2025_CN_100m_R2025A_v1.tif"
+  },
+  "worldpop_2026": {
+   "release": "R2025A 2026 constrained 100 m",
+   "retrieved": "2026-10-10",
+   "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_pop_2026_CN_100m_R2025A_v1.tif"
+  },
+  "kontur": {
+   "release": "2023-11-01",
+   "retrieved": "2026-10-10",
+   "url": "https://geodata-eu-central-1-kontur-public.s3.amazonaws.com/kontur_datasets/kontur_population_UZ_20231101.gpkg.gz"
+  },
+  "stat_uz_district_population": {
+   "release": "permanent population by district, 2025-01-01 to 2026-07-01",
+   "retrieved": "2026-10-10",
+   "url": "https://stat.uz"
+  }
+ },
+ "population_reference_date": "2026-07-01",
+ "tiles": {
+  "build_date": "2026-10-10",
+  "basemap_version": "4.15.2",
+  "bbox": [
+   69.05,
+   41.1,
+   69.6,
+   41.48
+  ],
+  "maxzoom": 15
+ },
+ "files": {
+  "places.json.gz": {
+   "bytes": 257513,
+   "sha256": "769b92ecfe40da7d005e5cc390af28b370dc21864bef3cf5dcb78245e6724602"
+  },
+  "population.json.gz": {
+   "bytes": 350515,
+   "sha256": "717242dac734a4d58da625db6666532f498ec05014de412c2bf1c1b93ea8a310"
+  },
+  "tashkent.pmtiles": {
+   "bytes": 30575907,
+   "sha256": "47e7e8926b18cbfb9ad073f4dfe2f10758498027b468fa310b1e3261efeab875"
+  }
+ },
+ "quality": {
+  "snapshot_places": 49034,
+  "snapshot_closed": 52,
+  "kept": 13966,
+  "kept_without_district": 699,
+  "categories": {
+   "bakery": {
+    "places": 285,
+    "unnamed": 38,
+    "chains": 1,
+    "only_osm": 200,
+    "only_overture": 23,
+    "only_fsq": 46,
+    "likely_duplicates": 1
+   },
+   "bank_branch": {
+    "places": 556,
+    "unnamed": 15,
+    "chains": 92,
+    "only_osm": 355,
+    "only_overture": 19,
+    "only_fsq": 71,
+    "likely_duplicates": 3
+   },
+   "barber": {
+    "places": 187,
+    "unnamed": 61,
+    "chains": 0,
+    "only_osm": 134,
+    "only_overture": 14,
+    "only_fsq": 13,
+    "likely_duplicates": 0
+   },
+   "beauty_salon": {
+    "places": 605,
+    "unnamed": 66,
+    "chains": 0,
+    "only_osm": 169,
+    "only_overture": 222,
+    "only_fsq": 117,
+    "likely_duplicates": 1
+   },
+   "books": {
+    "places": 53,
+    "unnamed": 6,
+    "chains": 0,
+    "only_osm": 27,
+    "only_overture": 13,
+    "only_fsq": 8,
+    "likely_duplicates": 0
+   },
+   "butcher": {
+    "places": 83,
+    "unnamed": 20,
+    "chains": 0,
+    "only_osm": 77,
+    "only_overture": 2,
+    "only_fsq": 1,
+    "likely_duplicates": 0
+   },
+   "cafe": {
+    "places": 1166,
+    "unnamed": 114,
+    "chains": 5,
+    "only_osm": 574,
+    "only_overture": 129,
+    "only_fsq": 131,
+    "likely_duplicates": 1
+   },
+   "canteen": {
+    "places": 235,
+    "unnamed": 6,
+    "chains": 1,
+    "only_osm": 126,
+    "only_overture": 11,
+    "only_fsq": 39,
+    "likely_duplicates": 0
+   },
+   "car_parts": {
+    "places": 124,
+    "unnamed": 24,
+    "chains": 1,
+    "only_osm": 93,
+    "only_overture": 26,
+    "only_fsq": 0,
+    "likely_duplicates": 0
+   },
+   "car_service": {
+    "places": 431,
+    "unnamed": 108,
+    "chains": 8,
+    "only_osm": 290,
+    "only_overture": 90,
+    "only_fsq": 24,
+    "likely_duplicates": 3
+   },
+   "car_wash": {
+    "places": 294,
+    "unnamed": 97,
+    "chains": 0,
+    "only_osm": 218,
+    "only_overture": 17,
+    "only_fsq": 20,
+    "likely_duplicates": 0
+   },
+   "clinic": {
+    "places": 562,
+    "unnamed": 25,
+    "chains": 0,
+    "only_osm": 261,
+    "only_overture": 157,
+    "only_fsq": 46,
+    "likely_duplicates": 0
+   },
+   "clothing": {
+    "places": 708,
+    "unnamed": 52,
+    "chains": 18,
+    "only_osm": 254,
+    "only_overture": 289,
+    "only_fsq": 86,
+    "likely_duplicates": 1
+   },
+   "coffee_shop": {
+    "places": 333,
+    "unnamed": 11,
+    "chains": 17,
+    "only_osm": 62,
+    "only_overture": 66,
+    "only_fsq": 126,
+    "likely_duplicates": 0
+   },
+   "confectionery": {
+    "places": 206,
+    "unnamed": 11,
+    "chains": 2,
+    "only_osm": 155,
+    "only_overture": 14,
+    "only_fsq": 11,
+    "likely_duplicates": 2
+   },
+   "copy_center": {
+    "places": 71,
+    "unnamed": 12,
+    "chains": 0,
+    "only_osm": 44,
+    "only_overture": 15,
+    "only_fsq": 5,
+    "likely_duplicates": 1
+   },
+   "cosmetics": {
+    "places": 199,
+    "unnamed": 15,
+    "chains": 2,
+    "only_osm": 110,
+    "only_overture": 34,
+    "only_fsq": 28,
+    "likely_duplicates": 0
+   },
+   "coworking": {
+    "places": 34,
+    "unnamed": 1,
+    "chains": 0,
+    "only_osm": 4,
+    "only_overture": 1,
+    "only_fsq": 24,
+    "likely_duplicates": 0
+   },
+   "dentist": {
+    "places": 312,
+    "unnamed": 43,
+    "chains": 0,
+    "only_osm": 154,
+    "only_overture": 72,
+    "only_fsq": 42,
+    "likely_duplicates": 0
+   },
+   "dessert_shop": {
+    "places": 154,
+    "unnamed": 11,
+    "chains": 13,
+    "only_osm": 38,
+    "only_overture": 31,
+    "only_fsq": 52,
+    "likely_duplicates": 0
+   },
+   "diagnostics_lab": {
+    "places": 70,
+    "unnamed": 1,
+    "chains": 0,
+    "only_osm": 27,
+    "only_overture": 19,
+    "only_fsq": 13,
+    "likely_duplicates": 0
+   },
+   "electronics": {
+    "places": 322,
+    "unnamed": 29,
+    "chains": 9,
+    "only_osm": 205,
+    "only_overture": 65,
+    "only_fsq": 21,
+    "likely_duplicates": 2
+   },
+   "fast_food": {
+    "places": 907,
+    "unnamed": 52,
+    "chains": 99,
+    "only_osm": 465,
+    "only_overture": 97,
+    "only_fsq": 146,
+    "likely_duplicates": 2
+   },
+   "fitness": {
+    "places": 290,
+    "unnamed": 17,
+    "chains": 0,
+    "only_osm": 79,
+    "only_overture": 108,
+    "only_fsq": 48,
+    "likely_duplicates": 0
+   },
+   "fuel_station": {
+    "places": 263,
+    "unnamed": 66,
+    "chains": 24,
+    "only_osm": 196,
+    "only_overture": 4,
+    "only_fsq": 14,
+    "likely_duplicates": 0
+   },
+   "gaming_club": {
+    "places": 78,
+    "unnamed": 5,
+    "chains": 0,
+    "only_osm": 42,
+    "only_overture": 15,
+    "only_fsq": 14,
+    "likely_duplicates": 1
+   },
+   "grocery": {
+    "places": 2404,
+    "unnamed": 496,
+    "chains": 46,
+    "only_osm": 2216,
+    "only_overture": 59,
+    "only_fsq": 61,
+    "likely_duplicates": 33
+   },
+   "hardware": {
+    "places": 442,
+    "unnamed": 97,
+    "chains": 0,
+    "only_osm": 256,
+    "only_overture": 151,
+    "only_fsq": 16,
+    "likely_duplicates": 1
+   },
+   "kids_club": {
+    "places": 51,
+    "unnamed": 2,
+    "chains": 0,
+    "only_osm": 27,
+    "only_overture": 13,
+    "only_fsq": 6,
+    "likely_duplicates": 0
+   },
+   "kids_goods": {
+    "places": 96,
+    "unnamed": 11,
+    "chains": 0,
+    "only_osm": 47,
+    "only_overture": 30,
+    "only_fsq": 10,
+    "likely_duplicates": 0
+   },
+   "pharmacy": {
+    "places": 1087,
+    "unnamed": 326,
+    "chains": 46,
+    "only_osm": 928,
+    "only_overture": 17,
+    "only_fsq": 46,
+    "likely_duplicates": 10
+   },
+   "phone_repair": {
+    "places": 7,
+    "unnamed": 0,
+    "chains": 0,
+    "only_osm": 7,
+    "only_overture": 0,
+    "only_fsq": 0,
+    "likely_duplicates": 1
+   },
+   "phone_shop": {
+    "places": 62,
+    "unnamed": 10,
+    "chains": 0,
+    "only_osm": 44,
+    "only_overture": 5,
+    "only_fsq": 10,
+    "likely_duplicates": 0
+   },
+   "produce": {
+    "places": 87,
+    "unnamed": 41,
+    "chains": 0,
+    "only_osm": 83,
+    "only_overture": 2,
+    "only_fsq": 0,
+    "likely_duplicates": 1
+   },
+   "stationery": {
+    "places": 62,
+    "unnamed": 14,
+    "chains": 3,
+    "only_osm": 32,
+    "only_overture": 5,
+    "only_fsq": 20,
+    "likely_duplicates": 0
+   },
+   "supermarket": {
+    "places": 480,
+    "unnamed": 43,
+    "chains": 118,
+    "only_osm": 296,
+    "only_overture": 15,
+    "only_fsq": 33,
+    "likely_duplicates": 2
+   },
+   "tea_house": {
+    "places": 130,
+    "unnamed": 4,
+    "chains": 0,
+    "only_osm": 60,
+    "only_overture": 11,
+    "only_fsq": 19,
+    "likely_duplicates": 0
+   },
+   "tire_service": {
+    "places": 56,
+    "unnamed": 7,
+    "chains": 0,
+    "only_osm": 46,
+    "only_overture": 6,
+    "only_fsq": 0,
+    "likely_duplicates": 0
+   },
+   "tutoring_center": {
+    "places": 474,
+    "unnamed": 21,
+    "chains": 0,
+    "only_osm": 63,
+    "only_overture": 369,
+    "only_fsq": 14,
+    "likely_duplicates": 1
+   }
+  }
+ }
+}

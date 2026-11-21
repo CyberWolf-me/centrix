@@ -1,0 +1,196 @@
+// The research screen (Mizon v2): Mizon's canvas with the map, the browser, the console, the
+// findings and the plan. Mizon speaks in the first person, warmly and briefly.
+// Each entry is [Uzbek, Russian, English].
+const run: Record<string, [string, string, string]> = {
+  'run.heading': ['Mizon biznesingizni o‘rganyapti', 'Mizon изучает ваш бизнес', 'Mizon is researching your business'],
+  'run.language': ['Til', 'Язык', 'Language'],
+  'run.live': ['Jonli', 'В эфире', 'Live'],
+  'run.replay': ['Haqiqiy ishning yozuvi', 'Запись реального запуска', 'Replay of a real run'],
+  'run.replay.title': [
+    'Mizon’ning haqiqiy ishi yozib olingan: o‘sha qadamlar, manbalar va vaqt.',
+    'Запись настоящей работы Mizon: те же шаги, источники и время.',
+    'A recording of a real Mizon run: the same steps, sources and timing.',
+  ],
+  'run.skip': ['Hisobotga o‘tish', 'Перейти к отчёту', 'Skip to the report'],
+  'run.voice': ['Mizon ovozi', 'Голос Mizon', 'Mizon’s voice'],
+  'run.voice.mute': ['Ovozni o‘chirish', 'Выключить голос', 'Turn the voice off'],
+  'run.voice.unmute': ['Ovozni yoqish', 'Включить голос', 'Turn the voice on'],
+  'run.stat.elapsed': ['Vaqt', 'Время', 'Time'],
+  'run.stat.sources': ['O‘qilgan manbalar', 'Прочитано источников', 'Sources read'],
+  'run.stat.figures': ['Tekshirilgan raqamlar', 'Проверено цифр', 'Figures checked'],
+  'run.disclaimer': [
+    'Ochiq ma’lumotlarga asoslangan baho, moliyaviy maslahat emas.',
+    'Оценка по открытым данным, не финансовая рекомендация.',
+    'Estimates from public data, not financial advice.',
+  ],
+
+  'run.step.read': ['Raqamlar', 'Цифры', 'Numbers'],
+  'run.step.market': ['Bozor', 'Рынок', 'Market'],
+  'run.step.write': ['Yozish', 'Текст', 'Writing'],
+  'run.step.check': ['Tekshiruv', 'Проверка', 'Checking'],
+
+  'run.win.map': ['Xarita', 'Карта', 'Map'],
+  'run.win.browser': ['Brauzer', 'Браузер', 'Browser'],
+  'run.win.console': ['Jurnal', 'Журнал', 'Console'],
+  'run.win.findings': ['Topilmalar', 'Находки', 'Findings'],
+  'run.win.plan': ['Biznes-reja', 'Бизнес-план', 'Business plan'],
+  'run.follow': ['← Mizon bilan birga kuzatish', '← Следить за Mizon', '← Follow Mizon'],
+
+  'run.map.idle': ['Joyingiz', 'Ваше место', 'Your spot'],
+  'run.map.counting': ['Raqobatchilarni sanayapman · {n}/{total}', 'Считаю конкурентов · {n}/{total}', 'Counting competitors · {n}/{total}'],
+  'run.map.done': ['{r} m ichida {n} ta raqobatchi', 'Конкурентов в {r} м: {n}', '{n} competitors within {r} m'],
+  'run.map.none': ['Xaritada joy belgilanmagan', 'Место на карте не отмечено', 'No spot marked on the map'],
+
+  'run.browser.newtab': ['Yangi oyna', 'Новая вкладка', 'New tab'],
+  'run.browser.ready': ['Mizon ishga tayyor', 'Mizon готова к работе', 'Mizon is ready'],
+  'run.browser.searching': ['Qidiryapman…', 'Ищу…', 'Searching…'],
+  'run.browser.results': ['{n} ta natija', 'Результатов: {n}', '{n} results'],
+  'run.browser.noresults': ['Hech narsa topilmadi', 'Ничего не нашлось', 'Nothing found'],
+  'run.browser.within': ['Faqat shu saytlarda', 'Только на сайтах', 'Only on'],
+  'run.browser.loading': ['Sahifani ochyapman…', 'Открываю страницу…', 'Opening the page…'],
+  'run.browser.failed': ['Bu sahifa ochilmadi', 'Эта страница не открылась', 'This page didn’t open'],
+  'run.browser.failedHint': ['Boshqa manba olaman.', 'Возьму другой источник.', 'I’ll take another source.'],
+  'run.browser.reading': ['O‘qiyapman', 'Читаю', 'Reading'],
+  'run.browser.passage': ['Sahifadan parcha', 'Фрагмент страницы', 'From the page'],
+  'run.browser.taking': ['Bu raqamni olaman', 'Беру эту цифру', 'Taking this figure'],
+  'run.browser.trusted': ['Ishonchli manba', 'Проверенный источник', 'Trusted source'],
+  'run.browser.offlist': ['Ro‘yxatdan tashqari sayt', 'Сайт вне списка', 'Not on the trusted list'],
+  'run.browser.stat.agency': [
+    'O‘zbekiston Respublikasi Statistika agentligi',
+    'Агентство статистики Республики Узбекистан',
+    'Statistics Agency of the Republic of Uzbekistan',
+  ],
+  'run.browser.stat.indicator': ['Ko‘rsatkich', 'Показатель', 'Indicator'],
+  'run.browser.stat.place': ['Hudud', 'Территория', 'Territory'],
+  'run.browser.stat.period': ['Davr', 'Период', 'Period'],
+  'run.browser.stat.value': ['Qiymat', 'Значение', 'Value'],
+
+  'run.console.waiting': ['keyingi qadamni kutyapman', 'жду следующего шага', 'waiting for the next step'],
+  'run.console.kind.search': ['qidiruv', 'поиск', 'search'],
+  'run.console.kind.read': ['o‘qish', 'чтение', 'read'],
+  'run.console.kind.calc': ['hisob', 'расчёт', 'calc'],
+  'run.console.kind.write': ['yozish', 'текст', 'write'],
+  'run.console.kind.note': ['izoh', 'мысль', 'note'],
+  'run.console.kind.saved': ['tekshiruv', 'проверка', 'check'],
+
+  'run.find.empty': [
+    'Raqamlarni topishim bilan shu yerda paydo bo‘ladi.',
+    'Цифры появятся здесь, как только я их найду.',
+    'Figures appear here as soon as I find them.',
+  ],
+  'run.find.from': ['manba: {site}', 'источник: {site}', 'from {site}'],
+  'run.find.calc': ['kalkulyator', 'калькулятор', 'calculator'],
+  'run.find.maps': ['ochiq xaritalar', 'открытые карты', 'open maps'],
+  'run.fig.competitors': ['500 m ichida raqobatchilar', 'Конкуренты в радиусе 500 м', 'Competitors within 500 m'],
+  'run.fig.residents': ['500 m ichida yashovchilar', 'Жители в радиусе 500 м', 'People living within 500 m'],
+  'run.fig.anchors': ['Odam olib keladigan joylar', 'Места, что приводят людей', 'Places that bring people'],
+  'run.fig.sales': ['Oylik tushum', 'Выручка в месяц', 'Sales a month'],
+  'run.fig.profit': ['Oylik foyda (kreditgacha)', 'Прибыль в месяц (до кредита)', 'Profit a month (before the loan)'],
+  'run.fig.break_even': ['Zararsizlik nuqtasi', 'Точка безубыточности', 'Break-even'],
+  'run.fig.payment': ['Oylik kredit to‘lovi', 'Платёж по кредиту в месяц', 'Loan payment a month'],
+  'run.fig.customers_low': ['Odatda kuniga mijoz, kam', 'Обычно клиентов в день, мин.', 'Typical customers a day, low'],
+  'run.fig.customers_high': ['Odatda kuniga mijoz, ko‘p', 'Обычно клиентов в день, макс.', 'Typical customers a day, high'],
+  'run.fig.tax_year': ['Yillik soliq (eng arzon rejim)', 'Налог в год (самый дешёвый режим)', 'Tax a year (cheapest regime)'],
+  'run.fig.sales_year': ['Yillik tushum', 'Выручка в год', 'Sales a year'],
+  'run.fig.interest': ['Butun muddatdagi foizlar', 'Проценты за весь срок', 'Interest over the whole term'],
+  'run.unit.m': ['m', 'м', 'm'],
+  'run.unit.perDay': ['kuniga mijoz', 'клиентов в день', 'customers a day'],
+  'run.unit.people': ['kishi', 'чел.', 'people'],
+
+  'run.plan.doc': ['Biznes-reja · {what}', 'Бизнес-план · {what}', 'Business plan · {what}'],
+  'run.plan.pending': ['navbatda', 'в очереди', 'queued'],
+  'run.plan.writing': ['yozyapman…', 'пишу…', 'writing…'],
+  'run.plan.checked': ['{n} ta raqam tekshirildi', 'проверено цифр: {n}', '{n} figures checked'],
+  'run.plan.checkedNone': ['tekshirildi', 'проверено', 'checked'],
+
+  // What Mizon says (and speaks, in the tone of its mood) on the research screen. Short, so
+  // each takes 2-4 s to say; the bubble shows exactly the spoken words. Figures come only
+  // through the parameters. backend/scripts/warm_voice.py reads these to pre-record the example.
+  'run.say.start': [
+    'Xo‘sh, biznesingiz ustida ishni boshlaymiz!',
+    'Итак, берёмся за ваш бизнес!',
+    'Right, let’s get to work on your business!',
+  ],
+  'run.say.search': ['Hmm, «{q}» ni qidirib ko‘ray…', 'Хм, поищу «{q}»…', 'Hmm, let me look for “{q}”…'],
+  'run.say.results': [
+    'Oho, {n} ta natija. Qaysilari o‘qishga arziydi, ko‘ramiz.',
+    'О, результатов: {n}. Посмотрим, что стоит прочесть.',
+    'Ooh, {n} results. Let’s see which are worth reading.',
+  ],
+  'run.say.noresults': [
+    'Bu yerda hech narsa yo‘q. Boshqacha urinib ko‘raman.',
+    'Пусто. Попробую по-другому.',
+    'Nothing there. I’ll try another way.',
+  ],
+  'run.say.open': ['{site} ni ochyapman…', 'Открываю {site}…', 'Opening {site}…'],
+  'run.say.page': ['Qani, {site} nima deydi.', 'Посмотрим, что пишет {site}.', 'Let’s see what {site} says.'],
+  'run.say.stat': [
+    'Endi rasmiy raqamlar: {place}.',
+    'Теперь официальные цифры: {place}.',
+    'Now the official numbers for {place}.',
+  ],
+  'run.say.fact': ['Topdim! {label}.', 'Есть! {label}.', 'Got it! {label}.'],
+  'run.say.failed': [
+    'Bu sahifa ochilmayapti. Mayli, keyingisiga o‘taman.',
+    'Страница не открывается. Не беда, следующая.',
+    'That page won’t open. No problem, next one.',
+  ],
+  'run.say.write': ['Hozir «{title}» bo‘limini yozyapman.', 'Пишу раздел «{title}».', 'Writing “{title}” now.'],
+  'run.say.saved': [
+    '«{title}» tayyor, {n} ta raqam tekshirildi.',
+    '«{title}» готов, проверено цифр: {n}.',
+    '“{title}” done, {n} figures checked.',
+  ],
+  'run.say.waiting': [
+    'Hali o‘ylayapman, bir daqiqa…',
+    'Ещё думаю, минутку…',
+    'Still thinking, give me a moment…',
+  ],
+  'run.say.finishing': [
+    'Oz qoldi, har bir raqamni tekshiryapman…',
+    'Почти всё, проверяю каждую цифру…',
+    'Almost there, checking every number…',
+  ],
+  'run.say.done': ['Bo‘ldi! Hisobotingiz tayyor!', 'Всё! Ваш отчёт готов!', 'Done! Your report is ready!'],
+  'run.say.stopped': [
+    'Afsus, buni oxiriga yetkaza olmadim.',
+    'Ой, не получилось довести до конца.',
+    'Oh no, I couldn’t finish this one.',
+  ],
+
+  'run.done.title': ['Hisobotingiz tayyor', 'Ваш отчёт готов', 'Your report is ready'],
+  'run.done.lead': [
+    '{sources} ta manbani o‘qidim va {figures} ta raqamni tekshirdim. Har bir raqam kalkulyatordan yoki ochib ko‘rsa bo‘ladigan manbadan.',
+    'Я прочитала источников: {sources} и проверила цифр: {figures}. Каждая цифра — из калькулятора или из источника, который можно открыть.',
+    'I read {sources} sources and checked {figures} figures. Every number comes from a calculator or a source you can open.',
+  ],
+  'run.done.open': ['Hisobotni ochish', 'Открыть отчёт', 'Open the report'],
+  'run.done.again': ['Qaytadan ko‘rish', 'Посмотреть ещё раз', 'Watch again'],
+  'run.done.profit': [
+    'Oylik foyda, kredit to‘lovidan keyin',
+    'Прибыль в месяц после платежа по кредиту',
+    'Profit a month, after the loan payment',
+  ],
+  'run.done.breakEven': ['Zararsizlik', 'Безубыточность', 'Break-even'],
+  'run.done.competitors': ['Yaqin raqobatchilar', 'Конкуренты рядом', 'Competitors nearby'],
+  'run.done.time': ['Izlanish vaqti', 'Время работы', 'Research time'],
+
+  'run.failed.title': ['Oxirigacha yetkaza olmadim', 'Не получилось закончить', 'I couldn’t finish'],
+  'run.failed.lead': [
+    'Raqamlar tayyor, matnning bir qismi yetishmasligi mumkin.',
+    'Цифры готовы, часть текста может отсутствовать.',
+    'The figures are ready; some of the text may be missing.',
+  ],
+  'run.failed.retry': ['Qayta urinish', 'Попробовать снова', 'Try again'],
+  'run.failed.open': ['Tayyorini ochish', 'Открыть готовое', 'Open what’s ready'],
+
+  'run.idle.title': ['Boshlashga tayyorman', 'Готова начать', 'Ready when you are'],
+  'run.idle.lead': [
+    'Joyingizga qarayman, bozorni o‘qiyman, hisob-kitob qilaman va bankka tayyor reja yozaman.',
+    'Посмотрю на ваше место, изучу рынок, посчитаю и напишу план, готовый для банка.',
+    'I’ll look at your spot, read the market, do the sums and write a bank-ready plan.',
+  ],
+  'run.idle.start': ['Izlanishni boshlash', 'Начать исследование', 'Start research'],
+}
+
+export default run

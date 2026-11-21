@@ -1,0 +1,85 @@
+// The report frame and the chat with Mizon. Each entry is [Uzbek, Russian, English].
+const app: Record<string, [string, string, string]> = {
+  'app.why': ['Nega?', 'Почему?', 'Why?'],
+  'app.nav.label': ['Hisobot bo‘limlari', 'Разделы отчёта', 'Report sections'],
+  'app.advisor': ['Mizondan so‘rash', 'Спросить Mizon', 'Ask Mizon'],
+  'app.advisor.note': [
+    '«Agar … bo‘lsa-chi?» Mizon qayta hisoblab beradi.',
+    '«А что, если…?» Mizon пересчитает.',
+    '“What if…?” Mizon redoes the sums.',
+  ],
+  'app.new': ['Yangi hisob-kitob', 'Новый расчёт', 'New calculation'],
+  'app.delete': ['Ma’lumotlarimni o‘chirish', 'Удалить мои данные', 'Delete my data'],
+  'app.delete.title': [
+    'Bu biznes ma’lumotlari o‘chirilsinmi?',
+    'Удалить данные этого бизнеса?',
+    'Delete this business’s data?',
+  ],
+  'app.delete.text': [
+    'Kiritgan raqamlaringiz, hisob-kitoblar, biznes-reja va Mizon bilan suhbat butunlay o‘chiriladi. Buni ortga qaytarib bo‘lmaydi.',
+    'Введённые цифры, расчёты, бизнес-план и переписка с Mizon будут удалены навсегда. Это нельзя отменить.',
+    'Your figures, the calculations, the business plan and your chat with Mizon will be deleted for good. This can’t be undone.',
+  ],
+  'app.delete.confirm': ['Ha, o‘chirish', 'Да, удалить', 'Yes, delete'],
+  'app.delete.cancel': ['Bekor qilish', 'Отмена', 'Cancel'],
+  'app.delete.failed': ['O‘chirib bo‘lmadi. Qayta urining.', 'Не удалось удалить. Повторите.', 'Couldn’t delete. Please try again.'],
+
+  'chat.title': ['Mizon', 'Mizon', 'Mizon'],
+  'chat.subtitle': ['Raqamlaringiz ustida ishlaydi', 'Работает с вашими цифрами', 'Works on your figures'],
+  'chat.lead': [
+    '«Agar … bo‘lsa-chi?» deb so‘rang. Men raqamlarni o‘ylab topmayman: kalkulyatorni qayta ishga tushiraman.',
+    'Спросите «а что, если…?». Я не придумываю цифры: я заново запускаю калькулятор.',
+    'Ask me “what if…?”. I don’t make figures up: I run the calculator again.',
+  ],
+  'chat.hello': [
+    'Salom, men Mizon. Biznesingiz haqida istalgan savolni bering: masalan, ijara qimmatroq bo‘lsa, nima o‘zgarishini hisoblab beraman.',
+    'Привет, я Mizon. Задайте любой вопрос о бизнесе: например, посчитаю, что изменится, если аренда станет дороже.',
+    'Hi, I’m Mizon. Ask me anything about your business: for instance, I can work out what changes if the rent goes up.',
+  ],
+  'chat.placeholder': ['Savolingizni yozing…', 'Напишите вопрос…', 'Type your question…'],
+  'chat.send': ['Yuborish', 'Отправить', 'Send'],
+  'chat.close': ['Yopish', 'Закрыть', 'Close'],
+  'chat.thinking': ['O‘ylayapman…', 'Думаю…', 'Thinking…'],
+  'chat.counting': ['Hisoblayapman…', 'Считаю…', 'Doing the sums…'],
+  'chat.patience': ['Bu yarim daqiqacha vaqt oladi.', 'Это займёт около полминуты.', 'This takes about half a minute.'],
+  'chat.activity': ['Mizon hozir nima qilyapti', 'Что Mizon делает сейчас', 'What Mizon is doing now'],
+  'chat.changed': ['Raqamlar yangilandi', 'Цифры обновились', 'The figures were updated'],
+  'chat.changed.open': ['Hisobotda ko‘rish', 'Посмотреть в отчёте', 'See them in the report'],
+  'chat.unavailable.title': ['Mizon hozir oflayn', 'Mizon сейчас не на связи', 'Mizon is offline right now'],
+  'chat.unavailable': [
+    'Suhbat hozir ishlamayapti. Taxminlarni «Pul» bo‘limida o‘zingiz o‘zgartiring: barcha raqamlar shu zahoti qayta hisoblanadi.',
+    'Чат сейчас недоступен. Меняйте допущения в разделе «Деньги» сами: все цифры пересчитаются сразу.',
+    'The chat isn’t available right now. Change the assumptions in the Money section yourself and every figure is worked out again at once.',
+  ],
+  'chat.unavailable.action': ['Taxminlarga o‘tish', 'К допущениям', 'Go to the assumptions'],
+  'chat.unverified': [
+    'Belgilangan sonlar hisob-kitob bilan tasdiqlanmadi.',
+    'Отмеченные числа не подтверждены расчётом.',
+    'The marked numbers weren’t confirmed by a calculation.',
+  ],
+  'chat.unverifiedNumber': ['tasdiqlanmagan son', 'неподтверждённое число', 'unconfirmed number'],
+  'chat.failed': ['Xabar yuborilmadi. Qayta urining.', 'Сообщение не отправлено. Повторите.', 'Message not sent. Please try again.'],
+  'chat.busy': [
+    'Mizon hali oldingi savolga javob beryapti.',
+    'Mizon ещё отвечает на прошлый вопрос.',
+    'Mizon is still answering your last question.',
+  ],
+  'chat.runFailed': [
+    'Bu safar javob bera olmadim. Savolni boshqacha yozib ko‘ring.',
+    'В этот раз ответить не получилось. Попробуйте спросить иначе.',
+    'I couldn’t answer this time. Try asking another way.',
+  ],
+  'chat.you': ['Siz', 'Вы', 'You'],
+  'chat.listen': ['Javobni tinglash', 'Прослушать ответ', 'Listen to the answer'],
+  'chat.listen.stop': ['To‘xtatish', 'Остановить', 'Stop'],
+  'chat.try': ['Masalan', 'Например', 'Try asking'],
+  'chat.q1': [
+    'Ijara 15 mln so‘m bo‘lsa nima o‘zgaradi?',
+    'Что изменится, если аренда будет 15 млн сум?',
+    'What changes if the rent is 15 mln UZS?',
+  ],
+  'chat.q2': ['Menga qaysi soliq rejimi qulay?', 'Какой налоговый режим мне выгоднее?', 'Which tax regime suits me best?'],
+  'chat.q3': ['Kreditni 5 yilga olsam-chi?', 'А если взять кредит на 5 лет?', 'What if I take the loan for 5 years?'],
+}
+
+export default app

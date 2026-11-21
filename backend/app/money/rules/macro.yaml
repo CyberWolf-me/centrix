@@ -1,0 +1,61 @@
+# Country-wide figures the calculators use. Every figure: value, the date it is in force from or
+# was read, where it comes from, and whether we checked it at that source.
+as_of: 2026-11-21
+figures:
+  brv:
+    value: 440000
+    unit: UZS
+    since: 2026-09-01
+    label: [Bazaviy hisoblash miqdori, Базовая расчётная величина, Base calculation value]
+    source: https://buxgalter.uz/ru/publish/doc/text189777_razmery_brv_mrot_bvip_i_mpr_v_uzbekistane
+    verified: true
+  min_wage:
+    value: 1360000
+    unit: UZS
+    since: 2026-09-01
+    label: [Eng kam ish haqi, Минимальная зарплата, Minimum wage]
+    source: https://buxgalter.uz/ru/publish/doc/text189777_razmery_brv_mrot_bvip_i_mpr_v_uzbekistane
+    verified: true
+  key_rate:
+    value: 14
+    unit: percent
+    since: 2026-11-04
+    label: [Markaziy bank asosiy stavkasi, Основная ставка Центрального банка, Central Bank policy rate]
+    source: https://www.gazeta.uz/ru/2026/11/04/main-rate/
+    verified: true
+  dsti_cap:
+    value: 50
+    unit: percent
+    since: 2025-01-01
+    label: [Qarz yuki chegarasi, Предел долговой нагрузки, Debt-load cap]
+    note: Monthly loan payments may not exceed half of monthly income for a new loan to an individual.
+    source: https://cbu.uz/ru/financial-stability/macroprudential-policy-tools/debt-service-to-income/
+    verified: true
+  dti_multiple_confirmed:
+    value: 8
+    unit: times monthly income
+    since: 2026-03-01
+    label: [Tasdiqlangan daromadga nisbatan kredit chegarasi, Предел кредита к подтверждённому доходу, Loan limit against confirmed income]
+    source: https://cbu.uz/ru/financial-stability/macroprudential-policy-tools/debt-to-income/
+    verified: true
+  dti_multiple_unconfirmed:
+    value: 5
+    unit: times monthly income
+    since: 2026-03-01
+    label: [Tasdiqlanmagan daromadga nisbatan kredit chegarasi, Предел кредита к неподтверждённому доходу, Loan limit against unconfirmed income]
+    source: https://cbu.uz/ru/financial-stability/macroprudential-policy-tools/debt-to-income/
+    verified: true
+  deposit_guarantee:
+    value: 200000000
+    unit: UZS
+    since: 2025-02-18
+    label: [Omonatlar kafolati (har bir bankda), Гарантия вкладов (в каждом банке), Deposit guarantee (per bank)]
+    source: https://nbu.uz/ru/fizicheskim-litsam-vklady/garantirovanie-vkladov
+    verified: true
+  avg_deposit_rate:
+    value: 17.6
+    unit: percent
+    since: 2026-06-01
+    label: [So'mdagi omonatlar bo'yicha o'rtacha stavka, Средняя ставка по сумовым вкладам, Average rate on so'm deposits]
+    source: https://uz.kursiv.media/2026-08-05/stavki-po-sumovym-depozitam-poshli-vverh-vpervye-za-neskolko-mesyaczev/amp/
+    verified: true

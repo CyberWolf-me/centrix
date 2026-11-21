@@ -1,0 +1,35 @@
+# The fixed list of categories. A transaction is always sorted into one of these ids; the AI may
+# only pick from this list. `icon` is a lucide icon name. `tax_class` is the default tax meaning
+# of a row in the category. `business: true` marks the categories that exist only in a business
+# workspace; `cost: true` marks the common categories that count as a business cost there.
+categories:
+  - {id: salary, name: [Ish haqi, Зарплата, Salary], icon: banknote, tax_class: salary}
+  - {id: rent_income, name: [Ijara daromadi, Доход от аренды, Rent received], icon: key-round, tax_class: rent}
+  - {id: other_income, name: [Boshqa daromad, Прочий доход, Other income], icon: coins, tax_class: none, cost: true}
+  - {id: transfer_in, name: [Kelgan o'tkazma, Входящий перевод, Transfer in], icon: arrow-down-left, tax_class: transfer, cost: true}
+  - {id: groceries, name: [Oziq-ovqat, Продукты, Groceries], icon: shopping-basket, tax_class: none}
+  - {id: cafes, name: [Kafe va restoranlar, Кафе и рестораны, Cafés and restaurants], icon: coffee, tax_class: none}
+  - {id: delivery, name: [Yetkazib berish, Доставка еды, Food delivery], icon: bike, tax_class: none}
+  - {id: transport, name: [Transport, Транспорт, Transport], icon: car-taxi-front, tax_class: none, cost: true}
+  - {id: subscriptions, name: [Obunalar, Подписки, Subscriptions], icon: repeat, tax_class: none}
+  - {id: mobile_internet, name: [Aloqa va internet, Связь и интернет, Mobile and internet], icon: wifi, tax_class: none, cost: true}
+  - {id: utilities, name: [Kommunal to'lovlar, Коммунальные платежи, Utilities], icon: plug-zap, tax_class: none, cost: true}
+  - {id: housing, name: [Uy-joy, Жильё, Housing], icon: house, tax_class: none}
+  - {id: health, name: [Sog'liq, Здоровье, Health], icon: heart-pulse, tax_class: none}
+  - {id: education, name: [Ta'lim, Образование, Education], icon: graduation-cap, tax_class: none}
+  - {id: clothes, name: [Kiyim-kechak, Одежда, Clothes], icon: shirt, tax_class: none}
+  - {id: entertainment, name: [Ko'ngilochar, Развлечения, Entertainment], icon: ticket, tax_class: none}
+  - {id: family, name: [Oilaga yordam, Помощь семье, Family support], icon: users, tax_class: transfer}
+  - {id: instalments, name: [Muddatli to'lovlar, Рассрочки, Instalment plans], icon: calendar-clock, tax_class: none}
+  - {id: loans, name: [Kreditlar, Кредиты, Loans], icon: landmark, tax_class: none, cost: true}
+  - {id: cash_out, name: [Naqd pul yechish, Снятие наличных, Cash withdrawal], icon: hand-coins, tax_class: none}
+  - {id: fees, name: [Komissiyalar, Комиссии, Fees], icon: receipt, tax_class: none, cost: true}
+  - {id: other, name: [Boshqa, Прочее, Other], icon: circle-help, tax_class: none, cost: true}
+  # business workspaces only
+  - {id: sales, name: [Savdo tushumi, Выручка, Sales], icon: store, tax_class: business_income, business: true}
+  - {id: supplies, name: [Xomashyo va tovar, Сырьё и товар, Supplies], icon: package, tax_class: business_expense, business: true}
+  - {id: wages, name: [Xodimlar ish haqi, Зарплата сотрудников, Staff wages], icon: users-round, tax_class: business_expense, business: true}
+  - {id: rent_paid, name: [Ijara to'lovi, Аренда, Rent paid], icon: building-2, tax_class: business_expense, business: true}
+  - {id: taxes, name: [Soliqlar, Налоги, Taxes], icon: scale, tax_class: business_expense, business: true}
+  - {id: equipment, name: [Uskunalar, Оборудование, Equipment], icon: wrench, tax_class: business_expense, business: true}
+  - {id: marketing, name: [Reklama, Реклама, Marketing], icon: megaphone, tax_class: business_expense, business: true}

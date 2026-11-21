@@ -1,0 +1,75 @@
+# Merchant names as they appear on statements in Uzbekistan -> category id (rules/categories.yaml).
+# A pattern is matched as whole words, case-insensitively, after punctuation is turned into
+# spaces ("YANDEX.GO*TRIP" -> "yandex go trip"). When several patterns match, the longest wins.
+# `direction` limits a merchant to money going out or coming in.
+merchants:
+  # groceries
+  - {id: korzinka, name: Korzinka, category: groceries, patterns: [korzinka, корзинка]}
+  - {id: makro, name: Makro, category: groceries, patterns: [makro, макро]}
+  - {id: havas, name: Havas, category: groceries, patterns: [havas, хавас]}
+  - {id: baraka_market, name: Baraka Market, category: groceries, patterns: [baraka market, барака маркет]}
+  - {id: carrefour, name: Carrefour, category: groceries, patterns: [carrefour]}
+  - {id: supermarket, name: Supermarket, category: groceries, patterns: [supermarket, супермаркет, oziq ovqat, продукты, bozor, базар]}
+  # taxi, fuel, public transport
+  - {id: yandex_go, name: Yandex Go, category: transport, patterns: [yandex go, yandexgo, yandex taxi, яндекс go, яндекс такси]}
+  - {id: mytaxi, name: MyTaxi, category: transport, patterns: [mytaxi, my taxi]}
+  - {id: fuel, name: Yoqilg'i, category: transport, patterns: [uzbekneftegaz, ung petro, benzin, бензин, metan, метан, zapravka, заправка, azs, азс, ayoqsh, agtksh]}
+  - {id: atto, name: ATTO, category: transport, patterns: [atto, metro, метро, avtobus]}
+  # food delivery
+  - {id: yandex_eats, name: Yandex Eats, category: delivery, patterns: [yandex eats, yandex eda, яндекс еда, yandex lavka, яндекс лавка]}
+  - {id: express24, name: Express24, category: delivery, patterns: [express24, express 24]}
+  - {id: uzum_tezkor, name: Uzum Tezkor, category: delivery, patterns: [uzum tezkor]}
+  # cafes
+  - {id: cafe, name: Kafe, category: cafes, patterns: [evos, oqtepa lavash, max way, maxway, kfc, les ailes, feed up, bellissimo, safia, coffee, kofe, kafe, cafe, кафе, restoran, ресторан, choyxona, чайхана, lavash, burger, pizza]}
+  # marketplaces and instalment plans
+  - {id: uzum_market, name: Uzum Market, category: other, patterns: [uzum market, uzum, wildberries, ozon, asaxiy, zoodmall]}
+  - {id: uzum_nasiya, name: Uzum Nasiya, category: instalments, patterns: [uzum nasiya, узум насия]}
+  - {id: alif_nasiya, name: Alif Nasiya, category: instalments, patterns: [alif nasiya, alif, алиф насия]}
+  - {id: instalment, name: Muddatli to'lov, category: instalments, patterns: [nasiya, насия, muddatli to lov, рассрочка, rassrochka, iman pay]}
+  # mobile and internet
+  - {id: beeline, name: Beeline, category: mobile_internet, patterns: [beeline, билайн]}
+  - {id: ucell, name: Ucell, category: mobile_internet, patterns: [ucell]}
+  - {id: uzmobile, name: Uzmobile, category: mobile_internet, patterns: [uzmobile, uztelecom, узтелеком]}
+  - {id: mobiuz, name: Mobiuz, category: mobile_internet, patterns: [mobiuz, mobi uz]}
+  - {id: humans, name: Humans, category: mobile_internet, patterns: [humans]}
+  - {id: uzonline, name: Uzonline, category: mobile_internet, patterns: [uzonline]}
+  - {id: turon_telecom, name: Turon Telecom, category: mobile_internet, patterns: [turon telecom, turon]}
+  - {id: internet, name: Internet, category: mobile_internet, patterns: [sarkor, comnet, tps, internet, интернет]}
+  # subscriptions
+  - {id: netflix, name: Netflix, category: subscriptions, patterns: [netflix]}
+  - {id: spotify, name: Spotify, category: subscriptions, patterns: [spotify]}
+  - {id: yandex_plus, name: Yandex Plus, category: subscriptions, patterns: [yandex plus, яндекс плюс, yandex plyus]}
+  - {id: itv, name: iTV, category: subscriptions, patterns: [itv]}
+  - {id: telegram_premium, name: Telegram Premium, category: subscriptions, patterns: [telegram premium, telegram]}
+  - {id: youtube_premium, name: YouTube Premium, category: subscriptions, patterns: [youtube premium, youtube, google one]}
+  - {id: apple, name: Apple, category: subscriptions, patterns: [apple com bill, apple music, icloud, app store]}
+  - {id: cinerama, name: Cinerama, category: subscriptions, patterns: [cinerama, allplay, kinopoisk]}
+  # health
+  - {id: pharmacy, name: Dorixona, category: health, patterns: [dorixona, apteka, аптека, oxymed, grand pharm, pharm, klinika, клиника, stomatolog, medical, tibbiyot]}
+  # education
+  - {id: tuition, name: Kontrakt to'lovi, category: education, patterns: [kontrakt, контракт, universitet, университет, university, institut, институт, tdiu, tatu, westminster, inha, o quv markazi, учебный центр, tuition]}
+  # clothes
+  - {id: clothes, name: Kiyim, category: clothes, patterns: [lc waikiki, koton, zara, defacto, de facto, terra pro, selfie, colin s, kiyim, одежда, poyabzal, обувь]}
+  # entertainment
+  - {id: entertainment, name: Ko'ngilochar, category: entertainment, patterns: [kinoteatr, кинотеатр, cinema, magic cinema, compass cinema, magic city, bowling, steam, playstation]}
+  # utilities
+  - {id: utilities, name: Kommunal to'lovlar, category: utilities, patterns: [kommunal, коммунал, hududgaz, худудгаз, hududiy elektr, elektr energiya, электроэнерг, suvsoz, suv ta minoti, toshissiqquvvati, veolia, maxsustrans, issiq suv, gaz uchun, svet]}
+  # wallets, cash, fees, loans
+  - {id: wallet_topup, name: Hamyonni to'ldirish, category: other, patterns: [payme, click, paynet, apelsin, oson]}
+  - {id: atm, name: Bankomat, category: cash_out, direction: out, patterns: [bankomat, банкомат, atm, naqd pul, наличные, snyatie, снятие]}
+  - {id: fee, name: Komissiya, category: fees, direction: out, patterns: [komissiya, комиссия, commission, xizmat haqi, sms xabarnoma, sms inform]}
+  - {id: loan, name: Kredit, category: loans, direction: out, patterns: [kredit, кредит, credit, mikroqarz, микрозайм, ipoteka, ипотека]}
+
+# Which subscriptions cover the same thing. A service listed under two things is a bundle.
+bundles:
+  things:
+    music: [Musiqa, Музыка, Music]
+    video: [Kino va seriallar, Кино и сериалы, Films and series]
+  covers:
+    yandex_plus: [music, video]
+    spotify: [music]
+    apple: [music]
+    netflix: [video]
+    itv: [video]
+    cinerama: [video]
+    youtube_premium: [music, video]

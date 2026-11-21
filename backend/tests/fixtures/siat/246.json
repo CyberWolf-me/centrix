@@ -1,0 +1,203 @@
+{
+ "success": true,
+ "status": 200,
+ "total_counts": 7,
+ "data": [
+  {
+   "klass_id": "1700",
+   "klassifikator": "Ўзбекистон Республикаси",
+   "values": [
+    {
+     "year": "2023",
+     "value": 36766.7
+    },
+    {
+     "year": "2024",
+     "value": 37559.1
+    },
+    {
+     "year": "2025",
+     "value": 38321.6
+    },
+    {
+     "year": "2026",
+     "value": 39023.6
+    }
+   ],
+   "publish_date": "2022-06-09",
+   "change_date": "2026-11-12",
+   "ident_num": "2.01.02.0001",
+   "point_code": 246,
+   "point_name": "Доимий аҳоли сони (жами)",
+   "periodicity": "йил бошига"
+  },
+  {
+   "klass_id": "1703",
+   "klassifikator": "Aндижон вилояти",
+   "values": [
+    {
+     "year": "2023",
+     "value": 3323.6
+    },
+    {
+     "year": "2024",
+     "value": 3397.8
+    },
+    {
+     "year": "2025",
+     "value": 3467.3
+    },
+    {
+     "year": "2026",
+     "value": 3529.9
+    }
+   ],
+   "publish_date": "2022-06-09",
+   "change_date": "2026-11-12",
+   "ident_num": "2.01.02.0001",
+   "point_code": 246,
+   "point_name": "Доимий аҳоли сони (жами)",
+   "periodicity": "йил бошига"
+  },
+  {
+   "klass_id": "1703401",
+   "klassifikator": "Aндижон шаҳри",
+   "values": [
+    {
+     "year": "2023",
+     "value": 409.1
+    },
+    {
+     "year": "2024",
+     "value": 414.9
+    },
+    {
+     "year": "2025",
+     "value": 419.3
+    },
+    {
+     "year": "2026",
+     "value": 424.1
+    }
+   ],
+   "publish_date": "2022-06-09",
+   "change_date": "2026-11-12",
+   "ident_num": "2.01.02.0001",
+   "point_code": 246,
+   "point_name": "Доимий аҳоли сони (жами)",
+   "periodicity": "йил бошига"
+  },
+  {
+   "klass_id": "1703203",
+   "klassifikator": "Aндижон тумани",
+   "values": [
+    {
+     "year": "2023",
+     "value": 333.1
+    },
+    {
+     "year": "2024",
+     "value": 343.2
+    },
+    {
+     "year": "2025",
+     "value": 353.3
+    },
+    {
+     "year": "2026",
+     "value": 361.7
+    }
+   ],
+   "publish_date": "2022-06-09",
+   "change_date": "2026-11-12",
+   "ident_num": "2.01.02.0001",
+   "point_code": 246,
+   "point_name": "Доимий аҳоли сони (жами)",
+   "periodicity": "йил бошига"
+  },
+  {
+   "klass_id": "1726",
+   "klassifikator": "Тошкент шаҳри",
+   "values": [
+    {
+     "year": "2023",
+     "value": 3056.0
+    },
+    {
+     "year": "2024",
+     "value": 3118.3
+    },
+    {
+     "year": "2025",
+     "value": 3171.8
+    },
+    {
+     "year": "2026",
+     "value": 3222.3
+    }
+   ],
+   "publish_date": "2022-06-09",
+   "change_date": "2026-11-12",
+   "ident_num": "2.01.02.0001",
+   "point_code": 246,
+   "point_name": "Доимий аҳоли сони (жами)",
+   "periodicity": "йил бошига"
+  },
+  {
+   "klass_id": "1726269",
+   "klassifikator": "Мирзо Улуғбек тумани",
+   "values": [
+    {
+     "year": "2023",
+     "value": 303.4
+    },
+    {
+     "year": "2024",
+     "value": 309.3
+    },
+    {
+     "year": "2025",
+     "value": 313.6
+    },
+    {
+     "year": "2026",
+     "value": 316.9
+    }
+   ],
+   "publish_date": "2022-06-09",
+   "change_date": "2026-11-12",
+   "ident_num": "2.01.02.0001",
+   "point_code": 246,
+   "point_name": "Доимий аҳоли сони (жами)",
+   "periodicity": "йил бошига"
+  },
+  {
+   "klass_id": "1726294",
+   "klassifikator": "Чилонзор тумани",
+   "values": [
+    {
+     "year": "2023",
+     "value": 263.7
+    },
+    {
+     "year": "2024",
+     "value": 265.2
+    },
+    {
+     "year": "2025",
+     "value": 265.0
+    },
+    {
+     "year": "2026",
+     "value": 263.7
+    }
+   ],
+   "publish_date": "2022-06-09",
+   "change_date": "2026-11-12",
+   "ident_num": "2.01.02.0001",
+   "point_code": 246,
+   "point_name": "Доимий аҳоли сони (жами)",
+   "periodicity": "йил бошига"
+  }
+ ]
+}

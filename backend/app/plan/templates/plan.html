@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ plan.title }} — {{ plan.business_type }}</title>
+<style>
+{{ fonts }}
+  :root {
+    --ink: #0d1b2a;
+    --ink-soft: #1c2b3d;
+    --ink-deep: #07111c;
+    --quiet: #5a6878;
+    --line: #dde3ea;
+    --frost: #eef1f5;
+    --cloud: #f7f9fb;
+    --brand: #c2f03a;
+    --brand-ink: #4a6400;
+    --brand-wash: #f5fbdd;
+    --brand-glow: #dcf78f;
+    --violet: #7c5cff;
+    --violet-ink: #5b3fe0;
+    --violet-wash: #efebff;
+    --profit: #12a150;
+    --profit-bright: #2bc46f;
+    --loss: #e5484d;
+    --loss-bright: #f0757a;
+    --loss-wash: #fdeced;
+    --gold: #e2b203;
+    --gold-ink: #7a5d00;
+    --gold-wash: #fdf6d8;
+    --sans: "Golos Text", "Segoe UI", "Noto Sans", Arial, sans-serif;
+    --display: "Geologica", "Golos Text", "Segoe UI", Arial, sans-serif;
+  }
+
+  /* ---------- pages: running header and footer, page numbers ---------- */
+  @page {
+    size: A4;
+    margin: 24mm 20mm 22mm 20mm;
+    @top-left {
+      content: {{ running.head_left }};
+      vertical-align: bottom; padding: 0 0 4mm 6.4mm;
+      font: 600 7.4pt var(--sans); color: var(--ink);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='3' width='28' height='28' rx='10' fill='%23c2f03a'/%3E%3Crect x='5' y='12' width='20' height='11' rx='5.5' fill='%230d1b2a'/%3E%3Ccircle cx='11.2' cy='17.5' r='1.9' fill='%23dcf78f'/%3E%3Ccircle cx='18.8' cy='17.5' r='1.9' fill='%23dcf78f'/%3E%3Ccircle cx='27' cy='4.6' r='3.4' fill='%237c5cff' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat left bottom 3.6mm / 4mm 4mm;
+    }
+    @top-right {
+      content: {{ running.head_right }};
+      vertical-align: bottom; padding-bottom: 4mm;
+      font: 400 7.4pt var(--sans); color: var(--quiet);
+    }
+    @bottom-left {
+      content: {{ running.foot_left }};
+      vertical-align: top; padding-top: 5mm;
+      font: 400 7.4pt var(--sans); color: var(--quiet);
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      vertical-align: top; padding-top: 4.4mm;
+      font: 600 8pt var(--display); color: var(--brand-ink); letter-spacing: -.01em;
+    }
+  }
+  @page cover {
+    margin: 0;
+    @top-left { content: none; background: none; }
+    @top-right { content: none; }
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 400 9.6pt/1.55 var(--sans);
+    font-variant-numeric: lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* On screen (plan.html) the document reads as sheets of paper. */
+  @media screen {
+    html { background: var(--frost); }
+    body { max-width: 210mm; margin: 10mm auto; background: #fff; box-shadow: 0 14px 34px -14px rgb(13 27 42 / .2); }
+    .doc { padding: 0 20mm 16mm; }
+  }
+  h1, h2, h3 { font-family: var(--display); font-weight: 650; letter-spacing: -.03em; margin: 0; }
+  p { margin: 0 0 2.6mm; }
+  .num, td, .figure { font-variant-numeric: tabular-nums lining-nums; }
+
+  /* ---------- the cover ---------- */
+  .cover {
+    page: cover;
+    position: relative;
+    width: 210mm; height: 297mm;
+    overflow: hidden;
+    break-after: page;
+  }
+  .cover { background: var(--frost); }
+  .cover .dots {
+    position: absolute; inset: 0 0 auto 0; height: 213mm;
+    background-image: radial-gradient(circle at 1px 1px, rgb(13 27 42 / .14) .9px, transparent 1.3px);
+    background-size: 5.2mm 5.2mm;
+    -webkit-mask-image: radial-gradient(75% 70% at 88% 34%, #000 10%, transparent 72%);
+            mask-image: radial-gradient(75% 70% at 88% 34%, #000 10%, transparent 72%);
+  }
+  .cover .bigmark { position: absolute; right: -40mm; top: 10mm; width: 142mm; height: 142mm; }
+  .cover .brand { position: absolute; left: 20mm; top: 18mm; display: flex; align-items: center; gap: 2.6mm; }
+  .cover .brand svg { width: 9.5mm; height: 9.5mm; }
+  .cover .brand span { font: 650 18pt/1 var(--display); letter-spacing: -.05em; }
+  .cover .title { position: absolute; left: 20mm; right: 20mm; bottom: 98mm; }
+  .cover .kind {
+    display: inline-block; margin-bottom: 6mm; padding: 1.6mm 3.4mm; border-radius: 99mm;
+    background: #fff; box-shadow: inset 0 0 0 .5pt var(--line);
+    font: 600 9.5pt var(--sans); color: var(--brand-ink);
+  }
+  .cover h1 { font-size: 48pt; line-height: 1; letter-spacing: -.05em; }
+  .cover .place { margin-top: 5mm; font-size: 13pt; color: var(--quiet); }
+  .cover .band {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 84mm;
+    background: var(--ink); color: #fff;
+    border-radius: 9mm 9mm 0 0;
+    padding: 15mm 20mm 0;
+  }
+  .cover .band::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / .1) .9px, transparent 1.3px);
+    background-size: 5.2mm 5.2mm;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 70%);
+            mask-image: linear-gradient(to left, #000, transparent 70%);
+  }
+  .cover .figures { position: relative; display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 8mm; margin: 0; }
+  .cover .figures > div { border-left: .8pt solid rgb(255 255 255 / .16); padding-left: 4mm; }
+  .cover .figures > div:last-child { border-left-color: var(--brand); }
+  .cover .figures dt { font-size: 8.6pt; color: rgb(255 255 255 / .62); }
+  .cover .figures dd { margin: 2.6mm 0 0; font: 650 23pt/1 var(--display); letter-spacing: -.045em; white-space: nowrap; }
+  .cover .figures dd small { font: 500 9pt var(--sans); letter-spacing: 0; color: rgb(255 255 255 / .7); margin-left: 1.4mm; }
+  .cover .figures dd.muted { font: 500 13pt/1.3 var(--sans); color: rgb(255 255 255 / .7); padding-top: 2mm; }
+  .cover .figures .note { margin-top: 2mm; font-size: 7.6pt; color: rgb(255 255 255 / .55); }
+  .cover .figures .gain { color: var(--profit-bright); }
+  .cover .figures .loss { color: var(--loss-bright); }
+  .cover .meta {
+    position: relative; margin-top: 11mm; padding-top: 5mm;
+    border-top: .6pt solid rgb(255 255 255 / .16);
+    display: flex; justify-content: space-between; gap: 10mm;
+    font-size: 8pt; color: rgb(255 255 255 / .62);
+  }
+  .cover .meta b { color: #fff; font-weight: 600; }
+  .cover .meta .checked { max-width: 92mm; text-align: right; }
+
+  /* ---------- contents ---------- */
+  .contents { break-after: page; padding-top: 6mm; }
+  .contents h2 { font-size: 22pt; letter-spacing: -.04em; margin-bottom: 9mm; }
+  .contents ol { list-style: none; margin: 0; padding: 0; border-top: 1.2pt solid var(--ink); }
+  .contents li { display: flex; align-items: baseline; gap: 5mm; padding: 3.1mm 0; border-bottom: .6pt solid var(--line); font-size: 11pt; }
+  .contents li .n { width: 8mm; font: 600 10pt var(--display); color: var(--brand-ink); }
+  .contents .about {
+    margin-top: 14mm; display: flex; gap: 4mm; align-items: flex-start;
+    padding: 5mm 6mm; border-radius: 4mm; background: var(--brand-wash); font-size: 9pt; color: var(--ink);
+  }
+  .contents .about svg { flex: none; width: 5mm; height: 5mm; margin-top: .3mm; }
+
+  /* ---------- sections ---------- */
+  .sec { margin: 0 0 11mm; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 4mm;
+    border-top: 1.2pt solid var(--ink); padding-top: 3.4mm; margin-bottom: 5mm;
+    break-after: avoid; break-inside: avoid;
+  }
+  .sec-head .n {
+    flex: none; align-self: center; display: inline-grid; place-items: center; width: 8mm; height: 8mm; border-radius: 2.4mm;
+    background: var(--ink); color: var(--brand-glow); font: 600 10pt/1 var(--display);
+  }
+  .sec-head h2 { font-size: 15pt; line-height: 1.2; }
+  .body { padding-left: 12mm; }
+  .sec.break { break-before: page; }
+  h3 { font-size: 9.6pt; line-height: 1.3; margin: 5mm 0 2.2mm; letter-spacing: -.015em; break-after: avoid; }
+
+  .narrative { font-size: 10pt; line-height: 1.62; margin-bottom: 5mm; }
+  .narrative strong { font-weight: 600; }
+  .narrative ul, .narrative ol { margin: 0 0 2.6mm; padding-left: 0; list-style: none; }
+  .narrative li { position: relative; padding-left: 4.5mm; margin-bottom: 1.2mm; }
+  .narrative li::before { content: ""; position: absolute; left: .6mm; top: 2.15mm; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--brand); }
+  .narrative h1, .narrative h2, .narrative h3 { font-size: 10pt; margin: 3mm 0 1.5mm; }
+  .narrative table { margin-top: 2mm; }
+  .byowner { font-size: 7.8pt; color: var(--quiet); margin: -3mm 0 5mm; }
+
+  /* ---------- tables ---------- */
+  table { width: 100%; border-collapse: collapse; margin: 0 0 4.5mm; font-size: 9pt; }
+  thead th {
+    font: 600 7.4pt/1.3 var(--sans); color: var(--quiet); text-align: right;
+    padding: 2mm 2.2mm 1.8mm; border-top: 1.2pt solid var(--ink); border-bottom: .6pt solid var(--line);
+    background: var(--cloud);
+    vertical-align: bottom;
+  }
+  td { padding: 1.7mm 2.2mm; border-bottom: .5pt solid var(--line); text-align: right; vertical-align: top; white-space: nowrap; }
+  th:first-child, td:first-child { padding-left: 0; }
+  th:last-child, td:last-child { padding-right: 0; }
+  th.t, td.t { text-align: left; white-space: normal; }
+  td.t + td.t { color: var(--quiet); }
+  tbody tr:last-child td { border-bottom: .8pt solid var(--ink); }
+  tr { break-inside: avoid; }
+  tr.total td { font-weight: 600; border-top: .8pt solid var(--ink); background: var(--cloud); }
+  td.neg { color: var(--loss); }
+  td.st { position: relative; padding-left: 3.6mm; }
+  td.st::before { content: ""; position: absolute; left: 0; top: 2.75mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; }
+  td.st-ok::before { background: var(--profit); }
+  td.st-maybe::before { background: var(--gold); }
+  td.st-fail::before { background: var(--loss); }
+  td.st-fail { color: var(--quiet); }
+  th.hl, td.hl { background: var(--brand-wash); }
+  th.hl { color: var(--brand-ink); box-shadow: inset 0 -1.2pt 0 var(--brand); }
+  table.wide { font-size: 8pt; }
+  table.wide td { white-space: normal; }
+  table.wide td:not(.t) { white-space: nowrap; }
+  table.kv td:first-child { text-align: left; color: var(--quiet); white-space: normal; width: 58%; }
+  table.kv td:last-child { font-weight: 600; white-space: normal; }
+  table.kv tr:first-child td { border-top: 1.2pt solid var(--ink); }
+
+  /* ---------- callouts, quotes, lists ---------- */
+  .callout {
+    display: flex; gap: 3mm; margin: 0 0 3.2mm; padding: 3mm 4mm;
+    border-radius: 2.6mm; font-size: 9.2pt; line-height: 1.5; break-inside: avoid;
+    background: var(--violet-wash);
+  }
+  .callout svg { flex: none; width: 4.4mm; height: 4.4mm; margin-top: .3mm; }
+  .callout b { font-weight: 600; margin-right: 1mm; }
+  .callout.warn { background: var(--gold-wash); box-shadow: inset 1.1mm 0 0 var(--gold); }
+  .callout.warn b { color: var(--gold-ink); }
+  .callout.danger { background: var(--loss-wash); box-shadow: inset 1.1mm 0 0 var(--loss); }
+  .callout.danger b { color: var(--loss); }
+  .callout.info b { color: var(--violet-ink); }
+  .quote { margin: 0 0 5mm; padding: 1mm 0 1mm 5mm; border-left: 1.2mm solid var(--brand); break-inside: avoid; }
+  .quote figcaption { font-size: 8pt; color: var(--quiet); margin-bottom: 1.4mm; }
+  .quote blockquote { margin: 0; font: 500 11.5pt/1.45 var(--display); letter-spacing: -.02em; }
+  ul.dots { list-style: none; margin: 0 0 4.5mm; padding: 0; }
+  ul.dots li { position: relative; padding-left: 4.5mm; margin-bottom: 1.6mm; }
+  ul.dots li::before { content: ""; position: absolute; left: .6mm; top: 2.05mm; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--brand); }
+  .fine { margin: 6mm 0 0; padding: 4.5mm 5mm; border-radius: 3mm; background: var(--cloud); box-shadow: inset 0 0 0 .5pt var(--line); break-inside: avoid; }
+  .fine h3 { margin-top: 0; }
+  .fine ul { list-style: none; margin: 0; padding: 0; font-size: 8.2pt; line-height: 1.5; color: var(--ink); }
+  .fine li { margin-bottom: 1.6mm; }
+
+  /* ---------- charts ---------- */
+  .chart { margin: 1mm 0 6mm; break-inside: avoid; }
+  .chart figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 6mm; margin-bottom: 1.5mm; }
+  .chart figcaption b { font: 600 9.6pt var(--display); letter-spacing: -.015em; }
+  .chart figcaption span { font-size: 7.8pt; color: var(--quiet); }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart .axis { font: 400 9px var(--sans); fill: var(--quiet); }
+  .chart .cat { font: 500 10.5px var(--sans); fill: var(--ink); }
+  .chart .value { font: 600 10px var(--sans); fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .legend { display: flex; gap: 5mm; font-size: 7.8pt; color: var(--quiet); margin-bottom: 1mm; }
+  .legend .key { display: inline-flex; align-items: center; gap: 1.6mm; }
+  .legend i { width: 2.6mm; height: 2.6mm; border-radius: .7mm; display: inline-block; }
+
+  /* ---------- sources and the end ---------- */
+  p.lead { color: var(--quiet); font-size: 8.6pt; }
+  .sources { list-style: none; margin: 0 0 4mm; padding: 0; border-top: 1.2pt solid var(--ink); }
+  .sources li { display: grid; grid-template-columns: 1fr auto; gap: .6mm 6mm; padding: 2.2mm 0; border-bottom: .5pt solid var(--line); break-inside: avoid; }
+  .sources .v { font-weight: 600; text-align: right; white-space: nowrap; }
+  .sources a { grid-column: 1 / -1; font-size: 7.8pt; color: var(--brand-ink); text-decoration: none; word-break: break-all; }
+  .end { display: flex; align-items: center; gap: 3mm; margin-top: 10mm; padding-top: 4mm; border-top: .6pt solid var(--line); font-size: 8pt; color: var(--quiet); }
+  .end svg { width: 4.5mm; height: 4.5mm; }
+  .end span:last-child { margin-left: auto; }
+</style>
+</head>
+<body>
+{% set mark %}<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="3" width="28" height="28" rx="10" fill="#c2f03a"/><rect x="5" y="12" width="20" height="11" rx="5.5" fill="#0d1b2a"/><circle cx="11.2" cy="17.5" r="1.9" fill="#dcf78f"/><circle cx="18.8" cy="17.5" r="1.9" fill="#dcf78f"/><circle cx="27" cy="4.6" r="3.4" fill="#7c5cff" stroke="#fff" stroke-width="1.6"/></svg>{% endset %}
+{% set icon_warn %}<svg viewBox="0 0 24 24" fill="none" stroke="#7a5d00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4.5"/><path d="M12 17.5h.01"/></svg>{% endset %}
+{% set icon_danger %}<svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>{% endset %}
+{% set icon_info %}<svg viewBox="0 0 24 24" fill="none" stroke="#5b3fe0" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5V11"/><path d="M12 7.5h.01"/></svg>{% endset %}
+{% set icon_check %}<svg viewBox="0 0 24 24" fill="none" stroke="#4a6400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10v-6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>{% endset %}
+
+{% macro sources() %}
+  <h3>{{ t("doc.sources_title") }}</h3>
+  <p class="lead">{{ t("doc.sources_lead") }}</p>
+  <ol class="sources">
+    {% for fact in plan.facts %}
+    {% set site = host(fact.source_url) %}
+    {% set name = fact.source_title or site %}
+    <li><span>{{ fact.label }}</span><span class="v">{{ fact_value(fact) }}</span><a href="{{ fact.source_url }}">{{ name }}{% if site not in name %} · {{ site }}{% endif %}</a></li>
+    {% endfor %}
+  </ol>
+{% endmacro %}
+
+{# ---------------------------------------------------------------- cover #}
+<header class="cover">
+  <div class="dots"></div>
+  <svg class="bigmark" viewBox="0 0 160 160" aria-hidden="true">
+    <circle cx="80" cy="80" r="76" fill="#fff" fill-opacity=".55" stroke="#0d1b2a" stroke-width=".9"/>
+    <circle cx="80" cy="80" r="52" fill="none" stroke="#c2f03a" stroke-width="1.1" stroke-dasharray="2.2 3"/>
+    <circle cx="80" cy="80" r="28" fill="#c2f03a" fill-opacity=".14" stroke="#c2f03a" stroke-width="1.1"/>
+    <circle cx="80" cy="80" r="11" fill="#c2f03a"/>
+    <circle cx="80" cy="80" r="4.4" fill="#0d1b2a"/>
+    <circle cx="44" cy="58" r="3" fill="#e5484d"/><rect x="113" y="47" width="5.6" height="5.6" rx="1" fill="#e5484d"/>
+    <path d="M60 118 l3.4 -6 3.4 6 Z" fill="#e5484d"/><circle cx="121" cy="106" r="3" fill="#e5484d"/>
+    <rect x="96" y="124" width="5.6" height="5.6" rx="1" fill="#e5484d"/>
+    <path d="M33 98 l3.2 3.2 -3.2 3.2 -3.2 -3.2 Z" fill="#e5484d"/>
+    <circle cx="108" cy="72" r="2.4" fill="#0d1b2a"/><circle cx="58" cy="84" r="2.4" fill="#0d1b2a"/>
+    <circle cx="86" cy="40" r="2.4" fill="#0d1b2a"/>
+  </svg>
+  <div class="brand">{{ mark }}<span>mizon</span></div>
+  <div class="title">
+    <div class="kind">{{ plan.title }}</div>
+    <h1>{{ plan.business_type }}</h1>
+    {% if plan.place %}<div class="place">{{ plan.place }}</div>{% endif %}
+  </div>
+  <div class="band">
+    <dl class="figures">
+      <div>
+        <dt>{{ t("doc.cover_cost") }}</dt>
+        {% if cover.cost %}<dd>{{ cover.cost[0] }}<small>{{ cover.cost[1] }}</small></dd>{% else %}<dd class="muted">—</dd>{% endif %}
+      </div>
+      <div>
+        <dt>{{ t("doc.cover_loan") }}</dt>
+        {% if cover.loan %}<dd>{{ cover.loan[0] }}<small>{{ cover.loan[1] }}</small></dd>{% else %}<dd class="muted">{{ t("doc.cover_no_loan") }}</dd>{% endif %}
+      </div>
+      <div>
+        <dt>{{ t("doc.cover_loss") if cover.loss else t("doc.cover_profit") }}</dt>
+        {% if cover.profit %}<dd class="{{ 'loss' if cover.loss else 'gain' }}">{{ cover.profit[0] }}<small>{{ cover.profit[1] }}</small></dd>{% else %}<dd class="muted">—</dd>{% endif %}
+        <div class="note">{{ t("doc.cover_after_loan") if cover.after_loan else t("doc.cover_expected") }}</div>
+      </div>
+    </dl>
+    <div class="meta">
+      <div><b>{{ long_date }}</b><br>{{ t("doc.prepared") }}</div>
+      <div class="checked">{{ t("doc.checked") }}</div>
+    </div>
+  </div>
+</header>
+
+<div class="doc">
+{# ---------------------------------------------------------------- contents #}
+<nav class="contents" aria-label="{{ t('doc.contents') }}">
+  <h2>{{ t("doc.contents") }}</h2>
+  <ol>
+    {% for section in plan.sections %}
+    <li><span class="n">{{ section.number }}</span><span>{{ section.title }}</span></li>
+    {% endfor %}
+  </ol>
+  <div class="about">{{ icon_check }}<div>{{ t("doc.checked") }}</div></div>
+</nav>
+
+{# ---------------------------------------------------------------- sections #}
+{% if text_note %}
+<div class="callout warn">{{ icon_warn }}<div><b>{{ t("doc.attention") }}.</b> {{ text_note }}</div></div>
+{% endif %}
+{% for section in sections %}
+<section id="{{ section.id }}" class="sec{% if section.id in ('finance', 'appendix') %} break{% endif %}">
+  <div class="sec-head"><span class="n">{{ section.number }}</span><h2>{{ section.title }}</h2></div>
+  <div class="body">
+
+  {% if section.narrative %}
+    {% if section.narrative.stale %}
+    <div class="callout warn">{{ icon_warn }}<div><b>{{ t("doc.attention") }}.</b> {{ t("doc.narrative_stale") }}</div></div>
+    {% endif %}
+    <div class="narrative">{{ section.narrative.markdown | markdown }}</div>
+  {% endif %}
+
+  {% for block in section.blocks %}
+    {% if block.type == "text" %}
+    <p>{{ block.text }}</p>
+    {% elif block.type == "notice" %}
+      {% if block.level.startswith("warn") %}
+      <div class="callout warn">{{ icon_warn }}<div><b>{{ t("doc.attention") }}.</b> {{ block.text }}</div></div>
+      {% elif block.level == "danger" %}
+      <div class="callout danger">{{ icon_danger }}<div><b>{{ t("doc.attention") }}.</b> {{ block.text }}</div></div>
+      {% else %}
+      <div class="callout info">{{ icon_info }}<div>{{ block.text }}</div></div>
+      {% endif %}
+    {% elif block.type == "quote" %}
+    <figure class="quote">
+      {% if block.title %}<figcaption>{{ block.title }}</figcaption>{% endif %}
+      {% set quotes = ("“", "”") if lang == "en" else ("«", "»") %}
+      <blockquote>{{ quotes[0] }}{{ block.text }}{{ quotes[1] }}</blockquote>
+    </figure>
+    {% elif block.type == "list" and block.title == disclaimers_title %}
+    {% if section.id == "appendix" and plan.facts %}{{ sources() }}{% endif %}
+    <div class="fine">
+      <h3>{{ block.title }}</h3>
+      <ul>{% for item in block["items"] %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    {% elif block.type == "list" %}
+    {% if block.title %}<h3>{{ block.title }}</h3>{% endif %}
+    <ul class="dots">{% for item in block["items"] %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% elif block.type == "kv" %}
+    {% if block.title %}<h3>{{ block.title }}</h3>{% endif %}
+    <table class="kv">
+      <tbody>
+      {% for label, value in block["items"] %}
+      <tr><td>{{ label }}</td><td>{{ value }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% elif block.type == "table" %}
+    {% if block.title %}<h3>{{ block.title }}</h3>{% endif %}
+    {% set hl = [] %}
+    {% for column in block.columns %}{% if column == expected_name %}{% do hl.append(loop.index0) %}{% endif %}{% endfor %}
+    <table{% if block.columns | length > 4 %} class="wide"{% endif %}>
+      <thead><tr>{% for column in block.columns %}<th class="{% if loop.index0 in block.text_columns %}t{% endif %}{% if loop.index0 in hl %} hl{% endif %}">{{ column }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in block.rows %}
+        <tr{% if row[0] and row[0].lower().startswith(total_rows) %} class="total"{% endif %}>
+          {% for cell in row %}
+          {% set text_cell = loop.index0 in block.text_columns %}
+          {% set negative = not text_cell and cell.startswith("-") %}
+          {% set st = block.title == products_title and loop.last %}
+          <td class="{% if text_cell %}t{% endif %}{% if negative %} neg{% endif %}{% if loop.index0 in hl %} hl{% endif %}{% if st %} st st-{{ status(cell) }}{% endif %}">{% if negative %}−{{ cell[1:] }}{% else %}{{ cell }}{% endif %}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    {% if section.id in charts and loop.index0 == chart_after[section.id] %}{{ charts[section.id] }}{% endif %}
+  {% endfor %}
+
+  </div>
+</section>
+{% endfor %}
+
+<div class="end">{{ mark }}<span>{{ t("doc.end") }}</span><span>{{ plan.business_type }} · {{ date }}</span></div>
+</div>
+</body>
+</html>

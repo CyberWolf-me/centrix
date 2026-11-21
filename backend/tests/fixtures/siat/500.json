@@ -1,0 +1,210 @@
+{
+ "success": true,
+ "status": 200,
+ "total_counts": 7,
+ "data": [
+  {
+   "klass_id": "1700",
+   "klassifikator": "Ўзбекистон Республикаси",
+   "values": [
+    {
+     "year": "2022",
+     "value": 3204301.4
+    },
+    {
+     "year": "2023",
+     "value": 3799613.5
+    },
+    {
+     "year": "2024",
+     "value": 4404167.8
+    },
+    {
+     "year": "2025",
+     "value": 5179326.0
+    }
+   ],
+   "publish_date": "2022-07-01",
+   "change_date": "2026-07-08",
+   "ident_num": "2.02.02.1300",
+   "point_code": 500,
+   "point_name": "Ўртача ҳисобланган ойлик иш ҳақи (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "сўм"
+  },
+  {
+   "klass_id": "1703",
+   "klassifikator": "Aндижон вилояти",
+   "values": [
+    {
+     "year": "2022",
+     "value": 2804453.9
+    },
+    {
+     "year": "2023",
+     "value": 3260316.1
+    },
+    {
+     "year": "2024",
+     "value": 3782162.9
+    },
+    {
+     "year": "2025",
+     "value": 4281027.5
+    }
+   ],
+   "publish_date": "2022-07-01",
+   "change_date": "2026-07-08",
+   "ident_num": "2.02.02.1300",
+   "point_code": 500,
+   "point_name": "Ўртача ҳисобланган ойлик иш ҳақи (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "сўм"
+  },
+  {
+   "klass_id": "1703401",
+   "klassifikator": "Aндижон шаҳри",
+   "values": [
+    {
+     "year": "2022",
+     "value": 3512403.7
+    },
+    {
+     "year": "2023",
+     "value": 4233735.7
+    },
+    {
+     "year": "2024",
+     "value": 4962136.0
+    },
+    {
+     "year": "2025",
+     "value": 5451413.5
+    }
+   ],
+   "publish_date": "2022-07-01",
+   "change_date": "2026-07-08",
+   "ident_num": "2.02.02.1300",
+   "point_code": 500,
+   "point_name": "Ўртача ҳисобланган ойлик иш ҳақи (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "сўм"
+  },
+  {
+   "klass_id": "1703203",
+   "klassifikator": "Aндижон тумани",
+   "values": [
+    {
+     "year": "2022",
+     "value": 2217420.9
+    },
+    {
+     "year": "2023",
+     "value": 2459032.9
+    },
+    {
+     "year": "2024",
+     "value": 2763421.8
+    },
+    {
+     "year": "2025",
+     "value": 3304935.7
+    }
+   ],
+   "publish_date": "2022-07-01",
+   "change_date": "2026-07-08",
+   "ident_num": "2.02.02.1300",
+   "point_code": 500,
+   "point_name": "Ўртача ҳисобланган ойлик иш ҳақи (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "сўм"
+  },
+  {
+   "klass_id": "1726",
+   "klassifikator": "Тошкент шаҳри",
+   "values": [
+    {
+     "year": "2022",
+     "value": 4817635.1
+    },
+    {
+     "year": "2023",
+     "value": 6047077.3
+    },
+    {
+     "year": "2024",
+     "value": 7211770.9
+    },
+    {
+     "year": "2025",
+     "value": 8708341.5
+    }
+   ],
+   "publish_date": "2022-07-01",
+   "change_date": "2026-07-08",
+   "ident_num": "2.02.02.1300",
+   "point_code": 500,
+   "point_name": "Ўртача ҳисобланган ойлик иш ҳақи (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "сўм"
+  },
+  {
+   "klass_id": "1726269",
+   "klassifikator": "Мирзо Улуғбек тумани",
+   "values": [
+    {
+     "year": "2022",
+     "value": 4760578.0
+    },
+    {
+     "year": "2023",
+     "value": 6083659.4
+    },
+    {
+     "year": "2024",
+     "value": 7789192.2
+    },
+    {
+     "year": "2025",
+     "value": 9754853.7
+    }
+   ],
+   "publish_date": "2022-07-01",
+   "change_date": "2026-07-08",
+   "ident_num": "2.02.02.1300",
+   "point_code": 500,
+   "point_name": "Ўртача ҳисобланган ойлик иш ҳақи (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "сўм"
+  },
+  {
+   "klass_id": "1726294",
+   "klassifikator": "Чилонзор тумани",
+   "values": [
+    {
+     "year": "2022",
+     "value": 4381462.5
+    },
+    {
+     "year": "2023",
+     "value": 5417692.7
+    },
+    {
+     "year": "2024",
+     "value": 6117310.0
+    },
+    {
+     "year": "2025",
+     "value": 7282875.8
+    }
+   ],
+   "publish_date": "2022-07-01",
+   "change_date": "2026-07-08",
+   "ident_num": "2.02.02.1300",
+   "point_code": 500,
+   "point_name": "Ўртача ҳисобланган ойлик иш ҳақи (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "сўм"
+  }
+ ]
+}

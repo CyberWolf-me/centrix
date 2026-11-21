@@ -1,0 +1,1570 @@
+[
+ {
+  "code": "1735",
+  "name_uz": "Qoraqalpog‘iston Respublikasi",
+  "name_ru": "Республика Каракалпакстан",
+  "name_en": "Republic of Karakalpakstan",
+  "name_uzc": "Қорақалпоғистон Республикаси",
+  "districts": [
+   {
+    "code": "1735401",
+    "name_uz": "Nukus shahri",
+    "name_ru": "Город Нукус",
+    "name_en": "Nukus city",
+    "name_uzc": "Нукус шаҳри"
+   },
+   {
+    "code": "1735204",
+    "name_uz": "Amudaryo tumani",
+    "name_ru": "Амударьинский район",
+    "name_en": "Amudarya district",
+    "name_uzc": "Амударё тумани"
+   },
+   {
+    "code": "1735207",
+    "name_uz": "Beruniy tumani",
+    "name_ru": "Берунийский район",
+    "name_en": "Beruniy district",
+    "name_uzc": "Беруний тумани"
+   },
+   {
+    "code": "1735209",
+    "name_uz": "Bo‘zatov tumani",
+    "name_ru": "Бозатауский район",
+    "name_en": "Bozatau district",
+    "name_uzc": "Бўзатов тумани"
+   },
+   {
+    "code": "1735211",
+    "name_uz": "Qorao‘zak tumani",
+    "name_ru": "Караузякский район",
+    "name_en": "Karauzak district",
+    "name_uzc": "Қораўзак тумани"
+   },
+   {
+    "code": "1735212",
+    "name_uz": "Kegeyli tumani",
+    "name_ru": "Кегейлийский район",
+    "name_en": "Kegeyli district",
+    "name_uzc": "Кегейли тумани"
+   },
+   {
+    "code": "1735215",
+    "name_uz": "Qo‘ng‘irot tumani",
+    "name_ru": "Кунградский район",
+    "name_en": "Kungrad district",
+    "name_uzc": "Қўнғирот тумани"
+   },
+   {
+    "code": "1735218",
+    "name_uz": "Qanliko‘l tumani",
+    "name_ru": "Канлыкульский район",
+    "name_en": "Kanlykul district",
+    "name_uzc": "Қанликўл тумани"
+   },
+   {
+    "code": "1735222",
+    "name_uz": "Mo‘ynoq tumani",
+    "name_ru": "Муйнакский район",
+    "name_en": "Muynak district",
+    "name_uzc": "Мўйноқ тумани"
+   },
+   {
+    "code": "1735225",
+    "name_uz": "Nukus tumani",
+    "name_ru": "Нукусский район",
+    "name_en": "Nukus district",
+    "name_uzc": "Нукус тумани"
+   },
+   {
+    "code": "1735228",
+    "name_uz": "Taxiatosh tumani",
+    "name_ru": "Тахиаташский район",
+    "name_en": "Takhiatash district",
+    "name_uzc": "Тахиатош тумани"
+   },
+   {
+    "code": "1735230",
+    "name_uz": "Taxtako‘pir tumani",
+    "name_ru": "Тахтакупырский район",
+    "name_en": "Takhtakupyr district",
+    "name_uzc": "Тахтакўпир тумани"
+   },
+   {
+    "code": "1735233",
+    "name_uz": "To‘rtko‘l tumani",
+    "name_ru": "Турткульский район",
+    "name_en": "Turtkul district",
+    "name_uzc": "Тўрткўл тумани"
+   },
+   {
+    "code": "1735236",
+    "name_uz": "Xo‘jayli tumani",
+    "name_ru": "Ходжейлийский район",
+    "name_en": "Khojeyli district",
+    "name_uzc": "Хўжайли тумани"
+   },
+   {
+    "code": "1735240",
+    "name_uz": "Chimboy tumani",
+    "name_ru": "Чимбайский район",
+    "name_en": "Chimbay district",
+    "name_uzc": "Чимбой тумани"
+   },
+   {
+    "code": "1735243",
+    "name_uz": "Shumanay tumani",
+    "name_ru": "Шуманайский район",
+    "name_en": "Shumanai district",
+    "name_uzc": "Шуманай тумани"
+   },
+   {
+    "code": "1735250",
+    "name_uz": "Ellikkala tumani",
+    "name_ru": "Элликкалинский район",
+    "name_en": "Ellikkala district",
+    "name_uzc": "Елликкала тумани"
+   }
+  ]
+ },
+ {
+  "code": "1703",
+  "name_uz": "Andijon viloyati",
+  "name_ru": "Андижанская область",
+  "name_en": "Andijan region",
+  "name_uzc": "Андижон вилояти",
+  "districts": [
+   {
+    "code": "1703401",
+    "name_uz": "Andijon shahri",
+    "name_ru": "Город Андижан",
+    "name_en": "Andijan city",
+    "name_uzc": "Андижон шаҳри"
+   },
+   {
+    "code": "1703408",
+    "name_uz": "Xonobod shahri",
+    "name_ru": "Город Ханабад",
+    "name_en": "Khanabad city",
+    "name_uzc": "Хонобод шаҳри"
+   },
+   {
+    "code": "1703202",
+    "name_uz": "Oltinko‘l tumani",
+    "name_ru": "Алтынкульский район",
+    "name_en": "Altynkul district",
+    "name_uzc": "Олтинкўл тумани"
+   },
+   {
+    "code": "1703203",
+    "name_uz": "Andijon tumani",
+    "name_ru": "Андижанский район",
+    "name_en": "Andijan district",
+    "name_uzc": "Андижон тумани"
+   },
+   {
+    "code": "1703206",
+    "name_uz": "Baliqchi tumani",
+    "name_ru": "Балыкчинский район",
+    "name_en": "Balykchi district",
+    "name_uzc": "Балиқчи тумани"
+   },
+   {
+    "code": "1703209",
+    "name_uz": "Bo‘ston tumani",
+    "name_ru": "Бустонский район",
+    "name_en": "Bustan district",
+    "name_uzc": "Бўстон тумани"
+   },
+   {
+    "code": "1703210",
+    "name_uz": "Buloqboshi tumani",
+    "name_ru": "Булакбашинский район",
+    "name_en": "Bulakbashi district",
+    "name_uzc": "Булоқбоши тумани"
+   },
+   {
+    "code": "1703211",
+    "name_uz": "Jalaquduq tumani",
+    "name_ru": "Жалакудукский район",
+    "name_en": "Jalaquduk district",
+    "name_uzc": "Жалақудуқ тумани"
+   },
+   {
+    "code": "1703214",
+    "name_uz": "Izboskan tumani",
+    "name_ru": "Избасканский район",
+    "name_en": "Izbaskan district",
+    "name_uzc": "Избоскан тумани"
+   },
+   {
+    "code": "1703217",
+    "name_uz": "Ulug‘nor tumani",
+    "name_ru": "Улугнорский район",
+    "name_en": "Ulugnor district",
+    "name_uzc": "Улуғнор тумани"
+   },
+   {
+    "code": "1703220",
+    "name_uz": "Qo‘rg‘ontepa tumani",
+    "name_ru": "Кургантепинский район",
+    "name_en": "Kurgantepa district",
+    "name_uzc": "Қўрғонтепа тумани"
+   },
+   {
+    "code": "1703224",
+    "name_uz": "Asaka tumani",
+    "name_ru": "Асакинский район",
+    "name_en": "Asaka district",
+    "name_uzc": "Асака тумани"
+   },
+   {
+    "code": "1703227",
+    "name_uz": "Marxamat tumani",
+    "name_ru": "Мархаматский район",
+    "name_en": "Markhamat district",
+    "name_uzc": "Мархамат тумани"
+   },
+   {
+    "code": "1703230",
+    "name_uz": "Shaxrixon tumani",
+    "name_ru": "Шахриханский район",
+    "name_en": "Shakhrikhan district",
+    "name_uzc": "Шахрихон тумани"
+   },
+   {
+    "code": "1703232",
+    "name_uz": "Paxtaobod tumani",
+    "name_ru": "Пахтаабадский район",
+    "name_en": "Pakhtaabad district",
+    "name_uzc": "Пахтаобод тумани"
+   },
+   {
+    "code": "1703236",
+    "name_uz": "Xo‘jaobod tumani",
+    "name_ru": "Ходжаабадский район",
+    "name_en": "Khojaabad district",
+    "name_uzc": "Хўжаобод тумани"
+   }
+  ]
+ },
+ {
+  "code": "1706",
+  "name_uz": "Buxoro viloyati",
+  "name_ru": "Бухарская область",
+  "name_en": "Bukhara region",
+  "name_uzc": "Бухоро вилояти",
+  "districts": [
+   {
+    "code": "1706401",
+    "name_uz": "Buxoro shahri",
+    "name_ru": "Город Бухара",
+    "name_en": "Bukhara city",
+    "name_uzc": "Бухоро шаҳри"
+   },
+   {
+    "code": "1706403",
+    "name_uz": "Kogon shahri",
+    "name_ru": "Город Каган",
+    "name_en": "Kagan city",
+    "name_uzc": "Когон шаҳри"
+   },
+   {
+    "code": "1706204",
+    "name_uz": "Olot tumani",
+    "name_ru": "Алатский район",
+    "name_en": "Alat district",
+    "name_uzc": "Олот тумани"
+   },
+   {
+    "code": "1706207",
+    "name_uz": "Buxoro tumani",
+    "name_ru": "Бухарский район",
+    "name_en": "Bukhara district",
+    "name_uzc": "Бухоро тумани"
+   },
+   {
+    "code": "1706212",
+    "name_uz": "Vobkent tumani",
+    "name_ru": "Вабкентский район",
+    "name_en": "Vobkent district",
+    "name_uzc": "Вобкент тумани"
+   },
+   {
+    "code": "1706215",
+    "name_uz": "G‘ijduvon tumani",
+    "name_ru": "Гиждуванский район",
+    "name_en": "Gijduvan district",
+    "name_uzc": "Ғиждувон тумани"
+   },
+   {
+    "code": "1706219",
+    "name_uz": "Kogon tumani",
+    "name_ru": "Каганский район",
+    "name_en": "Kagan district",
+    "name_uzc": "Когон тумани"
+   },
+   {
+    "code": "1706230",
+    "name_uz": "Qorako‘l tumani",
+    "name_ru": "Каракульский район",
+    "name_en": "Karakul district",
+    "name_uzc": "Қоракўл тумани"
+   },
+   {
+    "code": "1706232",
+    "name_uz": "Qorovulbozor tumani",
+    "name_ru": "Караулбазарский район",
+    "name_en": "Qorovulbozor district",
+    "name_uzc": "Қоровулбозор тумани"
+   },
+   {
+    "code": "1706240",
+    "name_uz": "Peshku tumani",
+    "name_ru": "Пешкунский район",
+    "name_en": "Peshkun district",
+    "name_uzc": "Пешку тумани"
+   },
+   {
+    "code": "1706242",
+    "name_uz": "Romitan tumani",
+    "name_ru": "Ромитанский район",
+    "name_en": "Romitan district",
+    "name_uzc": "Ромитан тумани"
+   },
+   {
+    "code": "1706246",
+    "name_uz": "Jondor tumani",
+    "name_ru": "Жондорский район",
+    "name_en": "Jondor district",
+    "name_uzc": "Жондор тумани"
+   },
+   {
+    "code": "1706258",
+    "name_uz": "Shofirkon tumani",
+    "name_ru": "Шафирканский район",
+    "name_en": "Shafirkan district",
+    "name_uzc": "Шофиркон тумани"
+   }
+  ]
+ },
+ {
+  "code": "1708",
+  "name_uz": "Jizzax viloyati",
+  "name_ru": "Джизакская область",
+  "name_en": "Jizzakh region",
+  "name_uzc": "Жиззах вилояти",
+  "districts": [
+   {
+    "code": "1708401",
+    "name_uz": "Jizzax shahri",
+    "name_ru": "Город Джизак",
+    "name_en": "Jizzakh city",
+    "name_uzc": "Жиззах шаҳри"
+   },
+   {
+    "code": "1708201",
+    "name_uz": "Arnasoy tumani",
+    "name_ru": "Арнасайский район",
+    "name_en": "Arnasay district",
+    "name_uzc": "Арнасой тумани"
+   },
+   {
+    "code": "1708204",
+    "name_uz": "Baxmal tumani",
+    "name_ru": "Бахмальский район",
+    "name_en": "Bakhmal district",
+    "name_uzc": "Бахмал тумани"
+   },
+   {
+    "code": "1708209",
+    "name_uz": "G‘allaorol tumani",
+    "name_ru": "Галляаральский район",
+    "name_en": "Gallaaral district",
+    "name_uzc": "Ғаллаорол тумани"
+   },
+   {
+    "code": "1708212",
+    "name_uz": "Sharof Rashidov tumani",
+    "name_ru": "Шароф-Рашидовский район",
+    "name_en": "Sharof Rashidov district",
+    "name_uzc": "Шароф Рашидов тумани"
+   },
+   {
+    "code": "1708215",
+    "name_uz": "Do‘stlik tumani",
+    "name_ru": "Дустликский район",
+    "name_en": "Dustlik district",
+    "name_uzc": "Дўстлик тумани"
+   },
+   {
+    "code": "1708218",
+    "name_uz": "Zomin tumani",
+    "name_ru": "Зааминский район",
+    "name_en": "Zomin district",
+    "name_uzc": "Зомин тумани"
+   },
+   {
+    "code": "1708220",
+    "name_uz": "Zarbdor tumani",
+    "name_ru": "Зарбдарский район",
+    "name_en": "Zarbdar district",
+    "name_uzc": "Зарбдор тумани"
+   },
+   {
+    "code": "1708223",
+    "name_uz": "Mirzacho‘l tumani",
+    "name_ru": "Мирзачульский район",
+    "name_en": "Mirzachul district",
+    "name_uzc": "Мирзачўл тумани"
+   },
+   {
+    "code": "1708225",
+    "name_uz": "Zafarobod tumani",
+    "name_ru": "Зафарабадский район",
+    "name_en": "Zafarabad district",
+    "name_uzc": "Зафаробод тумани"
+   },
+   {
+    "code": "1708228",
+    "name_uz": "Paxtakor tumani",
+    "name_ru": "Пахтакорский район",
+    "name_en": "Pakhtakor district",
+    "name_uzc": "Пахтакор тумани"
+   },
+   {
+    "code": "1708235",
+    "name_uz": "Forish tumani",
+    "name_ru": "Фаришский район",
+    "name_en": "Farish district",
+    "name_uzc": "Фориш тумани"
+   },
+   {
+    "code": "1708237",
+    "name_uz": "Yangiobod tumani",
+    "name_ru": "Янгиободский район",
+    "name_en": "Yangiabad district",
+    "name_uzc": "Янгиобод тумани"
+   }
+  ]
+ },
+ {
+  "code": "1710",
+  "name_uz": "Qashqadaryo viloyati",
+  "name_ru": "Кашкадарьинская область",
+  "name_en": "Kashkadarya region",
+  "name_uzc": "Қашқадарё вилояти",
+  "districts": [
+   {
+    "code": "1710401",
+    "name_uz": "Qarshi shahri",
+    "name_ru": "Город Карши",
+    "name_en": "Karshi city",
+    "name_uzc": "Қарши шаҳри"
+   },
+   {
+    "code": "1710405",
+    "name_uz": "Shahrisabz shahri",
+    "name_ru": "Город Шахрисабз",
+    "name_en": "Shakhrisabz city",
+    "name_uzc": "Шаҳрисабз шаҳри"
+   },
+   {
+    "code": "1710240",
+    "name_uz": "Ko‘kdala tumani",
+    "name_ru": "Кукдалинский район",
+    "name_en": "Kukdala district",
+    "name_uzc": "Кўкдала тумани"
+   },
+   {
+    "code": "1710207",
+    "name_uz": "G‘uzor tumani",
+    "name_ru": "Гузарский район",
+    "name_en": "Gissar district",
+    "name_uzc": "Ғузор тумани"
+   },
+   {
+    "code": "1710212",
+    "name_uz": "Dehqonobod tumani",
+    "name_ru": "Дехканабадский район",
+    "name_en": "Dehkanabad district",
+    "name_uzc": "Деҳқонобод тумани"
+   },
+   {
+    "code": "1710220",
+    "name_uz": "Qamashi tumani",
+    "name_ru": "Камашинский район",
+    "name_en": "Kamashi district",
+    "name_uzc": "Қамаши тумани"
+   },
+   {
+    "code": "1710224",
+    "name_uz": "Qarshi tumani",
+    "name_ru": "Каршинский район",
+    "name_en": "Karshi district",
+    "name_uzc": "Қарши тумани"
+   },
+   {
+    "code": "1710229",
+    "name_uz": "Koson tumani",
+    "name_ru": "Касанский район",
+    "name_en": "Kasan district",
+    "name_uzc": "Косон тумани"
+   },
+   {
+    "code": "1710232",
+    "name_uz": "Kitob tumani",
+    "name_ru": "Китабский район",
+    "name_en": "Kitab district",
+    "name_uzc": "Китоб тумани"
+   },
+   {
+    "code": "1710233",
+    "name_uz": "Mirishkor tumani",
+    "name_ru": "Миришкорский район",
+    "name_en": "Mirishkor district",
+    "name_uzc": "Миришкор тумани"
+   },
+   {
+    "code": "1710234",
+    "name_uz": "Muborak tumani",
+    "name_ru": "Мубарекский район",
+    "name_en": "Mubarek district",
+    "name_uzc": "Муборак тумани"
+   },
+   {
+    "code": "1710235",
+    "name_uz": "Nishon tumani",
+    "name_ru": "Нишанский район",
+    "name_en": "Nishon district",
+    "name_uzc": "Нишон тумани"
+   },
+   {
+    "code": "1710237",
+    "name_uz": "Kasbi tumani",
+    "name_ru": "Касбинский район",
+    "name_en": "Kasbi district",
+    "name_uzc": "Касби тумани"
+   },
+   {
+    "code": "1710242",
+    "name_uz": "Chiroqchi tumani",
+    "name_ru": "Чиракчинский район",
+    "name_en": "Chirakchi district",
+    "name_uzc": "Чироқчи тумани"
+   },
+   {
+    "code": "1710245",
+    "name_uz": "Shahrisabz tumani",
+    "name_ru": "Шахрисабзский район",
+    "name_en": "Shakhrisabz district",
+    "name_uzc": "Шаҳрисабз тумани"
+   },
+   {
+    "code": "1710250",
+    "name_uz": "Yakkabog‘ tumani",
+    "name_ru": "Яккабагский район",
+    "name_en": "Yakkabag district",
+    "name_uzc": "Яккабоғ тумани"
+   }
+  ]
+ },
+ {
+  "code": "1712",
+  "name_uz": "Navoiy viloyati",
+  "name_ru": "Навоийская область",
+  "name_en": "Navoi region",
+  "name_uzc": "Навоий вилояти",
+  "districts": [
+   {
+    "code": "1712401",
+    "name_uz": "Navoiy shahri",
+    "name_ru": "Город Навои",
+    "name_en": "Navoi city",
+    "name_uzc": "Навоий шаҳри"
+   },
+   {
+    "code": "1712408",
+    "name_uz": "Zarafshon shahri",
+    "name_ru": "Город Зарафшан",
+    "name_en": "Zarafshan city",
+    "name_uzc": "Зарафшон шаҳри"
+   },
+   {
+    "code": "1712412",
+    "name_uz": "G‘ozg‘on shahri",
+    "name_ru": "Город Газган",
+    "name_en": "Gazgan city",
+    "name_uzc": "Ғозғон шаҳри"
+   },
+   {
+    "code": "1712211",
+    "name_uz": "Konimex tumani",
+    "name_ru": "Канимехский район",
+    "name_en": "Kanimekh district",
+    "name_uzc": "Конимех тумани"
+   },
+   {
+    "code": "1712216",
+    "name_uz": "Qiziltepa tumani",
+    "name_ru": "Кызылтепинский район",
+    "name_en": "Kyzyltepa district",
+    "name_uzc": "Қизилтепа тумани"
+   },
+   {
+    "code": "1712230",
+    "name_uz": "Navbahor tumani",
+    "name_ru": "Навбахорский район",
+    "name_en": "Navbahor district",
+    "name_uzc": "Навбаҳор тумани"
+   },
+   {
+    "code": "1712234",
+    "name_uz": "Karmana tumani",
+    "name_ru": "Карманинский район",
+    "name_en": "Karmana district",
+    "name_uzc": "Кармана тумани"
+   },
+   {
+    "code": "1712238",
+    "name_uz": "Nurota tumani",
+    "name_ru": "Нуратинский район",
+    "name_en": "Nurota district",
+    "name_uzc": "Нурота тумани"
+   },
+   {
+    "code": "1712244",
+    "name_uz": "Tomdi tumani",
+    "name_ru": "Тамдынский район",
+    "name_en": "Tomdy district",
+    "name_uzc": "Томди тумани"
+   },
+   {
+    "code": "1712248",
+    "name_uz": "Uchquduq tumani",
+    "name_ru": "Учкудукский район",
+    "name_en": "Uchkuduk district",
+    "name_uzc": "Учқудуқ тумани"
+   },
+   {
+    "code": "1712251",
+    "name_uz": "Xatirchi tumani",
+    "name_ru": "Хатырчинский район",
+    "name_en": "Khatyrchi district",
+    "name_uzc": "Хатирчи тумани"
+   }
+  ]
+ },
+ {
+  "code": "1714",
+  "name_uz": "Namangan viloyati",
+  "name_ru": "Наманганская область",
+  "name_en": "Namangan region",
+  "name_uzc": "Наманган вилояти",
+  "districts": [
+   {
+    "code": "1714401",
+    "name_uz": "Namangan shahri",
+    "name_ru": "Город Наманган",
+    "name_en": "Namangan city",
+    "name_uzc": "Наманган шаҳри"
+   },
+   {
+    "code": "1714204",
+    "name_uz": "Mingbuloq tumani",
+    "name_ru": "Мингбулакский район",
+    "name_en": "Mingbulak district",
+    "name_uzc": "Мингбулоқ тумани"
+   },
+   {
+    "code": "1714207",
+    "name_uz": "Kosonsoy tumani",
+    "name_ru": "Касансайский район",
+    "name_en": "Kasansay district",
+    "name_uzc": "Косонсой тумани"
+   },
+   {
+    "code": "1714212",
+    "name_uz": "Namangan tumani",
+    "name_ru": "Наманганский район",
+    "name_en": "Namangan district",
+    "name_uzc": "Наманган тумани"
+   },
+   {
+    "code": "1714216",
+    "name_uz": "Norin tumani",
+    "name_ru": "Нарынский район",
+    "name_en": "Naryn district",
+    "name_uzc": "Норин тумани"
+   },
+   {
+    "code": "1714219",
+    "name_uz": "Pop tumani",
+    "name_ru": "Папский район",
+    "name_en": "Pop district",
+    "name_uzc": "Поп тумани"
+   },
+   {
+    "code": "1714224",
+    "name_uz": "To‘raqo‘rg‘on tumani",
+    "name_ru": "Туракурганский район",
+    "name_en": "Turakurgan district",
+    "name_uzc": "Тўрақўрғон тумани"
+   },
+   {
+    "code": "1714229",
+    "name_uz": "Uychi tumani",
+    "name_ru": "Уйчинский район",
+    "name_en": "Uychi district",
+    "name_uzc": "Уйчи тумани"
+   },
+   {
+    "code": "1714234",
+    "name_uz": "Uchqo‘rg‘on tumani",
+    "name_ru": "Учкурганский район",
+    "name_en": "Uchkurgan district",
+    "name_uzc": "Учқўрғон тумани"
+   },
+   {
+    "code": "1714236",
+    "name_uz": "Chortoq tumani",
+    "name_ru": "Чартакский район",
+    "name_en": "Chartak district",
+    "name_uzc": "Чортоқ тумани"
+   },
+   {
+    "code": "1714237",
+    "name_uz": "Chust tumani",
+    "name_ru": "Чустский район",
+    "name_en": "Chust district",
+    "name_uzc": "Чуст тумани"
+   },
+   {
+    "code": "1714242",
+    "name_uz": "Yangiqo‘rg‘on tumani",
+    "name_ru": "Янгикурганский район",
+    "name_en": "Yangikurgan district",
+    "name_uzc": "Янгиқўрғон тумани"
+   }
+  ]
+ },
+ {
+  "code": "1718",
+  "name_uz": "Samarqand viloyati",
+  "name_ru": "Самаркандская область",
+  "name_en": "Samarkand region",
+  "name_uzc": "Самарқанд вилояти",
+  "districts": [
+   {
+    "code": "1718401",
+    "name_uz": "Samarqand shahri",
+    "name_ru": "Город Самарканд",
+    "name_en": "Samarkand city",
+    "name_uzc": "Самарқанд шаҳри"
+   },
+   {
+    "code": "1718406",
+    "name_uz": "Kattaqo'rg'on shahar",
+    "name_ru": "Город Каттакурган",
+    "name_en": "Kattaqo'rg'on city",
+    "name_uzc": "Каттақўрғон шаҳар"
+   },
+   {
+    "code": "1718203",
+    "name_uz": "Oqdaryo tumani",
+    "name_ru": "Акдарьинский район",
+    "name_en": "Akdarya district",
+    "name_uzc": "Оқдарё тумани"
+   },
+   {
+    "code": "1718206",
+    "name_uz": "Bulung‘ur tumani",
+    "name_ru": "Булунгурский район",
+    "name_en": "Bulungur district",
+    "name_uzc": "Булунғур тумани"
+   },
+   {
+    "code": "1718209",
+    "name_uz": "Jomboy tumani",
+    "name_ru": "Джамбайский район",
+    "name_en": "Jomboy district",
+    "name_uzc": "Жомбой тумани"
+   },
+   {
+    "code": "1718212",
+    "name_uz": "Ishtixon tumani",
+    "name_ru": "Иштыханский район",
+    "name_en": "Ishtykhan district",
+    "name_uzc": "Иштихон тумани"
+   },
+   {
+    "code": "1718215",
+    "name_uz": "Kattaqo‘rg‘on tumani",
+    "name_ru": "Каттакурганский район",
+    "name_en": "Kattakurgan district",
+    "name_uzc": "Каттақўрғон тумани"
+   },
+   {
+    "code": "1718216",
+    "name_uz": "Qo‘shrabot tumani",
+    "name_ru": "Кошрабадский район",
+    "name_en": "Koshrabad district",
+    "name_uzc": "Қўшработ тумани"
+   },
+   {
+    "code": "1718218",
+    "name_uz": "Narpay tumani",
+    "name_ru": "Нарпайский район",
+    "name_en": "Narpai district",
+    "name_uzc": "Нарпай тумани"
+   },
+   {
+    "code": "1718224",
+    "name_uz": "Payariq tumani",
+    "name_ru": "Пайарыкский район",
+    "name_en": "Payaryk district",
+    "name_uzc": "Паяриқ тумани"
+   },
+   {
+    "code": "1718227",
+    "name_uz": "Pastdarg‘om tumani",
+    "name_ru": "Пастдаргомский район",
+    "name_en": "Pastdargom district",
+    "name_uzc": "Пастдарғом тумани"
+   },
+   {
+    "code": "1718230",
+    "name_uz": "Paxtachi tumani",
+    "name_ru": "Пахтачийский район",
+    "name_en": "Pakhtachi district",
+    "name_uzc": "Пахтачи тумани"
+   },
+   {
+    "code": "1718233",
+    "name_uz": "Samarqand tumani",
+    "name_ru": "Самаркандский район",
+    "name_en": "Samarkand district",
+    "name_uzc": "Самарқанд тумани"
+   },
+   {
+    "code": "1718235",
+    "name_uz": "Nurobod tumani",
+    "name_ru": "Нурабадский район",
+    "name_en": "Nurabad district",
+    "name_uzc": "Нуробод тумани"
+   },
+   {
+    "code": "1718236",
+    "name_uz": "Urgut tumani",
+    "name_ru": "Ургутский район",
+    "name_en": "Urgut district",
+    "name_uzc": "Ургут тумани"
+   },
+   {
+    "code": "1718238",
+    "name_uz": "Tayloq tumani",
+    "name_ru": "Тайлякский район",
+    "name_en": "Tailak district",
+    "name_uzc": "Тайлоқ тумани"
+   }
+  ]
+ },
+ {
+  "code": "1722",
+  "name_uz": "Surxondaryo viloyati",
+  "name_ru": "Сурхандарьинская область",
+  "name_en": "Surkhandarya region",
+  "name_uzc": "Сурхондарё вилояти",
+  "districts": [
+   {
+    "code": "1722401",
+    "name_uz": "Termiz shahri",
+    "name_ru": "Город Термез",
+    "name_en": "Termiz city",
+    "name_uzc": "Термиз шаҳри"
+   },
+   {
+    "code": "1722201",
+    "name_uz": "Oltinsoy tumani",
+    "name_ru": "Алтынсайский район",
+    "name_en": "Altynsay district",
+    "name_uzc": "Олтинсой тумани"
+   },
+   {
+    "code": "1722202",
+    "name_uz": "Angor tumani",
+    "name_ru": "Ангорский район",
+    "name_en": "Angor district",
+    "name_uzc": "Ангор тумани"
+   },
+   {
+    "code": "1722203",
+    "name_uz": "Bandixon tumani",
+    "name_ru": "Бандихонский район",
+    "name_en": "Bandykhan district",
+    "name_uzc": "Бандихон тумани"
+   },
+   {
+    "code": "1722204",
+    "name_uz": "Boysun tumani",
+    "name_ru": "Байсунский район",
+    "name_en": "Baysun district",
+    "name_uzc": "Бойсун тумани"
+   },
+   {
+    "code": "1722207",
+    "name_uz": "Muzrabot tumani",
+    "name_ru": "Музрабадский район",
+    "name_en": "Muzrabad district",
+    "name_uzc": "Музработ тумани"
+   },
+   {
+    "code": "1722210",
+    "name_uz": "Denov tumani",
+    "name_ru": "Денауский район",
+    "name_en": "Denau district",
+    "name_uzc": "Денов тумани"
+   },
+   {
+    "code": "1722212",
+    "name_uz": "Jarqo‘rg‘on tumani",
+    "name_ru": "Джаркурганский район",
+    "name_en": "Jarkurgan district",
+    "name_uzc": "Жарқўрғон тумани"
+   },
+   {
+    "code": "1722214",
+    "name_uz": "Qumqo‘rg‘on tumani",
+    "name_ru": "Кумкурганский район",
+    "name_en": "Kumkurgan district",
+    "name_uzc": "Қумқўрғон тумани"
+   },
+   {
+    "code": "1722215",
+    "name_uz": "Qiziriq tumani",
+    "name_ru": "Кизирикский район",
+    "name_en": "Kizirik district",
+    "name_uzc": "Қизириқ тумани"
+   },
+   {
+    "code": "1722217",
+    "name_uz": "Sariosiyo tumani",
+    "name_ru": "Сариасийский район",
+    "name_en": "Sariosia district",
+    "name_uzc": "Сариосиё тумани"
+   },
+   {
+    "code": "1722220",
+    "name_uz": "Termiz tumani",
+    "name_ru": "Термезский район",
+    "name_en": "Termiz district",
+    "name_uzc": "Термиз тумани"
+   },
+   {
+    "code": "1722221",
+    "name_uz": "Uzun tumani",
+    "name_ru": "Узунский район",
+    "name_en": "Uzun district",
+    "name_uzc": "Узун тумани"
+   },
+   {
+    "code": "1722223",
+    "name_uz": "Sherobod tumani",
+    "name_ru": "Шерабадский район",
+    "name_en": "Sherabad district",
+    "name_uzc": "Шеробод тумани"
+   },
+   {
+    "code": "1722226",
+    "name_uz": "Sho‘rchi tumani",
+    "name_ru": "Шурчинский район",
+    "name_en": "Shurchi district",
+    "name_uzc": "Шўрчи тумани"
+   }
+  ]
+ },
+ {
+  "code": "1724",
+  "name_uz": "Sirdaryo viloyati",
+  "name_ru": "Сырдарьинская область",
+  "name_en": "Syrdarya region",
+  "name_uzc": "Сирдарё вилояти",
+  "districts": [
+   {
+    "code": "1724401",
+    "name_uz": "Guliston shahri",
+    "name_ru": "Город Гулистан",
+    "name_en": "Gulistan city",
+    "name_uzc": "Гулистон шаҳри"
+   },
+   {
+    "code": "1724410",
+    "name_uz": "Shirin shahri",
+    "name_ru": "Город Ширин",
+    "name_en": "Shirin city",
+    "name_uzc": "Ширин шаҳри"
+   },
+   {
+    "code": "1724413",
+    "name_uz": "Yangiyer shahri",
+    "name_ru": "Город Янгиер",
+    "name_en": "Yangier city",
+    "name_uzc": "Янгийер шаҳри"
+   },
+   {
+    "code": "1724206",
+    "name_uz": "Oqoltin tumani",
+    "name_ru": "Акалтынский район",
+    "name_en": "Akaltyn district",
+    "name_uzc": "Оқолтин тумани"
+   },
+   {
+    "code": "1724212",
+    "name_uz": "Boyovut tumani",
+    "name_ru": "Баяутский район",
+    "name_en": "Bayaut district",
+    "name_uzc": "Боёвут тумани"
+   },
+   {
+    "code": "1724216",
+    "name_uz": "Sayxunobod tumani",
+    "name_ru": "Сайхунабадский район",
+    "name_en": "Saykhunabad district",
+    "name_uzc": "Сайхунобод тумани"
+   },
+   {
+    "code": "1724220",
+    "name_uz": "Guliston tumani",
+    "name_ru": "Гулистанский район",
+    "name_en": "Gulistan district",
+    "name_uzc": "Гулистон тумани"
+   },
+   {
+    "code": "1724226",
+    "name_uz": "Sardoba tumani",
+    "name_ru": "Сардобский район",
+    "name_en": "Sardoba district",
+    "name_uzc": "Сардоба тумани"
+   },
+   {
+    "code": "1724228",
+    "name_uz": "Mirzaobod tumani",
+    "name_ru": "Мирзаабадский район",
+    "name_en": "Mirzaabad district",
+    "name_uzc": "Мирзаобод тумани"
+   },
+   {
+    "code": "1724231",
+    "name_uz": "Sirdaryo tumani",
+    "name_ru": "Сырдарьинский район",
+    "name_en": "Syrdarya district",
+    "name_uzc": "Сирдарё тумани"
+   },
+   {
+    "code": "1724235",
+    "name_uz": "Xovos tumani",
+    "name_ru": "Хавасский район",
+    "name_en": "Khovos district",
+    "name_uzc": "Ховос тумани"
+   }
+  ]
+ },
+ {
+  "code": "1727",
+  "name_uz": "Toshkent viloyati",
+  "name_ru": "Ташкентская область",
+  "name_en": "Tashkent region",
+  "name_uzc": "Тошкент вилояти",
+  "districts": [
+   {
+    "code": "1727401",
+    "name_uz": "Nurafshon shahri",
+    "name_ru": "Город Нурафшон",
+    "name_en": "Nurafshan city",
+    "name_uzc": "Нурафшон шаҳри"
+   },
+   {
+    "code": "1727404",
+    "name_uz": "Olmaliq shahri",
+    "name_ru": "Город Алмалык",
+    "name_en": "Almalyk city",
+    "name_uzc": "Олмалиқ шаҳри"
+   },
+   {
+    "code": "1727407",
+    "name_uz": "Angren shahri",
+    "name_ru": "Город Ангрен",
+    "name_en": "Angren city",
+    "name_uzc": "Ангрен шаҳри"
+   },
+   {
+    "code": "1727413",
+    "name_uz": "Bekobod shahri",
+    "name_ru": "Город Бекабад",
+    "name_en": "Bekabad city",
+    "name_uzc": "Бекобод шаҳри"
+   },
+   {
+    "code": "1727419",
+    "name_uz": "Chirchiq shahri",
+    "name_ru": "Город Чирчик",
+    "name_en": "Chirchik city",
+    "name_uzc": "Чирчиқ шаҳри"
+   },
+   {
+    "code": "1727415",
+    "name_uz": "Ohangaron shahri",
+    "name_ru": "Город Ахангаран",
+    "name_en": "Akhangaran city",
+    "name_uzc": "Оҳангарон шаҳри"
+   },
+   {
+    "code": "1727424",
+    "name_uz": "Yangiyo‘lshahri",
+    "name_ru": "Город Янгиюль",
+    "name_en": "Yangiyul city",
+    "name_uzc": "Янгийўлшаҳри"
+   },
+   {
+    "code": "1727206",
+    "name_uz": "Oqqo‘rg‘on tumani",
+    "name_ru": "Аккурганский район",
+    "name_en": "Akkurgan district",
+    "name_uzc": "Оққўрғон тумани"
+   },
+   {
+    "code": "1727212",
+    "name_uz": "Ohangaron tumani",
+    "name_ru": "Ахангаранский район",
+    "name_en": "Akhangaran district",
+    "name_uzc": "Оҳангарон тумани"
+   },
+   {
+    "code": "1727220",
+    "name_uz": "Bekobod tumani",
+    "name_ru": "Бекабадский район",
+    "name_en": "Bekabad district",
+    "name_uzc": "Бекобод тумани"
+   },
+   {
+    "code": "1727224",
+    "name_uz": "Bo‘stonliq tumani",
+    "name_ru": "Бостанлыкский район",
+    "name_en": "Bostanlyk district",
+    "name_uzc": "Бўстонлиқ тумани"
+   },
+   {
+    "code": "1727228",
+    "name_uz": "Bo‘ka tumani",
+    "name_ru": "Букинский район",
+    "name_en": "Buka district",
+    "name_uzc": "Бўка тумани"
+   },
+   {
+    "code": "1727233",
+    "name_uz": "Quyichirchiq tumani",
+    "name_ru": "Куйичирчикский район",
+    "name_en": "Kuyichirchik district",
+    "name_uzc": "Қуйичирчиқ тумани"
+   },
+   {
+    "code": "1727237",
+    "name_uz": "Zangiota tumani",
+    "name_ru": "Зангиатинский район",
+    "name_en": "Zangiata district",
+    "name_uzc": "Зангиота тумани"
+   },
+   {
+    "code": "1727239",
+    "name_uz": "Yuqorichirchiq tumani",
+    "name_ru": "Юкоричирчикский район",
+    "name_en": "Yukorichirchik district",
+    "name_uzc": "Юқоричирчиқ тумани"
+   },
+   {
+    "code": "1727248",
+    "name_uz": "Qibray tumani",
+    "name_ru": "Кибрайский район",
+    "name_en": "Kibray district",
+    "name_uzc": "Қибрай тумани"
+   },
+   {
+    "code": "1727249",
+    "name_uz": "Parkent tumani",
+    "name_ru": "Паркентский район",
+    "name_en": "Parkent district",
+    "name_uzc": "Паркент тумани"
+   },
+   {
+    "code": "1727250",
+    "name_uz": "Piskent tumani",
+    "name_ru": "Пскентский район",
+    "name_en": "Piskent district",
+    "name_uzc": "Пискент тумани"
+   },
+   {
+    "code": "1727253",
+    "name_uz": "O‘rtachirchiq tumani",
+    "name_ru": "Уртачирчикский район",
+    "name_en": "Urtachirchik district",
+    "name_uzc": "Ўртачирчиқ тумани"
+   },
+   {
+    "code": "1727256",
+    "name_uz": "Chinoz tumani",
+    "name_ru": "Чиназский район",
+    "name_en": "Chinaz district",
+    "name_uzc": "Чиноз тумани"
+   },
+   {
+    "code": "1727259",
+    "name_uz": "Yangiyo‘l tumani",
+    "name_ru": "Янгиюльский район",
+    "name_en": "Yangiyul district",
+    "name_uzc": "Янгийўл тумани"
+   },
+   {
+    "code": "1727265",
+    "name_uz": "Toshkent tumani",
+    "name_ru": "Ташкентский район",
+    "name_en": "Tashkent district",
+    "name_uzc": "Тошкент тумани"
+   }
+  ]
+ },
+ {
+  "code": "1730",
+  "name_uz": "Farg‘ona viloyati",
+  "name_ru": "Ферганская область",
+  "name_en": "Fergana region",
+  "name_uzc": "Фарғона вилояти",
+  "districts": [
+   {
+    "code": "1730401",
+    "name_uz": "Farg‘ona shahri",
+    "name_ru": "Город Фергана",
+    "name_en": "Fergana city",
+    "name_uzc": "Фарғона шаҳри"
+   },
+   {
+    "code": "1730405",
+    "name_uz": "Qo‘qon shahri",
+    "name_ru": "Город Коканд",
+    "name_en": "Kokand city",
+    "name_uzc": "Қўқон шаҳри"
+   },
+   {
+    "code": "1730408",
+    "name_uz": "Quvasoy shahri",
+    "name_ru": "Город Кувасай",
+    "name_en": "Kuvasay city",
+    "name_uzc": "Қувасой шаҳри"
+   },
+   {
+    "code": "1730412",
+    "name_uz": "Marg‘ilon shahri",
+    "name_ru": "Город Маргилан",
+    "name_en": "Margilan city",
+    "name_uzc": "Марғилон шаҳри"
+   },
+   {
+    "code": "1730203",
+    "name_uz": "Oltiariq tumani",
+    "name_ru": "Алтыарыкский район",
+    "name_en": "Altyaryk district",
+    "name_uzc": "Олтиариқ тумани"
+   },
+   {
+    "code": "1730206",
+    "name_uz": "Qo‘shtepa tumani",
+    "name_ru": "Куштепинский район",
+    "name_en": "Kushtepa district",
+    "name_uzc": "Қўштепа тумани"
+   },
+   {
+    "code": "1730209",
+    "name_uz": "Bog‘dod tumani",
+    "name_ru": "Багдадский район",
+    "name_en": "Baghdad district",
+    "name_uzc": "Боғдод тумани"
+   },
+   {
+    "code": "1730212",
+    "name_uz": "Buvayda tumani",
+    "name_ru": "Бувайдинский район",
+    "name_en": "Buvayda district",
+    "name_uzc": "Бувайда тумани"
+   },
+   {
+    "code": "1730215",
+    "name_uz": "Beshariq tumani",
+    "name_ru": "Бешарыкский район",
+    "name_en": "Besharik district",
+    "name_uzc": "Бешариқ тумани"
+   },
+   {
+    "code": "1730218",
+    "name_uz": "Quva tumani",
+    "name_ru": "Кувинский район",
+    "name_en": "Kuva district",
+    "name_uzc": "Қува тумани"
+   },
+   {
+    "code": "1730221",
+    "name_uz": "Uchko‘prik tumani",
+    "name_ru": "Учкуприкский район",
+    "name_en": "Uchkuprik district",
+    "name_uzc": "Учкўприк тумани"
+   },
+   {
+    "code": "1730224",
+    "name_uz": "Rishton tumani",
+    "name_ru": "Риштанский район",
+    "name_en": "Rishtan district",
+    "name_uzc": "Риштон тумани"
+   },
+   {
+    "code": "1730226",
+    "name_uz": "So‘x tumani",
+    "name_ru": "Сохский район",
+    "name_en": "Sokh district",
+    "name_uzc": "Сўх тумани"
+   },
+   {
+    "code": "1730227",
+    "name_uz": "Toshloq tumani",
+    "name_ru": "Ташлакский район",
+    "name_en": "Tashlak district",
+    "name_uzc": "Тошлоқ тумани"
+   },
+   {
+    "code": "1730230",
+    "name_uz": "O‘zbekiston tumani",
+    "name_ru": "Узбекистанский район",
+    "name_en": "Uzbekistan district",
+    "name_uzc": "Ўзбекистон тумани"
+   },
+   {
+    "code": "1730233",
+    "name_uz": "Farg‘ona tumani",
+    "name_ru": "Ферганский район",
+    "name_en": "Fergana district",
+    "name_uzc": "Фарғона тумани"
+   },
+   {
+    "code": "1730236",
+    "name_uz": "Dang‘ara tumani",
+    "name_ru": "Дангаринский район",
+    "name_en": "Dangara district",
+    "name_uzc": "Данғара тумани"
+   },
+   {
+    "code": "1730238",
+    "name_uz": "Furqat tumani",
+    "name_ru": "Фуркатский район",
+    "name_en": "Furkat district",
+    "name_uzc": "Фурқат тумани"
+   },
+   {
+    "code": "1730242",
+    "name_uz": "Yozyovon tumani",
+    "name_ru": "Язъяванский район",
+    "name_en": "Yazyavan district",
+    "name_uzc": "Ёзёвон тумани"
+   }
+  ]
+ },
+ {
+  "code": "1733",
+  "name_uz": "Xorazm viloyati",
+  "name_ru": "Хорезмская область",
+  "name_en": "Khorezm region",
+  "name_uzc": "Хоразм вилояти",
+  "districts": [
+   {
+    "code": "1733401",
+    "name_uz": "Urganch shahri",
+    "name_ru": "Город Ургенч",
+    "name_en": "Urgench city",
+    "name_uzc": "Урганч шаҳри"
+   },
+   {
+    "code": "1733406",
+    "name_uz": "Xiva shahri",
+    "name_ru": "Город Хива",
+    "name_en": "Khiva city",
+    "name_uzc": "Хива шаҳри"
+   },
+   {
+    "code": "1733204",
+    "name_uz": "Bog‘ot tumani",
+    "name_ru": "Багатский район",
+    "name_en": "Bagat district",
+    "name_uzc": "Боғот тумани"
+   },
+   {
+    "code": "1733208",
+    "name_uz": "Gurlan tumani",
+    "name_ru": "Гурленский район",
+    "name_en": "Gurlan district",
+    "name_uzc": "Гурлан тумани"
+   },
+   {
+    "code": "1733212",
+    "name_uz": "Qo‘shko‘pir tumani",
+    "name_ru": "Кошкупырский район",
+    "name_en": "Kushkupyr district",
+    "name_uzc": "Қўшкўпир тумани"
+   },
+   {
+    "code": "1733217",
+    "name_uz": "Urganch tumani",
+    "name_ru": "Ургенчский район",
+    "name_en": "Urgench district",
+    "name_uzc": "Урганч тумани"
+   },
+   {
+    "code": "1733220",
+    "name_uz": "Xazorasp tumani",
+    "name_ru": "Хазараспский район",
+    "name_en": "Khazarasp district",
+    "name_uzc": "Хазорасп тумани"
+   },
+   {
+    "code": "1733221",
+    "name_uz": "Tuproqqal’a tumani",
+    "name_ru": "Тупроккалинский район",
+    "name_en": "Tuprakkala district",
+    "name_uzc": "Тупроққалъа тумани"
+   },
+   {
+    "code": "1733223",
+    "name_uz": "Xonqa tumani",
+    "name_ru": "Ханкинский район",
+    "name_en": "Khanka district",
+    "name_uzc": "Хонқа тумани"
+   },
+   {
+    "code": "1733226",
+    "name_uz": "Xiva tumani",
+    "name_ru": "Хивинский район",
+    "name_en": "Khiva district",
+    "name_uzc": "Хива тумани"
+   },
+   {
+    "code": "1733230",
+    "name_uz": "Shovot tumani",
+    "name_ru": "Шаватский район",
+    "name_en": "Shavat district",
+    "name_uzc": "Шовот тумани"
+   },
+   {
+    "code": "1733233",
+    "name_uz": "Yangiariq tumani",
+    "name_ru": "Янгиарыкский район",
+    "name_en": "Yangiaryk district",
+    "name_uzc": "Янгиариқ тумани"
+   },
+   {
+    "code": "1733236",
+    "name_uz": "Yangibozor tumani",
+    "name_ru": "Янгибазарский район",
+    "name_en": "Yangibazar district",
+    "name_uzc": "Янгибозор тумани"
+   }
+  ]
+ },
+ {
+  "code": "1726",
+  "name_uz": "Toshkent shahri",
+  "name_ru": "город Ташкент",
+  "name_en": "Tashkent city",
+  "name_uzc": "Тошкент шаҳри",
+  "districts": [
+   {
+    "code": "1726262",
+    "name_uz": "Uchtepa tumani",
+    "name_ru": "Учтепинский район",
+    "name_en": "Uchtepa district",
+    "name_uzc": "Учтепа тумани"
+   },
+   {
+    "code": "1726264",
+    "name_uz": "Bektemir tumani",
+    "name_ru": "Бектемирский район",
+    "name_en": "Bektemir district",
+    "name_uzc": "Бектемир тумани"
+   },
+   {
+    "code": "1726266",
+    "name_uz": "Yunusobod tumani",
+    "name_ru": "Юнусабадский район",
+    "name_en": "Yunusabad district",
+    "name_uzc": "Юнусобод тумани"
+   },
+   {
+    "code": "1726269",
+    "name_uz": "Mirzo Ulug‘bek tumani",
+    "name_ru": "Мирзо Улугбекский район",
+    "name_en": "Mirzo Ulugbek district",
+    "name_uzc": "Мирзо Улуғбек тумани"
+   },
+   {
+    "code": "1726273",
+    "name_uz": "Mirobod tumani",
+    "name_ru": "Мирабадский район",
+    "name_en": "Mirabad district",
+    "name_uzc": "Миробод тумани"
+   },
+   {
+    "code": "1726277",
+    "name_uz": "Shayxontoxur tumani",
+    "name_ru": "Шайхантахурский район",
+    "name_en": "Shaykhantakhur district",
+    "name_uzc": "Шайхонтохур тумани"
+   },
+   {
+    "code": "1726280",
+    "name_uz": "Olmazor tumani",
+    "name_ru": "Алмазарский район",
+    "name_en": "Almazar district",
+    "name_uzc": "Олмазор тумани"
+   },
+   {
+    "code": "1726283",
+    "name_uz": "Sirg‘ali tumani",
+    "name_ru": "Сергелийский район",
+    "name_en": "Sergeli district",
+    "name_uzc": "Сирғали тумани"
+   },
+   {
+    "code": "1726287",
+    "name_uz": "Yakkasaroy tumani",
+    "name_ru": "Яккасарайский район",
+    "name_en": "Yakkasaray district",
+    "name_uzc": "Яккасарой тумани"
+   },
+   {
+    "code": "1726290",
+    "name_uz": "Yashnobod tumani",
+    "name_ru": "Яшнободский район",
+    "name_en": "Yashnabad district",
+    "name_uzc": "Яшнобод тумани"
+   },
+   {
+    "code": "1726292",
+    "name_uz": "Yangihayot tumani",
+    "name_ru": "Янгихаётский район",
+    "name_en": "Yangikhayot district",
+    "name_uzc": "Янгиҳаёт тумани"
+   },
+   {
+    "code": "1726294",
+    "name_uz": "Chilonzor tumani",
+    "name_ru": "Чиланзарский район",
+    "name_en": "Chilanzar district",
+    "name_uzc": "Чилонзор тумани"
+   }
+  ]
+ }
+]

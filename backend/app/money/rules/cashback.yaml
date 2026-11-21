@@ -1,0 +1,15 @@
+# Cards with a published cashback percentage. Read on 2026-11-21. `rate` is the percent returned;
+# `applies_to` says on what. Only percentages read on a bank's own page are listed.
+as_of: 2026-11-21
+products:
+  - kind: cashback
+    bank: TBC Bank Uzbekistan
+    name: TBC Salom
+    rate: 1
+    applies_to: card purchases made through a payment terminal
+    term_months: null
+    min_amount: 0
+    url: https://tbcbank.uz/ru/product/debit-card/
+    verified: true
+    quote: "Возвращаем 1% с каждой покупки по TBC Salom через терминал оплаты"
+    note: 1% without the TBC Plus subscription (2% with it), with a cap on the amount returned; paid in the bank's points, 1 point = 1 so'm.

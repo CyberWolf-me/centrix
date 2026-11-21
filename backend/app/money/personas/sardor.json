@@ -1,0 +1,1661 @@
+{
+ "id": "sardor",
+ "kind": "personal",
+ "business_type": "personal",
+ "language": "uz",
+ "profile": {
+  "name": "Sardor",
+  "salary_day": 5,
+  "goal": {
+   "kind": "car",
+   "amount": 160000000,
+   "months": 18
+  },
+  "cushion_months": 1.0
+ },
+ "period": {
+  "from": "2026-09-01",
+  "to": "2026-11-20"
+ },
+ "card": "8600 **** **** 4821",
+ "opening_balance": 9400000,
+ "closing_balance": 26538600,
+ "obligations": [
+  {
+   "kind": "instalment",
+   "counterparty": "Uzum Nasiya",
+   "amount": 4340000,
+   "monthly": 620000,
+   "months_left": 7,
+   "note": "Qolgan to'lovlar: 7 x 620 000"
+  },
+  {
+   "kind": "instalment",
+   "counterparty": "Alif Nasiya",
+   "amount": 1640000,
+   "monthly": 410000,
+   "months_left": 4,
+   "note": "Qolgan to'lovlar: 4 x 410 000"
+  },
+  {
+   "kind": "loan",
+   "counterparty": "Kapitalbank kredit",
+   "amount": 18900000,
+   "monthly": 1350000,
+   "months_left": 14,
+   "note": "Qolgan to'lovlar: 14 x 1 350 000"
+  }
+ ],
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "amount": 39300,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "10:43",
+   "balance_after": 9360700
+  },
+  {
+   "date": "2026-09-01",
+   "amount": 159500,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "14:11",
+   "balance_after": 9201200
+  },
+  {
+   "date": "2026-09-01",
+   "amount": 93900,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "16:21",
+   "balance_after": 9107300
+  },
+  {
+   "date": "2026-09-01",
+   "amount": 241400,
+   "direction": "out",
+   "counterparty": "Black Star Burger",
+   "note": "",
+   "channel": "card",
+   "time": "19:27",
+   "balance_after": 8865900
+  },
+  {
+   "date": "2026-09-02",
+   "amount": 70000,
+   "direction": "out",
+   "counterparty": "Beeline",
+   "note": "Mobil aloqa",
+   "channel": "card",
+   "time": "08:50",
+   "balance_after": 8795900
+  },
+  {
+   "date": "2026-09-02",
+   "amount": 127600,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "15:03",
+   "balance_after": 8668300
+  },
+  {
+   "date": "2026-09-02",
+   "amount": 148400,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "",
+   "channel": "card",
+   "time": "20:17",
+   "balance_after": 8519900
+  },
+  {
+   "date": "2026-09-03",
+   "amount": 39000,
+   "direction": "out",
+   "counterparty": "Yandex Plus",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "14:16",
+   "balance_after": 8480900
+  },
+  {
+   "date": "2026-09-03",
+   "amount": 69200,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "16:33",
+   "balance_after": 8411700
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 149000,
+   "direction": "out",
+   "counterparty": "Uzonline",
+   "note": "Internet",
+   "channel": "card",
+   "time": "10:38",
+   "balance_after": 8262700
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 144800,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "15:41",
+   "balance_after": 8117900
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 58500,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "",
+   "channel": "card",
+   "time": "18:57",
+   "balance_after": 8059400
+  },
+  {
+   "date": "2026-09-05",
+   "amount": 14500000,
+   "direction": "in",
+   "counterparty": "Orient Soft MChJ",
+   "note": "Ish haqi, sentabr",
+   "channel": "transfer",
+   "time": "10:48",
+   "balance_after": 22559400
+  },
+  {
+   "date": "2026-09-05",
+   "amount": 216400,
+   "direction": "out",
+   "counterparty": "Korzinka Chilonzor",
+   "note": "",
+   "channel": "card",
+   "time": "13:30",
+   "balance_after": 22343000
+  },
+  {
+   "date": "2026-09-05",
+   "amount": 121800,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "19:20",
+   "balance_after": 22221200
+  },
+  {
+   "date": "2026-09-06",
+   "amount": 1000000,
+   "direction": "out",
+   "counterparty": "Onam",
+   "note": "",
+   "channel": "transfer",
+   "time": "09:02",
+   "balance_after": 21221200
+  },
+  {
+   "date": "2026-09-06",
+   "amount": 158200,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "14:11",
+   "balance_after": 21063000
+  },
+  {
+   "date": "2026-09-06",
+   "amount": 202500,
+   "direction": "out",
+   "counterparty": "Oqtepa Lavash",
+   "note": "",
+   "channel": "card",
+   "time": "16:42",
+   "balance_after": 20860500
+  },
+  {
+   "date": "2026-09-06",
+   "amount": 640000,
+   "direction": "out",
+   "counterparty": "LC Waikiki",
+   "note": "",
+   "channel": "card",
+   "time": "19:27",
+   "balance_after": 20220500
+  },
+  {
+   "date": "2026-09-07",
+   "amount": 1350000,
+   "direction": "out",
+   "counterparty": "Kapitalbank kredit",
+   "note": "Kredit so'ndirish",
+   "channel": "transfer",
+   "time": "10:29",
+   "balance_after": 18870500
+  },
+  {
+   "date": "2026-09-07",
+   "amount": 281200,
+   "direction": "out",
+   "counterparty": "Korzinka Chilonzor",
+   "note": "",
+   "channel": "card",
+   "time": "14:30",
+   "balance_after": 18589300
+  },
+  {
+   "date": "2026-09-07",
+   "amount": 251300,
+   "direction": "out",
+   "counterparty": "Coffee Boom",
+   "note": "",
+   "channel": "card",
+   "time": "18:46",
+   "balance_after": 18338000
+  },
+  {
+   "date": "2026-09-08",
+   "amount": 44900,
+   "direction": "out",
+   "counterparty": "Spotify",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "08:21",
+   "balance_after": 18293100
+  },
+  {
+   "date": "2026-09-08",
+   "amount": 16700,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "14:17",
+   "balance_after": 18276400
+  },
+  {
+   "date": "2026-09-08",
+   "amount": 35500,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "18:47",
+   "balance_after": 18240900
+  },
+  {
+   "date": "2026-09-09",
+   "amount": 72500,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "09:13",
+   "balance_after": 18168400
+  },
+  {
+   "date": "2026-09-09",
+   "amount": 97100,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "15:10",
+   "balance_after": 18071300
+  },
+  {
+   "date": "2026-09-10",
+   "amount": 4500000,
+   "direction": "in",
+   "counterparty": "Aziz T.",
+   "note": "ijara",
+   "channel": "transfer",
+   "time": "12:55",
+   "balance_after": 22571300
+  },
+  {
+   "date": "2026-09-10",
+   "amount": 225400,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "15:13",
+   "balance_after": 22345900
+  },
+  {
+   "date": "2026-09-11",
+   "amount": 155200,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "15:28",
+   "balance_after": 22190700
+  },
+  {
+   "date": "2026-09-12",
+   "amount": 32800,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "11:04",
+   "balance_after": 22157900
+  },
+  {
+   "date": "2026-09-12",
+   "amount": 16200,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "13:09",
+   "balance_after": 22141700
+  },
+  {
+   "date": "2026-09-12",
+   "amount": 45300,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "15:47",
+   "balance_after": 22096400
+  },
+  {
+   "date": "2026-09-12",
+   "amount": 9800000,
+   "direction": "out",
+   "counterparty": "TDIU kontrakt to'lovi",
+   "note": "Kontrakt to'lovi",
+   "channel": "transfer",
+   "time": "18:53",
+   "balance_after": 12296400
+  },
+  {
+   "date": "2026-09-13",
+   "amount": 328700,
+   "direction": "out",
+   "counterparty": "Korzinka Chilonzor",
+   "note": "",
+   "channel": "card",
+   "time": "09:08",
+   "balance_after": 11967700
+  },
+  {
+   "date": "2026-09-13",
+   "amount": 40600,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "17:16",
+   "balance_after": 11927100
+  },
+  {
+   "date": "2026-09-14",
+   "amount": 129000,
+   "direction": "out",
+   "counterparty": "Netflix",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "09:49",
+   "balance_after": 11798100
+  },
+  {
+   "date": "2026-09-14",
+   "amount": 314000,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "",
+   "channel": "card",
+   "time": "12:51",
+   "balance_after": 11484100
+  },
+  {
+   "date": "2026-09-14",
+   "amount": 40800,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "15:50",
+   "balance_after": 11443300
+  },
+  {
+   "date": "2026-09-14",
+   "amount": 87600,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "19:28",
+   "balance_after": 11355700
+  },
+  {
+   "date": "2026-09-15",
+   "amount": 620000,
+   "direction": "out",
+   "counterparty": "Uzum Nasiya",
+   "note": "Muddatli to'lov",
+   "channel": "card",
+   "time": "15:08",
+   "balance_after": 10735700
+  },
+  {
+   "date": "2026-09-16",
+   "amount": 372000,
+   "direction": "out",
+   "counterparty": "Kommunal to'lovlar (Payme)",
+   "note": "Gaz, elektr, suv",
+   "channel": "card",
+   "time": "09:25",
+   "balance_after": 10363700
+  },
+  {
+   "date": "2026-09-16",
+   "amount": 84500,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "14:50",
+   "balance_after": 10279200
+  },
+  {
+   "date": "2026-09-17",
+   "amount": 35000,
+   "direction": "out",
+   "counterparty": "iTV",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "14:04",
+   "balance_after": 10244200
+  },
+  {
+   "date": "2026-09-17",
+   "amount": 126100,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "19:29",
+   "balance_after": 10118100
+  },
+  {
+   "date": "2026-09-18",
+   "amount": 410000,
+   "direction": "out",
+   "counterparty": "Alif Nasiya",
+   "note": "Muddatli to'lov",
+   "channel": "card",
+   "time": "10:02",
+   "balance_after": 9708100
+  },
+  {
+   "date": "2026-09-18",
+   "amount": 30100,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "15:52",
+   "balance_after": 9678000
+  },
+  {
+   "date": "2026-09-18",
+   "amount": 178400,
+   "direction": "out",
+   "counterparty": "Oqtepa Lavash",
+   "note": "",
+   "channel": "card",
+   "time": "18:10",
+   "balance_after": 9499600
+  },
+  {
+   "date": "2026-09-19",
+   "amount": 49000,
+   "direction": "out",
+   "counterparty": "Telegram Premium",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "09:30",
+   "balance_after": 9450600
+  },
+  {
+   "date": "2026-09-19",
+   "amount": 111900,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "14:24",
+   "balance_after": 9338700
+  },
+  {
+   "date": "2026-09-19",
+   "amount": 38500,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "19:52",
+   "balance_after": 9300200
+  },
+  {
+   "date": "2026-09-20",
+   "amount": 1087900,
+   "direction": "out",
+   "counterparty": "Terra Pro",
+   "note": "",
+   "channel": "card",
+   "time": "09:39",
+   "balance_after": 8212300
+  },
+  {
+   "date": "2026-09-23",
+   "amount": 382900,
+   "direction": "out",
+   "counterparty": "Korzinka Chilonzor",
+   "note": "",
+   "channel": "card",
+   "time": "08:09",
+   "balance_after": 7829400
+  },
+  {
+   "date": "2026-09-23",
+   "amount": 37500,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "13:12",
+   "balance_after": 7791900
+  },
+  {
+   "date": "2026-09-23",
+   "amount": 144500,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "18:35",
+   "balance_after": 7647400
+  },
+  {
+   "date": "2026-09-24",
+   "amount": 326100,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "10:28",
+   "balance_after": 7321300
+  },
+  {
+   "date": "2026-09-24",
+   "amount": 83100,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "16:16",
+   "balance_after": 7238200
+  },
+  {
+   "date": "2026-09-25",
+   "amount": 38500,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "11:04",
+   "balance_after": 7199700
+  },
+  {
+   "date": "2026-09-25",
+   "amount": 141300,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "17:21",
+   "balance_after": 7058400
+  },
+  {
+   "date": "2026-09-30",
+   "amount": 240900,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "08:10",
+   "balance_after": 6817500
+  },
+  {
+   "date": "2026-10-01",
+   "amount": 147200,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "08:29",
+   "balance_after": 6670300
+  },
+  {
+   "date": "2026-10-02",
+   "amount": 70000,
+   "direction": "out",
+   "counterparty": "Beeline",
+   "note": "Mobil aloqa",
+   "channel": "card",
+   "time": "20:09",
+   "balance_after": 6600300
+  },
+  {
+   "date": "2026-10-03",
+   "amount": 39000,
+   "direction": "out",
+   "counterparty": "Yandex Plus",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "08:11",
+   "balance_after": 6561300
+  },
+  {
+   "date": "2026-10-04",
+   "amount": 149000,
+   "direction": "out",
+   "counterparty": "Uzonline",
+   "note": "Internet",
+   "channel": "card",
+   "time": "10:31",
+   "balance_after": 6412300
+  },
+  {
+   "date": "2026-10-05",
+   "amount": 14500000,
+   "direction": "in",
+   "counterparty": "Orient Soft MChJ",
+   "note": "Ish haqi, oktabr",
+   "channel": "transfer",
+   "time": "13:39",
+   "balance_after": 20912300
+  },
+  {
+   "date": "2026-10-05",
+   "amount": 101600,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "19:42",
+   "balance_after": 20810700
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 1000000,
+   "direction": "out",
+   "counterparty": "Onam",
+   "note": "",
+   "channel": "transfer",
+   "time": "08:27",
+   "balance_after": 19810700
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 343400,
+   "direction": "out",
+   "counterparty": "Korzinka Chilonzor",
+   "note": "",
+   "channel": "card",
+   "time": "11:21",
+   "balance_after": 19467300
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 15700,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "12:49",
+   "balance_after": 19451600
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 126800,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "16:29",
+   "balance_after": 19324800
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 108500,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "17:25",
+   "balance_after": 19216300
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 228200,
+   "direction": "out",
+   "counterparty": "Evos",
+   "note": "",
+   "channel": "card",
+   "time": "20:49",
+   "balance_after": 18988100
+  },
+  {
+   "date": "2026-10-07",
+   "amount": 1350000,
+   "direction": "out",
+   "counterparty": "Kapitalbank kredit",
+   "note": "Kredit so'ndirish",
+   "channel": "transfer",
+   "time": "11:20",
+   "balance_after": 17638100
+  },
+  {
+   "date": "2026-10-08",
+   "amount": 44900,
+   "direction": "out",
+   "counterparty": "Spotify",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "10:56",
+   "balance_after": 17593200
+  },
+  {
+   "date": "2026-10-08",
+   "amount": 225400,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "",
+   "channel": "card",
+   "time": "11:55",
+   "balance_after": 17367800
+  },
+  {
+   "date": "2026-10-08",
+   "amount": 42500,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "17:02",
+   "balance_after": 17325300
+  },
+  {
+   "date": "2026-10-08",
+   "amount": 81600,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "20:34",
+   "balance_after": 17243700
+  },
+  {
+   "date": "2026-10-09",
+   "amount": 4500000,
+   "direction": "in",
+   "counterparty": "Aziz T.",
+   "note": "ijara",
+   "channel": "transfer",
+   "time": "11:14",
+   "balance_after": 21743700
+  },
+  {
+   "date": "2026-10-09",
+   "amount": 135300,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "16:22",
+   "balance_after": 21608400
+  },
+  {
+   "date": "2026-10-10",
+   "amount": 31700,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "08:16",
+   "balance_after": 21576700
+  },
+  {
+   "date": "2026-10-10",
+   "amount": 22600,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "14:00",
+   "balance_after": 21554100
+  },
+  {
+   "date": "2026-10-10",
+   "amount": 101300,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "16:49",
+   "balance_after": 21452800
+  },
+  {
+   "date": "2026-10-11",
+   "amount": 352900,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "09:59",
+   "balance_after": 21099900
+  },
+  {
+   "date": "2026-10-11",
+   "amount": 241400,
+   "direction": "out",
+   "counterparty": "Black Star Burger",
+   "note": "",
+   "channel": "card",
+   "time": "14:25",
+   "balance_after": 20858500
+  },
+  {
+   "date": "2026-10-11",
+   "amount": 152600,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "",
+   "channel": "card",
+   "time": "18:01",
+   "balance_after": 20705900
+  },
+  {
+   "date": "2026-10-12",
+   "amount": 207200,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "16:32",
+   "balance_after": 20498700
+  },
+  {
+   "date": "2026-10-13",
+   "amount": 318600,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "",
+   "channel": "card",
+   "time": "18:52",
+   "balance_after": 20180100
+  },
+  {
+   "date": "2026-10-14",
+   "amount": 129000,
+   "direction": "out",
+   "counterparty": "Netflix",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "08:40",
+   "balance_after": 20051100
+  },
+  {
+   "date": "2026-10-14",
+   "amount": 14900,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "11:57",
+   "balance_after": 20036200
+  },
+  {
+   "date": "2026-10-14",
+   "amount": 16000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "14:56",
+   "balance_after": 20020200
+  },
+  {
+   "date": "2026-10-14",
+   "amount": 99900,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "16:00",
+   "balance_after": 19920300
+  },
+  {
+   "date": "2026-10-14",
+   "amount": 184100,
+   "direction": "out",
+   "counterparty": "Evos",
+   "note": "",
+   "channel": "card",
+   "time": "20:53",
+   "balance_after": 19736200
+  },
+  {
+   "date": "2026-10-15",
+   "amount": 620000,
+   "direction": "out",
+   "counterparty": "Uzum Nasiya",
+   "note": "Muddatli to'lov",
+   "channel": "card",
+   "time": "09:22",
+   "balance_after": 19116200
+  },
+  {
+   "date": "2026-10-15",
+   "amount": 204500,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "14:06",
+   "balance_after": 18911700
+  },
+  {
+   "date": "2026-10-15",
+   "amount": 167200,
+   "direction": "out",
+   "counterparty": "Evos",
+   "note": "",
+   "channel": "card",
+   "time": "17:27",
+   "balance_after": 18744500
+  },
+  {
+   "date": "2026-10-16",
+   "amount": 389500,
+   "direction": "out",
+   "counterparty": "Kommunal to'lovlar (Payme)",
+   "note": "Gaz, elektr, suv",
+   "channel": "card",
+   "time": "08:11",
+   "balance_after": 18355000
+  },
+  {
+   "date": "2026-10-16",
+   "amount": 72700,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "18:56",
+   "balance_after": 18282300
+  },
+  {
+   "date": "2026-10-17",
+   "amount": 35000,
+   "direction": "out",
+   "counterparty": "iTV",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "12:19",
+   "balance_after": 18247300
+  },
+  {
+   "date": "2026-10-17",
+   "amount": 524000,
+   "direction": "out",
+   "counterparty": "Koton",
+   "note": "",
+   "channel": "card",
+   "time": "15:20",
+   "balance_after": 17723300
+  },
+  {
+   "date": "2026-10-18",
+   "amount": 410000,
+   "direction": "out",
+   "counterparty": "Alif Nasiya",
+   "note": "Muddatli to'lov",
+   "channel": "card",
+   "time": "10:01",
+   "balance_after": 17313300
+  },
+  {
+   "date": "2026-10-19",
+   "amount": 49000,
+   "direction": "out",
+   "counterparty": "Telegram Premium",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "12:06",
+   "balance_after": 17264300
+  },
+  {
+   "date": "2026-10-19",
+   "amount": 131100,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "13:26",
+   "balance_after": 17133200
+  },
+  {
+   "date": "2026-10-19",
+   "amount": 254800,
+   "direction": "out",
+   "counterparty": "Safia",
+   "note": "",
+   "channel": "card",
+   "time": "17:12",
+   "balance_after": 16878400
+  },
+  {
+   "date": "2026-10-20",
+   "amount": 103800,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "",
+   "channel": "card",
+   "time": "16:26",
+   "balance_after": 16774600
+  },
+  {
+   "date": "2026-10-21",
+   "amount": 121900,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "10:11",
+   "balance_after": 16652700
+  },
+  {
+   "date": "2026-10-21",
+   "amount": 65800,
+   "direction": "out",
+   "counterparty": "Coffee Boom",
+   "note": "",
+   "channel": "card",
+   "time": "14:55",
+   "balance_after": 16586900
+  },
+  {
+   "date": "2026-10-22",
+   "amount": 112300,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "09:29",
+   "balance_after": 16474600
+  },
+  {
+   "date": "2026-10-22",
+   "amount": 39600,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "14:09",
+   "balance_after": 16435000
+  },
+  {
+   "date": "2026-10-22",
+   "amount": 143000,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "18:37",
+   "balance_after": 16292000
+  },
+  {
+   "date": "2026-10-23",
+   "amount": 35600,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "14:21",
+   "balance_after": 16256400
+  },
+  {
+   "date": "2026-10-26",
+   "amount": 25000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "12:47",
+   "balance_after": 16231400
+  },
+  {
+   "date": "2026-10-26",
+   "amount": 26500,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "17:46",
+   "balance_after": 16204900
+  },
+  {
+   "date": "2026-10-27",
+   "amount": 39600,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "15:56",
+   "balance_after": 16165300
+  },
+  {
+   "date": "2026-10-28",
+   "amount": 76100,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "12:00",
+   "balance_after": 16089200
+  },
+  {
+   "date": "2026-10-29",
+   "amount": 351300,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "",
+   "channel": "card",
+   "time": "08:13",
+   "balance_after": 15737900
+  },
+  {
+   "date": "2026-10-29",
+   "amount": 27900,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "15:57",
+   "balance_after": 15710000
+  },
+  {
+   "date": "2026-10-31",
+   "amount": 23300,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "10:26",
+   "balance_after": 15686700
+  },
+  {
+   "date": "2026-10-31",
+   "amount": 125000,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "19:10",
+   "balance_after": 15561700
+  },
+  {
+   "date": "2026-11-01",
+   "amount": 43200,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "18:10",
+   "balance_after": 15518500
+  },
+  {
+   "date": "2026-11-02",
+   "amount": 70000,
+   "direction": "out",
+   "counterparty": "Beeline",
+   "note": "Mobil aloqa",
+   "channel": "card",
+   "time": "12:07",
+   "balance_after": 15448500
+  },
+  {
+   "date": "2026-11-02",
+   "amount": 27800,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "14:18",
+   "balance_after": 15420700
+  },
+  {
+   "date": "2026-11-02",
+   "amount": 109500,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "19:28",
+   "balance_after": 15311200
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 39000,
+   "direction": "out",
+   "counterparty": "Yandex Plus",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "08:48",
+   "balance_after": 15272200
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 149000,
+   "direction": "out",
+   "counterparty": "Uzonline",
+   "note": "Internet",
+   "channel": "card",
+   "time": "13:47",
+   "balance_after": 15123200
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 116100,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "19:43",
+   "balance_after": 15007100
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 14500000,
+   "direction": "in",
+   "counterparty": "Orient Soft MChJ",
+   "note": "Ish haqi, noyabr",
+   "channel": "transfer",
+   "time": "11:04",
+   "balance_after": 29507100
+  },
+  {
+   "date": "2026-11-06",
+   "amount": 1000000,
+   "direction": "out",
+   "counterparty": "Onam",
+   "note": "",
+   "channel": "transfer",
+   "time": "10:52",
+   "balance_after": 28507100
+  },
+  {
+   "date": "2026-11-06",
+   "amount": 24300,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "18:21",
+   "balance_after": 28482800
+  },
+  {
+   "date": "2026-11-07",
+   "amount": 1350000,
+   "direction": "out",
+   "counterparty": "Kapitalbank kredit",
+   "note": "Kredit so'ndirish",
+   "channel": "transfer",
+   "time": "09:19",
+   "balance_after": 27132800
+  },
+  {
+   "date": "2026-11-07",
+   "amount": 132200,
+   "direction": "out",
+   "counterparty": "Korzinka Chilonzor",
+   "note": "",
+   "channel": "card",
+   "time": "14:46",
+   "balance_after": 27000600
+  },
+  {
+   "date": "2026-11-07",
+   "amount": 173300,
+   "direction": "out",
+   "counterparty": "Evos",
+   "note": "",
+   "channel": "card",
+   "time": "20:16",
+   "balance_after": 26827300
+  },
+  {
+   "date": "2026-11-08",
+   "amount": 44900,
+   "direction": "out",
+   "counterparty": "Spotify",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "09:23",
+   "balance_after": 26782400
+  },
+  {
+   "date": "2026-11-08",
+   "amount": 386000,
+   "direction": "out",
+   "counterparty": "LC Waikiki",
+   "note": "",
+   "channel": "card",
+   "time": "19:36",
+   "balance_after": 26396400
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 185900,
+   "direction": "out",
+   "counterparty": "Makro Novza",
+   "note": "",
+   "channel": "card",
+   "time": "09:47",
+   "balance_after": 26210500
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 151500,
+   "direction": "out",
+   "counterparty": "Yandex Eats",
+   "note": "",
+   "channel": "card",
+   "time": "16:13",
+   "balance_after": 26059000
+  },
+  {
+   "date": "2026-11-10",
+   "amount": 20500,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "12:27",
+   "balance_after": 26038500
+  },
+  {
+   "date": "2026-11-11",
+   "amount": 4500000,
+   "direction": "in",
+   "counterparty": "Aziz T.",
+   "note": "ijara",
+   "channel": "transfer",
+   "time": "09:48",
+   "balance_after": 30538500
+  },
+  {
+   "date": "2026-11-11",
+   "amount": 28900,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "10:48",
+   "balance_after": 30509600
+  },
+  {
+   "date": "2026-11-11",
+   "amount": 108000,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "13:57",
+   "balance_after": 30401600
+  },
+  {
+   "date": "2026-11-11",
+   "amount": 142300,
+   "direction": "out",
+   "counterparty": "Oqtepa Lavash",
+   "note": "",
+   "channel": "card",
+   "time": "16:42",
+   "balance_after": 30259300
+  },
+  {
+   "date": "2026-11-11",
+   "amount": 102800,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "",
+   "channel": "card",
+   "time": "19:58",
+   "balance_after": 30156500
+  },
+  {
+   "date": "2026-11-13",
+   "amount": 21000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "09:08",
+   "balance_after": 30135500
+  },
+  {
+   "date": "2026-11-13",
+   "amount": 48300,
+   "direction": "out",
+   "counterparty": "Safia",
+   "note": "",
+   "channel": "card",
+   "time": "17:18",
+   "balance_after": 30087200
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 129000,
+   "direction": "out",
+   "counterparty": "Netflix",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "10:59",
+   "balance_after": 29958200
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 388900,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "",
+   "channel": "card",
+   "time": "13:55",
+   "balance_after": 29569300
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 126800,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "16:02",
+   "balance_after": 29442500
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 92000,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "",
+   "channel": "card",
+   "time": "20:34",
+   "balance_after": 29350500
+  },
+  {
+   "date": "2026-11-15",
+   "amount": 620000,
+   "direction": "out",
+   "counterparty": "Uzum Nasiya",
+   "note": "Muddatli to'lov",
+   "channel": "card",
+   "time": "09:23",
+   "balance_after": 28730500
+  },
+  {
+   "date": "2026-11-15",
+   "amount": 393300,
+   "direction": "out",
+   "counterparty": "Korzinka Chilonzor",
+   "note": "",
+   "channel": "card",
+   "time": "11:18",
+   "balance_after": 28337200
+  },
+  {
+   "date": "2026-11-15",
+   "amount": 390900,
+   "direction": "out",
+   "counterparty": "Korzinka Chilonzor",
+   "note": "",
+   "channel": "card",
+   "time": "15:02",
+   "balance_after": 27946300
+  },
+  {
+   "date": "2026-11-15",
+   "amount": 121500,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "16:58",
+   "balance_after": 27824800
+  },
+  {
+   "date": "2026-11-15",
+   "amount": 73500,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "20:50",
+   "balance_after": 27751300
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 384000,
+   "direction": "out",
+   "counterparty": "Kommunal to'lovlar (Payme)",
+   "note": "Gaz, elektr, suv",
+   "channel": "card",
+   "time": "11:13",
+   "balance_after": 27367300
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 43900,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "14:27",
+   "balance_after": 27323400
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 126200,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "14:31",
+   "balance_after": 27197200
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 126600,
+   "direction": "out",
+   "counterparty": "Express24",
+   "note": "",
+   "channel": "card",
+   "time": "18:45",
+   "balance_after": 27070600
+  },
+  {
+   "date": "2026-11-17",
+   "amount": 35000,
+   "direction": "out",
+   "counterparty": "iTV",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "08:49",
+   "balance_after": 27035600
+  },
+  {
+   "date": "2026-11-17",
+   "amount": 22300,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "16:44",
+   "balance_after": 27013300
+  },
+  {
+   "date": "2026-11-18",
+   "amount": 410000,
+   "direction": "out",
+   "counterparty": "Alif Nasiya",
+   "note": "Muddatli to'lov",
+   "channel": "card",
+   "time": "20:06",
+   "balance_after": 26603300
+  },
+  {
+   "date": "2026-11-19",
+   "amount": 49000,
+   "direction": "out",
+   "counterparty": "Telegram Premium",
+   "note": "Obuna",
+   "channel": "card",
+   "time": "11:06",
+   "balance_after": 26554300
+  },
+  {
+   "date": "2026-11-20",
+   "amount": 15700,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "",
+   "channel": "card",
+   "time": "15:01",
+   "balance_after": 26538600
+  }
+ ]
+}

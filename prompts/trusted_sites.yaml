@@ -1,0 +1,32 @@
+# The only web sites the planner may search and read.
+# Each is opened to the web tools and to the agent's sandbox, so keep the list short.
+
+official:   # laws, tax, statistics, central bank, government
+  - lex.uz
+  - soliq.uz
+  - my.soliq.uz
+  - cbu.uz
+  - stat.uz
+  - siat.stat.uz
+  - gov.uz
+  - my.gov.uz
+  - mf.uz
+  - norma.uz
+
+# Bank sites are added automatically from the source links in
+# backend/app/rules/loan_products.yaml.
+
+business_news:   # accounting and business press
+  - buxgalter.uz
+  - spot.uz
+  - kun.uz
+  - gazeta.uz
+  - daryo.uz
+  - review.uz
+  - kursiv.media
+
+listings:   # wages and rents as actually advertised
+  - hh.uz
+  - olx.uz
+  - realting.uz
+  - uybor.uz

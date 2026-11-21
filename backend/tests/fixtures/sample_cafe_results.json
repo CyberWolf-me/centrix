@@ -1,0 +1,1386 @@
+{
+ "benchmark": {
+  "avg_check": [
+   60000,
+   90000,
+   140000
+  ],
+  "confidence": "low",
+  "customers_per_day": [
+   60,
+   120,
+   220
+  ],
+  "source": "team estimate for Tashkent, not measured",
+  "startup_cost": {
+   "high": 350000000,
+   "low": 200000000,
+   "source": "spot.uz, 10.02.2023"
+  }
+ },
+ "loans": {
+  "results": [
+   {
+    "bank": "Biznesni rivojlantirish banki",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 300000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 84
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0
+      },
+      "status": "unknown"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 250000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": true,
+    "note": "The bank page shows only the maximum amount, rate and term.",
+    "payment_at_rate_max": 7741944,
+    "payment_at_rate_min": 7331204,
+    "product": "Kichik biznes uchun mikrokredit",
+    "product_id": "brb_small_business_microcredit",
+    "rate_max": 0.23,
+    "rate_min": 0.19,
+    "source_url": "https://brb.uz/kreditlar",
+    "state_programme": true,
+    "total_interest_at_rate_max": 78709997,
+    "verified": "P"
+   },
+   {
+    "bank": "Hamkorbank",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 300000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 48
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0
+      },
+      "status": "unknown"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 250000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": true,
+    "note": null,
+    "payment_at_rate_max": 7951965,
+    "payment_at_rate_min": 7951965,
+    "product": "Biznes start",
+    "product_id": "hamkor_biznes_start",
+    "rate_max": null,
+    "rate_min": 0.25,
+    "source_url": "https://bank.uz/uz/corp-credits",
+    "state_programme": false,
+    "total_interest_at_rate_max": 86270750,
+    "verified": "S"
+   },
+   {
+    "bank": "Ipak Yo'li",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000
+      },
+      "status": "unknown"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 60
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0,
+       "limit": 0
+      },
+      "status": "pass"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 250000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": true,
+    "note": "Start-up product; amount and collateral terms not published.",
+    "payment_at_rate_max": 7951965,
+    "payment_at_rate_min": 7951965,
+    "product": "Ilk qadam",
+    "product_id": "ipak_yoli_ilk_qadam",
+    "rate_max": null,
+    "rate_min": 0.25,
+    "source_url": "https://ipakyulibank.uz/legal/credit/birinchi-qadam",
+    "state_programme": false,
+    "total_interest_at_rate_max": 86270750,
+    "verified": "S"
+   },
+   {
+    "bank": "Anorbank",
+    "checks": [
+     {
+      "code": "amount_min",
+      "params": {
+       "asked": 200000000,
+       "limit": 10000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 300000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 60
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0
+      },
+      "status": "unknown"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 250000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": true,
+    "note": null,
+    "payment_at_rate_max": 10212920,
+    "payment_at_rate_min": 9159620,
+    "product": "Biznes Start",
+    "product_id": "anor_biznes_start",
+    "rate_max": 0.4499,
+    "rate_min": 0.3599,
+    "source_url": "https://bank.uz/credit/biznes-start-uz",
+    "state_programme": false,
+    "total_interest_at_rate_max": 167665123,
+    "verified": "S"
+   },
+   {
+    "bank": "Xalq banki, Mikrokreditbank, Agrobank",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 50000000
+      },
+      "status": "fail"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36
+      },
+      "status": "unknown"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0,
+       "limit": 0
+      },
+      "status": "pass"
+     },
+     {
+      "code": "audience",
+      "params": {
+       "audience": "family"
+      },
+      "status": "fail"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 250000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": false,
+    "note": "17.5% in most districts, 12% in 37 districts and Karakalpakstan. Term not published.",
+    "payment_at_rate_max": 7180413,
+    "payment_at_rate_min": 6642862,
+    "product": "Oilaviy tadbirkorlik dasturi",
+    "product_id": "family_entrepreneurship",
+    "rate_max": 0.175,
+    "rate_min": 0.12,
+    "source_url": "https://www.gazeta.uz/uz/2026/01/23/family-business/",
+    "state_programme": true,
+    "total_interest_at_rate_max": 58494877,
+    "verified": "S"
+   },
+   {
+    "bank": "Milliy bank (NBU)",
+    "checks": [
+     {
+      "code": "amount_min",
+      "params": {
+       "asked": 200000000,
+       "limit": 300000000
+      },
+      "status": "fail"
+     },
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 600000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 84
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0,
+       "limit": 0
+      },
+      "status": "pass"
+     },
+     {
+      "code": "audience",
+      "params": {
+       "audience": "youth"
+      },
+      "status": "fail"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "needed": 250000000,
+       "offered": 250000000
+      },
+      "status": "pass"
+     }
+    ],
+    "eligible": false,
+    "note": null,
+    "payment_at_rate_max": 6933066,
+    "payment_at_rate_min": 6933066,
+    "product": "Yoshlar startap loyihalari",
+    "product_id": "nbu_youth_startup",
+    "rate_max": 0.15,
+    "rate_min": 0.15,
+    "source_url": "https://nbu.uz/en/small-business/loans/youth-support",
+    "state_programme": true,
+    "total_interest_at_rate_max": 49590362,
+    "verified": "P"
+   },
+   {
+    "bank": "Biznesni rivojlantirish banki",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 2500000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 60
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0
+      },
+      "status": "unknown"
+     },
+     {
+      "code": "audience",
+      "params": {
+       "audience": "youth"
+      },
+      "status": "fail"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 250000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": false,
+    "note": null,
+    "payment_at_rate_max": 7230479,
+    "payment_at_rate_min": 7230479,
+    "product": "Yosh tadbirkor",
+    "product_id": "brb_yosh_tadbirkor",
+    "rate_max": 0.18,
+    "rate_min": 0.18,
+    "source_url": "https://brb.uz/kreditlar",
+    "state_programme": true,
+    "total_interest_at_rate_max": 60297249,
+    "verified": "P"
+   },
+   {
+    "bank": "Mikrokreditbank",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 300000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 84
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0,
+       "limit": 12
+      },
+      "status": "fail"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 125000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": false,
+    "note": "Rate depends on district category (19% to 23%); 1-2 points lower for women-led firms.",
+    "payment_at_rate_max": 7741944,
+    "payment_at_rate_min": 7331204,
+    "product": "Imkoniyat (PQ-312 davlat dasturi)",
+    "product_id": "mkb_imkoniyat",
+    "rate_max": 0.23,
+    "rate_min": 0.19,
+    "source_url": "https://mkbank.uz/uz/small-business/crediting/imkoniyat-kredit/",
+    "state_programme": true,
+    "total_interest_at_rate_max": 78709997,
+    "verified": "P"
+   },
+   {
+    "bank": "Xalq banki",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000
+      },
+      "status": "unknown"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 18
+      },
+      "status": "fail"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0
+      },
+      "status": "unknown"
+     },
+     {
+      "code": "legal_form",
+      "params": {
+       "form": "mchj"
+      },
+      "status": "pass"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 250000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": false,
+    "note": null,
+    "payment_at_rate_max": null,
+    "payment_at_rate_min": null,
+    "product": "Revolver",
+    "product_id": "xalq_revolver",
+    "rate_max": 0.2599,
+    "rate_min": 0.21,
+    "source_url": "https://xb.uz/page/revolver-krediti",
+    "state_programme": false,
+    "total_interest_at_rate_max": null,
+    "verified": "P"
+   },
+   {
+    "bank": "SQB",
+    "checks": [
+     {
+      "code": "amount_min",
+      "params": {
+       "asked": 200000000,
+       "limit": 50000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 12500000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 60
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0,
+       "limit": 6
+      },
+      "status": "fail"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 250000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": false,
+    "note": "Credit-bureau score of at least 200 and no long overdue debts; collateral is appraised.",
+    "payment_at_rate_max": 7846571,
+    "payment_at_rate_min": 7846571,
+    "product": "Kichik biznes",
+    "product_id": "sqb_kichik_biznes",
+    "rate_max": null,
+    "rate_min": 0.24,
+    "source_url": "https://sqb.uz/business/small-business-credits/kredit-kichik-biznes-uz/",
+    "state_programme": false,
+    "total_interest_at_rate_max": 82476529,
+    "verified": "P"
+   },
+   {
+    "bank": "Mikrokreditbank",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 100000000
+      },
+      "status": "fail"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 12
+      },
+      "status": "fail"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0,
+       "limit": 6
+      },
+      "status": "fail"
+     },
+     {
+      "code": "legal_form",
+      "params": {
+       "form": "mchj"
+      },
+      "status": "pass"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "needed": 0
+      },
+      "status": "pass"
+     }
+    ],
+    "eligible": false,
+    "note": "Up to 6x average monthly account turnover; insurance policy instead of collateral.",
+    "payment_at_rate_max": null,
+    "payment_at_rate_min": null,
+    "product": "Business online-2",
+    "product_id": "mkb_business_online_2",
+    "rate_max": 0.26,
+    "rate_min": 0.26,
+    "source_url": "https://mkbank.uz/uz/small-business/crediting/business-online-2/",
+    "state_programme": false,
+    "total_interest_at_rate_max": null,
+    "verified": "P"
+   },
+   {
+    "bank": "Ipoteka bank",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 2600000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 60
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0,
+       "limit": 12
+      },
+      "status": "fail"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 250000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": false,
+    "note": null,
+    "payment_at_rate_max": 8058124,
+    "payment_at_rate_min": 8058124,
+    "product": "Kichik biznes krediti",
+    "product_id": "ipoteka_small_business",
+    "rate_max": null,
+    "rate_min": 0.26,
+    "source_url": "https://www.ipotekabank.uz/en/business/msecorp/",
+    "state_programme": false,
+    "total_interest_at_rate_max": 90092471,
+    "verified": "S"
+   },
+   {
+    "bank": "Hamkorbank",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 300000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 48
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0,
+       "limit": 6
+      },
+      "status": "fail"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "needed": 250000000,
+       "offered": 250000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "own_share",
+      "params": {
+       "min": 0.25,
+       "share": 0.429
+      },
+      "status": "pass"
+     }
+    ],
+    "eligible": false,
+    "note": "Bank page last updated 10.08.2023.",
+    "payment_at_rate_max": 8272718,
+    "payment_at_rate_min": 8272718,
+    "product": "Biznesni rivojlantirish uchun kreditlar",
+    "product_id": "hamkor_business_development",
+    "rate_max": 0.28,
+    "rate_min": 0.28,
+    "source_url": "https://hamkorbank.uz/uz/business/credits-for-business/biznesni-rivojlantirish-uchun-kreditlar/biznesni-rivojlantirish-uchun-kreditlar/",
+    "state_programme": false,
+    "total_interest_at_rate_max": 97817819,
+    "verified": "P"
+   },
+   {
+    "bank": "Ipak Yo'li",
+    "checks": [
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 200000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 12
+      },
+      "status": "fail"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0
+      },
+      "status": "unknown"
+     },
+     {
+      "code": "legal_form",
+      "params": {
+       "form": "mchj"
+      },
+      "status": "fail"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "offered": 250000000,
+       "typical_needed": 250000000
+      },
+      "status": "unknown"
+     }
+    ],
+    "eligible": false,
+    "note": null,
+    "payment_at_rate_max": null,
+    "payment_at_rate_min": null,
+    "product": "YaTT uchun onlayn kredit",
+    "product_id": "ipak_yoli_online_yatt",
+    "rate_max": 0.3,
+    "rate_min": 0.3,
+    "source_url": "https://ipakyulibank.uz/legal/credit/birinchi-qadam",
+    "state_programme": false,
+    "total_interest_at_rate_max": null,
+    "verified": "P"
+   },
+   {
+    "bank": "TBC Bank",
+    "checks": [
+     {
+      "code": "amount_min",
+      "params": {
+       "asked": 200000000,
+       "limit": 10000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "amount_max",
+      "params": {
+       "asked": 200000000,
+       "limit": 600000000
+      },
+      "status": "pass"
+     },
+     {
+      "code": "term_max",
+      "params": {
+       "asked": 36,
+       "limit": 36
+      },
+      "status": "pass"
+     },
+     {
+      "code": "business_age",
+      "params": {
+       "asked": 0,
+       "limit": 6
+      },
+      "status": "fail"
+     },
+     {
+      "code": "collateral",
+      "params": {
+       "needed": 0
+      },
+      "status": "pass"
+     }
+    ],
+    "eligible": false,
+    "note": null,
+    "payment_at_rate_max": 9389991,
+    "payment_at_rate_min": 8822264,
+    "product": "Biznes krediti (onlayn)",
+    "product_id": "tbc_business_online",
+    "rate_max": 0.38,
+    "rate_min": 0.33,
+    "source_url": "https://tbcbank.uz/business/product/credit/",
+    "state_programme": false,
+    "total_interest_at_rate_max": 138039687,
+    "verified": "P"
+   }
+  ],
+  "rules_version": "2026-11-17",
+  "typical_collateral_needed": 250000000,
+  "typical_min_own_share": 0.25
+ },
+ "model": {
+  "break_even_customers_per_day": 42.7,
+  "break_even_with_loan_customers_per_day": 52.2,
+  "funding": {
+   "gap": 0,
+   "loan_amount": 200000000,
+   "own_funds": 150000000,
+   "own_share": 0.429,
+   "startup_total": 350000000
+  },
+  "loan_schedule": {
+   "amount": 200000000,
+   "annual_rate": 0.24,
+   "effective_annual_rate": 0.2682417945625455,
+   "grace_months": 0,
+   "grace_payment": 0,
+   "max_payment": 7846571,
+   "method": "annuity",
+   "rows": [
+    {
+     "balance": 196153429,
+     "interest": 4000000,
+     "month": 1,
+     "payment": 7846571,
+     "principal": 3846571
+    },
+    {
+     "balance": 192229927,
+     "interest": 3923069,
+     "month": 2,
+     "payment": 7846571,
+     "principal": 3923502
+    },
+    {
+     "balance": 188227955,
+     "interest": 3844599,
+     "month": 3,
+     "payment": 7846571,
+     "principal": 4001972
+    },
+    {
+     "balance": 184145943,
+     "interest": 3764559,
+     "month": 4,
+     "payment": 7846571,
+     "principal": 4082012
+    },
+    {
+     "balance": 179982291,
+     "interest": 3682919,
+     "month": 5,
+     "payment": 7846571,
+     "principal": 4163652
+    },
+    {
+     "balance": 175735366,
+     "interest": 3599646,
+     "month": 6,
+     "payment": 7846571,
+     "principal": 4246925
+    },
+    {
+     "balance": 171403502,
+     "interest": 3514707,
+     "month": 7,
+     "payment": 7846571,
+     "principal": 4331864
+    },
+    {
+     "balance": 166985001,
+     "interest": 3428070,
+     "month": 8,
+     "payment": 7846571,
+     "principal": 4418501
+    },
+    {
+     "balance": 162478130,
+     "interest": 3339700,
+     "month": 9,
+     "payment": 7846571,
+     "principal": 4506871
+    },
+    {
+     "balance": 157881122,
+     "interest": 3249563,
+     "month": 10,
+     "payment": 7846571,
+     "principal": 4597008
+    },
+    {
+     "balance": 153192173,
+     "interest": 3157622,
+     "month": 11,
+     "payment": 7846571,
+     "principal": 4688949
+    },
+    {
+     "balance": 148409445,
+     "interest": 3063843,
+     "month": 12,
+     "payment": 7846571,
+     "principal": 4782728
+    },
+    {
+     "balance": 143531063,
+     "interest": 2968189,
+     "month": 13,
+     "payment": 7846571,
+     "principal": 4878382
+    },
+    {
+     "balance": 138555113,
+     "interest": 2870621,
+     "month": 14,
+     "payment": 7846571,
+     "principal": 4975950
+    },
+    {
+     "balance": 133479644,
+     "interest": 2771102,
+     "month": 15,
+     "payment": 7846571,
+     "principal": 5075469
+    },
+    {
+     "balance": 128302666,
+     "interest": 2669593,
+     "month": 16,
+     "payment": 7846571,
+     "principal": 5176978
+    },
+    {
+     "balance": 123022148,
+     "interest": 2566053,
+     "month": 17,
+     "payment": 7846571,
+     "principal": 5280518
+    },
+    {
+     "balance": 117636020,
+     "interest": 2460443,
+     "month": 18,
+     "payment": 7846571,
+     "principal": 5386128
+    },
+    {
+     "balance": 112142169,
+     "interest": 2352720,
+     "month": 19,
+     "payment": 7846571,
+     "principal": 5493851
+    },
+    {
+     "balance": 106538441,
+     "interest": 2242843,
+     "month": 20,
+     "payment": 7846571,
+     "principal": 5603728
+    },
+    {
+     "balance": 100822639,
+     "interest": 2130769,
+     "month": 21,
+     "payment": 7846571,
+     "principal": 5715802
+    },
+    {
+     "balance": 94992521,
+     "interest": 2016453,
+     "month": 22,
+     "payment": 7846571,
+     "principal": 5830118
+    },
+    {
+     "balance": 89045800,
+     "interest": 1899850,
+     "month": 23,
+     "payment": 7846571,
+     "principal": 5946721
+    },
+    {
+     "balance": 82980145,
+     "interest": 1780916,
+     "month": 24,
+     "payment": 7846571,
+     "principal": 6065655
+    },
+    {
+     "balance": 76793177,
+     "interest": 1659603,
+     "month": 25,
+     "payment": 7846571,
+     "principal": 6186968
+    },
+    {
+     "balance": 70482470,
+     "interest": 1535864,
+     "month": 26,
+     "payment": 7846571,
+     "principal": 6310707
+    },
+    {
+     "balance": 64045548,
+     "interest": 1409649,
+     "month": 27,
+     "payment": 7846571,
+     "principal": 6436922
+    },
+    {
+     "balance": 57479888,
+     "interest": 1280911,
+     "month": 28,
+     "payment": 7846571,
+     "principal": 6565660
+    },
+    {
+     "balance": 50782915,
+     "interest": 1149598,
+     "month": 29,
+     "payment": 7846571,
+     "principal": 6696973
+    },
+    {
+     "balance": 43952002,
+     "interest": 1015658,
+     "month": 30,
+     "payment": 7846571,
+     "principal": 6830913
+    },
+    {
+     "balance": 36984471,
+     "interest": 879040,
+     "month": 31,
+     "payment": 7846571,
+     "principal": 6967531
+    },
+    {
+     "balance": 29877589,
+     "interest": 739689,
+     "month": 32,
+     "payment": 7846571,
+     "principal": 7106882
+    },
+    {
+     "balance": 22628570,
+     "interest": 597552,
+     "month": 33,
+     "payment": 7846571,
+     "principal": 7249019
+    },
+    {
+     "balance": 15234570,
+     "interest": 452571,
+     "month": 34,
+     "payment": 7846571,
+     "principal": 7394000
+    },
+    {
+     "balance": 7692690,
+     "interest": 304691,
+     "month": 35,
+     "payment": 7846571,
+     "principal": 7541880
+    },
+    {
+     "balance": 0,
+     "interest": 153854,
+     "month": 36,
+     "payment": 7846544,
+     "principal": 7692690
+    }
+   ],
+   "term_months": 36,
+   "total_interest": 82476529,
+   "total_paid": 282476529
+  },
+  "payback_months": 11.4,
+  "rules_version": "2026-11-17",
+  "scenarios": [
+   {
+    "annual_sales": 729000000,
+    "annual_taxes": 55080000,
+    "cost_of_goods": 21262500,
+    "customers_per_day": 45.0,
+    "loan_payment": 7846571,
+    "name": "bad",
+    "payment_cover": 0.24,
+    "payroll": 18000000,
+    "profit_after_loan": -5949071,
+    "profit_before_loan": 1897500,
+    "rent_and_other": 15000000,
+    "sales": 60750000,
+    "tax_regime": "turnover_tax",
+    "taxes": 4590000
+   },
+   {
+    "annual_sales": 1296000000,
+    "annual_taxes": 77760000,
+    "cost_of_goods": 37800000,
+    "customers_per_day": 80.0,
+    "loan_payment": 7846571,
+    "name": "expected",
+    "payment_cover": 3.92,
+    "payroll": 18000000,
+    "profit_after_loan": 22873429,
+    "profit_before_loan": 30720000,
+    "rent_and_other": 15000000,
+    "sales": 108000000,
+    "tax_regime": "turnover_tax",
+    "taxes": 6480000
+   },
+   {
+    "annual_sales": 1782000000,
+    "annual_taxes": 97200000,
+    "cost_of_goods": 51975000,
+    "customers_per_day": 110.0,
+    "loan_payment": 7846571,
+    "name": "good",
+    "payment_cover": 7.06,
+    "payroll": 18000000,
+    "profit_after_loan": 47578429,
+    "profit_before_loan": 55425000,
+    "rent_and_other": 15000000,
+    "sales": 148500000,
+    "tax_regime": "turnover_tax",
+    "taxes": 8100000
+   }
+  ],
+  "warnings": [
+   {
+    "code": "bad_scenario_cannot_cover_loan",
+    "params": {
+     "payment": 7846571,
+     "profit": 1897500
+    }
+   }
+  ]
+ },
+ "tax": {
+  "mchj": {
+   "bhm": 440000,
+   "cheapest": "turnover_tax",
+   "pit_withheld_from_wages": 25920000,
+   "regimes": [
+    {
+     "available": true,
+     "lines": [
+      {
+       "amount": 51840000,
+       "code": "turnover_tax"
+      },
+      {
+       "amount": 25920000,
+       "code": "social_tax_payroll"
+      }
+     ],
+     "notes": [
+      {
+       "code": "turnover_rate",
+       "params": {
+        "rate": 0.04
+       }
+      }
+     ],
+     "regime": "turnover_tax",
+     "total": 77760000,
+     "unavailable_reasons": []
+    },
+    {
+     "available": true,
+     "lines": [
+      {
+       "amount": 73358491,
+       "code": "simplified_vat"
+      },
+      {
+       "amount": 25920000,
+       "code": "social_tax_payroll"
+      }
+     ],
+     "notes": [
+      {
+       "code": "no_input_vat_credit",
+       "params": {}
+      },
+      {
+       "code": "no_profit_tax",
+       "params": {}
+      }
+     ],
+     "regime": "simplified_vat",
+     "total": 99278491,
+     "unavailable_reasons": []
+    },
+    {
+     "available": true,
+     "lines": [
+      {
+       "amount": 83314286,
+       "code": "vat"
+      },
+      {
+       "amount": 42243429,
+       "code": "profit_tax"
+      },
+      {
+       "amount": 25920000,
+       "code": "social_tax_payroll"
+      }
+     ],
+     "notes": [
+      {
+       "code": "catering_vat_refund",
+       "params": {
+        "amount": 55542857
+       }
+      }
+     ],
+     "regime": "general",
+     "total": 151477715,
+     "unavailable_reasons": []
+    }
+   ],
+   "rules_version": "2026-11-17",
+   "turnover_ceiling_reading_a": 5280000000,
+   "turnover_ceiling_reading_b": 1000000000,
+   "warnings": [
+    {
+     "code": "turnover_ceiling_readings_differ",
+     "params": {
+      "ceiling_a": 5280000000,
+      "ceiling_b": 1000000000,
+      "day_of_year": 282
+     }
+    }
+   ]
+  },
+  "yatt": {
+   "bhm": 440000,
+   "cheapest": "turnover_tax",
+   "pit_withheld_from_wages": 25920000,
+   "regimes": [
+    {
+     "available": true,
+     "lines": [
+      {
+       "amount": 12960000,
+       "code": "turnover_tax"
+      },
+      {
+       "amount": 5280000,
+       "code": "social_tax_own"
+      },
+      {
+       "amount": 1760000,
+       "code": "social_tax_employees"
+      }
+     ],
+     "notes": [
+      {
+       "code": "turnover_rate",
+       "params": {
+        "rate": 0.01
+       }
+      }
+     ],
+     "regime": "turnover_tax",
+     "total": 20000000,
+     "unavailable_reasons": []
+    },
+    {
+     "available": true,
+     "lines": [
+      {
+       "amount": 73358491,
+       "code": "simplified_vat"
+      },
+      {
+       "amount": 5280000,
+       "code": "social_tax_own"
+      },
+      {
+       "amount": 1760000,
+       "code": "social_tax_employees"
+      }
+     ],
+     "notes": [
+      {
+       "code": "no_input_vat_credit",
+       "params": {}
+      },
+      {
+       "code": "no_profit_tax",
+       "params": {}
+      }
+     ],
+     "regime": "simplified_vat",
+     "total": 80398491,
+     "unavailable_reasons": []
+    },
+    {
+     "available": true,
+     "lines": [
+      {
+       "amount": 83314286,
+       "code": "vat"
+      },
+      {
+       "amount": 45075429,
+       "code": "profit_tax"
+      },
+      {
+       "amount": 5280000,
+       "code": "social_tax_own"
+      },
+      {
+       "amount": 1760000,
+       "code": "social_tax_employees"
+      }
+     ],
+     "notes": [
+      {
+       "code": "catering_vat_refund",
+       "params": {
+        "amount": 55542857
+       }
+      },
+      {
+       "code": "sole_trader_general_regime_simplified",
+       "params": {}
+      }
+     ],
+     "regime": "general",
+     "total": 135429715,
+     "unavailable_reasons": []
+    }
+   ],
+   "rules_version": "2026-11-17",
+   "turnover_ceiling_reading_a": 5280000000,
+   "turnover_ceiling_reading_b": 1000000000,
+   "warnings": [
+    {
+     "code": "turnover_ceiling_readings_differ",
+     "params": {
+      "ceiling_a": 5280000000,
+      "ceiling_b": 1000000000,
+      "day_of_year": 282
+     }
+    }
+   ]
+  }
+ }
+}

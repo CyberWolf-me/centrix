@@ -1,0 +1,210 @@
+{
+ "success": true,
+ "status": 200,
+ "total_counts": 7,
+ "data": [
+  {
+   "klass_id": "1700",
+   "klassifikator": "Ўзбекистон Республикаси",
+   "values": [
+    {
+     "year": "2022",
+     "value": 281641.2
+    },
+    {
+     "year": "2023",
+     "value": 344815.6
+    },
+    {
+     "year": "2024",
+     "value": 407416.0
+    },
+    {
+     "year": "2025",
+     "value": 481234.5
+    }
+   ],
+   "publish_date": "2023-05-10",
+   "change_date": "2026-11-12",
+   "ident_num": "1.07.02.0001",
+   "point_code": 2704,
+   "point_name": "Чакана савдо ҳажми (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "млрд. сўм"
+  },
+  {
+   "klass_id": "1703",
+   "klassifikator": "Aндижон вилояти",
+   "values": [
+    {
+     "year": "2022",
+     "value": 19817.5
+    },
+    {
+     "year": "2023",
+     "value": 23775.1
+    },
+    {
+     "year": "2024",
+     "value": 28274.0
+    },
+    {
+     "year": "2025",
+     "value": 32884.4
+    }
+   ],
+   "publish_date": "2023-05-10",
+   "change_date": "2026-11-12",
+   "ident_num": "1.07.02.0001",
+   "point_code": 2704,
+   "point_name": "Чакана савдо ҳажми (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "млрд. сўм"
+  },
+  {
+   "klass_id": "1703401",
+   "klassifikator": "Aндижон шаҳри",
+   "values": [
+    {
+     "year": "2022",
+     "value": 5242.9
+    },
+    {
+     "year": "2023",
+     "value": 6317.0
+    },
+    {
+     "year": "2024",
+     "value": 7541.8
+    },
+    {
+     "year": "2025",
+     "value": 9244.5
+    }
+   ],
+   "publish_date": "2023-05-10",
+   "change_date": "2026-11-12",
+   "ident_num": "1.07.02.0001",
+   "point_code": 2704,
+   "point_name": "Чакана савдо ҳажми (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "млрд. сўм"
+  },
+  {
+   "klass_id": "1703203",
+   "klassifikator": "Aндижон тумани",
+   "values": [
+    {
+     "year": "2022",
+     "value": 1233.4
+    },
+    {
+     "year": "2023",
+     "value": 1416.8
+    },
+    {
+     "year": "2024",
+     "value": 1829.0
+    },
+    {
+     "year": "2025",
+     "value": 2152.6
+    }
+   ],
+   "publish_date": "2023-05-10",
+   "change_date": "2026-11-12",
+   "ident_num": "1.07.02.0001",
+   "point_code": 2704,
+   "point_name": "Чакана савдо ҳажми (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "млрд. сўм"
+  },
+  {
+   "klass_id": "1726",
+   "klassifikator": "Тошкент шаҳри",
+   "values": [
+    {
+     "year": "2022",
+     "value": 69677.8
+    },
+    {
+     "year": "2023",
+     "value": 89480.1
+    },
+    {
+     "year": "2024",
+     "value": 108691.7
+    },
+    {
+     "year": "2025",
+     "value": 133489.4
+    }
+   ],
+   "publish_date": "2023-05-10",
+   "change_date": "2026-11-12",
+   "ident_num": "1.07.02.0001",
+   "point_code": 2704,
+   "point_name": "Чакана савдо ҳажми (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "млрд. сўм"
+  },
+  {
+   "klass_id": "1726269",
+   "klassifikator": "Мирзо Улуғбек тумани",
+   "values": [
+    {
+     "year": "2022",
+     "value": 5371.0
+    },
+    {
+     "year": "2023",
+     "value": 7026.6
+    },
+    {
+     "year": "2024",
+     "value": 8930.8
+    },
+    {
+     "year": "2025",
+     "value": 10335.1
+    }
+   ],
+   "publish_date": "2023-05-10",
+   "change_date": "2026-11-12",
+   "ident_num": "1.07.02.0001",
+   "point_code": 2704,
+   "point_name": "Чакана савдо ҳажми (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "млрд. сўм"
+  },
+  {
+   "klass_id": "1726294",
+   "klassifikator": "Чилонзор тумани",
+   "values": [
+    {
+     "year": "2022",
+     "value": 11735.9
+    },
+    {
+     "year": "2023",
+     "value": 14757.9
+    },
+    {
+     "year": "2024",
+     "value": 17239.3
+    },
+    {
+     "year": "2025",
+     "value": 20226.0
+    }
+   ],
+   "publish_date": "2023-05-10",
+   "change_date": "2026-11-12",
+   "ident_num": "1.07.02.0001",
+   "point_code": 2704,
+   "point_name": "Чакана савдо ҳажми (йиллик)",
+   "periodicity": "йиллик",
+   "unit": "млрд. сўм"
+  }
+ ]
+}

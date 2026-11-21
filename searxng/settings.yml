@@ -1,0 +1,29 @@
+# A minimal SearXNG for Mizon's web research: docker compose --profile search up
+# Only reachable by the backend on the compose network (and on 127.0.0.1:8888 for local runs).
+# The secret comes from SEARXNG_SECRET in compose.yaml.
+use_default_settings:
+  engines:
+    # Tested from a home connection on 2026-11-17: brave and mojeek answered; google refused
+    # access, duckduckgo asked for a CAPTCHA after a few queries, yandex failed to parse.
+    keep_only:
+      - brave
+      - mojeek
+      - bing
+      - duckduckgo
+
+general:
+  instance_name: "search"
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "auto"
+  # json is what the backend reads; html keeps the web page usable for a manual check.
+  formats:
+    - html
+    - json
+
+server:
+  limiter: false          # a private instance: no rate limiter, so no Valkey needed
+  public_instance: false
+  image_proxy: false

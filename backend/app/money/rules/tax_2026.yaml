@@ -1,0 +1,79 @@
+# Tax rules in force for 2026, as far as we could confirm them. A rule with `verified: false`
+# is shown with a "check with the tax office" label and never used silently.
+as_of: 2026-11-21
+rules:
+  pit_rate:
+    value: 12
+    unit: percent
+    label: [Jismoniy shaxslar daromad solig'i, Налог на доходы физических лиц, Personal income tax]
+    source: https://kun.uz/ru/news/2026/02/21/kak-vernut-12-ot-kontrakta-v-universitete
+    verified: true
+  declaration_deadline:
+    value: "04-01"
+    label: [Deklaratsiya topshirish muddati (1 aprel), Срок подачи декларации (1 апреля), Declaration due (1 April)]
+    source: https://gov.uz/ru/soliq/news/view/144996
+    verified: true
+  declaration_payment_deadline:
+    value: "06-01"
+    label: [Soliqni to'lash muddati (1 iyun), Срок уплаты налога (1 июня), Tax payable by (1 June)]
+    source: https://gov.uz/ru/soliq/news/view/144996
+    verified: true
+  rent_income:
+    value: 12
+    unit: percent
+    label: [Ijara daromadidan soliq, Налог с дохода от аренды, Tax on rental income]
+    note: Minimum rent rates are set yearly; the 2026 minimums were not confirmed, so only the rent actually received is used.
+    source: https://buxgalter.uz/ru/question/24823
+    verified: true
+  deposit_interest:
+    value: 0
+    unit: percent
+    label: [Omonat foizlari soliqdan ozod, Проценты по вкладам не облагаются, Deposit interest is tax-free]
+    source: https://uza.uz/ar/posts/predlagaetsya-vvesti-5-procentnyy-nalog-na-procenty-po-bankovskim-vkladam_889217
+    verified: true
+  dividends:
+    value: 5
+    unit: percent
+    label: [Dividendlardan soliq, Налог с дивидендов, Tax on dividends]
+    source: https://uza.uz/ar/posts/predlagaetsya-vvesti-5-procentnyy-nalog-na-procenty-po-bankovskim-vkladam_889217
+    verified: true
+  tuition_relief:
+    value: 12
+    unit: percent of the contract paid
+    label: [Ta'lim to'lovi uchun soliq imtiyozi, Льгота по оплате обучения, Tuition relief]
+    note: For university fees paid for yourself, your child or your spouse; capped at the income tax withheld in the year.
+    source: https://kun.uz/ru/news/2026/02/21/kak-vernut-12-ot-kontrakta-v-universitete
+    verified: true
+  turnover_tax_small:
+    value: 1
+    unit: percent
+    threshold: 1000000000
+    applies_to: [self_employed, yatt]
+    label: [Aylanmadan soliq (1 mlrd so'mgacha), Налог с оборота (до 1 млрд сум), Turnover tax (up to 1 bn so'm)]
+    note: The earlier 100 mln so'm exemption for the self-employed ended on 1 January 2026. Sources differ on whether 1% applies from the first so'm; we apply it to all receipts.
+    source: https://buxgalter.uz/publish/doc/text212712_nk-2026_izmeneniya_po_nalogu_s_oborota_dlya_ip_i_samozanyatyh
+    verified: false
+  yatt_social_tax:
+    value: 1
+    unit: BRV per month
+    applies_to: [yatt]
+    label: [YaTT uchun ijtimoiy soliq, Социальный налог для ИП, Social tax for a sole trader]
+    source: https://buxgalter.uz/uz/publish/doc/text213140_kak_uplachivayut_socialnyy_nalog_individualnye_predprinimateli
+    verified: true
+  self_employed_social_tax:
+    value: 1
+    unit: BRV per year
+    applies_to: [self_employed]
+    voluntary: true
+    label: [O'zini o'zi band qilganlar uchun ijtimoiy soliq (ixtiyoriy), Социальный налог для самозанятых (добровольно), Social tax for the self-employed (voluntary)]
+    source: https://www.spot.uz/ru/2026/02/12/self-employment/
+    verified: false
+  simplified_vat:
+    value: 6
+    unit: percent of turnover
+    since: 2026-06-01
+    applies_to: [yatt, llc]
+    label: ["Soddalashtirilgan QQS (savdo, ovqatlanish, xizmatlar)", "Упрощённый НДС (торговля, общепит, услуги)", "Simplified VAT (trade, catering, services)"]
+    note: Voluntary; profit tax is 0% under this option.
+    source: https://lex.uz/docs/8237115
+    verified: true

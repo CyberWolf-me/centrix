@@ -1,0 +1,2323 @@
+{
+ "id": "shirin",
+ "kind": "business",
+ "business_type": "confectionery",
+ "language": "uz",
+ "profile": {
+  "name": "Shirin Uy",
+  "activity": "confectionery",
+  "regime": "yatt",
+  "staff": 2,
+  "district": "Chilonzor"
+ },
+ "period": {
+  "from": "2026-09-01",
+  "to": "2026-11-20"
+ },
+ "card": "2020 8000 **** 3107",
+ "opening_balance": 7800000,
+ "closing_balance": 5860000,
+ "obligations": [
+  {
+   "kind": "receivable",
+   "counterparty": "Bon! kafe",
+   "amount": 3200000,
+   "due": "2026-11-11",
+   "note": "Hisob-faktura 47: tortlar, to'lanmagan"
+  }
+ ],
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "amount": 1446000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:32",
+   "balance_after": 9246000
+  },
+  {
+   "date": "2026-09-01",
+   "amount": 832000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:43",
+   "balance_after": 10078000
+  },
+  {
+   "date": "2026-09-01",
+   "amount": 6000000,
+   "direction": "out",
+   "counterparty": "Chilonzor Savdo Majmuasi MChJ",
+   "note": "Ijara to'lovi, sentabr",
+   "channel": "transfer",
+   "time": "18:51",
+   "balance_after": 4078000
+  },
+  {
+   "date": "2026-09-02",
+   "amount": 1450000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:29",
+   "balance_after": 5528000
+  },
+  {
+   "date": "2026-09-02",
+   "amount": 463000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:31",
+   "balance_after": 5991000
+  },
+  {
+   "date": "2026-09-03",
+   "amount": 913000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:17",
+   "balance_after": 6904000
+  },
+  {
+   "date": "2026-09-03",
+   "amount": 455000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:33",
+   "balance_after": 7359000
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 957000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:30",
+   "balance_after": 8316000
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 251000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "15:44",
+   "balance_after": 8567000
+  },
+  {
+   "date": "2026-09-05",
+   "amount": 1027000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:41",
+   "balance_after": 9594000
+  },
+  {
+   "date": "2026-09-05",
+   "amount": 501000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:04",
+   "balance_after": 10095000
+  },
+  {
+   "date": "2026-09-05",
+   "amount": 774000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "20:11",
+   "balance_after": null
+  },
+  {
+   "date": "2026-09-06",
+   "amount": 1104000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "12:21",
+   "balance_after": 11199000
+  },
+  {
+   "date": "2026-09-06",
+   "amount": 432000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "19:28",
+   "balance_after": 11631000
+  },
+  {
+   "date": "2026-09-07",
+   "amount": 1344000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:35",
+   "balance_after": 12975000
+  },
+  {
+   "date": "2026-09-07",
+   "amount": 662000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "18:35",
+   "balance_after": 13637000
+  },
+  {
+   "date": "2026-09-08",
+   "amount": 897000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:16",
+   "balance_after": 14534000
+  },
+  {
+   "date": "2026-09-08",
+   "amount": 491000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "12:49",
+   "balance_after": 15025000
+  },
+  {
+   "date": "2026-09-08",
+   "amount": 2559000,
+   "direction": "out",
+   "counterparty": "Oqsaroy Un Savdo MChJ",
+   "note": "Un uchun to'lov",
+   "channel": "transfer",
+   "time": "16:48",
+   "balance_after": 12466000
+  },
+  {
+   "date": "2026-09-09",
+   "amount": 1099000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "13:26",
+   "balance_after": 13565000
+  },
+  {
+   "date": "2026-09-09",
+   "amount": 531000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "19:12",
+   "balance_after": 14096000
+  },
+  {
+   "date": "2026-09-10",
+   "amount": 1351000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:25",
+   "balance_after": 15447000
+  },
+  {
+   "date": "2026-09-10",
+   "amount": 568000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:28",
+   "balance_after": 16015000
+  },
+  {
+   "date": "2026-09-10",
+   "amount": 2961000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "18:07",
+   "balance_after": 13054000
+  },
+  {
+   "date": "2026-09-11",
+   "amount": 1729000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:50",
+   "balance_after": 14783000
+  },
+  {
+   "date": "2026-09-11",
+   "amount": 790000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "12:40",
+   "balance_after": 15573000
+  },
+  {
+   "date": "2026-09-11",
+   "amount": 3600000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "20:06",
+   "balance_after": 11973000
+  },
+  {
+   "date": "2026-09-12",
+   "amount": 1051000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:18",
+   "balance_after": 13024000
+  },
+  {
+   "date": "2026-09-12",
+   "amount": 594000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "11:42",
+   "balance_after": 13618000
+  },
+  {
+   "date": "2026-09-12",
+   "amount": 1231000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "15:36",
+   "balance_after": null
+  },
+  {
+   "date": "2026-09-12",
+   "amount": 1118000,
+   "direction": "out",
+   "counterparty": "Hududiy elektr tarmoqlari",
+   "note": "Elektr energiya",
+   "channel": "card",
+   "time": "17:58",
+   "balance_after": 12500000
+  },
+  {
+   "date": "2026-09-13",
+   "amount": 976000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:49",
+   "balance_after": 13476000
+  },
+  {
+   "date": "2026-09-13",
+   "amount": 582000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:48",
+   "balance_after": 14058000
+  },
+  {
+   "date": "2026-09-13",
+   "amount": 451000,
+   "direction": "out",
+   "counterparty": "Hududgaz",
+   "note": "Tabiiy gaz",
+   "channel": "card",
+   "time": "17:40",
+   "balance_after": 13607000
+  },
+  {
+   "date": "2026-09-14",
+   "amount": 1833000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:45",
+   "balance_after": 15440000
+  },
+  {
+   "date": "2026-09-14",
+   "amount": 637000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "15:10",
+   "balance_after": 16077000
+  },
+  {
+   "date": "2026-09-14",
+   "amount": 2400000,
+   "direction": "in",
+   "counterparty": "Bon! kafe",
+   "note": "Tortlar uchun to'lov, hisob-faktura 31",
+   "channel": "transfer",
+   "time": "20:36",
+   "balance_after": 18477000
+  },
+  {
+   "date": "2026-09-15",
+   "amount": 1789000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:30",
+   "balance_after": 20266000
+  },
+  {
+   "date": "2026-09-15",
+   "amount": 635000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "20:32",
+   "balance_after": 20901000
+  },
+  {
+   "date": "2026-09-16",
+   "amount": 1317000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:33",
+   "balance_after": 22218000
+  },
+  {
+   "date": "2026-09-16",
+   "amount": 382000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:52",
+   "balance_after": 22600000
+  },
+  {
+   "date": "2026-09-16",
+   "amount": 1576000,
+   "direction": "out",
+   "counterparty": "Qadoq Print MChJ",
+   "note": "Qutilar uchun to'lov",
+   "channel": "transfer",
+   "time": "17:48",
+   "balance_after": 21024000
+  },
+  {
+   "date": "2026-09-17",
+   "amount": 1583000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:02",
+   "balance_after": 22607000
+  },
+  {
+   "date": "2026-09-17",
+   "amount": 696000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:36",
+   "balance_after": 23303000
+  },
+  {
+   "date": "2026-09-17",
+   "amount": 3684000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "14:42",
+   "balance_after": 19619000
+  },
+  {
+   "date": "2026-09-17",
+   "amount": 3900000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "19:07",
+   "balance_after": 15719000
+  },
+  {
+   "date": "2026-09-18",
+   "amount": 1514000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:38",
+   "balance_after": 17233000
+  },
+  {
+   "date": "2026-09-18",
+   "amount": 673000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:24",
+   "balance_after": 17906000
+  },
+  {
+   "date": "2026-09-18",
+   "amount": 3863000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "18:25",
+   "balance_after": 14043000
+  },
+  {
+   "date": "2026-09-19",
+   "amount": 1787000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:51",
+   "balance_after": 15830000
+  },
+  {
+   "date": "2026-09-19",
+   "amount": 766000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "15:06",
+   "balance_after": 16596000
+  },
+  {
+   "date": "2026-09-19",
+   "amount": 1358000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "17:53",
+   "balance_after": null
+  },
+  {
+   "date": "2026-09-20",
+   "amount": 1479000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:29",
+   "balance_after": 18075000
+  },
+  {
+   "date": "2026-09-20",
+   "amount": 462000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "19:56",
+   "balance_after": 18537000
+  },
+  {
+   "date": "2026-09-21",
+   "amount": 919000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:51",
+   "balance_after": 19456000
+  },
+  {
+   "date": "2026-09-21",
+   "amount": 435000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "12:23",
+   "balance_after": 19891000
+  },
+  {
+   "date": "2026-09-21",
+   "amount": 1085000,
+   "direction": "out",
+   "counterparty": "Qadoq Print MChJ",
+   "note": "Qutilar uchun to'lov",
+   "channel": "transfer",
+   "time": "16:47",
+   "balance_after": 18806000
+  },
+  {
+   "date": "2026-09-22",
+   "amount": 1368000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:30",
+   "balance_after": 20174000
+  },
+  {
+   "date": "2026-09-22",
+   "amount": 598000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:49",
+   "balance_after": 20772000
+  },
+  {
+   "date": "2026-09-23",
+   "amount": 1213000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:09",
+   "balance_after": 21985000
+  },
+  {
+   "date": "2026-09-23",
+   "amount": 617000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "15:01",
+   "balance_after": 22602000
+  },
+  {
+   "date": "2026-09-23",
+   "amount": 3192000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "19:59",
+   "balance_after": 19410000
+  },
+  {
+   "date": "2026-09-24",
+   "amount": 1709000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:43",
+   "balance_after": 21119000
+  },
+  {
+   "date": "2026-09-24",
+   "amount": 465000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:25",
+   "balance_after": 21584000
+  },
+  {
+   "date": "2026-09-25",
+   "amount": 1447000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:02",
+   "balance_after": 23031000
+  },
+  {
+   "date": "2026-09-25",
+   "amount": 861000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "11:15",
+   "balance_after": 23892000
+  },
+  {
+   "date": "2026-09-25",
+   "amount": 3500000,
+   "direction": "out",
+   "counterparty": "Dilnoza Yusupova",
+   "note": "Ish haqi, sentabr",
+   "channel": "transfer",
+   "time": "17:40",
+   "balance_after": 20392000
+  },
+  {
+   "date": "2026-09-25",
+   "amount": 3500000,
+   "direction": "out",
+   "counterparty": "Malika Rahimova",
+   "note": "Ish haqi, sentabr",
+   "channel": "transfer",
+   "time": "18:27",
+   "balance_after": 16892000
+  },
+  {
+   "date": "2026-09-26",
+   "amount": 1760000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:32",
+   "balance_after": 18652000
+  },
+  {
+   "date": "2026-09-26",
+   "amount": 704000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "12:45",
+   "balance_after": 19356000
+  },
+  {
+   "date": "2026-09-26",
+   "amount": 2815000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "14:55",
+   "balance_after": 16541000
+  },
+  {
+   "date": "2026-09-26",
+   "amount": 4400000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "15:55",
+   "balance_after": 12141000
+  },
+  {
+   "date": "2026-09-26",
+   "amount": 1170000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "19:26",
+   "balance_after": null
+  },
+  {
+   "date": "2026-09-27",
+   "amount": 1028000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:21",
+   "balance_after": 13169000
+  },
+  {
+   "date": "2026-09-27",
+   "amount": 433000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "18:31",
+   "balance_after": 13602000
+  },
+  {
+   "date": "2026-09-28",
+   "amount": 1815000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:59",
+   "balance_after": 15417000
+  },
+  {
+   "date": "2026-09-28",
+   "amount": 752000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "12:24",
+   "balance_after": 16169000
+  },
+  {
+   "date": "2026-09-28",
+   "amount": 1678000,
+   "direction": "out",
+   "counterparty": "Qadoq Print MChJ",
+   "note": "Qutilar uchun to'lov",
+   "channel": "transfer",
+   "time": "17:22",
+   "balance_after": 14491000
+  },
+  {
+   "date": "2026-09-29",
+   "amount": 1557000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:45",
+   "balance_after": 16048000
+  },
+  {
+   "date": "2026-09-29",
+   "amount": 838000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:32",
+   "balance_after": 16886000
+  },
+  {
+   "date": "2026-09-29",
+   "amount": 3104000,
+   "direction": "out",
+   "counterparty": "Oqsaroy Un Savdo MChJ",
+   "note": "Un uchun to'lov",
+   "channel": "transfer",
+   "time": "20:37",
+   "balance_after": 13782000
+  },
+  {
+   "date": "2026-09-30",
+   "amount": 972000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "13:23",
+   "balance_after": 14754000
+  },
+  {
+   "date": "2026-09-30",
+   "amount": 276000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "17:05",
+   "balance_after": 15030000
+  },
+  {
+   "date": "2026-10-01",
+   "amount": 1568000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:58",
+   "balance_after": 16598000
+  },
+  {
+   "date": "2026-10-01",
+   "amount": 856000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:26",
+   "balance_after": 17454000
+  },
+  {
+   "date": "2026-10-01",
+   "amount": 3179000,
+   "direction": "out",
+   "counterparty": "Oqsaroy Un Savdo MChJ",
+   "note": "Un uchun to'lov",
+   "channel": "transfer",
+   "time": "16:53",
+   "balance_after": 14275000
+  },
+  {
+   "date": "2026-10-01",
+   "amount": 6000000,
+   "direction": "out",
+   "counterparty": "Chilonzor Savdo Majmuasi MChJ",
+   "note": "Ijara to'lovi, oktabr",
+   "channel": "transfer",
+   "time": "18:03",
+   "balance_after": 8275000
+  },
+  {
+   "date": "2026-10-02",
+   "amount": 1801000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "12:11",
+   "balance_after": 10076000
+  },
+  {
+   "date": "2026-10-02",
+   "amount": 685000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:36",
+   "balance_after": 10761000
+  },
+  {
+   "date": "2026-10-02",
+   "amount": 3900000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "20:30",
+   "balance_after": 6861000
+  },
+  {
+   "date": "2026-10-03",
+   "amount": 1672000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:32",
+   "balance_after": 8533000
+  },
+  {
+   "date": "2026-10-03",
+   "amount": 478000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:18",
+   "balance_after": 9011000
+  },
+  {
+   "date": "2026-10-03",
+   "amount": 1176000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "18:06",
+   "balance_after": null
+  },
+  {
+   "date": "2026-10-04",
+   "amount": 997000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:30",
+   "balance_after": 10008000
+  },
+  {
+   "date": "2026-10-04",
+   "amount": 436000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "18:45",
+   "balance_after": 10444000
+  },
+  {
+   "date": "2026-10-05",
+   "amount": 1593000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "12:19",
+   "balance_after": 12037000
+  },
+  {
+   "date": "2026-10-05",
+   "amount": 615000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:28",
+   "balance_after": 12652000
+  },
+  {
+   "date": "2026-10-05",
+   "amount": 1571000,
+   "direction": "out",
+   "counterparty": "Qadoq Print MChJ",
+   "note": "Qutilar uchun to'lov",
+   "channel": "transfer",
+   "time": "19:49",
+   "balance_after": 11081000
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 985000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "13:36",
+   "balance_after": 12066000
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 629000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:23",
+   "balance_after": 12695000
+  },
+  {
+   "date": "2026-10-07",
+   "amount": 1469000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:19",
+   "balance_after": 14164000
+  },
+  {
+   "date": "2026-10-07",
+   "amount": 816000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:19",
+   "balance_after": 14980000
+  },
+  {
+   "date": "2026-10-07",
+   "amount": 3813000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "18:58",
+   "balance_after": 11167000
+  },
+  {
+   "date": "2026-10-08",
+   "amount": 814000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:40",
+   "balance_after": 11981000
+  },
+  {
+   "date": "2026-10-08",
+   "amount": 458000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:47",
+   "balance_after": 12439000
+  },
+  {
+   "date": "2026-10-09",
+   "amount": 1071000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:09",
+   "balance_after": 13510000
+  },
+  {
+   "date": "2026-10-09",
+   "amount": 594000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:10",
+   "balance_after": 14104000
+  },
+  {
+   "date": "2026-10-09",
+   "amount": 2900000,
+   "direction": "in",
+   "counterparty": "Bon! kafe",
+   "note": "Tortlar uchun to'lov, hisob-faktura 39",
+   "channel": "transfer",
+   "time": "16:53",
+   "balance_after": 17004000
+  },
+  {
+   "date": "2026-10-09",
+   "amount": 3300000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "20:38",
+   "balance_after": 13704000
+  },
+  {
+   "date": "2026-10-10",
+   "amount": 1969000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:04",
+   "balance_after": 15673000
+  },
+  {
+   "date": "2026-10-10",
+   "amount": 556000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:07",
+   "balance_after": 16229000
+  },
+  {
+   "date": "2026-10-10",
+   "amount": 2494000,
+   "direction": "out",
+   "counterparty": "Oqsaroy Un Savdo MChJ",
+   "note": "Un uchun to'lov",
+   "channel": "transfer",
+   "time": "16:28",
+   "balance_after": 13735000
+  },
+  {
+   "date": "2026-10-10",
+   "amount": 1156000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "19:02",
+   "balance_after": null
+  },
+  {
+   "date": "2026-10-11",
+   "amount": 1013000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:47",
+   "balance_after": 14748000
+  },
+  {
+   "date": "2026-10-11",
+   "amount": 524000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:36",
+   "balance_after": 15272000
+  },
+  {
+   "date": "2026-10-12",
+   "amount": 1181000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:57",
+   "balance_after": 16453000
+  },
+  {
+   "date": "2026-10-12",
+   "amount": 624000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:27",
+   "balance_after": 17077000
+  },
+  {
+   "date": "2026-10-12",
+   "amount": 1470000,
+   "direction": "out",
+   "counterparty": "Qadoq Print MChJ",
+   "note": "Qutilar uchun to'lov",
+   "channel": "transfer",
+   "time": "17:06",
+   "balance_after": 15607000
+  },
+  {
+   "date": "2026-10-12",
+   "amount": 1095000,
+   "direction": "out",
+   "counterparty": "Hududiy elektr tarmoqlari",
+   "note": "Elektr energiya",
+   "channel": "card",
+   "time": "19:50",
+   "balance_after": 14512000
+  },
+  {
+   "date": "2026-10-13",
+   "amount": 1182000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:03",
+   "balance_after": 15694000
+  },
+  {
+   "date": "2026-10-13",
+   "amount": 659000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:29",
+   "balance_after": 16353000
+  },
+  {
+   "date": "2026-10-13",
+   "amount": 445000,
+   "direction": "out",
+   "counterparty": "Hududgaz",
+   "note": "Tabiiy gaz",
+   "channel": "card",
+   "time": "20:52",
+   "balance_after": 15908000
+  },
+  {
+   "date": "2026-10-14",
+   "amount": 1495000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "12:26",
+   "balance_after": 17403000
+  },
+  {
+   "date": "2026-10-14",
+   "amount": 623000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:56",
+   "balance_after": 18026000
+  },
+  {
+   "date": "2026-10-15",
+   "amount": 1200000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:44",
+   "balance_after": 19226000
+  },
+  {
+   "date": "2026-10-15",
+   "amount": 386000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "17:04",
+   "balance_after": 19612000
+  },
+  {
+   "date": "2026-10-16",
+   "amount": 1184000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:04",
+   "balance_after": 20796000
+  },
+  {
+   "date": "2026-10-16",
+   "amount": 546000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:09",
+   "balance_after": 21342000
+  },
+  {
+   "date": "2026-10-16",
+   "amount": 1538000,
+   "direction": "out",
+   "counterparty": "Qadoq Print MChJ",
+   "note": "Qutilar uchun to'lov",
+   "channel": "transfer",
+   "time": "15:46",
+   "balance_after": 19804000
+  },
+  {
+   "date": "2026-10-16",
+   "amount": 4000000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "20:16",
+   "balance_after": 15804000
+  },
+  {
+   "date": "2026-10-17",
+   "amount": 1032000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:29",
+   "balance_after": 16836000
+  },
+  {
+   "date": "2026-10-17",
+   "amount": 383000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:15",
+   "balance_after": 17219000
+  },
+  {
+   "date": "2026-10-17",
+   "amount": 1394000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "19:32",
+   "balance_after": null
+  },
+  {
+   "date": "2026-10-18",
+   "amount": 1010000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:03",
+   "balance_after": 18229000
+  },
+  {
+   "date": "2026-10-18",
+   "amount": 665000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:22",
+   "balance_after": 18894000
+  },
+  {
+   "date": "2026-10-19",
+   "amount": 1189000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:03",
+   "balance_after": 20083000
+  },
+  {
+   "date": "2026-10-19",
+   "amount": 372000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "17:19",
+   "balance_after": 20455000
+  },
+  {
+   "date": "2026-10-20",
+   "amount": 1202000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:07",
+   "balance_after": 21657000
+  },
+  {
+   "date": "2026-10-20",
+   "amount": 763000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:36",
+   "balance_after": 22420000
+  },
+  {
+   "date": "2026-10-20",
+   "amount": 3462000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "17:22",
+   "balance_after": 18958000
+  },
+  {
+   "date": "2026-10-21",
+   "amount": 790000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:49",
+   "balance_after": 19748000
+  },
+  {
+   "date": "2026-10-21",
+   "amount": 469000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "12:51",
+   "balance_after": 20217000
+  },
+  {
+   "date": "2026-10-21",
+   "amount": 3219000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "19:10",
+   "balance_after": 16998000
+  },
+  {
+   "date": "2026-10-22",
+   "amount": 1271000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "13:23",
+   "balance_after": 18269000
+  },
+  {
+   "date": "2026-10-22",
+   "amount": 418000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:18",
+   "balance_after": 18687000
+  },
+  {
+   "date": "2026-10-23",
+   "amount": 1650000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:23",
+   "balance_after": 20337000
+  },
+  {
+   "date": "2026-10-23",
+   "amount": 430000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "17:48",
+   "balance_after": 20767000
+  },
+  {
+   "date": "2026-10-24",
+   "amount": 1435000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:27",
+   "balance_after": 22202000
+  },
+  {
+   "date": "2026-10-24",
+   "amount": 524000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "11:47",
+   "balance_after": 22726000
+  },
+  {
+   "date": "2026-10-24",
+   "amount": 4400000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "14:36",
+   "balance_after": 18326000
+  },
+  {
+   "date": "2026-10-24",
+   "amount": 1241000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "18:33",
+   "balance_after": null
+  },
+  {
+   "date": "2026-10-25",
+   "amount": 1201000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:13",
+   "balance_after": 19527000
+  },
+  {
+   "date": "2026-10-25",
+   "amount": 574000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:46",
+   "balance_after": 20101000
+  },
+  {
+   "date": "2026-10-25",
+   "amount": 3500000,
+   "direction": "out",
+   "counterparty": "Dilnoza Yusupova",
+   "note": "Ish haqi, oktabr",
+   "channel": "transfer",
+   "time": "16:16",
+   "balance_after": 16601000
+  },
+  {
+   "date": "2026-10-25",
+   "amount": 3500000,
+   "direction": "out",
+   "counterparty": "Malika Rahimova",
+   "note": "Ish haqi, oktabr",
+   "channel": "transfer",
+   "time": "19:04",
+   "balance_after": 13101000
+  },
+  {
+   "date": "2026-10-26",
+   "amount": 958000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "13:32",
+   "balance_after": 14059000
+  },
+  {
+   "date": "2026-10-26",
+   "amount": 389000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "19:45",
+   "balance_after": 14448000
+  },
+  {
+   "date": "2026-10-27",
+   "amount": 1307000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:09",
+   "balance_after": 15755000
+  },
+  {
+   "date": "2026-10-27",
+   "amount": 848000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "15:44",
+   "balance_after": 16603000
+  },
+  {
+   "date": "2026-10-27",
+   "amount": 2924000,
+   "direction": "out",
+   "counterparty": "Oqsaroy Un Savdo MChJ",
+   "note": "Un uchun to'lov",
+   "channel": "transfer",
+   "time": "20:04",
+   "balance_after": 13679000
+  },
+  {
+   "date": "2026-10-28",
+   "amount": 1688000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:39",
+   "balance_after": 15367000
+  },
+  {
+   "date": "2026-10-28",
+   "amount": 461000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:45",
+   "balance_after": 15828000
+  },
+  {
+   "date": "2026-10-28",
+   "amount": 2901000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "16:53",
+   "balance_after": 12927000
+  },
+  {
+   "date": "2026-10-29",
+   "amount": 1608000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:39",
+   "balance_after": 14535000
+  },
+  {
+   "date": "2026-10-29",
+   "amount": 815000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "15:30",
+   "balance_after": 15350000
+  },
+  {
+   "date": "2026-10-30",
+   "amount": 891000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:19",
+   "balance_after": 16241000
+  },
+  {
+   "date": "2026-10-30",
+   "amount": 558000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:00",
+   "balance_after": 16799000
+  },
+  {
+   "date": "2026-10-30",
+   "amount": 983000,
+   "direction": "out",
+   "counterparty": "Qadoq Print MChJ",
+   "note": "Qutilar uchun to'lov",
+   "channel": "transfer",
+   "time": "20:40",
+   "balance_after": 15816000
+  },
+  {
+   "date": "2026-10-31",
+   "amount": 973000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:24",
+   "balance_after": 16789000
+  },
+  {
+   "date": "2026-10-31",
+   "amount": 584000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:52",
+   "balance_after": 17373000
+  },
+  {
+   "date": "2026-10-31",
+   "amount": 4500000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "14:58",
+   "balance_after": 12873000
+  },
+  {
+   "date": "2026-10-31",
+   "amount": 1230000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "18:23",
+   "balance_after": null
+  },
+  {
+   "date": "2026-11-01",
+   "amount": 1917000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:08",
+   "balance_after": 14790000
+  },
+  {
+   "date": "2026-11-01",
+   "amount": 599000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:21",
+   "balance_after": 15389000
+  },
+  {
+   "date": "2026-11-01",
+   "amount": 6000000,
+   "direction": "out",
+   "counterparty": "Chilonzor Savdo Majmuasi MChJ",
+   "note": "Ijara to'lovi, noyabr",
+   "channel": "transfer",
+   "time": "18:47",
+   "balance_after": 9389000
+  },
+  {
+   "date": "2026-11-02",
+   "amount": 1142000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:37",
+   "balance_after": 10531000
+  },
+  {
+   "date": "2026-11-02",
+   "amount": 354000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "16:24",
+   "balance_after": 10885000
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 1111000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "12:58",
+   "balance_after": 11996000
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 679000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "17:58",
+   "balance_after": 12675000
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 1158000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:28",
+   "balance_after": 13833000
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 703000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:08",
+   "balance_after": 14536000
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 3700000,
+   "direction": "out",
+   "counterparty": "Oqsaroy Un Savdo MChJ",
+   "note": "Un uchun to'lov",
+   "channel": "transfer",
+   "time": "16:56",
+   "balance_after": 10836000
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 1737000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:04",
+   "balance_after": 12573000
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 823000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "12:45",
+   "balance_after": 13396000
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 1432000,
+   "direction": "out",
+   "counterparty": "Qadoq Print MChJ",
+   "note": "Qutilar uchun to'lov",
+   "channel": "transfer",
+   "time": "17:24",
+   "balance_after": 11964000
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 4500000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "17:58",
+   "balance_after": 7464000
+  },
+  {
+   "date": "2026-11-06",
+   "amount": 1549000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:26",
+   "balance_after": 9013000
+  },
+  {
+   "date": "2026-11-06",
+   "amount": 988000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "17:00",
+   "balance_after": 10001000
+  },
+  {
+   "date": "2026-11-07",
+   "amount": 1394000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:51",
+   "balance_after": 11395000
+  },
+  {
+   "date": "2026-11-07",
+   "amount": 924000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "12:30",
+   "balance_after": 12319000
+  },
+  {
+   "date": "2026-11-07",
+   "amount": 899000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "20:37",
+   "balance_after": null
+  },
+  {
+   "date": "2026-11-08",
+   "amount": 1440000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "11:09",
+   "balance_after": 13759000
+  },
+  {
+   "date": "2026-11-08",
+   "amount": 781000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "17:03",
+   "balance_after": 14540000
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 1391000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "12:57",
+   "balance_after": 15931000
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 786000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "20:48",
+   "balance_after": 16717000
+  },
+  {
+   "date": "2026-11-10",
+   "amount": 1371000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:44",
+   "balance_after": 18088000
+  },
+  {
+   "date": "2026-11-10",
+   "amount": 440000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "20:31",
+   "balance_after": 18528000
+  },
+  {
+   "date": "2026-11-11",
+   "amount": 1238000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:01",
+   "balance_after": 19766000
+  },
+  {
+   "date": "2026-11-11",
+   "amount": 378000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:59",
+   "balance_after": 20144000
+  },
+  {
+   "date": "2026-11-11",
+   "amount": 1393000,
+   "direction": "out",
+   "counterparty": "Qadoq Print MChJ",
+   "note": "Qutilar uchun to'lov",
+   "channel": "transfer",
+   "time": "16:44",
+   "balance_after": 18751000
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 1497000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:41",
+   "balance_after": 20248000
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 622000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "13:39",
+   "balance_after": 20870000
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 3699000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "16:10",
+   "balance_after": 17171000
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 1075000,
+   "direction": "out",
+   "counterparty": "Hududiy elektr tarmoqlari",
+   "note": "Elektr energiya",
+   "channel": "card",
+   "time": "18:48",
+   "balance_after": 16096000
+  },
+  {
+   "date": "2026-11-13",
+   "amount": 899000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:43",
+   "balance_after": 16995000
+  },
+  {
+   "date": "2026-11-13",
+   "amount": 307000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:24",
+   "balance_after": 17302000
+  },
+  {
+   "date": "2026-11-13",
+   "amount": 4100000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "15:58",
+   "balance_after": 13202000
+  },
+  {
+   "date": "2026-11-13",
+   "amount": 434000,
+   "direction": "out",
+   "counterparty": "Hududgaz",
+   "note": "Tabiiy gaz",
+   "channel": "card",
+   "time": "20:03",
+   "balance_after": 12768000
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 939000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "08:02",
+   "balance_after": 13707000
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 567000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "12:52",
+   "balance_after": 14274000
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 2865000,
+   "direction": "out",
+   "counterparty": "Oqsaroy Un Savdo MChJ",
+   "note": "Un uchun to'lov",
+   "channel": "transfer",
+   "time": "14:58",
+   "balance_after": 11409000
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 1244000,
+   "direction": "in",
+   "counterparty": "Naqd savdo",
+   "note": "Kunlik naqd savdo",
+   "channel": "cash",
+   "source": "voice",
+   "account": "cash",
+   "time": "19:09",
+   "balance_after": null
+  },
+  {
+   "date": "2026-11-15",
+   "amount": 1587000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:00",
+   "balance_after": 12996000
+  },
+  {
+   "date": "2026-11-15",
+   "amount": 707000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "17:46",
+   "balance_after": 13703000
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 1337000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "14:19",
+   "balance_after": 15040000
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 566000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "15:36",
+   "balance_after": 15606000
+  },
+  {
+   "date": "2026-11-17",
+   "amount": 834000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:13",
+   "balance_after": 16440000
+  },
+  {
+   "date": "2026-11-17",
+   "amount": 372000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "18:32",
+   "balance_after": 16812000
+  },
+  {
+   "date": "2026-11-18",
+   "amount": 953000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:46",
+   "balance_after": 17765000
+  },
+  {
+   "date": "2026-11-18",
+   "amount": 451000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "14:00",
+   "balance_after": 18216000
+  },
+  {
+   "date": "2026-11-18",
+   "amount": 2932000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "15:14",
+   "balance_after": 15284000
+  },
+  {
+   "date": "2026-11-18",
+   "amount": 9600000,
+   "direction": "out",
+   "counterparty": "Texnomart",
+   "note": "Konditer pechi (uskuna)",
+   "channel": "card",
+   "time": "18:19",
+   "balance_after": 5684000
+  },
+  {
+   "date": "2026-11-19",
+   "amount": 1417000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "09:02",
+   "balance_after": 7101000
+  },
+  {
+   "date": "2026-11-19",
+   "amount": 423000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "15:45",
+   "balance_after": 7524000
+  },
+  {
+   "date": "2026-11-20",
+   "amount": 1086000,
+   "direction": "in",
+   "counterparty": "Uzcard terminal",
+   "note": "Savdo tushumi",
+   "channel": "card",
+   "time": "10:18",
+   "balance_after": 8610000
+  },
+  {
+   "date": "2026-11-20",
+   "amount": 473000,
+   "direction": "in",
+   "counterparty": "Payme QR",
+   "note": "QR orqali tushum",
+   "channel": "card",
+   "time": "12:49",
+   "balance_after": 9083000
+  },
+  {
+   "date": "2026-11-20",
+   "amount": 3223000,
+   "direction": "out",
+   "counterparty": "Sut-Qaymoq Servis MChJ",
+   "note": "Qaymoq va sut mahsulotlari",
+   "channel": "transfer",
+   "time": "19:04",
+   "balance_after": 5860000
+  }
+ ]
+}

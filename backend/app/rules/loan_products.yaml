@@ -1,0 +1,209 @@
+# Loan products for small businesses, from public bank pages.
+# verified: P = read on the bank's own page, S = aggregator or news only.
+# null means "not published / not found". The engine reports such checks as unknown.
+# Amounts in so'm, rates as yearly fractions, terms in months.
+version: "2026-11-17"
+checked: 2026-11-17
+
+# Typical practice, used only to tell the user what banks usually ask
+# when a product page does not say.
+typical:
+  collateral_ratio: 1.25
+  min_own_share: 0.25
+  source: Hamkorbank and NBU product pages
+
+products:
+  - id: mkb_business_online_2
+    bank: Mikrokreditbank
+    product: Business online-2
+    amount_max: 100000000
+    rate_min: 0.26
+    rate_max: 0.26
+    term_max_mo: 12
+    grace_max_mo: 0
+    unsecured: true
+    min_business_age_mo: 6
+    eligible_forms: [yatt, mchj]
+    source_url: https://mkbank.uz/uz/small-business/crediting/business-online-2/
+    verified: P
+    note: Up to 6x average monthly account turnover; insurance policy instead of collateral.
+
+  - id: mkb_imkoniyat
+    bank: Mikrokreditbank
+    product: Imkoniyat (PQ-312 davlat dasturi)
+    amount_max: 300000000
+    rate_min: 0.19
+    rate_max: 0.23
+    term_max_mo: {fixed_assets: 84, working_capital: 36}
+    grace_max_mo: {fixed_assets: 36, working_capital: 12}
+    collateral_ratio: null
+    unsecured_max: 100000000
+    min_business_age_mo: 12
+    requires_business_plan: true
+    state_programme: true
+    source_url: https://mkbank.uz/uz/small-business/crediting/imkoniyat-kredit/
+    verified: P
+    note: Rate depends on district category (19% to 23%); 1-2 points lower for women-led firms.
+
+  - id: hamkor_business_development
+    bank: Hamkorbank
+    product: Biznesni rivojlantirish uchun kreditlar
+    amount_max: 300000000
+    rate_min: 0.28
+    rate_max: 0.28
+    term_max_mo: {fixed_assets: 48, working_capital: 18}
+    grace_max_mo: 12
+    collateral_ratio: 1.25
+    min_own_share: 0.25
+    min_business_age_mo: 6
+    source_url: https://hamkorbank.uz/uz/business/credits-for-business/biznesni-rivojlantirish-uchun-kreditlar/biznesni-rivojlantirish-uchun-kreditlar/
+    verified: P
+    note: Bank page last updated 10.08.2023.
+
+  - id: hamkor_biznes_start
+    bank: Hamkorbank
+    product: Biznes start
+    amount_max: 300000000
+    rate_min: 0.25
+    rate_max: null
+    term_max_mo: 48
+    source_url: https://bank.uz/uz/corp-credits
+    verified: S
+
+  - id: sqb_kichik_biznes
+    bank: SQB
+    product: Kichik biznes
+    amount_min: 50000000
+    amount_max: 12500000000
+    rate_min: 0.24
+    rate_max: null
+    term_max_mo: {fixed_assets: 60, working_capital: 18}
+    grace_max_mo: {fixed_assets: 6, working_capital: 3}
+    min_business_age_mo: 6
+    source_url: https://sqb.uz/business/small-business-credits/kredit-kichik-biznes-uz/
+    verified: P
+    note: Credit-bureau score of at least 200 and no long overdue debts; collateral is appraised.
+
+  - id: tbc_business_online
+    bank: TBC Bank
+    product: Biznes krediti (onlayn)
+    amount_min: 10000000
+    amount_max: 600000000
+    rate_min: 0.33
+    rate_max: 0.38
+    term_max_mo: 36
+    grace_max_mo: 0
+    unsecured: true
+    min_business_age_mo: 6
+    source_url: https://tbcbank.uz/business/product/credit/
+    verified: P
+
+  - id: ipoteka_small_business
+    bank: Ipoteka bank
+    product: Kichik biznes krediti
+    amount_max: 2600000000
+    rate_min: 0.26
+    rate_max: null
+    term_max_mo: 60
+    grace_max_mo: 6
+    min_business_age_mo: {mchj: 12, yatt: 6}
+    source_url: https://www.ipotekabank.uz/en/business/msecorp/
+    verified: S
+
+  - id: ipak_yoli_online_yatt
+    bank: Ipak Yo'li
+    product: YaTT uchun onlayn kredit
+    amount_max: 200000000
+    rate_min: 0.30
+    rate_max: 0.30
+    term_max_mo: 12
+    eligible_forms: [yatt]
+    source_url: https://ipakyulibank.uz/legal/credit/birinchi-qadam
+    verified: P
+
+  - id: ipak_yoli_ilk_qadam
+    bank: Ipak Yo'li
+    product: Ilk qadam
+    rate_min: 0.25
+    rate_max: null
+    term_max_mo: 60
+    min_business_age_mo: 0
+    source_url: https://ipakyulibank.uz/legal/credit/birinchi-qadam
+    verified: S
+    note: Start-up product; amount and collateral terms not published.
+
+  - id: anor_biznes_start
+    bank: Anorbank
+    product: Biznes Start
+    amount_min: 10000000
+    amount_max: 300000000
+    rate_min: 0.3599
+    rate_max: 0.4499
+    term_max_mo: 60
+    source_url: https://bank.uz/credit/biznes-start-uz
+    verified: S
+
+  - id: xalq_revolver
+    bank: Xalq banki
+    product: Revolver
+    rate_min: 0.21
+    rate_max: 0.2599
+    term_max_mo: 18
+    grace_max_mo: 0
+    eligible_forms: [mchj]
+    source_url: https://xb.uz/page/revolver-krediti
+    verified: P
+
+  - id: brb_small_business_microcredit
+    bank: Biznesni rivojlantirish banki
+    product: Kichik biznes uchun mikrokredit
+    amount_max: 300000000
+    rate_min: 0.19
+    rate_max: 0.23
+    term_max_mo: 84
+    state_programme: true
+    source_url: https://brb.uz/kreditlar
+    verified: P
+    note: The bank page shows only the maximum amount, rate and term.
+
+  - id: brb_yosh_tadbirkor
+    bank: Biznesni rivojlantirish banki
+    product: Yosh tadbirkor
+    amount_max: 2500000000
+    rate_min: 0.18
+    rate_max: 0.18
+    term_max_mo: 60
+    audience: youth
+    state_programme: true
+    source_url: https://brb.uz/kreditlar
+    verified: P
+
+  - id: nbu_youth_startup
+    bank: Milliy bank (NBU)
+    product: Yoshlar startap loyihalari
+    amount_min: 300000000
+    amount_max: 600000000
+    rate_min: 0.15
+    rate_max: 0.15
+    term_max_mo: 84
+    grace_max_mo: 36
+    collateral_ratio: 1.25
+    min_business_age_mo: 0
+    audience: youth
+    requires_business_plan: true
+    state_programme: true
+    source_url: https://nbu.uz/en/small-business/loans/youth-support
+    verified: P
+
+  - id: family_entrepreneurship
+    bank: Xalq banki, Mikrokreditbank, Agrobank
+    product: Oilaviy tadbirkorlik dasturi
+    amount_max: 50000000
+    rate_min: 0.12
+    rate_max: 0.175
+    min_business_age_mo: 0
+    audience: family
+    state_programme: true
+    source_url: https://www.gazeta.uz/uz/2026/01/23/family-business/
+    verified: S
+    note: 17.5% in most districts, 12% in 37 districts and Karakalpakstan. Term not published.

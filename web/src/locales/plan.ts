@@ -1,0 +1,103 @@
+// The business plan page. Each entry is [Uzbek, Russian, English].
+const plan: Record<string, [string, string, string]> = {
+  'plan.title': ['Biznes-reja', 'Бизнес-план', 'Business plan'],
+  'plan.lead': [
+    'Bankka olib boradigan hujjat: {n} bo‘lim, hisob-kitoblar va manbalar bilan.',
+    'Документ для банка: {n} разделов с расчётами и источниками.',
+    'The document you take to the bank: {n} sections with calculations and sources.',
+  ],
+  'plan.pdf': ['PDF yuklab olish', 'Скачать PDF', 'Download PDF'],
+  'plan.pdf.new': ['yangi oynada ochiladi', 'откроется в новой вкладке', 'opens in a new tab'],
+  'plan.checked': [
+    'Matndagi har bir raqam hisob-kitob bilan solishtirib chiqilgan.',
+    'Каждое число в тексте сверено с расчётом.',
+    'Every number in the text has been checked against the calculations.',
+  ],
+  'plan.running': [
+    'Mizon hozir matnni yozmoqda. Tayyor bo‘limlar shu yerda o‘zi paydo bo‘ladi.',
+    'Mizon сейчас пишет текст. Готовые разделы появятся здесь сами.',
+    'Mizon is writing the text now. Finished sections will appear here on their own.',
+  ],
+  'plan.watch': ['Jarayonni ko‘rish', 'Смотреть, как идёт работа', 'Watch the work'],
+
+  'plan.write.title': [
+    'Hozircha rejada faqat hisob-kitoblar bor',
+    'Пока в плане только расчёты',
+    'For now the plan only has the calculations',
+  ],
+  'plan.write.text': [
+    'Mizon har bir bo‘limga bank uchun tushuntirish yozadi. Undagi raqamlar faqat hisob-kitobdan olinadi.',
+    'Mizon напишет к каждому разделу пояснение для банка. Цифры в нём берутся только из расчёта.',
+    'Mizon writes an explanation for the bank in every section. Its figures come only from the calculations.',
+  ],
+  'plan.write.button': ['Matnni yozdirish', 'Написать текст', 'Write the text'],
+  'plan.write.busy': ['Boshlanmoqda…', 'Запускаем…', 'Starting…'],
+  'plan.write.failed': [
+    'Yozishni boshlab bo‘lmadi. Birozdan keyin qayta urining.',
+    'Не удалось начать. Попробуйте чуть позже.',
+    'Couldn’t start writing. Please try again in a moment.',
+  ],
+  'plan.stale.some': [
+    'Ayrim bo‘limlar matni raqamlar o‘zgarishidan oldin yozilgan (bo‘limlar: {n}). Jadvallar esa yangi.',
+    'Текст некоторых разделов написан до того, как изменились цифры (разделы: {n}). Таблицы уже новые.',
+    'Some sections were written before the figures changed (sections: {n}). The tables are up to date.',
+  ],
+  'plan.stale.section': [
+    'Bu matn eski raqamlar uchun yozilgan. Quyidagi hisob-kitoblar esa yangi.',
+    'Этот текст написан для прежних цифр. Расчёты ниже уже новые.',
+    'This text was written for the old figures. The calculations below are up to date.',
+  ],
+  'plan.rewrite': ['Matnni qayta yozdirish', 'Переписать текст', 'Rewrite the text'],
+  'plan.byOwner': ['Matnni tadbirkor tahrir qilgan', 'Текст отредактирован владельцем', 'Edited by the owner'],
+
+  'plan.contents': ['Mundarija', 'Содержание', 'Contents'],
+  'plan.contents.label': ['Biznes-reja bo‘limlari', 'Разделы бизнес-плана', 'Business plan sections'],
+  'plan.doc.label': ['Biznes-reja matni', 'Текст бизнес-плана', 'Business plan text'],
+  'plan.cover.place': ['Joylashuv', 'Место', 'Location'],
+  'plan.cover.date': ['Sana', 'Дата', 'Date'],
+  'plan.cover.made': ['Tayyorlandi', 'Подготовлено', 'Prepared'],
+  'plan.cover.madeBy': ['Mizon yordamida tayyorlangan', 'Подготовлено в Mizon', 'Prepared with Mizon'],
+  'plan.attention': ['Diqqat', 'Внимание', 'Note'],
+  'plan.chart.profit': ['Oylik foyda: uch holat', 'Прибыль в месяц: три сценария', 'Monthly profit: three scenarios'],
+  'plan.chart.before': ['Foyda (kredit to‘lovigacha)', 'Прибыль (до платежа по кредиту)', 'Profit (before the loan payment)'],
+  'plan.chart.after': [
+    'Foyda (kredit to‘lovidan keyin)',
+    'Прибыль (после платежа по кредиту)',
+    'Profit (after the loan payment)',
+  ],
+  'plan.chart.balance': ['Qarz qoldig‘i yil oxirida', 'Остаток долга на конец года', 'Loan balance at year end'],
+  'plan.chart.start': ['boshida', 'начало', 'start'],
+  'plan.chart.year': ['{n}-yil', '{n}-й год', 'year {n}'],
+  'plan.cover.cost': ['Loyiha qiymati', 'Стоимость проекта', 'Project cost'],
+  'plan.cover.loan': ['So‘ralayotgan kredit', 'Запрашиваемый кредит', 'Loan requested'],
+  'plan.cover.noLoan': ['so‘ralmaydi', 'не нужен', 'none needed'],
+  'plan.cover.profit': ['Oylik foyda', 'Прибыль в месяц', 'Monthly profit'],
+  'plan.cover.loss': ['Oylik zarar', 'Убыток в месяц', 'Monthly loss'],
+  'plan.cover.afterLoan': ['kredit to‘lovidan keyin', 'после платежа по кредиту', 'after the loan payment'],
+  'plan.cover.expected': ['kutilgan holatda', 'при ожидаемом сценарии', 'in the expected scenario'],
+  'plan.scroll': ['Jadvalni yon tomonga suring', 'Таблицу можно прокрутить вбок', 'Scroll the table sideways'],
+
+  'plan.sources.title': ['Raqamlar manbalari', 'Источники цифр', 'Where the figures come from'],
+  'plan.sources.lead': [
+    'Matnda keltirilgan rasmiy raqamlar va ular olingan joy.',
+    'Официальные цифры из текста и откуда они взяты.',
+    'Official figures quoted in the text and where they were taken from.',
+  ],
+  'plan.end': ['Hujjat oxiri', 'Конец документа', 'End of document'],
+
+  'date.long': ['{y}-yil {d}-{m}', '{d} {m} {y} г.', '{d} {m} {y}'],
+  'date.m1': ['yanvar', 'января', 'January'],
+  'date.m2': ['fevral', 'февраля', 'February'],
+  'date.m3': ['mart', 'марта', 'March'],
+  'date.m4': ['aprel', 'апреля', 'April'],
+  'date.m5': ['may', 'мая', 'May'],
+  'date.m6': ['iyun', 'июня', 'June'],
+  'date.m7': ['iyul', 'июля', 'July'],
+  'date.m8': ['avgust', 'августа', 'August'],
+  'date.m9': ['sentabr', 'сентября', 'September'],
+  'date.m10': ['oktabr', 'октября', 'October'],
+  'date.m11': ['noyabr', 'ноября', 'November'],
+  'date.m12': ['dekabr', 'декабря', 'December'],
+}
+
+export default plan

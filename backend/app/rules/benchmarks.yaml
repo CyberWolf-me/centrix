@@ -1,0 +1,158 @@
+# Default assumptions per business type, shown to the owner as editable starting points.
+# These are the team's estimates for Tashkent, not measured data. The interface must
+# label them as assumptions. Start-up cost ranges come from the sources given.
+version: "2026-11-17"
+checked: 2026-11-17
+confidence: low
+source: team estimate for Tashkent, not measured
+
+# Used to turn a business type into a first set of assumptions the owner can edit.
+defaults:
+  # Typical monthly wage in Tashkent for a cook, waiter or seller (job-ad data, 2026: 5-7 mln).
+  monthly_wage: 5500000
+  # How the typical monthly fixed costs are split until the owner gives real figures.
+  fixed_cost_split: {payroll: 0.5, rent: 0.35, other: 0.15}
+  # Middle of the usual range for secured bank loans to small businesses (24-28%).
+  loan_rate: 0.26
+  loan_term_months: 36
+  source: team assumption; wages and loan rates from the research notes, November 2026
+
+# customers_per_day and avg_check are [low, mid, high]. Money in so'm.
+# gross_margin = 1 - cost of goods as a share of sales.
+# fixed_costs_month = rent, wages and other monthly costs together [low, mid, high].
+# competitors / complements: map categories (geo/places.json.gz) of places that sell the
+# same thing, and of places that bring this kind of business its customers. The team's own
+# mapping, made in October 2026.
+types:
+  bakery:
+    names: {uz: Novvoyxona, ru: Пекарня, en: Bakery}
+    activity: trade
+    customers_per_day: [150, 300, 600]
+    avg_check: [10000, 18000, 30000]
+    gross_margin: 0.50
+    fixed_costs_month: [10000000, 18000000, 30000000]
+    open_days_per_month: 30
+    startup_cost: {low: 30000000, high: 100000000, source: "bizplanai.uz, 2026"}
+    competitors: [bakery, confectionery]
+    complements: [grocery, butcher, produce, coffee_shop]
+  barber_beauty:
+    names: {uz: Sartaroshxona / go'zallik saloni, ru: Парикмахерская / салон красоты, en: Barber / beauty salon}
+    activity: services
+    customers_per_day: [15, 30, 60]
+    avg_check: [50000, 90000, 200000]
+    gross_margin: 0.60
+    fixed_costs_month: [6000000, 12000000, 25000000]
+    open_days_per_month: 30
+    startup_cost: {low: 100000000, high: 150000000, source: "bizplanai.uz, 2026"}
+    competitors: [barber, beauty_salon]
+    complements: [cosmetics, clothing, fitness]
+  cafe:
+    names: {uz: Kafe, ru: Кафе, en: Cafe}
+    activity: catering
+    customers_per_day: [60, 120, 220]
+    avg_check: [60000, 90000, 140000]
+    gross_margin: 0.65
+    fixed_costs_month: [15000000, 25000000, 45000000]
+    open_days_per_month: 30
+    startup_cost: {low: 200000000, high: 350000000, source: "spot.uz, 10.02.2023"}
+    competitors: [cafe, coffee_shop, dessert_shop]
+    complements: [clothing, cosmetics, beauty_salon, fitness, books]
+  canteen:
+    names: {uz: Oshxona, ru: Столовая, en: Canteen}
+    activity: catering
+    customers_per_day: [120, 250, 450]
+    avg_check: [30000, 45000, 70000]
+    gross_margin: 0.55
+    fixed_costs_month: [15000000, 25000000, 40000000]
+    open_days_per_month: 30
+    startup_cost: null
+    competitors: [canteen, fast_food, tea_house, cafe]
+    complements: [car_service, hardware, bank_branch]
+  car_wash:
+    names: {uz: Avtomoyka, ru: Автомойка, en: Car wash}
+    activity: services
+    customers_per_day: [20, 40, 80]
+    avg_check: [50000, 80000, 150000]
+    gross_margin: 0.70
+    fixed_costs_month: [10000000, 18000000, 35000000]
+    open_days_per_month: 30
+    startup_cost: {low: 100000000, high: 300000000, source: "bizplanai.uz, 2026"}
+    competitors: [car_wash]
+    complements: [car_service, tire_service, fuel_station, car_parts]
+  coffee_to_go:
+    names: {uz: Qahva (olib ketish), ru: Кофе с собой, en: Coffee to go}
+    activity: catering
+    customers_per_day: [80, 150, 300]
+    avg_check: [20000, 30000, 45000]
+    gross_margin: 0.70
+    fixed_costs_month: [8000000, 14000000, 25000000]
+    open_days_per_month: 30
+    startup_cost: {low: 60000000, high: 120000000, source: "aquabox.uz, 2026"}
+    competitors: [coffee_shop, cafe]
+    complements: [bakery, coworking, fitness, books]
+  fast_food:
+    names: {uz: Fast-fud, ru: Фаст-фуд, en: Fast food}
+    activity: catering
+    customers_per_day: [150, 300, 600]
+    avg_check: [35000, 50000, 80000]
+    gross_margin: 0.55
+    fixed_costs_month: [15000000, 25000000, 45000000]
+    open_days_per_month: 30
+    startup_cost: {low: 33000000, high: 150000000, source: "bizplanai.uz, 2026"}
+    competitors: [fast_food, canteen, cafe]
+    complements: [gaming_club, clothing, phone_shop]
+  grocery:
+    names: {uz: Oziq-ovqat do'koni, ru: Продуктовый магазин, en: Grocery shop}
+    activity: trade
+    customers_per_day: [200, 400, 800]
+    avg_check: [25000, 45000, 80000]
+    gross_margin: 0.20
+    fixed_costs_month: [8000000, 15000000, 30000000]
+    open_days_per_month: 30
+    startup_cost: {low: 30000000, high: 100000000, source: "bizplanai.uz, 2026"}
+    competitors: [grocery, supermarket]
+    complements: [bakery, butcher, produce, pharmacy]
+  kids_club:
+    names: {uz: Bolalar klubi, ru: Детский клуб, en: Kids' club}
+    activity: services
+    customers_per_day: [15, 35, 70]
+    avg_check: [40000, 70000, 120000]
+    gross_margin: 0.70
+    fixed_costs_month: [8000000, 15000000, 30000000]
+    open_days_per_month: 26
+    startup_cost: {low: 30000000, high: 100000000, source: "bizplanai.uz, 2026"}
+    competitors: [kids_club, tutoring_center]
+    complements: [kids_goods, stationery]
+  pharmacy:
+    names: {uz: Dorixona, ru: Аптека, en: Pharmacy}
+    activity: trade
+    customers_per_day: [80, 150, 300]
+    avg_check: [40000, 70000, 120000]
+    gross_margin: 0.25
+    fixed_costs_month: [8000000, 14000000, 25000000]
+    open_days_per_month: 30
+    startup_cost: {low: 100000000, high: 100000000, source: "bizplanai.uz, 2026"}
+    competitors: [pharmacy]
+    complements: [clinic, dentist, diagnostics_lab, grocery]
+  phone_shop:
+    names: {uz: Telefon do'koni, ru: Магазин телефонов, en: Phone shop}
+    activity: trade
+    customers_per_day: [10, 25, 60]
+    avg_check: [300000, 900000, 2500000]
+    gross_margin: 0.15
+    fixed_costs_month: [5000000, 10000000, 20000000]
+    open_days_per_month: 30
+    startup_cost: null
+    competitors: [phone_shop, phone_repair, electronics]
+    complements: [electronics, clothing]
+  stationery_copy:
+    names: {uz: Kanselyariya va nusxa ko'chirish, ru: Канцтовары и копицентр, en: Stationery and copy shop}
+    activity: trade
+    customers_per_day: [40, 90, 180]
+    avg_check: [10000, 20000, 40000]
+    gross_margin: 0.40
+    fixed_costs_month: [5000000, 9000000, 15000000]
+    open_days_per_month: 28
+    startup_cost: null
+    competitors: [stationery, copy_center, books]
+    complements: [books, kids_goods, tutoring_center]
