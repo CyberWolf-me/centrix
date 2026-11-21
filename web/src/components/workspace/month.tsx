@@ -1,10 +1,10 @@
-// The personal main screen, like a pocket money app: a blue card with what is left of the
-// salary this month, the month as a bar of category colours, four round actions, Mizon's
+// The personal main screen, like a pocket money app: a brand card with what is left of the
+// salary this month and how much of it is spent, four action tiles, Mizon's
 // suggestions as cards, spending by day, where it went, and the latest entries. "Add" takes an
 // expense or an income by hand (or by voice on the ledger); a statement can be imported.
 
 import { useMutation } from '@tanstack/react-query'
-import { ArrowRight, FileUp, Mic, Pencil, Plus, Sparkles } from 'lucide-react'
+import { ArrowRight, FileUp, Mic, Pencil, Plus, Sparkles, TrendingDown, TrendingUp } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -15,7 +15,7 @@ import { useLang } from '@/lib/i18n'
 import { moneyApi, type MonthView } from '@/lib/money'
 import { cn } from '@/lib/utils'
 import { categoryName, profileName, useRefreshWorkspace, useWorkspaceData, waiting, type WorkspaceData } from '@/lib/workspace'
-import { BigMoney, CategoryBadge, DayBars, InsightCard, lookOf, Orb, SegmentBar, Trend } from './kit'
+import { BigMoney, CategoryBadge, DayBars, InsightCard, lookOf, Orb } from './kit'
 import { viewPath } from './nav'
 import { Transactions } from './spending'
 
@@ -93,48 +93,75 @@ function SalaryEdit({ workspace, month }: { workspace: WorkspaceData; month: Mon
   )
 }
 
-/** The blue card: what is left of the salary, the month as colours, the pace and three figures. */
+/** The brand card: what is left of the salary, how much of it is spent (with a tick where an
+ * even pace would be today), and a strip of figures along the bottom edge. */
 function Hero({ workspace, month }: { workspace: WorkspaceData; month: MonthView }) {
   const { t } = useTranslation()
   const lang = useLang()
   const over = month.left < 0
   const ahead = month.spent > month.pace
   const name = MONTHS[lang][Number(month.month.slice(5, 7)) - 1]
-  const parts = month.by_category.map((row) => ({ key: row.category, share: month.income ? row.total / month.income : row.share, color: lookOf(row.category).color }))
-  if (!over && month.income) parts.push({ key: 'left', share: Math.max(0, month.left) / month.income, color: 'rgb(255 255 255 / 0.22)' })
+  const share = (value: number) => (month.income ? Math.min(100, Math.max(0, (value / month.income) * 100)) : 0)
+  const spent = compactParts(month.spent, lang)
+  const change = month.before && month.before > 0 ? Math.round(((month.spent - month.before) / month.before) * 100) : null
+  const TrendIcon = change !== null && change > 0 ? TrendingUp : TrendingDown
+  const stats: { label: string; text: string; unit: string; icon?: React.ReactNode }[] = [
+    { label: t('ws.month.per_day'), ...compactParts(month.per_day, lang) },
+    { label: t('ws.month.days_left'), text: number(month.days_left), unit: '' },
+  ]
+  if (change !== null) stats.push({ label: t('ws.month.vs_last.short'), text: `${Math.abs(change)}%`, unit: '', icon: <TrendIcon className="size-4" aria-hidden="true" /> })
   return (
-    <section className="hero-blue relative overflow-hidden rounded-[28px] p-5 text-white shadow-[0_30px_60px_-30px_rgb(15_79_224/0.8)] sm:p-6">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full border border-white/15" />
-      <div aria-hidden="true" className="pointer-events-none absolute -top-6 right-6 size-32 rounded-full border border-white/10" />
-      <div className="relative flex items-center justify-between gap-3">
-        <p className="text-[0.82rem] font-medium text-white/75">{t(over ? 'ws.month.over' : 'ws.month.left_to_spend')}</p>
-        <span className="rounded-full bg-white/15 px-3 py-1 text-[0.78rem] font-semibold backdrop-blur">{name}</span>
+    <section className="hero-blue relative overflow-hidden rounded-[28px] text-white shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--brand-strong)_75%,transparent)]">
+      <div className="p-5 pb-4 sm:p-6 sm:pb-5">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-[0.86rem] font-medium text-white/80">{t(over ? 'ws.month.over' : 'ws.month.left_to_spend')}</p>
+          <span className="rounded-full bg-black/15 px-3 py-1 text-[0.78rem] font-semibold">{name}</span>
+        </div>
+        <p className="mt-3 text-[clamp(2.8rem,12vw,3.8rem)] leading-[0.95] font-semibold tracking-[-0.035em]">
+          {over && '−'}
+          <BigMoney value={Math.abs(month.left)} className="gap-2" unitClass="text-[0.36em] tracking-normal opacity-85" />
+        </p>
+        <div className="mt-2.5">
+          <SalaryEdit workspace={workspace} month={month} />
+        </div>
+
+        <div className="relative mt-6" aria-hidden="true">
+          <div className="h-2.5 overflow-hidden rounded-full bg-black/15">
+            <div className="h-full rounded-full bg-white transition-[width] duration-700 ease-out" style={{ width: `${share(month.spent)}%` }} />
+          </div>
+          {month.income > 0 && !over && (
+            <span className="absolute -top-1 h-[1.125rem] w-0.5 -translate-x-1/2 rounded-full bg-white/70" style={{ left: `${share(month.pace)}%` }} />
+          )}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <p className="text-[0.86rem] text-white/80">
+            {t('ws.month.spent')}{' '}
+            <span className="figure font-semibold text-white">
+              {spent.text} {spent.unit}
+            </span>
+          </p>
+          <span
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.76rem] font-semibold',
+              ahead ? 'bg-white text-loss' : 'bg-black/15 text-white',
+            )}
+          >
+            <span className={cn('size-1.5 rounded-full', ahead ? 'bg-loss' : 'bg-white')} />
+            {t(ahead ? 'ws.month.pace.ahead' : 'ws.month.pace.ok')}
+          </span>
+        </div>
       </div>
-      <p className="relative mt-2 text-[clamp(2.4rem,9vw,3.4rem)] leading-none font-semibold tracking-[-0.03em]">
-        {over && '−'}
-        <BigMoney value={Math.abs(month.left)} unitClass="text-[1rem] text-white/80" />
-      </p>
-      <div className="relative mt-2 flex flex-wrap items-center gap-2">
-        <SalaryEdit workspace={workspace} month={month} />
-      </div>
-      <SegmentBar parts={parts} className="relative mt-5 bg-white/10" />
-      <div className="relative mt-4 flex flex-wrap items-center gap-2">
-        <span className={cn('rounded-full px-2.5 py-0.5 text-[0.76rem] font-semibold', ahead ? 'bg-[#ff8fa6]/20 text-[#ffd0da]' : 'bg-white/18 text-white')}>
-          {t(ahead ? 'ws.month.pace.ahead' : 'ws.month.pace.ok')}
-        </span>
-        <Trend now={month.spent} before={month.before} label={t('ws.month.vs_last')} tone="dark" />
-      </div>
-      <dl className="relative mt-5 grid grid-cols-3 gap-2">
-        {[
-          { label: t('ws.month.spent'), ...compactParts(month.spent, lang) },
-          { label: t('ws.month.per_day'), ...compactParts(month.per_day, lang) },
-          { label: t('ws.month.days_left'), text: number(month.days_left), unit: '' },
-        ].map((item) => (
-          <div key={item.label} className="min-w-0 rounded-[16px] bg-white/12 px-3 py-2.5 backdrop-blur-sm">
+
+      <dl className={cn('grid divide-x divide-white/15 border-t border-white/15 bg-black/10', stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2')}>
+        {stats.map((item) => (
+          <div key={item.label} className="min-w-0 px-3.5 py-3 sm:px-5">
             <dt className="truncate text-[0.72rem] text-white/70">{item.label}</dt>
-            <dd className="mt-0.5">
-              <span className="figure block truncate text-[1.05rem] leading-tight font-semibold">{item.text}</span>
-              <span className="block truncate text-[0.7rem] text-white/65">{item.unit || '\u00a0'}</span>
+            <dd className="mt-1 flex flex-wrap items-baseline gap-x-1">
+              <span className="figure inline-flex items-center gap-1 text-[1.15rem] leading-tight font-semibold">
+                {item.icon}
+                {item.text}
+              </span>
+              {item.unit && <span className="text-[0.7rem] text-white/70">{item.unit}</span>}
             </dd>
           </div>
         ))}
@@ -148,16 +175,16 @@ function QuickAction({ label, onClick, to, children, primary }: { label: string;
     <>
       <span
         className={cn(
-          'grid size-14 place-items-center rounded-full transition-transform group-hover:-translate-y-0.5 group-active:scale-95 [&_svg]:size-6',
-          primary ? 'bg-brand text-on-brand shadow-cta' : 'border border-line bg-white text-ink shadow-card',
+          'grid size-11 place-items-center rounded-[14px] transition-transform group-hover:-translate-y-0.5 group-active:scale-95 [&_svg]:size-[1.35rem]',
+          primary ? 'bg-ink text-white' : 'bg-brand-wash text-brand-ink',
         )}
       >
         {children}
       </span>
-      <span className="text-[0.8rem] font-medium text-ink">{label}</span>
+      <span className="max-w-full truncate text-[0.78rem] font-medium text-ink">{label}</span>
     </>
   )
-  const style = 'group flex min-w-0 flex-col items-center gap-1.5'
+  const style = 'group flex min-w-0 flex-col items-center gap-2 rounded-[20px] border border-line/70 bg-white px-1 py-3.5 shadow-card transition-colors hover:border-ink/20'
   return to ? (
     <Link to={to} className={style}>
       {face}
@@ -370,7 +397,7 @@ export default function Month() {
         <div className="space-y-4">
           {month && <Hero workspace={workspace} month={month} />}
 
-          <div className="grid grid-cols-4 gap-2 rounded-[24px] border border-line/70 bg-white px-2 py-4 shadow-card">
+          <div className="grid grid-cols-4 gap-2.5">
             <QuickAction label={t('ws.month.add')} onClick={() => setAdding(true)} primary>
               <Plus />
             </QuickAction>

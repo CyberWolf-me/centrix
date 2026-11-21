@@ -391,6 +391,7 @@ const workspace: Record<string, [string, string, string]> = {
   'ws.month.left_to_spend': ['Sarflashga qoldi', 'Можно потратить', 'Left to spend'],
   'ws.month.of_salary': ['{amount} oylikdan', 'из зарплаты {amount}', 'of {amount} salary'],
   'ws.month.of_income': ['{amount} daromaddan', 'из дохода {amount}', 'of {amount} income'],
+  'ws.month.vs_last.short': ['O‘tgan oyga', 'За месяц', 'vs last month'],
   'ws.month.vs_last': ['o‘tgan oyga nisbatan', 'к прошлому месяцу', 'vs last month'],
   'ws.month.say': ['Aytish', 'Сказать', 'Say it'],
   'ws.month.review.short': ['Tahlil', 'Разбор', 'Review'],
