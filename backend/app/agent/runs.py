@@ -224,8 +224,9 @@ def execute(run_id: int) -> None:
             if run.kind == "plan":
                 relabel_site_facts(db, business, run.language)
             if run.kind == "review":
-                from app.agent import review_replay
+                from app.agent import review_plain, review_replay
 
+                review_plain.CURRENT.run_id = run.id
                 if review_replay.is_replay(run) and (
                     found := review_replay.find(db, business, run.language)
                 ):
@@ -255,6 +256,12 @@ def execute(run_id: int) -> None:
         except Exception as error:  # noqa: BLE001 - a run must always end with an event
             db.rollback()
             log.finish("failed", f"{type(error).__name__}: {error}")
+        finally:
+            if run.kind == "review":
+                from app.agent import review_plain
+
+                review_plain.CURRENT.run_id = None
+                review_plain.done_with(run.id)
 
 
 def relabel_site_facts(db: Session, business: Business, lang: str) -> None:

@@ -8,8 +8,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Building2, Clock, FileText, Globe, History, Landmark, Lightbulb, ListChecks, type LucideIcon, Rows3, RotateCcw, Scale, Volume2, VolumeX } from 'lucide-react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { ArrowRight, Building2, Clock, FileText, Globe, History, Landmark, Lightbulb, ListChecks, type LucideIcon, Rows3, RotateCcw, Scale, SkipForward, Volume2, VolumeX } from 'lucide-react'
 import { AgentCursor } from '@/components/brand/cursor'
 import { Logo, Mark } from '@/components/brand/logo'
 import { Mizon, type MizonMood, MizonSays } from '@/components/brand/mizon'
@@ -173,6 +173,29 @@ export default function Canvas() {
       setTarget(run.id)
       void client.invalidateQueries({ queryKey: ['workspace', id] })
       player.restart()
+    },
+  })
+
+  // "Skip": the server finishes the review at once (same work, no pacing), then the app opens
+  // with its suggestions in place.
+  const navigate = useNavigate()
+  const skip = useMutation({
+    mutationFn: async () => {
+      if (local) return
+      // Not started yet: start it, then skip it at once.
+      const { run: latest } = await moneyApi.latestRun(id)
+      if (!latest) await moneyApi.startRun(id, lang)
+      await moneyApi.skipRun(id)
+      for (let i = 0; i < 40; i++) {
+        const { run } = await moneyApi.latestRun(id)
+        if (!run || run.status !== 'running') break
+        await new Promise((resolve) => setTimeout(resolve, 400))
+      }
+      await client.invalidateQueries({ queryKey: ['workspace', id] })
+    },
+    onSettled: () => {
+      stopVoice()
+      navigate(`/w/${id}`)
     },
   })
 
@@ -570,6 +593,17 @@ export default function Canvas() {
             </button>
           )}
           <LangSwitch />
+          {!ended && (
+            <button
+              type="button"
+              onClick={() => skip.mutate()}
+              disabled={skip.isPending}
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-ink px-2.5 text-[0.8rem] sm:px-3 font-semibold whitespace-nowrap text-white transition-colors hover:bg-ink-soft disabled:opacity-70"
+            >
+              <SkipForward className={cn('size-3.5', skip.isPending && 'animate-pulse')} aria-hidden="true" />
+              <span className="sr-only sm:not-sr-only">{t(skip.isPending ? 'money.skip.busy' : 'money.skip.run')}</span>
+            </button>
+          )}
         </div>
       </header>
 
@@ -743,6 +777,15 @@ export default function Canvas() {
                 >
                   {t('money.idle.start')}
                   <ArrowRight className="size-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => skip.mutate()}
+                  disabled={skip.isPending || start.isPending}
+                  className="mt-3 flex w-full items-center justify-center gap-1.5 text-[0.9rem] font-medium text-quiet hover:text-ink disabled:opacity-60"
+                >
+                  <SkipForward className={cn('size-4', skip.isPending && 'animate-pulse')} aria-hidden="true" />
+                  {t(skip.isPending ? 'money.skip.busy' : 'money.skip.idle')}
                 </button>
               </>
             ) : (

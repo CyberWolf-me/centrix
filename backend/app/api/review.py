@@ -48,6 +48,18 @@ def start_review(
     return runs.run_view(runs.start_review_run(db, business, language, plain=plain, replay=replay))
 
 
+@router.post("/workspaces/{workspace_id}/runs/latest/skip")
+def skip_review(workspace_id: str, db: Db) -> dict:
+    """Skip the show: the review going now drops its pauses and finishes at once. The work and
+    the proposals are the same; only the pacing for the eye is gone."""
+    from app.agent import review_plain
+
+    run = runs.latest_run(db, _workspace(db, workspace_id).id, "review")
+    if run is not None and run.status == "running":
+        review_plain.hurry(run.id)
+    return {"run": runs.run_view(run) if run else None}
+
+
 @router.get("/workspaces/{workspace_id}/runs/latest")
 def latest_review(workspace_id: str, db: Db) -> dict:
     run = runs.latest_run(db, _workspace(db, workspace_id).id, "review")

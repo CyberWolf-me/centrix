@@ -9,6 +9,7 @@ figure in a proposal comes from a calculator in `app.money.calc`, a ledger row o
 
 from __future__ import annotations
 
+import threading
 import time
 from dataclasses import dataclass, field
 from datetime import date
@@ -75,9 +76,32 @@ class Analysis:
         return [f for f in tax.get("findings") or [] if isinstance(f, dict)]
 
 
+# The review being made on this thread, and the reviews asked to skip their pauses ("Skip" on
+# the screen): the work is the same, only the pacing for the eye is dropped.
+CURRENT = threading.local()
+_HURRY: set[int] = set()
+
+
+def hurry(run_id: int) -> None:
+    _HURRY.add(run_id)
+
+
+def done_with(run_id: int) -> None:
+    _HURRY.discard(run_id)
+
+
+def _hurried() -> bool:
+    return getattr(CURRENT, "run_id", None) in _HURRY
+
+
 def _pause(seconds: float) -> None:
-    if seconds > 0:
-        time.sleep(seconds)
+    """Wait `seconds`, in short slices, so a skip ends the wait at once."""
+    end = time.monotonic() + seconds
+    while not _hurried():
+        left = end - time.monotonic()
+        if left <= 0:
+            return
+        time.sleep(min(0.1, left))
 
 
 def _step_seconds() -> float:

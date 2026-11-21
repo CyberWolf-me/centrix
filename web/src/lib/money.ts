@@ -383,6 +383,9 @@ export const moneyApi = {
   /** Starts a review. Its events come over the workspace's stream (`useBusinessEvents`). */
   startRun: (id: string, lang: Lang, replay?: boolean) =>
     call<ReviewRun>(`/workspaces/${id}/runs?lang=${lang}`, json('POST', replay === undefined ? { lang } : { lang, replay })),
+  /** Skips the show: the review going now drops its pauses and finishes at once. */
+  skipRun: (id: string) => call<{ run: ReviewRun | null }>(`/workspaces/${id}/runs/latest/skip`, json('POST', {})),
+  latestRun: (id: string) => call<{ run: ReviewRun | null }>(`/workspaces/${id}/runs/latest`),
   /** 409 when the mandate says `never`. */
   approve: (id: string, proposalId: number, lang: Lang, amount?: number) =>
     call<{ action: Action }>(

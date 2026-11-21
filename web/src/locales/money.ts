@@ -31,6 +31,9 @@ const money: Record<string, [string, string, string]> = {
   ],
   'money.replay.short': ['Yozuv', 'Запись', 'Recording'],
   'money.replay.live': ['Jonli boshlash', 'Запустить вживую', 'Run it live'],
+  'money.skip.run': ['O‘tkazish', 'Пропустить', 'Skip'],
+  'money.skip.busy': ['Yakunlanmoqda…', 'Завершаю…', 'Finishing…'],
+  'money.skip.idle': ['Ko‘rsatuvsiz, darhol natija', 'Без показа, сразу итог', 'Skip the show, see results'],
   'money.stat.step': ['{n}/{total} · {name}', '{n}/{total} · {name}', '{n}/{total} · {name}'],
 
   // Windows.
