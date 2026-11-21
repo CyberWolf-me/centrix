@@ -553,7 +553,9 @@ def run_review(log: RunLog, ctx: ToolContext) -> None:
         plain.count(log, ctx, analysis, offers, pause)
         state.found = plain.candidates(ctx, analysis, offers)
         write(log, ctx, state, deadline)
-        made = plain.propose(log, ctx, state.found, pause)
+        # The model wrote one language; the calculators word the same findings in the others.
+        words = plain.in_every_language(ctx, state.found, offers)
+        made = plain.propose(log, ctx, state.found, pause, words=words)
         log.finish("done", plain.closing(ctx.lang, made))
     finally:
         _STATES.pop(ctx.run_id or 0, None)

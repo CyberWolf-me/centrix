@@ -73,7 +73,7 @@ export default function Savings() {
                   <li key={account.id} className="flex items-center gap-3 rounded-[14px] border border-line bg-cloud px-3.5 py-3">
                     <MerchantLogo name={account.bank} size={36} letter />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[0.94rem] font-semibold text-ink">{account.name || t(`ws.account.${account.kind}`)}</span>
+                      <span translate={account.name ? 'no' : undefined} className="block truncate text-[0.94rem] font-semibold text-ink">{account.name || t(`ws.account.${account.kind}`)}</span>
                       <span className="block truncate text-[0.8rem] text-quiet">{account.bank}</span>
                     </span>
                     <span className="figure shrink-0 font-semibold text-ink">{money(account.balance, lang)}</span>

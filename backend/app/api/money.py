@@ -29,7 +29,7 @@ from app.actions.drafts import pack_path
 from app.agent import runs
 from app.bank import service as bank
 from app.db import Business, InputSet, get_db
-from app.lang import Lang, normal
+from app.lang import Lang, known, normal
 from app.mandate import service as mandate
 from app.money.models import Offer, Txn
 from app.money.rules import load_investments
@@ -166,7 +166,9 @@ def get_workspace(workspace_id: str, db: Db, lang: str | None = None) -> dict:
             "id": business.id,
             "kind": business.kind,
             "language": business.language,
-            "accounts": bank.accounts(db, business.id),
+            "accounts": [
+                {**a, "name": known(a["name"], language)} for a in bank.accounts(db, business.id)
+            ],
             # Standing instructions and stopped subscriptions in the practice bank.
             "bank": {
                 "rules": bank.rules(db, business.id),
@@ -174,8 +176,8 @@ def get_workspace(workspace_id: str, db: Db, lang: str | None = None) -> dict:
             },
             "offers": [offer_view(o) for o in offers],
             "investments": [o.view(language) for o in load_investments().options],
-            "proposals": proposals.list(db, business.id),
-            "actions": runner.views(db, business.id),
+            "proposals": proposals.list(db, business.id, language),
+            "actions": runner.views(db, business.id, language),
             "mandate": mandate.rules(db, business.id),
             "run": runs.run_view(review) if review else None,
         }
@@ -371,7 +373,10 @@ def approve_proposal(
     except proposals.NotReady as error:
         db.rollback()
         raise HTTPException(503, f"the money engine is not ready: {error}") from error
-    return {"action": runner.view(entry), "proposal": proposals.view(proposal)}
+    return {
+        "action": runner.view(entry, language),
+        "proposal": proposals.view(proposal, language),
+    }
 
 
 @router.post("/workspaces/{workspace_id}/proposals/{proposal_id}/decline")
@@ -394,7 +399,7 @@ def undo_action(workspace_id: str, action_id: int, db: Db, lang: str | None = No
         entry = runner.undo(db, business, action_id, language)
     except ActionError as error:
         raise _refused(error, language) from error
-    return {"action": runner.view(entry), "accounts": bank.accounts(db, business.id)}
+    return {"action": runner.view(entry, language), "accounts": bank.accounts(db, business.id)}
 
 
 # ---------------------------------------------------------------- mandate

@@ -34,3 +34,17 @@ def at_home(text: str, lang: str | None) -> str:
     if lang == "ru" or not text:
         return text
     return _QUOTED.sub(lambda m: "" if _CYRILLIC.search(m.group(1)) else m.group(0), text).strip()
+
+
+# Names the app itself gives (a pot it opens), in each language: shown in the screen's language
+# whichever language they were given in.
+TAX_POT = ("Soliq uchun", "На налоги", "Taxes")
+_KNOWN = (TAX_POT,)
+
+
+def known(name: str, lang: str | None) -> str:
+    """`name` in `lang` when it is one of the names the app gives; the user's own names stay."""
+    for names in _KNOWN:
+        if name in names:
+            return pick(normal(lang), *names)
+    return name

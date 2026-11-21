@@ -9,9 +9,10 @@ figure in a proposal comes from a calculator in `app.money.calc`, a ledger row o
 
 from __future__ import annotations
 
+import logging
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from urllib.parse import urlparse
 
@@ -1412,17 +1413,76 @@ def candidates(ctx: ToolContext, analysis: Analysis, offers: list[Offer]) -> lis
     return found
 
 
+# ---------------------------------------------------------------- every language
+
+LANGS = ("uz", "ru", "en")
+log_ = logging.getLogger(__name__)
+
+
+def _said(item: Candidate) -> dict:
+    figures = (item.evidence or {}).get("figures") or []
+    return {
+        "title": item.title,
+        "steps": dict(item.steps),
+        "impact_label": item.impact_label,
+        "risks": list(item.risks),
+        "figures": [str(f.get("label") or "") for f in figures if isinstance(f, dict)],
+    }
+
+
+def in_every_language(
+    ctx: ToolContext, found: list[Candidate], offers: list[Offer], wording=None
+) -> list[dict]:
+    """For each finding, its words in the languages the review is not being made in.
+
+    The findings come from the calculators, so the same finding is worded again from the same
+    figures: nothing is translated and nothing is looked up twice. `wording(ctx, findings)`
+    may then give them recorded words (a recorded review has them in each language). The
+    screen can change language afterwards without the review being made again.
+    """
+    from app.agent.review_replay import _match
+
+    out: list[dict] = [{} for _ in found]
+    keys = [(item.kind, _match(ctx.db, item.action)) for item in found]
+    for lang in LANGS:
+        if lang == ctx.lang:
+            continue
+        try:
+            other = replace(ctx, lang=lang)
+            theirs = candidates(other, analyse(other), offers)
+            if wording is not None:
+                wording(other, theirs)
+            by_key = {(c.kind, _match(ctx.db, c.action)): c for c in theirs}
+        except Exception:
+            log_.exception("could not word the findings in %s", lang)
+            continue
+        # The calculators list the same findings in the same order in any language; when a
+        # list differs, a finding is found by what it does.
+        aligned = [c.kind for c in theirs] == [c.kind for c in found]
+        for index, key in enumerate(keys):
+            match = theirs[index] if aligned else by_key.get(key)
+            if match is not None:
+                out[index][lang] = _said(match)
+    return out
+
+
 # ---------------------------------------------------------------- propose
 
 
 def propose(
-    log: RunLog, ctx: ToolContext, found: list[Candidate], pause: float, author: str = "rules"
+    log: RunLog,
+    ctx: ToolContext,
+    found: list[Candidate],
+    pause: float,
+    author: str = "rules",
+    words: list[dict] | None = None,
 ) -> int:
-    """Save each candidate as a proposal and show it landing. Returns how many were made."""
+    """Save each candidate as a proposal and show it landing. Returns how many were made.
+    `words[i]` is finding i in the other languages (see `in_every_language`)."""
     lang = ctx.lang
     log.step("propose")
     made = 0
-    for item in found:
+    for index, item in enumerate(found):
         try:
             proposal = proposals.create(
                 ctx.db,
@@ -1440,6 +1500,7 @@ def propose(
                 action=item.action,
                 confidence=item.confidence,
                 author=item.author if author == "rules" else author,
+                words=words[index] if words and index < len(words) else None,
             )
         except ActionError as error:
             ctx.db.rollback()
@@ -1513,5 +1574,6 @@ def run_review(log: RunLog, ctx: ToolContext) -> None:
     offers = offers_from_file(log, ctx, pause)
     investments(log, ctx, pause)
     count(log, ctx, analysis, offers, pause)
-    made = propose(log, ctx, candidates(ctx, analysis, offers), pause)
+    found = candidates(ctx, analysis, offers)
+    made = propose(log, ctx, found, pause, words=in_every_language(ctx, found, offers))
     log.finish("done", closing(ctx.lang, made))

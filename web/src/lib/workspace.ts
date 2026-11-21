@@ -1,12 +1,12 @@
 // One workspace (someone's own money, or a running business), kept fresh. Every screen under
 // /w/:id reads it through these hooks.
 
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useOutletContext, useParams } from 'react-router-dom'
 import type { Lang } from './api'
 import { useBusinessEvents } from './events'
 import { useLang } from './i18n'
-import { moneyApi, type Proposal, type Workspace } from './money'
+import { actionIn, moneyApi, proposalIn, type Proposal, type Workspace } from './money'
 
 export const PERSONAL_VIEWS = ['overview', 'spending', 'savings', 'loans', 'taxes', 'ledger', 'actions'] as const
 export const BUSINESS_VIEWS = ['overview', 'cashflow', 'ledger', 'taxes', 'loans', 'actions'] as const
@@ -35,6 +35,14 @@ export function useWorkspace(id: string) {
   return useQuery({
     queryKey: ['workspace', id, lang],
     queryFn: () => moneyApi.workspace(id, lang) as Promise<WorkspaceData>,
+    // A change of language shows at once: what is on screen stays, in the new language's
+    // words (every proposal and action carries them), while the rest is asked again.
+    placeholderData: keepPreviousData,
+    select: (data) => ({
+      ...data,
+      proposals: data.proposals.map((p) => proposalIn(p, lang)),
+      actions: data.actions.map((a) => actionIn(a, lang)),
+    }),
   })
 }
 

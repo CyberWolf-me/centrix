@@ -56,6 +56,11 @@ def ledger(w):
 # ---------------------------------------------------------------- the deposit, start to finish
 
 
+def started_lang(entry) -> str:
+    """The language the action was carried out in."""
+    return entry.approved_snapshot["lang"]
+
+
 def test_an_approved_deposit_moves_exactly_the_amount(w):
     proposal, entry = carry_out(w, deposit(w))
 
@@ -99,7 +104,8 @@ def test_the_browser_is_told_every_step_in_order(w):
     payloads = [payload for _, payload in told]
     assert payloads[0] == {"id": proposal.id, "status": "executing"}
     started = payloads[1]["action"]
-    assert set(started) == {"id", "proposal_id", "type", "title", "steps"}
+    assert set(started) == {"id", "proposal_id", "type", "title", "steps", "words"}
+    assert set(started["words"]) == {"uz", "ru", "en"} - {started_lang(entry)}
     assert (started["id"], started["proposal_id"], started["type"]) == (
         entry.id,
         proposal.id,

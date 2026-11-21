@@ -26,7 +26,7 @@ import type { Lang } from '@/lib/api'
 import { type ReviewEvent, useBusinessEvents } from '@/lib/events'
 import { money, number, percent, tidy } from '@/lib/format'
 import { LANGUAGES, useLang } from '@/lib/i18n'
-import { moneyApi, type Proposal } from '@/lib/money'
+import { actionIn, moneyApi, proposalIn, type Proposal } from '@/lib/money'
 import { fits, rate } from '@/lib/money-text'
 import { cn } from '@/lib/utils'
 import { speak, stop as stopVoice, useVoice, useVoiceLevel } from '@/lib/voice'
@@ -153,10 +153,15 @@ export default function Canvas() {
   const known = workspace.data?.run ?? null
   const followed = target ?? known?.id ?? null
   const fixtureFeed = fixture.feed
-  const feed: Feed = useMemo(
-    () => (local ? fixtureFeed : live.runId !== null && (followed === null || live.runId === followed) ? live : { ...EMPTY, accounts: live.accounts }),
-    [local, fixtureFeed, live, followed],
-  )
+  // While the same review is being made behind the screen in another language, what is on
+  // screen stays (`held`), and `next` is the run that takes its place.
+  const [held, setHeld] = useState<Feed | null>(null)
+  const [next, setNext] = useState<number | null>(null)
+  const feed: Feed = useMemo(() => {
+    const shown = held ?? (local ? fixtureFeed : live.runId !== null && (followed === null || live.runId === followed) ? live : { ...EMPTY, accounts: live.accounts })
+    // Proposals and actions carry their words in every language: the screen's is shown.
+    return { ...shown, proposals: shown.proposals.map((p) => proposalIn(p, lang)), actions: shown.actions.map((a) => actionIn(a, lang)) }
+  }, [held, local, fixtureFeed, live, followed, lang])
   const beats = useMemo(() => beatsOf(feed), [feed])
   const openAtEnd = !local && target === null && known !== null && known.status !== 'running'
   const voice = useVoice()
@@ -180,48 +185,50 @@ export default function Canvas() {
     },
   })
 
-  // One language on the desk. The review's lines stay in the language it was made in, so when
-  // the screen's language changes, a review that costs nothing to make again (a recorded one,
-  // or one made by the calculators alone) is made again in the new language: from the start
-  // while it was still being shown, at its end when it was over. A live AI review is not made
-  // again unasked: the note in the top bar offers it.
+  // One language on the desk, and nothing starts over. Proposals and actions change language
+  // on the spot. The review's own lines were written in one language, so for a recorded review
+  // (free to make) the same review is made behind the screen in the new language, and the
+  // screen goes on from where it was. A live AI review is left as it was written.
   const written = feed.lang ?? (known && feed.runId === known.id ? (known.language ?? null) : null)
-  const free = feed.replay || feed.mode === 'example'
-  const otherLanguage = !local && written !== null && written !== lang
-  const redoing = useRef(false)
-  const shownOver = player.ended
+  const otherLanguage = !local && feed.replay && written !== null && written !== lang
+  const swapping = useRef(false)
   useEffect(() => {
-    if (!otherLanguage || !free || redoing.current) return
-    redoing.current = true
+    if (!otherLanguage || swapping.current) return
+    swapping.current = true
+    setHeld(feed)
     const finished = async () => {
-      for (let i = 0; i < 60; i++) {
+      for (let i = 0; i < 80; i++) {
         const { run } = await moneyApi.latestRun(id)
         if (!run || run.status !== 'running') return
-        await new Promise((resolve) => setTimeout(resolve, 300))
+        await new Promise((resolve) => setTimeout(resolve, 250))
       }
     }
     void (async () => {
       try {
-        stopVoice()
         await moneyApi.skipRun(id)
         await finished()
         const run = await moneyApi.startRun(id, lang, true)
-        if (shownOver) {
-          // It was over: the same review in the new language, opened at its end.
-          await moneyApi.skipRun(id)
-          await finished()
-          setTarget(null)
-        } else {
-          setTarget(run.id)
-        }
-        player.restart()
-        await client.invalidateQueries({ queryKey: ['workspace', id] })
-      } finally {
-        redoing.current = false
+        await moneyApi.skipRun(id)
+        await finished()
+        setNext(run.id)
+      } catch {
+        setHeld(null)
+        swapping.current = false
       }
     })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [otherLanguage, free, lang])
+  }, [otherLanguage, lang])
+  const shownSoFar = player.ended ? Number.MAX_SAFE_INTEGER : Math.max(1, player.started)
+  useEffect(() => {
+    if (next === null || live.runId !== next || live.status === 'running') return
+    setTarget(next)
+    setNext(null)
+    setHeld(null)
+    player.restart(shownSoFar)
+    swapping.current = false
+    void client.invalidateQueries({ queryKey: ['workspace', id] })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [next, live.runId, live.status])
 
   // "Skip": the server finishes the review at once (same work, no pacing), then the app opens
   // with its suggestions in place.
@@ -645,17 +652,6 @@ export default function Canvas() {
             {t('money.stat.step', { n: stepIndex + 1, total: STEP_ORDER.length, name: t(`money.step.${stepAt}`) })}
           </span>
         )}
-        {otherLanguage && !free && feed.status !== 'running' && (
-          <button
-            type="button"
-            onClick={() => start.mutate(undefined)}
-            disabled={start.isPending}
-            title={t('ws.lang.note', { in: t(`ws.lang.in.${written}`) })}
-            className="inline-flex shrink-0 items-center rounded-full bg-ink px-3 py-1 text-[0.72rem] font-semibold text-white first-letter:uppercase hover:bg-ink-soft disabled:opacity-60"
-          >
-            {t('ws.lang.redo', { in: t(`ws.lang.in.${lang}`) })}
-          </button>
-        )}
         {feed.replay && (
           <span title={t('money.replay.title')} className="hidden shrink-0 items-center gap-1.5 rounded-full bg-cloud py-1 pr-1 pl-2.5 text-[0.72rem] text-quiet ring-1 ring-line lg:inline-flex">
             <History className="size-3" aria-hidden="true" />
@@ -911,7 +907,7 @@ function Stat({ icon, name, label, value, className }: { icon: React.ReactNode; 
   return (
     <div className={cn('flex items-center gap-1.5 whitespace-nowrap', className)} title={name}>
       <span className="text-quiet">{icon}</span>
-      <dt className={label ? 'hidden text-quiet min-[1400px]:block' : 'sr-only'}>
+      <dt className={label ? 'hidden text-quiet min-[1600px]:block' : 'sr-only'}>
         <span aria-hidden="true">{label}</span>
         <span className="sr-only">{name}</span>
       </dt>

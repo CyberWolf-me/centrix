@@ -23,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+from dataclasses import replace
 from datetime import UTC, date
 from functools import lru_cache
 from pathlib import Path
@@ -318,6 +319,21 @@ def _wording(ctx: ToolContext, state, recording: dict) -> int:
     return used
 
 
+def _recorded_words(ctx: ToolContext, found: list) -> None:
+    """Give the findings, worded in `ctx.lang`, the words recorded in that language (when this
+    workspace has a recording in it); the same number check applies."""
+    hit = find(ctx.db, ctx.business, ctx.lang)
+    if hit is None:
+        return
+    key = -abs(ctx.run_id or 1)
+    state = review._State(log=None, analysis=None, banks={}, found=found)
+    review._STATES[key] = state
+    try:
+        _wording(replace(ctx, run_id=key), state, hit[1])
+    finally:
+        review._STATES.pop(key, None)
+
+
 def replay(log: RunLog, ctx: ToolContext, name: str, recording: dict, cap: float | None = None):
     """Make the review again, with the recorded research and words."""
     settings = get_settings()
@@ -339,7 +355,8 @@ def replay(log: RunLog, ctx: ToolContext, name: str, recording: dict, cap: float
         plain.count(log, ctx, analysis, offers, pause)
         state.found = plain.candidates(ctx, analysis, offers)
         _wording(ctx, state, recording)
-        made = plain.propose(log, ctx, state.found, pause)
+        words = plain.in_every_language(ctx, state.found, offers, _recorded_words)
+        made = plain.propose(log, ctx, state.found, pause, words=words)
         log.finish("done", f"{REPLAY_PREFIX}{name} of: {plain.closing(ctx.lang, made)}")
     finally:
         review._STATES.pop(ctx.run_id or 0, None)

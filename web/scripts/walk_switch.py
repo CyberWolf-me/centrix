@@ -1,8 +1,8 @@
 """Switch the language where a review is already written, and in the middle of one.
 
-A sample person's review is recorded, so it costs nothing to make again: after a switch the
-workspace and the review screen must show it in the new language, with no line left in the old
-one. Usage (from backend/): uv run python ../web/scripts/walk_switch.py [base-url] [--persona sardor|shirin]
+Nothing starts over: the workspace shows the same proposals and actions in the new language (the
+review is not made again there), and the review screen goes on from where it was. No line may
+be left in the old language. Usage (from backend/): uv run python ../web/scripts/walk_switch.py [base-url] [--persona sardor|shirin]
 """
 
 import re
@@ -63,6 +63,24 @@ def written(page, wid: str) -> str | None:
     return run.get("language") if run.get("status") == "done" else None
 
 
+def run_id(page, wid: str) -> int | None:
+    latest = page.request.get(f"{base}/api/workspaces/{wid}/runs/latest").json()
+    return (latest.get("run") or {}).get("id")
+
+
+def approve_one(page, wid: str) -> str:
+    """Approve the first waiting proposal, so there is a receipt to read in each language."""
+    data = page.request.get(f"{base}/api/workspaces/{wid}?lang=en").json()
+    for proposal in data["proposals"]:
+        if proposal["status"] != "proposed":
+            continue
+        url = f"{base}/api/workspaces/{wid}/proposals/{proposal['id']}/approve?lang=en"
+        out = page.request.post(url, data={})
+        if out.ok:
+            return out.json()["action"]["type"]
+    return "nothing"
+
+
 def wait_written(page, wid: str, lang: str, seconds: float) -> bool:
     for _ in range(int(seconds / 0.5)):
         if written(page, wid) == lang:
@@ -92,17 +110,20 @@ with sync_playwright() as p:
     if not wait_written(page, wid, "en", 60):
         problem("the first review did not finish")
 
+    first_run = run_id(page, wid)
+    print(f"  approved: {approve_one(page, wid)}", flush=True)
+
     # 1. The workspace, then the language switch on it: Russian, then Uzbek.
     page.goto(f"{base}/w/{wid}", wait_until="domcontentloaded")
     page.wait_for_timeout(2500)
     one_language(page, "en", "workspace")
     for lang in ("ru", "uz"):
         page.locator(f"button[lang={lang}], [role=tab][lang={lang}]").first.click()
-        if not wait_written(page, wid, lang, 40):
-            problem(
-                f"after the switch to {lang} the review is still written in {written(page, wid)}"
-            )
-        page.wait_for_timeout(2500)
+        # At once: the same page, a second later, in the new language.
+        page.wait_for_timeout(1200)
+        one_language(page, lang, "workspace, a second after the switch")
+        if run_id(page, wid) != first_run:
+            problem(f"the switch to {lang} made the review again (run {run_id(page, wid)})")
         for view in VIEWS:
             page.goto(f"{base}/w/{wid}/{view}".rstrip("/"), wait_until="domcontentloaded")
             page.wait_for_timeout(1800)
@@ -113,7 +134,7 @@ with sync_playwright() as p:
 
     # 2. The finished review on its own screen, then a switch there: it opens at its end in English.
     page.goto(f"{base}/w/{wid}/run", wait_until="domcontentloaded")
-    page.wait_for_timeout(4000)
+    page.wait_for_timeout(8000)
     one_language(page, "uz", "review, at its end")
     page.locator("button[lang=en]").first.click()
     if not wait_written(page, wid, "en", 40):
@@ -131,7 +152,25 @@ with sync_playwright() as p:
     page.goto(f"{base}/w/{wid}/run", wait_until="domcontentloaded")
     page.wait_for_timeout(16000)
     one_language(page, "en", "review, running")
+    before = page.locator("[data-row]").count()
     page.locator("button[lang=ru]").first.click()
+    page.wait_for_timeout(4000)
+    page.screenshot(path=str(shots / f"switch-{persona}-middle-ru-4s.png"))
+    # The review's own lines follow within seconds (the same review, made behind the screen).
+    for tenth in range(150):
+        if (
+            page.request.get(f"{base}/api/workspaces/{wid}/runs/latest").json().get("run") or {}
+        ).get("language") == "ru":
+            break
+        page.wait_for_timeout(100)
+    print(
+        f"  the review's lines were in Russian {4 + tenth / 10:.1f} s after the switch", flush=True
+    )
+    page.wait_for_timeout(2500)
+    after = page.locator("[data-row]").count()
+    print(f"  statement rows before / 4 s after the switch: {before} / {after}", flush=True)
+    if after < before:
+        problem(f"the review started over after the switch ({before} rows, then {after})")
     for _ in range(40):
         page.wait_for_timeout(1500)
         one_language(page, "ru", "review, after a switch in the middle")

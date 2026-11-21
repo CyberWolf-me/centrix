@@ -34,6 +34,18 @@ export interface ActionRun extends ActionStart {
   receipt: Receipt | null
 }
 
+type Said = NonNullable<ActionStart['words']>
+
+/** The receipts of a finished action, each beside its language's title and steps. */
+function withReceipts(words: Said | undefined, receipts: Partial<Record<'uz' | 'ru' | 'en', Receipt>> | undefined, own: 'uz' | 'ru' | 'en', receipt: Receipt | null): Said {
+  const out: Said = { ...words }
+  for (const lang of ['uz', 'ru', 'en'] as const) {
+    const theirs = lang === own ? receipt : receipts?.[lang]
+    if (theirs) out[lang] = { ...out[lang], receipt: theirs }
+  }
+  return out
+}
+
 export interface Feed {
   runId: number | null
   replay: boolean
@@ -103,7 +115,16 @@ export function reduce(feed: Feed, event: ReviewEvent): Feed {
         proposals: feed.proposals.map((p) => (p.id === event.data.id ? { ...p, status: event.data.status } : p)),
       }
     case 'action.started': {
-      const action: ActionRun = { ...event.data.action, at: -1, status: 'running', receipt: null }
+      // Its own words are kept beside the other languages', so any of them can be shown.
+      const started = event.data.action
+      const own = feed.lang ?? 'uz'
+      const action: ActionRun = {
+        ...started,
+        words: { ...started.words, [own]: { title: started.title, steps: started.steps } },
+        at: -1,
+        status: 'running',
+        receipt: null,
+      }
       return { ...feed, actions: [...feed.actions.filter((a) => a.id !== action.id), action] }
     }
     case 'action.step':
@@ -116,7 +137,13 @@ export function reduce(feed: Feed, event: ReviewEvent): Feed {
         ...feed,
         actions: feed.actions.map((a) =>
           a.id === event.data.action_id
-            ? { ...a, status: event.data.status, receipt: event.data.receipt, at: event.data.status === 'done' ? a.steps.length - 1 : a.at }
+            ? {
+                ...a,
+                status: event.data.status,
+                receipt: event.data.receipt,
+                words: withReceipts(a.words, event.data.receipts, feed.lang ?? 'uz', event.data.receipt),
+                at: event.data.status === 'done' ? a.steps.length - 1 : a.at,
+              }
             : a,
         ),
       }
@@ -324,7 +351,9 @@ export interface Player {
   ended: boolean
   /** A finished run is opening on its end while its events still arrive. */
   opening: boolean
-  restart: () => void
+  /** Start over; with `keep`, the first `keep` beats count as already shown (the same review
+   * in another language goes on from where the screen was). */
+  restart: (keep?: number) => void
 }
 
 /** The longest a beat waits for Centrix to finish saying its line, in ms. */
@@ -384,6 +413,7 @@ export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: bool
   const [stopped, setStopped] = useState<number | null>(null)
   const [now, setNow] = useState(() => Date.now())
   const jumped = useRef(false)
+  const keep = useRef(0)
   const [opening, setOpening] = useState(false)
   const over = status === 'done' || status === 'failed' || status === 'stopped'
   const lanes = useMemo(() => lanesOf(beats), [beats])
@@ -446,6 +476,15 @@ export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: bool
 
   useEffect(() => {
     if (ended || stopped !== null) return
+    if (keep.current > 0) {
+      // Picking up where the screen was: the beats shown before count as shown.
+      if (!beats.length) return
+      const past = now - 60_000
+      setSlots(new Map(beats.slice(0, keep.current).map((beat) => [beat.key, { start: past, dur: 0 }])))
+      if (first === null) setFirst(now)
+      keep.current = 0
+      return
+    }
     const next = schedule(beats, lanes, slots, now, held, speed)
     if (next !== slots) {
       setSlots(next)
@@ -466,12 +505,13 @@ export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: bool
     waiting: !over && allShown && resting,
     ended,
     opening: opening && !ended,
-    restart: () => {
+    restart: (kept = 0) => {
       const t0 = Date.now()
       jumped.current = false
+      keep.current = Math.max(0, kept)
       setOpening(false)
       setSlots(NO_SLOTS)
-      setFirst(null)
+      if (!kept) setFirst(null)
       setStopped(null)
       setNow(t0)
     },

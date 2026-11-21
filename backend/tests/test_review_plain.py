@@ -1,5 +1,7 @@
 """The review made without the AI: the sample workspace from statement to proposals."""
 
+import re
+
 import pytest
 from sqlalchemy import select
 
@@ -130,6 +132,35 @@ def test_the_proposals_carry_the_calculators_figures(sardor):
     assert loan.tier == "never"  # the default mandate: Centrix may not start loans
     # Capped by total debt against income: 8 x 14 500 000 less what is already owed.
     assert loan.action["params"]["amount"] == 116_000_000 - 24_880_000
+
+
+@pytest.mark.parametrize("person", ["sardor", "shirin"])
+def test_every_proposal_is_written_in_each_language_at_once(person, request):
+    """The screen changes language without the review being made again: a proposal made in
+    English reads the same as the one a Russian or an Uzbek review would have made."""
+    db, business = request.getfixturevalue(person)
+    review(db, business, "en")
+    english = list(db.scalars(select(Proposal).order_by(Proposal.id)))
+    assert english
+    kept = [(p.id, p.status, dict(p.words or {})) for p in english]
+    for _pid, _status, words in kept:
+        assert set(words) == {"uz", "ru"}
+        assert re.search("[а-я]", words["ru"]["title"]) and not re.search(
+            "[а-я]", words["uz"]["title"]
+        )
+    review(db, business, "ru")
+    db.expire_all()
+    russian = {p.id: p for p in db.scalars(select(Proposal).order_by(Proposal.id))}
+    for pid, status, words in kept:
+        if status != "proposed":
+            continue  # already carried out under the mandate: it stays as it was decided
+        again = russian[pid]  # a second review keeps the cards
+        assert again.language == "ru"
+        assert (again.title, again.steps, again.risks) == (
+            words["ru"]["title"],
+            words["ru"]["steps"],
+            words["ru"]["risks"],
+        )
 
 
 def test_a_second_review_replaces_the_waiting_proposals_and_lists_no_offer_twice(sardor):

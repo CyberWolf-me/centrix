@@ -116,12 +116,24 @@ export interface Evidence {
   figures: LabelledFigure[]
 }
 
+/** A proposal's words in one language (the server writes every language when it is made). */
+export interface ProposalWords {
+  title: string
+  steps: Partial<ProposalSteps>
+  impact_label: string
+  risks: string[]
+  /** The labels of `evidence.figures`, in their order. */
+  figures: string[]
+}
+
 export interface Proposal {
   id: number
   run_id: number | null
   kind: string
   lane: Lane
   language: Lang
+  /** The same proposal in the other languages: the screen changes language at once. */
+  words?: Partial<Record<Lang, ProposalWords>>
   title: string
   steps: ProposalSteps
   impact_monthly: number
@@ -145,12 +157,53 @@ export interface Receipt {
   reference: string
 }
 
+/** An action's words in one language. */
+export interface ActionWords {
+  title?: string
+  steps?: string[]
+  receipt?: Receipt | null
+}
+
+/** The proposal as the screen's language words it. A proposal written before every language
+ * was kept, or not in this one, reads as it was written. */
+export function proposalIn(proposal: Proposal, lang: Lang): Proposal {
+  const said = proposal.words?.[lang]
+  if (!said?.title) return proposal
+  const figures = proposal.evidence?.figures ?? []
+  const labelled = said.figures?.length === figures.length ? figures.map((f, i) => ({ ...f, label: said.figures[i] })) : figures
+  return {
+    ...proposal,
+    language: lang,
+    title: said.title,
+    steps: { ...proposal.steps, ...said.steps },
+    impact_label: said.impact_label ?? '',
+    risks: said.risks ?? [],
+    evidence: { ...proposal.evidence, figures: labelled },
+  }
+}
+
+/** The action (its title, steps and receipt) as the screen's language words it. */
+export function actionIn<A extends { title?: string; steps: (string | { text: string; at: string | null })[]; receipt?: Receipt | null; words?: Partial<Record<Lang, ActionWords>> }>(
+  action: A,
+  lang: Lang,
+): A {
+  const said = action.words?.[lang]
+  if (!said) return action
+  const steps =
+    said.steps?.length === action.steps.length
+      ? action.steps.map((step, i) => (typeof step === 'string' ? said.steps![i] : { ...step, text: said.steps![i] }))
+      : action.steps
+  return { ...action, title: said.title ?? action.title, steps, receipt: action.receipt ? (said.receipt ?? action.receipt) : action.receipt }
+}
+
 /** One run of an action in the practice bank (the `action_log` row). */
 export interface Action {
   id: number
   proposal_id: number | null
   type: ActionType
   params?: Record<string, unknown>
+  /** The same action in the other languages. */
+  words?: Partial<Record<Lang, ActionWords>>
   title?: string
   status: 'running' | 'done' | 'undone' | 'failed'
   steps: (string | { text: string; at: string | null })[]

@@ -218,6 +218,7 @@ def init_engine(url: str) -> Engine:
 _LATER_COLUMNS = (
     ("business", "custom_type", "JSON"),
     ("business", "kind", "VARCHAR(12) DEFAULT 'startup'"),
+    ("proposal", "words", "JSON"),
 )
 
 

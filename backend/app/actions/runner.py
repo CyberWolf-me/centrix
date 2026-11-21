@@ -73,16 +73,40 @@ def can_undo(action: ActionLog) -> bool:
     )
 
 
-def view(action: ActionLog) -> dict:
+LANGS = ("uz", "ru", "en")
+
+
+def _words(action: ActionLog) -> dict:
+    """{lang: {title, steps, receipt}}: the action in the languages it was not carried out in."""
+    words = (action.approved_snapshot or {}).get("words")
+    return words if isinstance(words, dict) else {}
+
+
+def view(action: ActionLog, lang: str | None = None) -> dict:
+    said = _words(action).get(normal(lang)) if lang else None
+    said = said if isinstance(said, dict) else {}
+    texts = said.get("steps") or []
+    steps = action.steps or []
+    if len(texts) == len(steps):
+        steps = [{**step, "text": text} for step, text in zip(steps, texts)]
     return {
         "id": action.id,
         "proposal_id": action.proposal_id,
         "type": action.type,
-        "title": action.title,
+        "title": said.get("title") or action.title,
         "params": action.params,
         "status": action.status,
-        "steps": action.steps,
-        "receipt": action.receipt or None,
+        "steps": steps,
+        "receipt": (said.get("receipt") if action.receipt else None) or action.receipt or None,
+        # Every language it is written in, so the screen changes language at once.
+        "words": {
+            **_words(action),
+            normal((action.approved_snapshot or {}).get("lang")): {
+                "title": action.title,
+                "steps": [s.get("text") if isinstance(s, dict) else s for s in action.steps or []],
+                "receipt": action.receipt or None,
+            },
+        },
         "decided_by": action.decided_by,
         "created_at": _stamp(action.created_at),
         "undo_until": _stamp(action.undo_until),
@@ -91,12 +115,12 @@ def view(action: ActionLog) -> dict:
     }
 
 
-def views(db: Session, business_id: str) -> list[dict]:
-    """The workspace's actions, newest first."""
+def views(db: Session, business_id: str, lang: str | None = None) -> list[dict]:
+    """The workspace's actions, newest first, worded in `lang`."""
     rows = db.scalars(
         select(ActionLog).where(ActionLog.business_id == business_id).order_by(ActionLog.id.desc())
     )
-    return [view(a) for a in rows]
+    return [view(a, lang) for a in rows]
 
 
 def _proposal(db: Session, action: ActionLog) -> Proposal | None:
@@ -122,6 +146,14 @@ def begin(
     action = registry.validate(action)
     executor = registry.build(db, business, action)
     texts = executor.steps(lang)
+    # The same title and steps in the other languages, for a screen that changes language.
+    words: dict = {}
+    for other in LANGS:
+        if other != lang:
+            try:
+                words[other] = {"title": executor.title(other), "steps": executor.steps(other)}
+            except Exception:
+                log.exception("could not word action %s in %s", action["type"], other)
     if proposal is not None:
         # Taken in one statement, so two approvals at once cannot both start the action.
         taken = db.execute(
@@ -141,7 +173,7 @@ def begin(
         params=action["params"],
         status="running",
         steps=[{"text": text, "at": None} for text in texts],
-        approved_snapshot={**(snapshot or {}), "lang": lang},
+        approved_snapshot={**(snapshot or {}), "lang": lang, "words": words},
         decided_by="mandate" if decided_by == "mandate" else "user",
     )
     db.add(entry)
@@ -159,6 +191,7 @@ def begin(
                 "type": entry.type,
                 "title": entry.title,
                 "steps": texts,
+                "words": words,
             }
         },
     )
@@ -182,8 +215,15 @@ def perform(db: Session, action_id: int) -> ActionLog:
             db.commit()
             if pause > 0:
                 time.sleep(pause)
+        receipts = _receipts_elsewhere(db, business, entry, lang)
+        executor = registry.build(db, business, {"type": entry.type, "params": entry.params})
         outcome = executor.run(lang, reference(entry))
         entry.receipt = outcome.receipt
+        if receipts:
+            words = {**_words(entry)}
+            for other, receipt in receipts.items():
+                words[other] = {**(words.get(other) or {}), "receipt": receipt}
+            entry.approved_snapshot = {**(entry.approved_snapshot or {}), "words": words}
         entry.undo = outcome.undo or {}
         entry.undo_until = _now() + timedelta(minutes=UNDO_MINUTES) if outcome.undo else None
         entry.status = "done"
@@ -195,6 +235,7 @@ def perform(db: Session, action_id: int) -> ActionLog:
                 "action_id": entry.id,
                 "status": "done",
                 "receipt": entry.receipt,
+                "receipts": receipts,
                 "undo_until": _stamp(entry.undo_until),
             },
         )
@@ -211,6 +252,26 @@ def perform(db: Session, action_id: int) -> ActionLog:
             message = pick(lang, *NOT_DONE)
         entry = _fail(db, action_id, message)
     return entry
+
+
+def _receipts_elsewhere(db: Session, business: Business, entry: ActionLog, lang: str) -> dict:
+    """The receipt in the other languages: the action is tried inside a savepoint that is
+    rolled back, so only its words are kept. Nothing here may stop the action itself."""
+    out: dict = {}
+    for other in LANGS:
+        if other == lang:
+            continue
+        try:
+            spot = db.begin_nested()
+            try:
+                trial = registry.build(db, business, {"type": entry.type, "params": entry.params})
+                out[other] = trial.run(other, reference(entry)).receipt
+            finally:
+                spot.rollback()
+        except Exception:
+            log.exception("could not word the receipt of action %s in %s", entry.id, other)
+            return {}
+    return out
 
 
 def _fail(db: Session, action_id: int, message: str) -> ActionLog:

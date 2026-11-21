@@ -172,6 +172,8 @@ export interface ActionStart {
   type: string
   title: string
   steps: string[]
+  /** The title and steps (and, once done, the receipt) in the other languages. */
+  words?: Partial<Record<'uz' | 'ru' | 'en', { title?: string; steps?: string[]; receipt?: Receipt | null }>>
 }
 
 export type ServerEvent =
@@ -202,7 +204,7 @@ export type ServerEvent =
   | { type: 'proposal.updated'; id: number; data: { id: number; status: ProposalStatus } }
   | { type: 'action.started'; id: number; data: { action: ActionStart } }
   | { type: 'action.step'; id: number; data: { action_id: number; index: number } }
-  | { type: 'action.finished'; id: number; data: { action_id: number; status: 'done' | 'failed'; receipt: Receipt | null } }
+  | { type: 'action.finished'; id: number; data: { action_id: number; status: 'done' | 'failed'; receipt: Receipt | null; receipts?: Partial<Record<'uz' | 'ru' | 'en', Receipt>> } }
   | { type: 'action.undone'; id: number; data: { action_id: number } }
   | { type: 'ledger.entry_added'; id: number; data: { txn?: Txn; obligation?: Obligation } }
   | { type: 'bank.updated'; id: number; data: { accounts: BankAccount[] } }

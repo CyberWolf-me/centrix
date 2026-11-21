@@ -24,7 +24,7 @@ from app.actions.base import (
 from app.bank import service as bank
 from app.bank.service import BankError
 from app.db import Business
-from app.lang import pick
+from app.lang import at_home, known, pick
 from app.money.models import BankAccount, Offer
 
 CARD_WORD = ("karta", "карта", "card")
@@ -33,7 +33,7 @@ CARD_WORD = ("karta", "карта", "card")
 def account_name(db: Session, business: Business, ref: str | int, lang: str) -> str:
     """How an account reference reads to the user, even when the account is not there."""
     try:
-        return bank.find(db, business.id, ref).name
+        return known(bank.find(db, business.id, ref).name, lang)
     except BankError:
         return pick(lang, *CARD_WORD) if str(ref).strip().lower() == "card" else str(ref)
 
@@ -156,7 +156,13 @@ class OpenDeposit(Action):
         )
         lines = [
             practice_bank_line(lang),
-            line(pick(lang, "Omonat", "Вклад", "Deposit"), f"{offer.bank}: {deposit.name}"),
+            # The product's name stays out of a receipt in another alphabet than its own.
+            line(
+                pick(lang, "Omonat", "Вклад", "Deposit"),
+                f"{offer.bank}: {deposit.name}"
+                if at_home(f"«{deposit.name}»", lang)
+                else offer.bank,
+            ),
             line(
                 pick(lang, "Yillik stavka", "Ставка в год", "Rate a year"),
                 percent(offer.rate, lang),
@@ -541,7 +547,7 @@ class SetSetaside(Action):
         )
         lines = [
             practice_bank_line(lang),
-            line(pick(lang, "Jamg'arma", "Копилка", "Pot"), pot.name),
+            line(pick(lang, "Jamg'arma", "Копилка", "Pot"), known(pot.name, lang)),
             line(
                 pick(lang, "Har bir tushumdan", "С каждого поступления", "Of every receipt"),
                 percent(self.p.percent, lang),
@@ -614,7 +620,7 @@ class OpenPot(Action):
         self.db.flush()
         lines = [
             practice_bank_line(lang),
-            line(pick(lang, "Jamg'arma", "Копилка", "Pot"), pot.name),
+            line(pick(lang, "Jamg'arma", "Копилка", "Pot"), known(pot.name, lang)),
         ]
         if self.p.purpose.strip():
             lines.append(line(pick(lang, "Maqsad", "Цель", "Purpose"), self.p.purpose.strip()))

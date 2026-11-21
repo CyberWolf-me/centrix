@@ -35,22 +35,66 @@ def _stamp(moment: datetime | None) -> str | None:
     return moment.replace(tzinfo=None).isoformat(timespec="seconds") + "Z"
 
 
-def view(proposal: Proposal) -> dict:
+def in_words(proposal: Proposal, lang: str | None) -> dict:
+    """The proposal's words in `lang`: {language, title, steps, impact_label, risks, evidence}.
+    A proposal is written in every language when it is made; one made before that, or by a
+    hand that gave one language only, reads as it was written."""
+    own = {
+        "language": proposal.language,
+        "title": proposal.title,
+        "steps": proposal.steps,
+        "impact_label": proposal.impact_label,
+        "risks": proposal.risks,
+        "evidence": proposal.evidence,
+    }
+    said = (proposal.words or {}).get(normal(lang)) if lang else None
+    if not isinstance(said, dict) or not said.get("title") or normal(lang) == proposal.language:
+        return own
+    evidence = dict(proposal.evidence or {})
+    figures = [dict(f) for f in evidence.get("figures") or [] if isinstance(f, dict)]
+    labels = said.get("figures") or []
+    if figures and len(labels) == len(figures):
+        evidence["figures"] = [{**f, "label": label} for f, label in zip(figures, labels)]
+    return {
+        "language": normal(lang),
+        "title": said["title"],
+        "steps": {**proposal.steps, **(said.get("steps") or {})},
+        "impact_label": said.get("impact_label") or "",
+        "risks": said.get("risks") or [],
+        "evidence": evidence,
+    }
+
+
+def _own_words(proposal: Proposal) -> dict:
+    figures = (proposal.evidence or {}).get("figures") or []
+    return {
+        "title": proposal.title,
+        "steps": proposal.steps,
+        "impact_label": proposal.impact_label,
+        "risks": proposal.risks,
+        "figures": [str(f.get("label") or "") for f in figures if isinstance(f, dict)],
+    }
+
+
+def view(proposal: Proposal, lang: str | None = None) -> dict:
     action_type = (proposal.action or {}).get("type")
     executor = registry.REGISTRY.get(action_type)
+    said = in_words(proposal, lang)
     return {
         "id": proposal.id,
         "run_id": proposal.run_id,
         "kind": proposal.kind,
         "lane": proposal.lane,
-        "language": proposal.language,
-        "title": proposal.title,
-        "steps": proposal.steps,
+        "language": said["language"],
+        "title": said["title"],
+        "steps": said["steps"],
         "impact_monthly": proposal.impact_monthly,
         "impact_yearly": proposal.impact_yearly,
-        "impact_label": proposal.impact_label,
-        "risks": proposal.risks,
-        "evidence": proposal.evidence,
+        "impact_label": said["impact_label"],
+        "risks": said["risks"],
+        "evidence": said["evidence"],
+        # Every language it is written in, so the screen changes language at once.
+        "words": {**(proposal.words or {}), proposal.language: _own_words(proposal)},
         "action": proposal.action,
         # The user may change the amount when approving (POST .../approve {amount}).
         "amount_editable": bool(executor and executor.amount_editable),
@@ -78,12 +122,32 @@ def snapshot(proposal: Proposal) -> dict:
     }
 
 
-def list(db: Session, business_id: str) -> list[dict]:
-    """Every proposal of the workspace, in the order they were made."""
+def list(db: Session, business_id: str, lang: str | None = None) -> list[dict]:
+    """Every proposal of the workspace, in the order they were made, worded in `lang`."""
     rows = db.scalars(
         select(Proposal).where(Proposal.business_id == business_id).order_by(Proposal.id)
     )
-    return [view(p) for p in rows]
+    return [view(p, lang) for p in rows]
+
+
+def _words(words: dict | None, own: str) -> dict:
+    """The other languages' words, tidied like the proposal's own."""
+    out: dict = {}
+    for lang, said in (words or {}).items():
+        if lang == own or lang not in ("uz", "ru", "en") or not isinstance(said, dict):
+            continue
+        title = at_home(str(said.get("title") or "").strip(), lang)
+        if not title:
+            continue
+        steps = said.get("steps") or {}
+        out[lang] = {
+            "title": title,
+            "steps": {key: at_home(str(steps.get(key) or ""), lang) for key in STEP_KEYS},
+            "impact_label": at_home(str(said.get("impact_label") or ""), lang),
+            "risks": [at_home(str(r), lang) for r in said.get("risks") or []],
+            "figures": [str(label) for label in said.get("figures") or []],
+        }
+    return out
 
 
 def get(db: Session, business_id: str, proposal_id: int) -> Proposal | None:
@@ -123,8 +187,12 @@ def create(
     action: dict,
     confidence: str = "high",
     author: str = "rules",
+    words: dict | None = None,
 ) -> Proposal:
     """Save a proposal and show it. Raises ActionError when the action is not one we can do.
+
+    `words` holds the same proposal in other languages ({lang: {title, steps, impact_label,
+    risks, figures}}); the screen then changes language without anything being made again.
 
     The tier comes from the workspace's mandate. A proposal of the same kind about the same
     thing that is still waiting for an answer is replaced (it keeps its id).
@@ -148,6 +216,7 @@ def create(
         "impact_label": at_home(impact_label or "", language),
         "risks": [at_home(str(r), language) for r in risks or []],
         "evidence": evidence,
+        "words": _words(words, language),
         "action": action,
         "tier": mandate.tier(db, business.id, action["type"], registry.amount_of(action)),
         "confidence": confidence if confidence in CONFIDENCE else "medium",

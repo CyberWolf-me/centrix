@@ -110,6 +110,8 @@ class Proposal(Base):
     language: Mapped[str] = mapped_column(String(8), default="uz")
     title: Mapped[str] = mapped_column(Text)
     steps: Mapped[dict] = mapped_column(JSON)  # analysis, understanding, decision, action
+    # The same words in each language: {lang: {title, steps, impact_label, risks, figures}}.
+    words: Mapped[dict | None] = mapped_column(JSON, default=dict)
     impact_monthly: Mapped[int] = mapped_column(default=0)
     impact_yearly: Mapped[int] = mapped_column(default=0)
     impact_label: Mapped[str] = mapped_column(Text, default="")

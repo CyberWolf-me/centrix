@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from app.agent.runs import RunLog
 from app.agent.tools import ToolContext
-from app.lang import pick
+from app.lang import TAX_POT, pick
 from app.money.models import Offer
 from app.plan import fmt
 
@@ -251,7 +251,7 @@ def _setaside(ctx: ToolContext, analysis: Analysis) -> list[Candidate]:
     turnover, monthly = tax["turnover"], tax["turnover_monthly"]
     rate = fmt.rate(turnover["rate"] / 100, lang)
     social = (tax.get("social_monthly") or {}).get("amount") or 0
-    pot = pick(lang, "Soliq uchun", "На налоги", "Taxes")
+    pot = pick(lang, *TAX_POT)
     analysis_text = pick(
         lang,
         f"Tushumingiz oyiga o'rtacha {m(monthly['base'])}. {tax['regime_label']} sifatida aylanmadan {rate} soliq to'laysiz: oyiga taxminan {m(monthly['tax'])}.",

@@ -294,6 +294,78 @@ def test_approving_a_deposit_moves_the_money_and_undo_brings_it_back(client, sar
     assert client.post(f"/api/workspaces/{sardor}/actions/999/undo").status_code == 404
 
 
+def test_an_action_is_worded_in_every_language_and_done_once(client, sardor):
+    """The screen changes language without anything being made again: the receipt, the title
+    and the steps exist in each language, and trying the words out moved no money."""
+    proposal_id = propose_deposit(sardor)
+    action = approve(client, sardor, proposal_id).json()["action"]
+    assert balances(client, sardor) == {"card": CARD - 4_000_000, "deposit": 4_000_000}
+    with database.session() as db:
+        assert db.query(Txn).filter_by(business_id=sardor, source="bank").count() == len(
+            db.get(ActionLog, action["id"]).undo["params"]["txn_ids"]
+        )
+    assert set(action["words"]) == {"uz", "ru", "en"}
+    (own,) = [lang for lang, said in action["words"].items() if said["title"] == action["title"]]
+    for said in action["words"].values():
+        assert said["title"] and len(said["steps"]) == len(action["steps"])
+        assert said["receipt"]["reference"] == action["receipt"]["reference"]
+        assert len(said["receipt"]["lines"]) == len(action["receipt"]["lines"])
+
+    shown = {
+        lang: workspace(client, sardor, lang=lang)["actions"][0] for lang in ("uz", "ru", "en")
+    }
+    assert shown[own]["title"] == action["title"]
+    assert shown[own]["receipt"]["lines"] == action["receipt"]["lines"]
+    assert len({shown[lang]["title"] for lang in shown}) == 3
+    for lang, said in action["words"].items():
+        assert shown[lang]["title"] == said["title"]
+        assert shown[lang]["receipt"]["lines"] == said["receipt"]["lines"]
+        assert [s["text"] for s in shown[lang]["steps"]] == said["steps"]
+        assert all(s["at"] for s in shown[lang]["steps"])
+
+
+def test_a_proposal_reads_in_the_language_of_the_screen(client, sardor):
+    with database.session() as db:
+        business = db.get(Business, sardor)
+        offer = db.query(Offer).filter_by(business_id=sardor, kind="deposit").one()
+        made = proposals.create(
+            db,
+            business,
+            kind="idle_deposit",
+            lang="uz",
+            title="Pulni omonatga qo'yish",
+            steps={"analysis": "a", "understanding": "b", "decision": "c", "action": "d"},
+            risks=["xavf"],
+            evidence={"figures": [{"label": "Bo'sh pul", "value": 1, "unit": "som"}]},
+            action={"type": "open_deposit", "params": {"offer_id": offer.id, "amount": 1_000_000}},
+            words={
+                "ru": {
+                    "title": "Положить деньги на вклад",
+                    "steps": {
+                        "analysis": "а",
+                        "understanding": "б",
+                        "decision": "в",
+                        "action": "г",
+                    },
+                    "risks": ["риск"],
+                    "figures": ["Свободные деньги"],
+                },
+            },
+        )
+        db.commit()
+        pid = made.id
+    by_lang = {
+        lang: next(p for p in workspace(client, sardor, lang=lang)["proposals"] if p["id"] == pid)
+        for lang in ("uz", "ru", "en")
+    }
+    assert by_lang["uz"]["title"] == "Pulni omonatga qo'yish"
+    assert by_lang["ru"]["title"] == "Положить деньги на вклад"
+    assert by_lang["ru"]["language"] == "ru" and by_lang["ru"]["risks"] == ["риск"]
+    assert by_lang["ru"]["evidence"]["figures"][0]["label"] == "Свободные деньги"
+    # A language it was not written in reads as it was written, never as nothing.
+    assert by_lang["en"]["title"] == "Pulni omonatga qo'yish" and by_lang["en"]["language"] == "uz"
+
+
 def test_approving_another_amount_recalculates_the_interest(client, sardor):
     proposal_id = propose_deposit(sardor)
     response = approve(client, sardor, proposal_id, amount=2_000_000)
