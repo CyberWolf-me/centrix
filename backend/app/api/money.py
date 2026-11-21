@@ -192,6 +192,8 @@ def list_transactions(
 class TxnPatch(BaseModel):
     category: str | None = Field(None, min_length=1, max_length=32)
     lane: Literal["personal", "business"] | None = None
+    # The same answer for every row with this counterparty in the same direction.
+    same_payer: bool = False
 
 
 def txn_view(txn: Txn) -> dict:
@@ -233,21 +235,62 @@ def patch_transaction(workspace_id: str, txn_id: int, body: TxnPatch, db: Db) ->
     txn = db.get(Txn, txn_id)
     if txn is None or txn.business_id != business.id:
         raise HTTPException(404, "no such transaction")
+    rows = [txn]
+    if body.same_payer and txn.counterparty:
+        rows = list(
+            db.scalars(
+                select(Txn).where(
+                    Txn.business_id == business.id,
+                    Txn.counterparty == txn.counterparty,
+                    Txn.direction == txn.direction,
+                )
+            )
+        )
+    tax_class = None
     if body.category is not None:
         known = _categories(business.kind)
         if known is not None:
             if body.category not in known:
                 raise HTTPException(422, f"unknown category: {body.category}")
             tax_class = known[body.category].tax_class
-            txn.tax_class = None if tax_class == "none" else tax_class
-        txn.category = body.category
-    if body.lane is not None:
-        txn.lane = body.lane
-    if body.category is not None or body.lane is not None:
-        txn.confidence = 1.0
-        txn.needs_review = False
+    for row in rows:
+        if body.category is not None:
+            if tax_class is not None:
+                row.tax_class = None if tax_class == "none" else tax_class
+            row.category = body.category
+        if body.lane is not None:
+            row.lane = body.lane
+        if body.category is not None or body.lane is not None:
+            row.confidence = 1.0
+            row.needs_review = False
+    db.flush()
+    if body.category is not None:
+        _drop_stale_rent(db, business)
     db.commit()
-    return {"txn": txn_view(txn)}
+    return {"txn": txn_view(txn), "changed": len(rows)}
+
+
+def _drop_stale_rent(db: Session, business: Business) -> None:
+    """The user said the money is not rent: a waiting proposal to declare rent no longer holds."""
+    rent_left = db.scalars(
+        select(Txn.id)
+        .where(
+            Txn.business_id == business.id,
+            Txn.direction == "in",
+            (Txn.category == "rent_income") | (Txn.tax_class == "rent"),
+        )
+        .limit(1)
+    ).first()
+    if rent_left is not None:
+        return
+    for item in db.scalars(
+        select(proposals.Proposal).where(
+            proposals.Proposal.business_id == business.id,
+            proposals.Proposal.kind == "rent_declaration",
+            proposals.Proposal.status == "proposed",
+        )
+    ):
+        proposals.set_status(db, item, "declined")
 
 
 # ---------------------------------------------------------------- proposals and actions
@@ -360,3 +403,31 @@ def download_pack(workspace_id: str, name: str, db: Db) -> FileResponse:
     if path is None:
         raise HTTPException(404, "no such file")
     return FileResponse(path, media_type=XLSX, filename=name)
+
+
+@router.get("/money/samples")
+def sample_statements(lang: Lang = "uz") -> dict:
+    """Statements a visitor can download and upload back: `{samples: [{name, url, ...}]}`."""
+    personas = _engine("personas")
+    return {
+        "samples": [
+            {
+                "name": f"{item['title']} ({item['format'].upper()})",
+                "url": f"/api/money/samples/{item['filename']}",
+                "persona": item["persona"],
+                "kind": item["kind"],
+                "format": item["format"],
+            }
+            for item in personas.samples(lang)
+        ]
+    }
+
+
+@router.get("/money/samples/{filename}")
+def sample_statement(filename: str) -> FileResponse:
+    personas = _engine("personas")
+    found = next((item for item in personas.samples() if item["filename"] == filename), None)
+    if found is None:
+        raise HTTPException(404, "no such file")
+    media = XLSX if found["format"] == "xlsx" else "text/csv; charset=utf-8"
+    return FileResponse(found["path"], media_type=media, filename=found["filename"])

@@ -412,6 +412,11 @@ def count(
     """Show what the calculators say: idle money, the debt load, the estimate, the taxes."""
     lang = ctx.lang
     log.step("calc")
+    # The user may have answered a question meanwhile (is this rent?): count from the ledger
+    # as it stands now.
+    ctx.db.expire_all()
+    fresh = analyse(ctx)
+    analysis.overview, analysis.txns = fresh.overview, fresh.txns
     over = analysis.overview
     business = ctx.business.kind == "business"
     if business:

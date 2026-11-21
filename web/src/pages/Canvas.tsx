@@ -259,9 +259,15 @@ export default function Canvas() {
 
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const onAnswer = (questionId: string | number, optionId: string) => {
-    // TODO: send the answer to the server once the contract has a call for it (SPEC-money.md
-    // has none yet); until then it is kept on this screen only.
     setAnswers((all) => ({ ...all, [String(questionId)]: optionId }))
+    const question = view.questions.find((item) => String(item.id) === String(questionId))
+    if (local || !question) return
+    // The answer goes into the ledger for every payment from this payer; a review still
+    // running counts from it, and a proposal it makes untrue is withdrawn.
+    moneyApi
+      .patchTransaction(id, question.txnId, { category: optionId, same_payer: true }, lang)
+      .then(() => workspace.refetch())
+      .catch(() => setAnswers((all) => Object.fromEntries(Object.entries(all).filter(([key]) => key !== String(questionId)))))
   }
 
   const names = useMemo(() => {

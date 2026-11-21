@@ -336,8 +336,8 @@ export const moneyApi = {
   workspace: (id: string, lang: Lang) => call<Workspace>(`/workspaces/${id}?lang=${lang}`),
   transactions: (id: string, lang: Lang, filter: { limit?: number; offset?: number; category?: string; q?: string } = {}) =>
     call<{ items: Txn[]; total: number }>(`/workspaces/${id}/transactions${query({ lang, ...filter })}`),
-  patchTransaction: (id: string, txnId: number, patch: { category?: string; lane?: Lane }, lang: Lang) =>
-    call<Txn>(`/workspaces/${id}/transactions/${txnId}?lang=${lang}`, json('PATCH', patch)),
+  patchTransaction: (id: string, txnId: number, patch: { category?: string; lane?: Lane; same_payer?: boolean }, lang: Lang) =>
+    call<{ txn: Txn; changed: number }>(`/workspaces/${id}/transactions/${txnId}?lang=${lang}`, json('PATCH', patch)),
   /** Starts a review. Its events come over the workspace's stream (`useBusinessEvents`). */
   startRun: (id: string, lang: Lang, replay?: boolean) =>
     call<ReviewRun>(`/workspaces/${id}/runs?lang=${lang}`, json('POST', replay === undefined ? { lang } : { lang, replay })),

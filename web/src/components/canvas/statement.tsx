@@ -70,7 +70,7 @@ function Row({
               question && !chosen ? 'bg-gold-wash text-gold-ink ring-gold/40' : 'bg-cloud text-quiet ring-line',
             )}
           >
-            {category(row.category)}
+            {category(chosen ? chosen.id : row.category)}
           </motion.span>
         ) : (
           <span aria-hidden="true" className="h-2 w-12 rounded-full bg-frost" />

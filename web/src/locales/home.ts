@@ -20,6 +20,7 @@ const home: Record<string, [string, string, string]> = {
     'Shirin Uy · confectionery · sole trader · 3 months',
   ],
   'home.src.upload': ['O‘z ko‘chirmam', 'Моя выписка', 'My own statement'],
+  'home.src.files': ['Qo‘lingizda ko‘chirma yo‘qmi? Namunasini yuklab oling:', 'Нет выписки под рукой? Скачайте образец:', 'No statement at hand? Download a sample:'],
   'home.src.upload.hint': ['Bank ilovasidan CSV, XLSX yoki PDF', 'CSV, XLSX или PDF из приложения банка', 'CSV, XLSX or PDF from your bank’s app'],
   'home.src.upload.pick': ['Fayl tanlash', 'Выбрать файл', 'Choose a file'],
   'home.src.upload.change': ['Almashtirish', 'Заменить', 'Change'],

@@ -274,6 +274,21 @@ export default function Home() {
                               }}
                             />
                           </div>
+                          {source === 'upload' && (
+                            <p className="mt-2.5 text-[0.8rem] text-quiet">
+                              {t('home.src.files')}{' '}
+                              {(['csv', 'xlsx'] as const).map((format) => (
+                                <a
+                                  key={format}
+                                  href={`/api/money/samples/${path === 'personal' ? 'sardor' : 'shirin'}-statement.${format}`}
+                                  download
+                                  className="ml-1.5 font-semibold text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink"
+                                >
+                                  {format.toUpperCase()}
+                                </a>
+                              ))}
+                            </p>
+                          )}
                           <p className="mt-4 text-[0.85rem] font-medium text-quiet">{t(path === 'personal' ? 'home.goal.q' : 'home.regime.q')}</p>
                           <div className="mt-2 flex flex-wrap gap-2">
                             {path === 'personal'
