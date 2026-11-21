@@ -1,10 +1,11 @@
-// The personal main screen, like a pocket money app: a brand card with what is left of the
-// salary this month and how much of it is spent, four action tiles, Mizon's
+// The personal main screen, like a pocket money app: a dark card with what is left of the
+// salary this month and a ruler of how much of it is spent, four action tiles, Mizon's
 // suggestions as cards, spending by day, where it went, and the latest entries. "Add" takes an
 // expense or an income by hand (or by voice on the ledger); a statement can be imported.
 
 import { useMutation } from '@tanstack/react-query'
 import { ArrowRight, FileUp, Mic, Pencil, Plus, Sparkles, TrendingDown, TrendingUp } from 'lucide-react'
+import { motion } from 'motion/react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -93,15 +94,20 @@ function SalaryEdit({ workspace, month }: { workspace: WorkspaceData; month: Mon
   )
 }
 
-/** The brand card: what is left of the salary, how much of it is spent (with a tick where an
- * even pace would be today), and a strip of figures along the bottom edge. */
+const TICKS = 48
+
+/** The month card: dark, with one accent. What is left of the salary as one figure; a ruler of
+ * ticks, lit for the share already spent, with a taller tick where an even pace would be today;
+ * and a strip of figures along the bottom edge. */
 function Hero({ workspace, month }: { workspace: WorkspaceData; month: MonthView }) {
   const { t } = useTranslation()
   const lang = useLang()
   const over = month.left < 0
   const ahead = month.spent > month.pace
   const name = MONTHS[lang][Number(month.month.slice(5, 7)) - 1]
-  const share = (value: number) => (month.income ? Math.min(100, Math.max(0, (value / month.income) * 100)) : 0)
+  const share = (value: number) => (month.income ? Math.min(1, Math.max(0, value / month.income)) : 0)
+  const lit = Math.round(share(month.spent) * TICKS)
+  const today = month.income > 0 && !over ? Math.min(TICKS - 1, Math.round(share(month.pace) * TICKS)) : -1
   const spent = compactParts(month.spent, lang)
   const change = month.before && month.before > 0 ? Math.round(((month.spent - month.before) / month.before) * 100) : null
   const TrendIcon = change !== null && change > 0 ? TrendingUp : TrendingDown
@@ -109,32 +115,49 @@ function Hero({ workspace, month }: { workspace: WorkspaceData; month: MonthView
     { label: t('ws.month.per_day'), ...compactParts(month.per_day, lang) },
     { label: t('ws.month.days_left'), text: number(month.days_left), unit: '' },
   ]
-  if (change !== null) stats.push({ label: t('ws.month.vs_last.short'), text: `${Math.abs(change)}%`, unit: '', icon: <TrendIcon className="size-4" aria-hidden="true" /> })
+  if (change !== null)
+    stats.push({
+      label: t('ws.month.vs_last.short'),
+      text: `${Math.abs(change)}%`,
+      unit: '',
+      icon: <TrendIcon className={cn('size-4', change > 0 ? 'text-[#ff9aab]' : 'text-[#6ee7a8]')} aria-hidden="true" />,
+    })
   return (
-    <section className="hero-blue relative overflow-hidden rounded-[28px] text-white shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--brand-strong)_75%,transparent)]">
-      <div className="p-5 pb-4 sm:p-6 sm:pb-5">
+    <section className="relative overflow-hidden rounded-[28px] bg-ink text-white shadow-[0_30px_60px_-30px_rgb(13_27_42/0.7)] ring-1 ring-white/10 ring-inset">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_55%_at_100%_0%,color-mix(in_srgb,var(--brand)_42%,transparent),transparent_70%),radial-gradient(60%_50%_at_0%_100%,color-mix(in_srgb,var(--brand)_14%,transparent),transparent_70%)]"
+      />
+      <div className="relative p-5 pb-4 sm:p-6 sm:pb-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-[0.86rem] font-medium text-white/80">{t(over ? 'ws.month.over' : 'ws.month.left_to_spend')}</p>
-          <span className="rounded-full bg-black/15 px-3 py-1 text-[0.78rem] font-semibold">{name}</span>
+          <p className="text-[0.86rem] font-medium text-white/60">{t(over ? 'ws.month.over' : 'ws.month.left_to_spend')}</p>
+          <span className="rounded-full px-3 py-1 text-[0.78rem] font-semibold text-white/85 ring-1 ring-white/20 ring-inset">{name}</span>
         </div>
         <p className="mt-3 text-[clamp(2.8rem,12vw,3.8rem)] leading-[0.95] font-semibold tracking-[-0.035em]">
           {over && '−'}
-          <BigMoney value={Math.abs(month.left)} className="gap-2" unitClass="text-[0.36em] tracking-normal opacity-85" />
+          <BigMoney value={Math.abs(month.left)} className="gap-2" unitClass="text-[0.36em] tracking-normal opacity-55" />
         </p>
-        <div className="mt-2.5">
+        <div className="mt-2.5 opacity-80">
           <SalaryEdit workspace={workspace} month={month} />
         </div>
 
-        <div className="relative mt-6" aria-hidden="true">
-          <div className="h-2.5 overflow-hidden rounded-full bg-black/15">
-            <div className="h-full rounded-full bg-white transition-[width] duration-700 ease-out" style={{ width: `${share(month.spent)}%` }} />
-          </div>
-          {month.income > 0 && !over && (
-            <span className="absolute -top-1 h-[1.125rem] w-0.5 -translate-x-1/2 rounded-full bg-white/70" style={{ left: `${share(month.pace)}%` }} />
-          )}
+        <div className="mt-6 flex h-9 items-end justify-between" aria-hidden="true">
+          {Array.from({ length: TICKS }, (_, i) => (
+            <motion.span
+              key={i}
+              initial={{ scaleY: 0.3, opacity: 0 }}
+              animate={{ scaleY: 1, opacity: 1 }}
+              transition={{ duration: 0.3, delay: i * 0.012, ease: 'easeOut' }}
+              className={cn(
+                'w-[3px] origin-bottom rounded-full',
+                i === today ? 'h-9 bg-white' : 'h-6',
+                i !== today && (i < lit ? (over ? 'bg-[#ff6b81]' : 'bg-brand') : 'bg-white/15'),
+              )}
+            />
+          ))}
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <p className="text-[0.86rem] text-white/80">
+          <p className="text-[0.86rem] text-white/60">
             {t('ws.month.spent')}{' '}
             <span className="figure font-semibold text-white">
               {spent.text} {spent.unit}
@@ -143,25 +166,25 @@ function Hero({ workspace, month }: { workspace: WorkspaceData; month: MonthView
           <span
             className={cn(
               'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.76rem] font-semibold',
-              ahead ? 'bg-white text-loss' : 'bg-black/15 text-white',
+              ahead ? 'bg-[#ff6b81]/15 text-[#ffb3c0]' : 'bg-white/10 text-white',
             )}
           >
-            <span className={cn('size-1.5 rounded-full', ahead ? 'bg-loss' : 'bg-white')} />
+            <span className={cn('size-1.5 rounded-full', ahead ? 'bg-[#ff6b81]' : 'bg-[#4ade80]')} />
             {t(ahead ? 'ws.month.pace.ahead' : 'ws.month.pace.ok')}
           </span>
         </div>
       </div>
 
-      <dl className={cn('grid divide-x divide-white/15 border-t border-white/15 bg-black/10', stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2')}>
+      <dl className={cn('relative grid divide-x divide-white/10 border-t border-white/10 bg-white/[0.04]', stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2')}>
         {stats.map((item) => (
           <div key={item.label} className="min-w-0 px-3.5 py-3 sm:px-5">
-            <dt className="truncate text-[0.72rem] text-white/70">{item.label}</dt>
+            <dt className="truncate text-[0.72rem] text-white/55">{item.label}</dt>
             <dd className="mt-1 flex flex-wrap items-baseline gap-x-1">
               <span className="figure inline-flex items-center gap-1 text-[1.15rem] leading-tight font-semibold">
                 {item.icon}
                 {item.text}
               </span>
-              {item.unit && <span className="text-[0.7rem] text-white/70">{item.unit}</span>}
+              {item.unit && <span className="text-[0.7rem] text-white/55">{item.unit}</span>}
             </dd>
           </div>
         ))}
