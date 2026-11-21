@@ -642,3 +642,49 @@
   font-size: 0.75rem;
   color: #5a6878;
 }
+
+/* ---------------------------------------------------------------- the voice orb (kit.tsx) */
+.orb {
+  filter: drop-shadow(0 10px 24px rgb(20 99 255 / 0.35));
+}
+.orb-core {
+  background:
+    radial-gradient(circle at 30% 28%, #ffffff 0%, rgb(255 255 255 / 0) 34%),
+    conic-gradient(from 0deg, #4f8fff, #a78bfa, #22d3ee, #7dd3fc, #f0abfc, #4f8fff);
+  animation: orb-turn 9s linear infinite;
+}
+.orb-shine {
+  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 55%);
+  mix-blend-mode: screen;
+}
+.orb-active .orb-core {
+  animation-duration: 2.4s;
+}
+.orb-active {
+  filter: drop-shadow(0 0 22px rgb(124 92 255 / 0.6));
+}
+@keyframes orb-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb-core {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- the hero card (month.tsx) */
+.hero-blue {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(125 211 252 / 0.45) 0%, rgb(125 211 252 / 0) 55%),
+    radial-gradient(90% 80% at 0% 100%, rgb(167 139 250 / 0.45) 0%, rgb(167 139 250 / 0) 60%),
+    linear-gradient(150deg, #1d6bff 0%, #0f4fe0 55%, #0a3fc0 100%);
+}
+.mesh-soft {
+  background:
+    radial-gradient(60% 50% at 10% 0%, rgb(20 99 255 / 0.12), transparent 70%),
+    radial-gradient(50% 45% at 95% 10%, rgb(124 92 255 / 0.12), transparent 70%),
+    radial-gradient(60% 50% at 50% 100%, rgb(34 211 238 / 0.1), transparent 70%),
+    #f4f6fb;
+}

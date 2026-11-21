@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { Logo } from '@/components/brand/logo'
 import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { Orb } from '@/components/workspace/kit'
 import { LanguageSwitch } from '@/components/start/language'
 import { number } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
@@ -89,6 +90,69 @@ function Choice({
   )
 }
 
+/** One of the two ways in, as a big card with a small picture of what is behind it. */
+function Way({ kind, title, hint, onClick }: { kind: Who; title: string; hint: string; onClick: () => void }) {
+  const { t } = useTranslation()
+  const personal = kind === 'personal'
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 26 }}
+      className={cn(
+        'group relative flex min-h-[15.5rem] w-full flex-col overflow-hidden rounded-[1.8rem] p-5 text-left text-white sm:min-h-[19rem] sm:p-6',
+        personal ? 'hero-blue shadow-[0_30px_60px_-30px_rgb(15_79_224/0.8)]' : 'bg-ink shadow-[0_30px_60px_-30px_rgb(7_17_28/0.8)]',
+      )}
+    >
+      {!personal && (
+        <>
+          <span aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-24 size-72 rounded-full bg-[radial-gradient(circle,rgb(79_143_255/0.45),transparent_65%)]" />
+          <span aria-hidden="true" className="pointer-events-none absolute -top-12 -left-12 size-52 rounded-full bg-[radial-gradient(circle,rgb(167_139_250/0.32),transparent_65%)]" />
+        </>
+      )}
+      {personal && <span aria-hidden="true" className="pointer-events-none absolute -top-16 -right-12 size-56 rounded-full border border-white/15" />}
+
+      <span className="relative flex items-center justify-between">
+        <span className="grid size-11 place-items-center rounded-2xl bg-white/15 backdrop-blur [&_svg]:size-5.5">{personal ? <UserRound /> : <Briefcase />}</span>
+        <span className="grid size-10 place-items-center rounded-full bg-white text-ink transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+          <ArrowRight className="size-4.5" />
+        </span>
+      </span>
+
+      {/* The picture: a person's month, or the voice accountant and the months of a business. */}
+      <span aria-hidden="true" className="relative mt-5 mb-5 flex flex-1 items-center">
+        {personal ? (
+          <span className="w-full max-w-[17rem] rounded-[1.1rem] bg-white/12 p-3.5 ring-1 ring-white/15 backdrop-blur-sm">
+            <span className="block text-[0.68rem] text-white/70">{t('ws.month.left_to_spend')}</span>
+            <span className="figure mt-0.5 block text-[1.5rem] leading-none font-semibold">2 670 000</span>
+            <span className="mt-3 flex h-2 gap-[3px] overflow-hidden rounded-full">
+              {[['#16a34a', 24], ['#f97316', 14], ['#1463ff', 10], ['#7c5cff', 7], ['rgb(255 255 255 / 0.25)', 45]].map(([color, grow]) => (
+                <span key={String(color)} className="h-full rounded-full" style={{ background: String(color), flexGrow: Number(grow) }} />
+              ))}
+            </span>
+          </span>
+        ) : (
+          <span className="flex w-full items-end justify-between gap-4">
+            <span className="flex h-20 items-end gap-1.5">
+              {[38, 55, 44, 70, 62, 88].map((h, i) => (
+                <span key={i} className={cn('w-3.5 rounded-t-[5px] rounded-b-[2px]', i === 5 ? 'bg-brand' : 'bg-white/20')} style={{ height: `${h}%` }} />
+              ))}
+            </span>
+            <Orb size={70} />
+          </span>
+        )}
+      </span>
+
+      <span className="relative">
+        <span className="block text-[1.45rem] leading-tight font-semibold tracking-[-0.02em]">{title}</span>
+        <span className="mt-1 block text-[0.9rem] leading-snug text-white/70">{hint}</span>
+      </span>
+    </motion.button>
+  )
+}
+
 export default function Home() {
   const { t } = useTranslation()
   const lang = useLang()
@@ -158,25 +222,24 @@ export default function Home() {
     switch (step) {
       case 'who':
         return (
-          <div className="grid gap-3">
-            <Choice
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+            <Way
+              kind="personal"
               onClick={() => {
                 setWho('personal')
                 setStep('salary')
               }}
-              icon={<UserRound />}
               title={t('home.who.personal')}
               hint={t('home.who.personal.hint')}
             />
-            <Choice
+            <Way
+              kind="business"
               onClick={() => {
                 setWho('business')
                 setStep('biz')
               }}
-              icon={<Briefcase />}
               title={t('home.who.business')}
               hint={t('home.who.business.hint')}
-              tone="violet"
             />
           </div>
         )
@@ -347,11 +410,11 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="dotgrid flex min-h-dvh flex-col overflow-x-clip bg-frost">
+      <div className="mesh-soft flex min-h-dvh flex-col overflow-x-clip">
         <a href="#main" className="skip-link">
           {t('common.skip')}
         </a>
-        <header className="sticky top-0 z-40 bg-frost/70 backdrop-blur-md">
+        <header className="sticky top-0 z-40 bg-[#f4f6fb]/70 backdrop-blur-md">
           <div className="mx-auto flex max-w-[64rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
             <Link to="/" aria-label="Mizon" className="rounded-full">
               <Logo />

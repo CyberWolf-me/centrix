@@ -391,6 +391,24 @@ def _month(rows: list[Txn], salary: int, income_monthly: int, day: date, names, 
         )
     days_left = last - day.day + 1
     left = income - spent
+
+    def spent_on(first: date, final: date) -> int:
+        span = [t for t in rows if first <= t.date <= final]
+        gone = sum(t.amount for t in span if t.direction == "out")
+        back = sum(t.amount for t in span if t.direction == "in" and t.category == "refund")
+        return max(0, gone - back)
+
+    # Each day of the month so far, for the bar chart.
+    daily = [
+        {"day": d.isoformat(), "spent": spent_on(d, d)}
+        for d in (start + timedelta(days=n) for n in range(day.day))
+    ]
+    # The same days of last month, to say "x% less than last month"; None without its rows.
+    before_end = start - timedelta(days=1)
+    before_start = before_end.replace(day=1)
+    same_day = before_start.replace(day=min(day.day, before_end.day))
+    had_before = any(before_start <= t.date <= before_end for t in rows)
+    before = spent_on(before_start, same_day) if had_before else None
     return {
         "month": start.isoformat()[:7],
         "day": day.isoformat(),
@@ -406,6 +424,8 @@ def _month(rows: list[Txn], salary: int, income_monthly: int, day: date, names, 
         "pace": income * day.day // last,
         "by_category": table,
         "count": len(out),
+        "daily": daily,
+        "before": before,
     }
 
 

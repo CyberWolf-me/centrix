@@ -185,6 +185,15 @@ export interface BankAccount {
 
 // ---------------------------------------------------------------- the workspace view
 
+/** One calendar month of the statement. */
+export interface MonthRow {
+  month: string
+  income: number
+  outflow: number
+  net: number
+  full: boolean
+}
+
 export interface SpendingSummary {
   months: string[]
   by_category: { category: string; total: number; monthly: number; share: number }[]
@@ -213,6 +222,10 @@ export interface MonthView {
   pace: number
   by_category: { category: string; name: string; icon: string; total: number; share: number }[]
   count: number
+  /** Each day of the month so far. */
+  daily: { day: string; spent: number }[]
+  /** Spent by the same day last month; null without last month's rows. */
+  before: number | null
 }
 
 export interface Recurring extends RecurringSeries {
@@ -294,6 +307,8 @@ export interface Workspace {
   tax: TaxDuty[] | null
   cashflow?: Cashflow | null
   month?: MonthView | null
+  /** Month by month, oldest first. */
+  months?: MonthRow[]
   obligations: Obligation[]
   offers: Offer[]
   proposals: Proposal[]

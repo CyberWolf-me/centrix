@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LineChart,
   Menu,
+  Mic,
   PiggyBank,
   Plus,
   ReceiptText,
@@ -210,7 +211,7 @@ export function WorkspaceSidebar(props: { id: string; workspace: WorkspaceData |
 /** The four views a thumb reaches first on a phone; the rest sit behind "More". */
 const PHONE_TABS: Record<'personal' | 'business', readonly WorkspaceView[]> = {
   personal: ['overview', 'spending', 'savings', 'actions'],
-  business: ['overview', 'cashflow', 'ledger', 'actions'],
+  business: ['overview', 'cashflow', 'taxes', 'actions'],
 }
 
 /** The phone: a slim top bar naming the view, and the views as tabs along the bottom edge
@@ -246,16 +247,16 @@ export function WorkspaceMobileBar(props: { id: string; workspace: WorkspaceData
         aria-label={t('ws.nav.main')}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       >
-        <ul className="mx-auto grid max-w-[32rem] grid-cols-5">
-          {tabs.map((view) => {
+        <ul className="mx-auto grid max-w-[32rem] grid-cols-6">
+          {tabs.map((view, index) => {
             const Icon = VIEW_ICONS[view]
             const active = props.current === view
-            return (
+            const tab = (
               <li key={view}>
                 <Link
                   to={viewPath(props.id, view)}
                   aria-current={active ? 'page' : undefined}
-                  className={cn('relative flex h-[3.75rem] flex-col items-center justify-center gap-0.5 px-1', active ? 'text-brand-ink' : 'text-quiet')}
+                  className={cn('relative flex h-[3.75rem] flex-col items-center justify-center gap-0.5 px-0.5', active ? 'text-brand-ink' : 'text-quiet')}
                 >
                   <span className={cn('relative grid h-7 w-12 place-items-center rounded-full transition-colors', active && 'bg-brand-wash')}>
                     <Icon className="size-[1.3rem]" strokeWidth={active ? 2 : 1.75} aria-hidden="true" />
@@ -265,10 +266,26 @@ export function WorkspaceMobileBar(props: { id: string; workspace: WorkspaceData
                       </span>
                     )}
                   </span>
-                  <span className={cn('max-w-full truncate text-[0.68rem] leading-[1.25]', active ? 'font-semibold' : 'font-medium')}>{t(`ws.tab.${view}`)}</span>
+                  <span className={cn('max-w-full truncate text-[0.64rem] leading-[1.25] tracking-[-0.01em]', active ? 'font-semibold' : 'font-medium')}>{t(`ws.tab.${view}`)}</span>
                 </Link>
               </li>
             )
+            // The middle of the bar: the raised button. A person adds an expense; a business
+            // speaks to its accountant.
+            if (index !== 2) return tab
+            const business = props.workspace?.kind === 'business'
+            return [
+              <li key="center" className="relative flex justify-center">
+                <Link
+                  to={business ? viewPath(props.id, 'ledger') : `${viewPath(props.id, 'overview')}?add=1`}
+                  aria-label={t(business ? 'ws.tab.speak' : 'ws.tab.add')}
+                  className="absolute -top-5 grid size-[3.6rem] place-items-center rounded-full bg-brand text-on-brand shadow-[0_12px_26px_-8px_rgb(20_99_255/0.7)] ring-4 ring-white transition-transform active:scale-95"
+                >
+                  {business ? <Mic className="size-6" aria-hidden="true" /> : <Plus className="size-7" aria-hidden="true" />}
+                </Link>
+              </li>,
+              tab,
+            ]
           })}
           <li>
             <button

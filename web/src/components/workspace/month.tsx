@@ -1,22 +1,22 @@
-// The personal main screen, like a pocket money app: this month's spending against the salary,
-// what is left and per day, where it went, Mizon's suggestions and the latest entries. A + button
-// adds an expense or an income by hand (or by voice on the ledger), and a statement can be added.
+// The personal main screen, like a pocket money app: a blue card with what is left of the
+// salary this month, the month as a bar of category colours, four round actions, Mizon's
+// suggestions as cards, spending by day, where it went, and the latest entries. "Add" takes an
+// expense or an income by hand (or by voice on the ledger); a statement can be imported.
 
 import { useMutation } from '@tanstack/react-query'
-import { ArrowRight, FileUp, Mic, Pencil, Plus } from 'lucide-react'
-import { motion, useReducedMotion } from 'motion/react'
+import { ArrowRight, FileUp, Mic, Pencil, Plus, Sparkles } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { call, json } from '@/lib/api'
-import { money, number } from '@/lib/format'
+import { compact, compactParts, money, number } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 import { moneyApi, type MonthView } from '@/lib/money'
 import { cn } from '@/lib/utils'
-import { categoryName, useRefreshWorkspace, useWorkspaceData, waiting, type WorkspaceData } from '@/lib/workspace'
+import { categoryName, profileName, useRefreshWorkspace, useWorkspaceData, waiting, type WorkspaceData } from '@/lib/workspace'
+import { BigMoney, CategoryBadge, DayBars, InsightCard, lookOf, Orb, SegmentBar, Trend } from './kit'
 import { viewPath } from './nav'
-import { Card, Empty, ProposalRow } from './parts'
 import { Transactions } from './spending'
 
 const MONTHS: Record<'uz' | 'ru' | 'en', string[]> = {
@@ -26,47 +26,15 @@ const MONTHS: Record<'uz' | 'ru' | 'en', string[]> = {
 }
 const EXPENSE = ['groceries', 'cafes', 'transport', 'delivery', 'subscriptions', 'mobile_internet', 'utilities', 'housing', 'health', 'education', 'clothes', 'entertainment', 'family', 'other']
 const INCOME = ['salary', 'other_income', 'transfer_in']
-// Bar colours for the categories, in order of size.
-const TONES = ['bg-brand', 'bg-violet', 'bg-[#0e9f9a]', 'bg-[#f59e0b]', 'bg-[#e11d74]', 'bg-ink/40']
 
 function today(): string {
   const now = new Date()
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
 
-/** Spent against the salary as a ring; what is left in the middle. */
-function MonthRing({ month }: { month: MonthView }) {
-  const { t } = useTranslation()
-  const still = useReducedMotion()
-  const radius = 52
-  const round = 2 * Math.PI * radius
-  const share = month.income ? Math.min(1, month.spent / month.income) : 0
-  const over = month.left < 0
-  return (
-    <div className="relative mx-auto grid size-44 shrink-0 place-items-center sm:mx-0">
-      <svg viewBox="0 0 120 120" className="absolute inset-0 -rotate-90" aria-hidden="true">
-        <circle cx="60" cy="60" r={radius} fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="10" />
-        <motion.circle
-          cx="60"
-          cy="60"
-          r={radius}
-          fill="none"
-          stroke={over ? '#ff6b8a' : 'var(--brand-bright)'}
-          strokeWidth="10"
-          strokeLinecap="round"
-          strokeDasharray={round}
-          initial={{ strokeDashoffset: still ? round * (1 - share) : round }}
-          animate={{ strokeDashoffset: round * (1 - share) }}
-          transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }}
-        />
-      </svg>
-      <p className="px-4 text-center">
-        <span className="block text-[0.72rem] font-medium text-white/60">{t(over ? 'ws.month.over' : 'ws.month.left')}</span>
-        <span className="figure mt-1 block text-[1.45rem] leading-none font-semibold text-white">{number(Math.abs(month.left))}</span>
-        <span className="mt-1 block text-[0.72rem] text-white/60">{t('home.salary.unit')}</span>
-      </p>
-    </div>
-  )
+function greeting(): 'morning' | 'day' | 'evening' {
+  const hour = new Date().getHours()
+  return hour < 12 ? 'morning' : hour < 18 ? 'day' : 'evening'
 }
 
 function SalaryEdit({ workspace, month }: { workspace: WorkspaceData; month: MonthView }) {
@@ -102,9 +70,9 @@ function SalaryEdit({ workspace, month }: { workspace: WorkspaceData; month: Mon
             const raw = event.target.value.replace(/\D/g, '').slice(0, 11)
             setValue(raw ? number(Number(raw)) : '')
           }}
-          className="figure h-9 w-36 rounded-full border border-white/20 bg-white/10 px-3 text-[0.95rem] text-white focus:outline-none"
+          className="figure h-9 w-36 rounded-full border border-white/30 bg-white/15 px-3 text-[0.95rem] text-white focus:outline-none"
         />
-        <button type="submit" disabled={!digits || save.isPending} className="rounded-full bg-brand px-3 py-1.5 text-[0.84rem] font-semibold text-on-brand disabled:opacity-50">
+        <button type="submit" disabled={!digits || save.isPending} className="rounded-full bg-white px-3 py-1.5 text-[0.84rem] font-semibold text-brand-ink disabled:opacity-50">
           {t('ws.month.save')}
         </button>
       </form>
@@ -116,11 +84,87 @@ function SalaryEdit({ workspace, month }: { workspace: WorkspaceData; month: Mon
         setValue(month.income ? number(month.income) : '')
         setEditing(true)
       }}
-      className="group inline-flex items-center gap-1.5 text-left"
+      className="group inline-flex items-center gap-1.5 rounded-full text-left text-[0.92rem] text-white/80 hover:text-white"
     >
-      <span className="figure text-[1.05rem] font-semibold text-white">{money(month.income, lang)}</span>
-      <Pencil className="size-3.5 text-white/50 group-hover:text-white" aria-hidden="true" />
+      <span>{t(month.income_source === 'stated' ? 'ws.month.of_salary' : 'ws.month.of_income', { amount: money(month.income, lang) })}</span>
+      <Pencil className="size-3.5 opacity-60 group-hover:opacity-100" aria-hidden="true" />
       <span className="sr-only">{t('ws.month.salary.edit')}</span>
+    </button>
+  )
+}
+
+/** The blue card: what is left of the salary, the month as colours, the pace and three figures. */
+function Hero({ workspace, month }: { workspace: WorkspaceData; month: MonthView }) {
+  const { t } = useTranslation()
+  const lang = useLang()
+  const over = month.left < 0
+  const ahead = month.spent > month.pace
+  const name = MONTHS[lang][Number(month.month.slice(5, 7)) - 1]
+  const parts = month.by_category.map((row) => ({ key: row.category, share: month.income ? row.total / month.income : row.share, color: lookOf(row.category).color }))
+  if (!over && month.income) parts.push({ key: 'left', share: Math.max(0, month.left) / month.income, color: 'rgb(255 255 255 / 0.22)' })
+  return (
+    <section className="hero-blue relative overflow-hidden rounded-[28px] p-5 text-white shadow-[0_30px_60px_-30px_rgb(15_79_224/0.8)] sm:p-6">
+      <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full border border-white/15" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-6 right-6 size-32 rounded-full border border-white/10" />
+      <div className="relative flex items-center justify-between gap-3">
+        <p className="text-[0.82rem] font-medium text-white/75">{t(over ? 'ws.month.over' : 'ws.month.left_to_spend')}</p>
+        <span className="rounded-full bg-white/15 px-3 py-1 text-[0.78rem] font-semibold backdrop-blur">{name}</span>
+      </div>
+      <p className="relative mt-2 text-[clamp(2.4rem,9vw,3.4rem)] leading-none font-semibold tracking-[-0.03em]">
+        {over && '−'}
+        <BigMoney value={Math.abs(month.left)} unitClass="text-[1rem] text-white/80" />
+      </p>
+      <div className="relative mt-2 flex flex-wrap items-center gap-2">
+        <SalaryEdit workspace={workspace} month={month} />
+      </div>
+      <SegmentBar parts={parts} className="relative mt-5 bg-white/10" />
+      <div className="relative mt-4 flex flex-wrap items-center gap-2">
+        <span className={cn('rounded-full px-2.5 py-0.5 text-[0.76rem] font-semibold', ahead ? 'bg-[#ff8fa6]/20 text-[#ffd0da]' : 'bg-white/18 text-white')}>
+          {t(ahead ? 'ws.month.pace.ahead' : 'ws.month.pace.ok')}
+        </span>
+        <Trend now={month.spent} before={month.before} label={t('ws.month.vs_last')} tone="dark" />
+      </div>
+      <dl className="relative mt-5 grid grid-cols-3 gap-2">
+        {[
+          { label: t('ws.month.spent'), ...compactParts(month.spent, lang) },
+          { label: t('ws.month.per_day'), ...compactParts(month.per_day, lang) },
+          { label: t('ws.month.days_left'), text: number(month.days_left), unit: '' },
+        ].map((item) => (
+          <div key={item.label} className="min-w-0 rounded-[16px] bg-white/12 px-3 py-2.5 backdrop-blur-sm">
+            <dt className="truncate text-[0.72rem] text-white/70">{item.label}</dt>
+            <dd className="mt-0.5">
+              <span className="figure block truncate text-[1.05rem] leading-tight font-semibold">{item.text}</span>
+              <span className="block truncate text-[0.7rem] text-white/65">{item.unit || '\u00a0'}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+function QuickAction({ label, onClick, to, children, primary }: { label: string; onClick?: () => void; to?: string; children: React.ReactNode; primary?: boolean }) {
+  const face = (
+    <>
+      <span
+        className={cn(
+          'grid size-14 place-items-center rounded-full transition-transform group-hover:-translate-y-0.5 group-active:scale-95 [&_svg]:size-6',
+          primary ? 'bg-brand text-on-brand shadow-cta' : 'border border-line bg-white text-ink shadow-card',
+        )}
+      >
+        {children}
+      </span>
+      <span className="text-[0.8rem] font-medium text-ink">{label}</span>
+    </>
+  )
+  const style = 'group flex min-w-0 flex-col items-center gap-1.5'
+  return to ? (
+    <Link to={to} className={style}>
+      {face}
+    </Link>
+  ) : (
+    <button type="button" onClick={onClick} className={style}>
+      {face}
     </button>
   )
 }
@@ -148,8 +192,9 @@ function AddSheet({ workspace, open, onOpenChange }: { workspace: WorkspaceData;
   })
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="bottom" className="mx-auto max-h-[92dvh] w-full max-w-lg gap-0 overflow-y-auto rounded-t-[1.6rem] border-line bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-        <SheetTitle className="text-[1.15rem] font-semibold text-ink">{t('ws.month.add')}</SheetTitle>
+      <SheetContent side="bottom" className="mx-auto max-h-[92dvh] w-full max-w-lg gap-0 overflow-y-auto rounded-t-[1.8rem] border-line bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <span aria-hidden="true" className="mx-auto mb-3 block h-1.5 w-10 rounded-full bg-line" />
+        <SheetTitle className="text-center text-[1.1rem] font-semibold text-ink">{t('ws.month.add')}</SheetTitle>
         <form
           onSubmit={(event) => {
             event.preventDefault()
@@ -173,7 +218,7 @@ function AddSheet({ workspace, open, onOpenChange }: { workspace: WorkspaceData;
               </button>
             ))}
           </div>
-          <label className="mt-4 flex items-center gap-2 rounded-[1.1rem] border border-line px-4 focus-within:border-ink/50">
+          <label className="mt-5 flex items-baseline justify-center gap-2">
             <span className="sr-only">{t('ws.month.amount')}</span>
             <input
               autoFocus
@@ -184,11 +229,12 @@ function AddSheet({ workspace, open, onOpenChange }: { workspace: WorkspaceData;
                 setAmount(raw ? number(Number(raw)) : '')
               }}
               placeholder="0"
-              className={cn('figure h-15 min-w-0 flex-1 bg-transparent text-[1.8rem] font-semibold placeholder:text-line focus:outline-none', kind === 'income' ? 'text-profit' : 'text-ink')}
+              size={Math.max(2, amount.length)}
+              className={cn('figure max-w-full bg-transparent text-center text-[2.6rem] font-semibold placeholder:text-line focus:outline-none', kind === 'income' ? 'text-profit' : 'text-ink')}
             />
-            <span className="shrink-0 text-quiet">{t('home.salary.unit')}</span>
+            <span className="shrink-0 text-[1rem] text-quiet">{t('home.salary.unit')}</span>
           </label>
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-5">
             {list.map((item) => (
               <button
                 key={item}
@@ -196,11 +242,12 @@ function AddSheet({ workspace, open, onOpenChange }: { workspace: WorkspaceData;
                 aria-pressed={category === item}
                 onClick={() => setCategory(item)}
                 className={cn(
-                  'rounded-full border px-3 py-1.5 text-[0.84rem] font-medium transition-colors',
-                  category === item ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink hover:border-ink/40',
+                  'flex min-w-0 flex-col items-center gap-1 rounded-[16px] border p-2 transition-colors',
+                  category === item ? 'border-ink bg-cloud' : 'border-transparent hover:bg-cloud',
                 )}
               >
-                {categoryName(workspace, item)}
+                <CategoryBadge category={item} size={38} />
+                <span className="w-full truncate text-center text-[0.72rem] font-medium text-ink">{categoryName(workspace, item)}</span>
               </button>
             ))}
           </div>
@@ -211,7 +258,7 @@ function AddSheet({ workspace, open, onOpenChange }: { workspace: WorkspaceData;
               maxLength={80}
               onChange={(event) => setWhat(event.target.value)}
               placeholder={t('ws.month.note')}
-              className="h-11 w-full rounded-full border border-line px-4 text-[0.95rem] text-ink placeholder:text-quiet focus:border-ink/40 focus:outline-none"
+              className="h-11 w-full rounded-full border border-line bg-cloud px-4 text-[0.95rem] text-ink placeholder:text-quiet focus:border-ink/40 focus:outline-none"
             />
           </label>
           {save.isError && (
@@ -220,14 +267,8 @@ function AddSheet({ workspace, open, onOpenChange }: { workspace: WorkspaceData;
             </p>
           )}
           <div className="mt-4 flex items-center gap-2">
-            <Link
-              to={viewPath(id, 'ledger')}
-              onClick={() => onOpenChange(false)}
-              aria-label={t('ws.month.voice')}
-              title={t('ws.month.voice')}
-              className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-brand-bright hover:bg-ink-soft"
-            >
-              <Mic className="size-5" aria-hidden="true" />
+            <Link to={viewPath(id, 'ledger')} onClick={() => onOpenChange(false)} aria-label={t('ws.month.voice')} title={t('ws.month.voice')} className="shrink-0">
+              <Orb size={48} />
             </Link>
             <button
               type="submit"
@@ -243,6 +284,49 @@ function AddSheet({ workspace, open, onOpenChange }: { workspace: WorkspaceData;
   )
 }
 
+/** Two tiles: the category that took most, and the day that cost most. */
+function Highlights({ month }: { month: MonthView }) {
+  const { t } = useTranslation()
+  const lang = useLang()
+  const top = month.by_category[0]
+  const peak = month.daily.reduce((best, d) => (d.spent > best.spent ? d : best), month.daily[0])
+  const monthName = MONTHS[lang][Number(month.month.slice(5, 7)) - 1]
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      {top && (
+        <div className="min-w-0 rounded-[22px] border border-line/70 bg-white p-4 shadow-card">
+          <CategoryBadge category={top.category} size={36} />
+          <p className="mt-3 text-[0.76rem] text-quiet">{t('ws.month.top')}</p>
+          <p className="truncate text-[0.95rem] font-semibold text-ink">{top.name}</p>
+          <p className="figure text-[0.86rem] text-quiet">{compact(top.total, lang)}</p>
+        </div>
+      )}
+      {peak && peak.spent > 0 && (
+        <div className="min-w-0 rounded-[22px] bg-ink p-4 text-white shadow-card">
+          <span className="grid size-9 place-items-center rounded-[30%] bg-white/10 text-[0.95rem] font-semibold">{Number(peak.day.slice(8, 10))}</span>
+          <p className="mt-3 text-[0.76rem] text-white/60">{t('ws.month.peak')}</p>
+          <p className="truncate text-[0.95rem] font-semibold">
+            {Number(peak.day.slice(8, 10))} {monthName.toLowerCase()}
+          </p>
+          <p className="figure text-[0.86rem] text-white/70">{compact(peak.spent, lang)}</p>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Panel({ title, action, children, className }: { title: string; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
+  return (
+    <section className={cn('rounded-[24px] border border-line/70 bg-white p-4 shadow-card sm:p-5', className)}>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h2 className="text-[1.02rem] font-semibold text-ink">{title}</h2>
+        {action}
+      </div>
+      {children}
+    </section>
+  )
+}
+
 export default function Month() {
   const { t } = useTranslation()
   const lang = useLang()
@@ -251,7 +335,15 @@ export default function Month() {
   const refresh = useRefreshWorkspace(id)
   const month = workspace.month
   const open = waiting(workspace.proposals)
-  const [adding, setAdding] = useState(false)
+  const name = profileName(workspace)
+  const [params, setParams] = useSearchParams()
+  const [addOpen, setAddOpen] = useState(false)
+  // The + in the phone's bottom bar comes here with ?add=1; closing the sheet drops it.
+  const adding = addOpen || params.has('add')
+  const setAdding = (open: boolean) => {
+    setAddOpen(open)
+    if (!open && params.has('add')) setParams({}, { replace: true })
+  }
   const [imported, setImported] = useState<'done' | 'failed' | null>(null)
   const file = useRef<HTMLInputElement>(null)
   const upload = useMutation({
@@ -262,71 +354,36 @@ export default function Month() {
     },
     onError: () => setImported('failed'),
   })
-
-  const name = month ? MONTHS[lang][Number(month.month.slice(5, 7)) - 1] : ''
-  const ahead = month ? month.spent > month.pace : false
+  const rows = workspace.summary?.rows ?? 0
+  const average = month && month.daily.length ? Math.round(month.spent / month.daily.length) : 0
 
   return (
     <>
-      <div className="space-y-4">
-        {month && (
-          <Card tone="ink" className="relative overflow-hidden">
-            <div className="dotgrid-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(110%_90%_at_100%_0%,#000_5%,transparent_70%)]" />
-            <div className="relative flex flex-wrap items-center gap-x-8 gap-y-5">
-              <MonthRing month={month} />
-              <div className="min-w-0 flex-1 basis-60">
-                <p className="text-[0.72rem] font-semibold tracking-[0.14em] text-white/55 uppercase">{name}</p>
-                <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4">
-                  <div>
-                    <dt className="text-[0.78rem] text-white/60">{t(month.income_source === 'stated' ? 'ws.month.salary' : 'ws.month.income')}</dt>
-                    <dd className="mt-1">
-                      <SalaryEdit workspace={workspace} month={month} />
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[0.78rem] text-white/60">{t('ws.month.spent')}</dt>
-                    <dd className="figure mt-1 text-[1.05rem] font-semibold text-white">{money(month.spent, lang)}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[0.78rem] text-white/60">{t('ws.month.per_day')}</dt>
-                    <dd className="figure mt-1 text-[1.05rem] font-semibold text-white">{money(month.per_day, lang)}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-[0.78rem] text-white/60">{t('ws.month.days_left')}</dt>
-                    <dd className="figure mt-1 text-[1.05rem] font-semibold text-white">{number(month.days_left)}</dd>
-                  </div>
-                </dl>
-                <p
-                  className={cn(
-                    'mt-4 inline-flex rounded-full px-3 py-1 text-[0.8rem] font-semibold',
-                    ahead ? 'bg-[#ff6b8a]/20 text-[#ffb3c4]' : 'bg-brand-bright/20 text-[#b9d3ff]',
-                  )}
-                >
-                  {t(ahead ? 'ws.month.pace.ahead' : 'ws.month.pace.ok')}
-                </p>
-              </div>
-            </div>
-          </Card>
-        )}
+      <header className="mb-4 flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-[0.86rem] text-quiet">{t(`ws.hello.${greeting()}`)}</p>
+          <h1 className="truncate text-[1.6rem] leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[1.9rem]">{name || t('ws.hello.you')}</h1>
+        </div>
+      </header>
 
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setAdding(true)}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-[0.98rem] font-semibold text-on-brand shadow-cta transition-colors hover:bg-brand-hover sm:flex-none"
-          >
-            <Plus className="size-5" aria-hidden="true" />
-            {t('ws.month.add')}
-          </button>
-          <button
-            type="button"
-            onClick={() => file.current?.click()}
-            disabled={upload.isPending}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-line bg-white px-5 py-3 text-[0.98rem] font-semibold whitespace-nowrap text-ink transition-colors hover:border-ink/40 disabled:opacity-60 sm:flex-none"
-          >
-            <FileUp className="size-5" aria-hidden="true" />
-            {t(upload.isPending ? 'ws.month.importing' : 'ws.month.import')}
-          </button>
+      <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="space-y-4">
+          {month && <Hero workspace={workspace} month={month} />}
+
+          <div className="grid grid-cols-4 gap-2 rounded-[24px] border border-line/70 bg-white px-2 py-4 shadow-card">
+            <QuickAction label={t('ws.month.add')} onClick={() => setAdding(true)} primary>
+              <Plus />
+            </QuickAction>
+            <QuickAction label={t(upload.isPending ? 'ws.month.importing' : 'ws.month.import')} onClick={() => file.current?.click()}>
+              <FileUp />
+            </QuickAction>
+            <QuickAction label={t('ws.month.say')} to={viewPath(id, 'ledger')}>
+              <Mic />
+            </QuickAction>
+            <QuickAction label={t('ws.month.review.short')} to={`/w/${id}/run`}>
+              <Sparkles />
+            </QuickAction>
+          </div>
           <input
             ref={file}
             type="file"
@@ -341,72 +398,91 @@ export default function Month() {
               if (picked) upload.mutate(picked)
             }}
           />
+          {imported && (
+            <p role="status" className={cn('px-1 text-[0.88rem] font-medium', imported === 'done' ? 'text-profit' : 'text-loss')}>
+              {t(imported === 'done' ? 'ws.month.imported' : 'home.unreadable')}
+            </p>
+          )}
+
+          {month && month.daily.length > 0 && (
+            <Panel
+              title={t('ws.month.by_day')}
+              action={
+                <span className="text-[0.8rem] text-quiet">
+                  {t('ws.month.average')} <span className="figure font-semibold text-ink">{money(average, lang)}</span>
+                </span>
+              }
+            >
+              <DayBars days={month.daily} height={110} />
+            </Panel>
+          )}
+
+          {month && month.spent > 0 && <Highlights month={month} />}
         </div>
-        {imported && (
-          <p role="status" className={cn('text-[0.88rem] font-medium', imported === 'done' ? 'text-profit' : 'text-loss')}>
-            {t(imported === 'done' ? 'ws.month.imported' : 'home.unreadable')}
-          </p>
-        )}
 
-        <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
-          <Card title={t('ws.month.where')}>
-            {month && month.by_category.length ? (
-              <ul className="space-y-3">
-                {month.by_category.slice(0, 6).map((row, index) => (
-                  <li key={row.category}>
-                    <div className="flex items-baseline justify-between gap-3 text-[0.92rem]">
-                      <span className="flex min-w-0 items-center gap-2 text-ink">
-                        <span className={cn('size-2.5 shrink-0 rounded-full', TONES[Math.min(index, TONES.length - 1)])} aria-hidden="true" />
-                        <span className="truncate">{row.name}</span>
-                      </span>
-                      <span className="figure shrink-0 font-semibold text-ink">{money(row.total, lang)}</span>
-                    </div>
-                    <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-cloud" aria-hidden="true">
-                      <div className={cn('h-full rounded-full', TONES[Math.min(index, TONES.length - 1)])} style={{ width: `${Math.max(2, row.share * 100)}%` }} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <Empty>{t('ws.month.none')}</Empty>
-            )}
-          </Card>
-
-          <Card
+        <div className="space-y-4">
+          <Panel
             title={t('ws.over.proposals')}
             action={
               workspace.proposals.length > 0 ? (
-                <Link to={viewPath(id, 'actions')} className="shrink-0 rounded-full px-2.5 py-1 text-[0.84rem] font-medium text-ink hover:bg-frost">
+                <Link to={viewPath(id, 'actions')} className="shrink-0 rounded-full px-2.5 py-1 text-[0.84rem] font-medium text-brand-ink hover:bg-brand-wash">
                   {t('ws.over.proposals.all')}
                 </Link>
               ) : undefined
             }
           >
             {open.length ? (
-              <ul className="space-y-2">
-                {open.slice(0, 3).map((proposal) => (
-                  <li key={proposal.id}>
-                    <ProposalRow proposal={proposal} to={`${viewPath(id, 'actions')}#p${proposal.id}`} />
-                  </li>
+              <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-1 @4xl:grid @4xl:grid-cols-2 @4xl:overflow-visible">
+                {open.slice(0, 4).map((proposal) => (
+                  <InsightCard key={proposal.id} proposal={proposal} to={`${viewPath(id, 'actions')}#p${proposal.id}`} className="w-[15.5rem] shrink-0 snap-start @4xl:w-auto" />
                 ))}
-              </ul>
-            ) : workspace.summary?.rows ? (
-              <Empty>{t('ws.over.proposals.none')}</Empty>
+              </div>
             ) : (
-              <Empty>{t('ws.month.review.later')}</Empty>
+              <div className="flex items-center gap-4 rounded-[18px] bg-cloud p-4">
+                <Orb size={46} />
+                <p className="min-w-0 flex-1 text-[0.9rem] text-quiet">{t(rows ? 'ws.over.proposals.none' : 'ws.month.review.later')}</p>
+                {rows > 0 && (
+                  <Link to={`/w/${id}/run`} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink px-3.5 py-2 text-[0.84rem] font-semibold text-white">
+                    {t('ws.month.review.short')}
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
             )}
-            {(workspace.summary?.rows ?? 0) > 0 && (
-              <Link
-                to={`/w/${id}/run`}
-                className="group mt-3 inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-brand-ink hover:text-ink"
-              >
-                {t('ws.month.review')}
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-            )}
-          </Card>
-        </div>
+          </Panel>
 
+          <Panel title={t('ws.month.where')}>
+            {month && month.by_category.length ? (
+              <ul className="space-y-1">
+                {month.by_category.slice(0, 7).map((row) => {
+                  const look = lookOf(row.category)
+                  return (
+                    <li key={row.category} className="flex items-center gap-3 rounded-[16px] px-1 py-2">
+                      <CategoryBadge category={row.category} size={42} />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline justify-between gap-3">
+                          <span className="truncate text-[0.95rem] font-medium text-ink">{row.name}</span>
+                          <span className="figure shrink-0 text-[0.95rem] font-semibold text-ink">{money(row.total, lang)}</span>
+                        </div>
+                        <div className="mt-1.5 flex items-center gap-2">
+                          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-cloud">
+                            <span className="block h-full rounded-full" style={{ width: `${Math.max(3, row.share * 100)}%`, background: look.color }} />
+                          </span>
+                          <span className="figure w-10 shrink-0 text-right text-[0.76rem] text-quiet">{Math.round(row.share * 100)}%</span>
+                        </div>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : (
+              <p className="rounded-[18px] bg-cloud p-4 text-[0.9rem] text-quiet">{t('ws.month.none')}</p>
+            )}
+          </Panel>
+        </div>
+      </div>
+
+      <div className="mt-4">
         <Transactions workspace={workspace} title={t('ws.month.recent')} />
       </div>
 

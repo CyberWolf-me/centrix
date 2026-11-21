@@ -2,7 +2,7 @@
 // search box. Also exports the list of payments for the Ledger view.
 
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Mic, Repeat, Search } from 'lucide-react'
+import { ArrowLeftRight, Mic, Repeat, Search } from 'lucide-react'
 import { useDeferredValue, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { money } from '@/lib/format'
@@ -10,6 +10,7 @@ import { useLang } from '@/lib/i18n'
 import { moneyApi, type ActionType, type Recurring, type Txn } from '@/lib/money'
 import { cn } from '@/lib/utils'
 import { categoryName, shortDate, useWorkspaceData, type WorkspaceData } from '@/lib/workspace'
+import { CategoryBadge } from './kit'
 import { viewPath } from './nav'
 import { Card, Empty, ProposalRow, ShareBar, ViewHead } from './parts'
 
@@ -23,10 +24,8 @@ function TxnRow({ txn, workspace }: { txn: Txn; workspace: WorkspaceData }) {
   const lang = useLang()
   const incoming = txn.direction === 'in'
   return (
-    <li className="flex items-center gap-3 py-2.5">
-      <span className={cn('grid size-8 shrink-0 place-items-center rounded-full', incoming ? 'bg-profit-wash text-profit' : 'bg-frost text-quiet')} aria-hidden="true">
-        {incoming ? <ArrowDownLeft className="size-4" /> : <ArrowUpRight className="size-4" />}
-      </span>
+    <li className="flex items-center gap-3 py-3">
+      <CategoryBadge category={txn.category} size={40} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[0.94rem] font-medium text-ink">{txn.counterparty || txn.note || categoryName(workspace, txn.category)}</span>
         <span className="flex flex-wrap items-center gap-x-2 text-[0.8rem] text-quiet">

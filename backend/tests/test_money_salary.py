@@ -67,6 +67,9 @@ def test_the_month_is_measured_against_the_stated_salary(client):
     assert month["per_day"] == 5_650_000 // 25
     assert month["pace"] == 6_000_000 * 6 // 30
     assert [c["category"] for c in month["by_category"]] == ["groceries", "transport"]
+    spent_by_day = [d["spent"] for d in month["daily"]]
+    assert spent_by_day == [0, 0, 0, 300_000, 100_000, 0]  # the refund on the 6th: never below 0
+    assert month["before"] is None  # no October rows to compare with
 
     # The salary can be changed later; the month follows.
     changed = client.patch(f"/api/workspaces/{wid}/profile", json={"salary": 7_000_000})
