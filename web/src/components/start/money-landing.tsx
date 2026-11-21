@@ -426,11 +426,7 @@ function StatementBody({ on, done, compactView }: { on: boolean; done: boolean; 
       <ul className="min-h-0 flex-1 divide-y divide-line/70 overflow-hidden">
         {rows.map((line, i) => (
           <li key={i} className="flex items-center gap-2.5 px-3 py-[7px]">
-            <MerchantLogo
-              name={line.who}
-              size={26}
-              fallback={<span className="grid size-[26px] shrink-0 place-items-center rounded-[30%] bg-cloud text-[10px] font-semibold text-quiet">{line.who.slice(0, 1)}</span>}
-            />
+            <MerchantLogo name={line.who} size={26} letter />
             <span className="w-full min-w-0 flex-1">
               <span className="block truncate text-[11.5px] font-medium text-ink">{line.who}</span>
               <span className="mt-0.5 flex h-3.5 items-center">

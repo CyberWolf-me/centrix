@@ -48,6 +48,8 @@ import {
 import { motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { WithLogo } from '@/components/brand/merchant'
+import { brandIn } from '@/lib/brands'
 import { compactParts, money } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 import type { ActionType, Proposal } from '@/lib/money'
@@ -277,7 +279,9 @@ export function InsightCard({ proposal, to, className }: { proposal: Proposal; t
       )}
     >
       <span className="flex items-start justify-between gap-3">
-        <ActionIcon type={proposal.action.type} />
+        <WithLogo name={brandIn(proposal)}>
+          <ActionIcon type={proposal.action.type} />
+        </WithLogo>
         <ArrowUpRight className="size-4.5 shrink-0 text-quiet transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
       </span>
       <span className="line-clamp-2 text-[0.98rem] leading-snug font-semibold text-ink">{proposal.title}</span>

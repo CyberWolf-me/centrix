@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { SourceLink } from '@/components/app/parts'
 import { rate } from '@/components/taxes/dates'
 import type { LoanProduct } from '@/lib/api'
+import { MerchantLogo } from '@/components/brand/merchant'
 import { compact, compactParts, tidy } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -118,7 +119,10 @@ function ProductRow({ product, scale, yours }: { product: LoanProduct; scale: nu
   return (
     <li className={cn('grid gap-x-8 gap-y-4 border-b border-line py-5 last:border-b-0 lg:items-start', COLS)}>
       <div className={cn(fail && 'opacity-75')}>
-        <p className="font-heading text-[1.02rem] font-semibold leading-snug text-ink">{tidy(product.bank)}</p>
+        <p className="flex items-center gap-2.5 font-heading text-[1.02rem] font-semibold leading-snug text-ink">
+          <MerchantLogo name={product.bank} size={28} />
+          {tidy(product.bank)}
+        </p>
         <p className="mt-0.5 text-[0.92rem] text-quiet">{tidy(product.product)}</p>
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.85rem]">
           {product.state_programme && (

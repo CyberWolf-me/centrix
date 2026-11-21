@@ -6,6 +6,7 @@ import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { MerchantLogo } from '@/components/brand/merchant'
+import { brandIn } from '@/lib/brands'
 import { compactParts, money, number } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 import type { Offer, Proposal, ProposalStatus } from '@/lib/money'
@@ -138,7 +139,10 @@ export function ProposalRow({ proposal, to }: { proposal: Proposal; to: string }
   return (
     <Link to={to} className="group flex items-center gap-3 rounded-[14px] border border-line bg-white px-4 py-3 transition-colors hover:border-ink/25">
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[0.98rem] font-semibold text-ink">{proposal.title}</span>
+        <span className="flex items-center gap-2 text-[0.98rem] font-semibold text-ink">
+          <MerchantLogo name={brandIn(proposal)} size={20} />
+          <span className="min-w-0 truncate">{proposal.title}</span>
+        </span>
         <Impact proposal={proposal} className="mt-0.5 block text-[0.86rem] text-brand-ink" />
       </span>
       <StatusChip status={proposal.status} />
@@ -157,15 +161,17 @@ export function OfferRow({ offer, best }: { offer: Offer; best?: boolean }) {
   // Where the rate comes from stays one hover (or tap on the link) away.
   const source = `${t(offer.source === 'web' ? 'ws.offer.web' : 'ws.offer.file')}, ${t('ws.offer.asof', { date: day })}`
   return (
-    <li className={cn('flex items-center gap-3 rounded-[14px] border px-4 py-2.5', best ? 'border-brand-strong/40 bg-brand-wash' : 'border-line bg-white')}>
-      <MerchantLogo name={offer.bank} size={36} />
+    <li className={cn('flex items-center gap-2.5 rounded-[14px] border px-3 py-2.5 sm:gap-3 sm:px-4', best ? 'border-brand-strong/40 bg-brand-wash' : 'border-line bg-white')}>
+      <MerchantLogo name={offer.bank} size={36} letter />
       <div className="min-w-0 flex-1">
         <p className="truncate text-[0.96rem] font-semibold text-ink">{offer.bank}</p>
         <p className="truncate text-[0.8rem] text-quiet">
+          {/* On a phone the term sits here, so the bank's name keeps its room. */}
+          <span className="sm:hidden">{term} · </span>
           {productName(offer, lang)} · {day}
         </p>
       </div>
-      <span title={how} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2 py-1 text-[0.76rem] font-medium whitespace-nowrap text-quiet ring-1 ring-line">
+      <span title={how} className="hidden shrink-0 items-center gap-1 rounded-full bg-white px-2 py-1 text-[0.76rem] font-medium whitespace-nowrap text-quiet ring-1 ring-line sm:inline-flex">
         {offer.kind === 'deposit' && (offer.flexible ? <LockOpen className="size-3 text-profit" aria-hidden="true" /> : <Lock className="size-3" aria-hidden="true" />)}
         {how && <span className="sr-only">{how}, </span>}
         {term}
@@ -178,7 +184,7 @@ export function OfferRow({ offer, best }: { offer: Offer; best?: boolean }) {
           rel="noreferrer"
           title={source}
           aria-label={`${t('ws.offer.open')}: ${source}`}
-          className="grid size-8 shrink-0 place-items-center rounded-full text-quiet hover:bg-cloud hover:text-ink"
+          className="-ml-1 grid size-8 shrink-0 place-items-center rounded-full text-quiet hover:bg-cloud hover:text-ink sm:ml-0"
         >
           <ExternalLink className="size-4" aria-hidden="true" />
         </a>

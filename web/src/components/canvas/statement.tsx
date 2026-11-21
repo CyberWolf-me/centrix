@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, FileSpreadsheet, Repeat2 } from 'lucide-react'
+import { MerchantLogo } from '@/components/brand/merchant'
 import { number, percent } from '@/lib/format'
 import { dayMonth } from '@/lib/money-text'
 import { cn } from '@/lib/utils'
@@ -40,7 +41,8 @@ function Row({
     >
       <div className="grid grid-cols-[2.4rem_minmax(0,1fr)_auto] items-baseline gap-x-2">
         <span className="num text-[0.7rem] text-quiet">{dayMonth(row.date)}</span>
-        <span className="flex min-w-0 items-center gap-1.5">
+        <span className="flex min-w-0 items-center gap-1.5 self-center">
+          <MerchantLogo name={row.counterparty} size={20} letter />
           <span className="truncate text-[0.82rem] font-medium text-ink">{row.counterparty}</span>
           {row.recurring && (
             <motion.span

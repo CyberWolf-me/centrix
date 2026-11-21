@@ -3,19 +3,21 @@
 Run once, from backend/ (it needs Pillow):  uv run python ../web/scripts/fetch_brands.py [key ...]
 
 Each logo is the company's own site icon: its apple-touch-icon when there is one, else the
-largest icon its home page links, else the icon a favicon service has for the domain. The keys
+largest icon its home page links, else the icon a favicon service has for the domain. A few
+companies whose sites give none use the icon of their own app (APPS). The keys
 are the ones web/src/lib/brands.ts matches merchant names to.
 """
 
 from __future__ import annotations
 
 import io
+import json
 import re
 import sys
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urlencode, urljoin
 
 from PIL import Image
 
@@ -65,6 +67,12 @@ BRANDS: dict[str, str] = {
     "uztelecom": "uztelecom.uz",
     "humans": "humans.uz",
     "itv": "itv.uz",
+    # the official sites the review reads
+    "cbu": "cbu.uz",
+    "soliq": "soliq.uz",
+    "stat": "stat.uz",
+    "bankuz": "bank.uz",
+    "mygov": "my.gov.uz",
     # subscriptions and the world's usual names
     "netflix": "netflix.com",
     "spotify": "spotify.com",
@@ -82,6 +90,18 @@ BRANDS: dict[str, str] = {
     "booking": "booking.com",
     "airbnb": "airbnb.com",
     "uzairways": "uzairways.com",
+}
+
+
+# Companies whose sites give no usable icon: the icon of their own app instead, found in the
+# App Store's public search by name and checked against who published it.
+APPS: dict[str, tuple[str, str]] = {
+    "nbu": ("Milliy NBU", "National Bank for Foreign Economic Activity"),
+    "anorbank": ("Anorbank", "ANOR BANK"),
+    "ipakyuli": ("Ipak Yuli Mobile", "IPAK YOLI"),
+    "humo": ("HUMO", "HUMO PAY"),
+    "mobiuz": ("Mobiuz", "Universal Mobile Systems"),
+    "maxway": ("MaxWay", "DELEVER"),
 }
 
 
@@ -106,9 +126,9 @@ class Links(HTMLParser):
 def get(url: str, limit: int = 3_000_000) -> bytes | None:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": "*/*"})
-        with urllib.request.urlopen(req, timeout=12) as res:  # noqa: S310 - fixed https urls
+        with urllib.request.urlopen(req, timeout=12) as res:
             return res.read(limit)
-    except Exception:
+    except (OSError, ValueError):  # unreachable, refused, not found: this source has nothing
         return None
 
 
@@ -121,7 +141,7 @@ def picture(data: bytes | None) -> Image.Image | None:
             best = max(range(img.n_frames), key=lambda i: (img.seek(i), img.size[0])[1])
             img.seek(best)
         return img.convert("RGBA")
-    except Exception:
+    except (OSError, ValueError, SyntaxError):  # not a picture Pillow can read
         return None
 
 
@@ -131,19 +151,28 @@ def candidates(domain: str):
     html = get(base, 600_000)
     if html:
         parser = Links()
-        try:
-            parser.feed(html.decode("utf-8", "ignore"))
-        except Exception:
-            pass
+        parser.feed(html.decode("utf-8", "ignore"))
         for _, href in sorted(parser.found, reverse=True)[:3]:
             yield "page", get(urljoin(base, href))
     yield "service", get(f"https://www.google.com/s2/favicons?domain={domain}&sz=128")
     yield "service", get(f"https://icons.duckduckgo.com/ip3/{domain}.ico")
 
 
+def app_icon(term: str, seller: str) -> bytes | None:
+    query = urlencode({"term": term, "entity": "software", "country": "uz", "limit": 5})
+    found = get(f"https://itunes.apple.com/search?{query}")
+    if not found:
+        return None
+    for app in json.loads(found).get("results", []):
+        if seller.lower() in app.get("sellerName", "").lower() and app.get("artworkUrl512"):
+            return get(app["artworkUrl512"])
+    return None
+
+
 def fetch(key: str, domain: str) -> str:
     best: tuple[int, str, Image.Image] | None = None
-    for source, data in candidates(domain):
+    found = [("app", app_icon(*APPS[key]))] if key in APPS else candidates(domain)
+    for source, data in found:
         img = picture(data)
         if img is None:
             continue
@@ -166,9 +195,9 @@ def fetch(key: str, domain: str) -> str:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
-    wanted = sys.argv[1:] or list(BRANDS)
+    wanted = sys.argv[1:] or [*BRANDS, *APPS]
     for key in wanted:
-        print(fetch(key, BRANDS[key]), flush=True)
+        print(fetch(key, BRANDS.get(key, "")), flush=True)
 
 
 if __name__ == "__main__":

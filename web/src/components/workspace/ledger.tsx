@@ -9,6 +9,7 @@ import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
 import { call, json, type Lang } from '@/lib/api'
+import { MerchantLogo } from '@/components/brand/merchant'
 import { money } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -77,6 +78,7 @@ function EntryCard({ entry, workspace, onRemove }: { entry: HeardEntry; workspac
       exit={{ opacity: 0, scale: 0.97 }}
       className="flex items-start gap-3 rounded-[16px] border border-line bg-white p-4 shadow-card"
     >
+      <MerchantLogo name={entry.counterparty || entry.what} size={40} />
       <div className="min-w-0 flex-1">
         <p className="text-[0.76rem] font-semibold tracking-[0.1em] text-violet-ink uppercase">{t(`ws.entry.${entry.kind}`)}</p>
         <p className={cn('figure mt-1 text-[1.5rem] leading-none font-semibold', IN.includes(entry.kind) ? 'text-profit' : 'text-ink')}>{money(entry.amount, lang)}</p>

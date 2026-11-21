@@ -7,6 +7,8 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import { ProposalCard, ReceiptBlock } from '@/components/proposal/card'
+import { MerchantLogo } from '@/components/brand/merchant'
+import { brandIn } from '@/lib/brands'
 import { number, parseNumber } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 import { moneyApi, type Action, type ActionType, type MandateRule, type Tier } from '@/lib/money'
@@ -145,7 +147,10 @@ function LogRow({ action }: { action: Action }) {
     <li className="py-3">
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-3 text-left">
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[0.94rem] font-medium text-ink">{action.title || action.receipt?.title || t(`ws.action.${action.type}`, { defaultValue: action.type })}</span>
+          <span className="flex items-center gap-2 text-[0.94rem] font-medium text-ink">
+            <MerchantLogo name={brandIn({ title: action.title || action.receipt?.title, params: action.params })} size={20} />
+            <span className="min-w-0 truncate">{action.title || action.receipt?.title || t(`ws.action.${action.type}`, { defaultValue: action.type })}</span>
+          </span>
           <span className="block truncate text-[0.8rem] text-quiet">
             {[action.created_at ? shortDate(action.created_at, lang) : '', action.decided_by ? t(`ws.act.by.${action.decided_by}`) : '', action.receipt?.reference ?? '']
               .filter(Boolean)

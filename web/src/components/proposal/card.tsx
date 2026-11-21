@@ -15,6 +15,8 @@ import { Check, ChevronDown, CircleSlash, Gauge, Globe, Loader2, ReceiptText, Ro
 import type { Lang } from '@/lib/api'
 import { moneyApi, type Proposal, type Receipt } from '@/lib/money'
 import { clock, figureText, fullDate } from '@/lib/money-text'
+import { MerchantLogo } from '@/components/brand/merchant'
+import { brandIn } from '@/lib/brands'
 import { money, number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { HoldButton } from './hold-button'
@@ -131,7 +133,7 @@ export function ReceiptBlock({ receipt, className }: { receipt: Receipt; classNa
   return (
     <div className={cn('rounded-xl border border-line bg-cloud px-3.5 py-3', className)}>
       <div className="flex items-center gap-2">
-        <ReceiptText className="size-4 shrink-0 text-brand-strong" aria-hidden="true" />
+        <MerchantLogo name={receipt.title} size={18} fallback={<ReceiptText className="size-4 shrink-0 text-brand-strong" aria-hidden="true" />} />
         <p className="min-w-0 flex-1 truncate text-[0.84rem] font-semibold text-ink">{receipt.title}</p>
         <span className="sr-only">{t('money.card.receipt')}</span>
         <span className="mono shrink-0 text-[0.66rem] text-quiet">{receipt.reference}</span>
@@ -273,7 +275,10 @@ export function ProposalCard({
         )}
         {onToggle && <ChevronDown className={cn('size-4 shrink-0 text-quiet transition-transform duration-300', open && 'rotate-180')} aria-hidden="true" />}
       </div>
-      <h3 className={cn('mt-2 font-heading text-[0.98rem] leading-snug font-semibold text-ink', !open && 'truncate')}>{proposal.title}</h3>
+      <h3 className="mt-2 flex items-center gap-2 font-heading text-[0.98rem] leading-snug font-semibold text-ink">
+        <MerchantLogo name={brandIn(proposal)} size={22} />
+        <span className={cn('min-w-0', !open && 'truncate')}>{proposal.title}</span>
+      </h3>
     </div>
   )
 

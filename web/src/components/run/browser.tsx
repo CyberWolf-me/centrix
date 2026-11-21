@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, Globe, Lock, RotateCw, Search, ShieldCheck, TriangleAlert } from 'lucide-react'
 import { Mizon } from '@/components/brand/mizon'
 import type { StatFigure } from '@/lib/events'
+import { brandLogo, brandOf } from '@/lib/brands'
 import { number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { afterColon, type Beat, host } from './model'
@@ -20,6 +21,8 @@ export function Favicon({ domain, size = 16 }: { domain: string; size?: number }
   let hash = 0
   for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0
   const stat = name.endsWith('stat.uz')
+  const brand = brandOf(name)
+  if (brand) return <img src={brandLogo(brand)} alt="" width={size} height={size} className="inline-block shrink-0 rounded-[4px] bg-white object-cover" style={{ width: size, height: size }} />
   return (
     <span
       aria-hidden="true"

@@ -8,6 +8,8 @@ import { Check, CreditCard, Landmark, Loader2, PiggyBank, RotateCcw, TriangleAle
 import { ActionSteps, ReceiptBlock } from '@/components/proposal/card'
 import { NumberTicker } from '@/components/ui/number-ticker'
 import type { Lang } from '@/lib/api'
+import { MerchantLogo } from '@/components/brand/merchant'
+import { brandIn } from '@/lib/brands'
 import { money, number } from '@/lib/format'
 import type { BankAccount } from '@/lib/money'
 import { rate } from '@/lib/money-text'
@@ -144,7 +146,10 @@ export function BankWindow({
                 exit={still ? undefined : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.2 }}
               >
-                <p className="text-[0.84rem] leading-snug font-semibold text-ink">{action.title}</p>
+                <p className="flex items-center gap-2 text-[0.84rem] leading-snug font-semibold text-ink">
+                  <MerchantLogo name={brandIn(action)} size={20} />
+                  <span className="min-w-0">{action.title}</span>
+                </p>
                 <ActionSteps action={action} className="mt-2.5" />
                 {action.status === 'undone' && <p className="mt-2.5 text-[0.76rem] text-quiet">{t('money.card.state.undone')}</p>}
                 {action.status === 'failed' && <p className="mt-2.5 text-[0.76rem] text-loss">{t('money.card.state.failed')}</p>}
