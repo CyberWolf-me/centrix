@@ -3,13 +3,14 @@
 // help open one. Then the data: a sample, a statement, or nothing yet. With data the review runs
 // first; with none the app opens on its main screen. The last workspace is remembered here.
 
-import { ArrowLeft, ArrowRight, Briefcase, Calculator, Check, FileUp, Mic, PenLine, Rocket, Store, UserRound, Wallet } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Briefcase, Calculator, Check, FileUp, Mic, PenLine, Rocket, Sparkles, Store, UserRound, Wallet } from 'lucide-react'
 import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { Logo } from '@/components/brand/logo'
 import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { Landing, type Track } from '@/components/start/landing'
 import { Orb } from '@/components/workspace/kit'
 import { LanguageSwitch } from '@/components/start/language'
 import { number } from '@/lib/format'
@@ -103,12 +104,12 @@ function Way({ kind, title, hint, onClick }: { kind: Who; title: string; hint: s
       transition={{ type: 'spring', stiffness: 380, damping: 26 }}
       className={cn(
         'group relative flex min-h-[15.5rem] w-full flex-col overflow-hidden rounded-[1.8rem] p-5 text-left text-white sm:min-h-[19rem] sm:p-6',
-        personal ? 'hero-blue shadow-[0_30px_60px_-30px_rgb(15_79_224/0.8)]' : 'bg-ink shadow-[0_30px_60px_-30px_rgb(7_17_28/0.8)]',
+        personal ? 'hero-blue shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--brand-strong)_80%,transparent)]' : 'bg-ink shadow-[0_30px_60px_-30px_rgb(7_17_28/0.8)]',
       )}
     >
       {!personal && (
         <>
-          <span aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-24 size-72 rounded-full bg-[radial-gradient(circle,rgb(79_143_255/0.45),transparent_65%)]" />
+          <span aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-24 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand-bright)_45%,transparent),transparent_65%)]" />
           <span aria-hidden="true" className="pointer-events-none absolute -top-12 -left-12 size-52 rounded-full bg-[radial-gradient(circle,rgb(167_139_250/0.32),transparent_65%)]" />
         </>
       )}
@@ -216,6 +217,21 @@ export default function Home() {
       setError(t('home.failed'))
       setBusy(false)
     }
+  }
+
+  const pick = (track: Track) => {
+    if (track === 'personal') {
+      setWho('personal')
+      setStep('salary')
+    } else if (track === 'open') {
+      setWho('business')
+      setStep('open')
+    } else {
+      setWho('business')
+      setRegime(track === 'tax' ? 'self_employed' : 'yatt')
+      setStep('data')
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const stepView = (() => {
@@ -423,7 +439,13 @@ export default function Home() {
           </div>
         </header>
 
-        <main id="main" className="mx-auto grid w-full max-w-[64rem] flex-1 gap-x-10 gap-y-5 px-4 pt-4 pb-14 sm:px-8 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:pt-12">
+        <main
+          id="main"
+          className={cn(
+            'mx-auto grid w-full max-w-[64rem] gap-x-10 gap-y-5 px-4 pt-4 sm:px-8 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:pt-12',
+            step === 'who' ? 'pb-6 sm:pb-8' : 'flex-1 pb-14',
+          )}
+        >
           <div className="min-w-0">
             {last && step === 'who' && (
               <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[1.1rem] border border-line bg-white p-3 pl-4 shadow-card">
@@ -449,14 +471,33 @@ export default function Home() {
               </div>
             )}
 
-            <div className="flex items-end gap-2 lg:hidden">
+            {step === 'who' && (
+              <div className="pt-2 sm:pt-4">
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 py-1 pr-3 pl-1 text-[0.8rem] font-medium text-ink shadow-card backdrop-blur">
+                  <span className="grid size-6 place-items-center rounded-full bg-brand text-on-brand">
+                    <Sparkles className="size-3.5" aria-hidden="true" />
+                  </span>
+                  {t('home.land.badge')}
+                </span>
+                <h1 className="mt-4 max-w-[36rem] text-[clamp(2.2rem,5.6vw,3.7rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance text-ink">
+                  {t('home.land.title.a')} <span className="text-brand-strong">{t('home.land.title.b')}</span>
+                </h1>
+                <p className="mt-4 max-w-[30rem] text-[1.02rem] leading-relaxed text-quiet sm:text-[1.08rem]">{t('home.land.lead')}</p>
+                <div className="mt-8 flex items-center gap-3">
+                  <Mizon mood={mood} size={44} look="up" className="shrink-0 lg:hidden" />
+                  <h2 className="text-[1.05rem] font-semibold text-ink">{t('home.q.who')}</h2>
+                </div>
+              </div>
+            )}
+
+            <div className={cn('flex items-end gap-2 lg:hidden', step === 'who' && 'hidden')}>
               <Mizon mood={mood} size={72} look="up" className="-mb-1 shrink-0" />
               <MizonSays tail="left" className="mb-5 text-[0.92rem]">
                 <span aria-live="polite">{line}</span>
               </MizonSays>
             </div>
 
-            <div className="mt-2 flex items-center gap-3 lg:mt-0">
+            <div className={cn('mt-2 flex items-center gap-3 lg:mt-0', step === 'who' && 'hidden')}>
               {back[step] && (
                 <button
                   type="button"
@@ -478,7 +519,7 @@ export default function Home() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -8 }}
                 transition={{ duration: 0.18 }}
-                className="mt-5"
+                className={step === 'who' ? 'mt-4' : 'mt-5'}
               >
                 {stepView}
               </motion.div>
@@ -503,6 +544,8 @@ export default function Home() {
             <Mizon mood={mood} size={210} look="follow" />
           </div>
         </main>
+
+        {step === 'who' && <Landing onPick={pick} />}
 
         <footer className="mx-auto flex w-full max-w-[64rem] flex-wrap items-center justify-between gap-4 px-4 pb-8 sm:px-8">
           <p className="text-[0.84rem] text-quiet">{t('home.foot')}</p>
