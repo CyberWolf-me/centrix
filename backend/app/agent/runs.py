@@ -207,7 +207,13 @@ def execute(run_id: int) -> None:
             if run.kind == "plan":
                 relabel_site_facts(db, business, run.language)
             if run.kind == "review":
-                if run.mode == "ai":
+                from app.agent import review_replay
+
+                if review_replay.is_replay(run) and (
+                    found := review_replay.find(db, business, run.language)
+                ):
+                    review_replay.replay(log, ctx, *found)
+                elif run.mode == "ai":
                     from app.agent import review
 
                     review.run_review(log, ctx)
@@ -289,20 +295,34 @@ def start_review_run(
     lang: str | None = None,
     background: bool = True,
     plain: bool = False,
+    replay: bool | None = None,
 ) -> AgentRun:
     """Start a review of a workspace's money. If one is already going, that run is returned.
 
     With the AI set up the agent researches live; otherwise (or with `plain`) the same
     review is made from the calculators, the rules and the dated products file.
+
+    The first review of an unchanged sample persona replays a recorded real review
+    (app.agent.review_replay) unless `replay` is False; True asks for the recording on a
+    later review too (it still needs one).
     """
+    from app.agent import review_replay
+
     running = active_run(db, business.id, "review")
     if running:
         return running
+    language = lang if lang in LANGS else business.language
+    found = None
+    if not plain and replay is not False:
+        first = latest_run(db, business.id, "review") is None
+        if replay or first:
+            found = review_replay.find(db, business, language)
     run = AgentRun(
         business_id=business.id,
         kind="review",
-        mode="ai" if ai_available() and not plain else "example",
-        language=lang if lang in LANGS else business.language,
+        mode="ai" if found or (ai_available() and not plain) else "example",
+        language=language,
+        detail=f"{review_replay.REPLAY_PREFIX}{found[0]}" if found else "",
     )
     db.add(run)
     db.commit()

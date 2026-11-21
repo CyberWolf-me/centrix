@@ -165,7 +165,8 @@ export default function Canvas() {
   }, [local, ready, backlog, released, pump])
 
   const start = useMutation({
-    mutationFn: () => moneyApi.startRun(id, lang),
+    // `false` asks for a fresh review where a recorded one would be replayed.
+    mutationFn: (replay?: boolean) => moneyApi.startRun(id, lang, replay),
     onSuccess: (run) => {
       setTarget(run.id)
       void client.invalidateQueries({ queryKey: ['workspace', id] })
@@ -502,6 +503,9 @@ export default function Canvas() {
     />
   )
 
+  // A replayed review says so on every size of screen.
+  const footnote = feed.replay ? `${t('money.replay')} · ${t('money.disclaimer')}` : t('money.disclaimer')
+
   return (
     <div className="flex min-h-dvh flex-col bg-frost text-ink lg:h-dvh lg:overflow-hidden">
       <h1 className="sr-only">{t('money.heading')}</h1>
@@ -517,9 +521,18 @@ export default function Canvas() {
           </span>
         )}
         {feed.replay && (
-          <span title={t('run.replay.title')} className="hidden shrink-0 items-center gap-1 rounded-full bg-cloud px-2.5 py-1 text-[0.72rem] text-quiet ring-1 ring-line 2xl:inline-flex">
+          <span title={t('money.replay.title')} className="hidden shrink-0 items-center gap-1.5 rounded-full bg-cloud py-1 pr-1 pl-2.5 text-[0.72rem] text-quiet ring-1 ring-line lg:inline-flex">
             <History className="size-3" aria-hidden="true" />
-            {t('run.replay')}
+            <span className="hidden min-[1400px]:inline 2xl:hidden">{t('money.replay.short')}</span>
+            <span className="hidden 2xl:inline">{t('money.replay')}</span>
+            <button
+              type="button"
+              disabled={start.isPending}
+              onClick={() => start.mutate(false)}
+              className="rounded-full bg-white px-2 py-0.5 font-semibold text-ink ring-1 ring-line hover:ring-ink/40 disabled:opacity-60"
+            >
+              {t('money.replay.live')}
+            </button>
           </span>
         )}
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 xl:gap-4">
@@ -632,7 +645,7 @@ export default function Canvas() {
               </div>
             </div>
           )}
-          <p className="pointer-events-none absolute right-5 bottom-0.5 text-[0.64rem] text-quiet/90">{t('money.disclaimer')}</p>
+          <p className="pointer-events-none absolute right-5 bottom-0.5 text-[0.64rem] text-quiet/90">{footnote}</p>
         </main>
       ) : (
         <main ref={canvas} className="dotgrid flex min-w-0 flex-1 flex-col gap-3 px-3 pt-3 pb-6">
@@ -668,7 +681,7 @@ export default function Canvas() {
           <div className={cn('flex min-w-0 flex-col', phoneWindow === 'proposals' ? 'min-h-[40svh]' : 'h-[calc(100svh-17rem)] min-h-[340px]')}>
             {windows[phoneWindow](phoneWindow === 'proposals' ? 'min-h-[40svh]' : 'h-full')}
           </div>
-          <p className="text-[0.66rem] text-quiet">{t('money.disclaimer')}</p>
+          <p className="text-[0.66rem] text-quiet">{footnote}</p>
         </main>
       )}
 

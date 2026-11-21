@@ -23,6 +23,14 @@ const money: Record<string, [string, string, string]> = {
   'money.stat.proposals': ['Takliflar', 'Предложения', 'Proposals'],
   'money.stat.lines.short': ['Qatorlar', 'Строки', 'Lines'],
   'money.stat.sources.short': ['Manbalar', 'Источники', 'Sources'],
+  'money.replay': ['Haqiqiy tahlil yozuvi', 'Запись настоящего разбора', 'Recording of a real review'],
+  'money.replay.title': [
+    'Banklar sahifalari va matn haqiqiy tahlildan yozib olingan. Raqamlar hozir qayta hisoblanadi va tekshiriladi.',
+    'Страницы банков и формулировки записаны с настоящего разбора. Цифры считаются и проверяются заново, сейчас.',
+    'The bank pages and the wording were recorded from a real review. The figures are counted and checked again, now.',
+  ],
+  'money.replay.short': ['Yozuv', 'Запись', 'Recording'],
+  'money.replay.live': ['Jonli boshlash', 'Запустить вживую', 'Run it live'],
   'money.stat.step': ['{n}/{total} · {name}', '{n}/{total} · {name}', '{n}/{total} · {name}'],
 
   // Windows.

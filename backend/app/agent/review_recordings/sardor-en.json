@@ -1,0 +1,612 @@
+{
+ "meta": {
+  "persona": "sardor",
+  "kind": "personal",
+  "lang": "en",
+  "fingerprint": "8d171c7406837a9a0639b7cd",
+  "recorded_on": "2026-11-21",
+  "seconds": 86.1
+ },
+ "timeline": [
+  {
+   "t": 0.0,
+   "do": "say",
+   "kind": "note",
+   "text": "I'll start by reading the NBU deposit pages and the TBC deposit page.",
+   "url": null
+  },
+  {
+   "t": 0.0,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: nbu.uz",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "phase": "start",
+   "domain": "nbu.uz"
+  },
+  {
+   "t": 3.77,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Вклад «Для всех»",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "phase": "done",
+   "domain": "nbu.uz",
+   "title": "Вклад «Для всех»",
+   "excerpt": "…78 148-00-10, 1344 Раздел 1. Основные условия вклада 1. Наименование вклада Для всех 2. Валюта вклада variable 3. Годовая процентная ставка по вкладу (в случае дифференцированной ставки или зависимости от способа оформления указывается отдельно) 1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9…",
+   "trusted": true
+  },
+  {
+   "t": 3.77,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: nbu.uz",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/vozmozno-vse",
+   "phase": "start",
+   "domain": "nbu.uz"
+  },
+  {
+   "t": 9.3,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Вклад «Возможно всё»",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/vozmozno-vse",
+   "phase": "done",
+   "domain": "nbu.uz",
+   "title": "Вклад «Возможно всё»",
+   "excerpt": "…и по другим вопросам, которые вам непонятны. В случае наличия жалоб вы можете направить своё обращение по телефону (998-78-148-00-10), по почтовому адресу (100084, Республика Узбекистан,Ташкент, проспект Амира Темура, 101) или на электронную почту (…@…). ДОСТОВЕРНОСТЬ И ПОДЛИННОСТЬ…",
+   "trusted": true
+  },
+  {
+   "t": 12.79,
+   "do": "say",
+   "kind": "note",
+   "text": "Recording the two NBU deposits I just read, then I'll open the TBC deposit page.",
+   "url": null
+  },
+  {
+   "t": 12.8,
+   "do": "offer",
+   "offer": 0,
+   "quote": "1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%"
+  },
+  {
+   "t": 12.82,
+   "do": "offer",
+   "offer": 1,
+   "quote": "3. Годовая процентная ставка по вкладу (в случае дифференцированной ставки или зависимости от способа оформления указывается отдельно) 15%"
+  },
+  {
+   "t": 12.83,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: tbcbank.uz",
+   "url": "https://tbcbank.uz/ru/product/depozity/",
+   "phase": "start",
+   "domain": "tbcbank.uz"
+  },
+  {
+   "t": 14.72,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Вклады в Узбекистане — сумовые и валютные депозиты | TBCBANK.UZ",
+   "url": "https://tbcbank.uz/ru/product/depozity/",
+   "phase": "done",
+   "domain": "tbcbank.uz",
+   "title": "Вклады в Узбекистане — сумовые и валютные депозиты | TBCBANK.UZ",
+   "excerpt": "…условиями #### Срок #### Не ограничен #### Cтавка #### 13% #### Частичное снятие #### Без ограничений Открыть вкладПодробнее 17,2% годовых, если оставлять проценты Если вы откроете На срок И пополните его на Макс. 5,000,000,000 То в конце срока сумма вклада будет 104 345 076UZS* *Примерный расчёт…",
+   "trusted": true
+  },
+  {
+   "t": 18.19,
+   "do": "say",
+   "kind": "note",
+   "text": "Recording TBC's Odat deposit, then reading Hamkorbank and Ipak Yo'li deposit pages.",
+   "url": null
+  },
+  {
+   "t": 18.19,
+   "do": "offer",
+   "offer": 2,
+   "quote": "#### Вклад Odat #### с простыми условиями #### Срок #### Не ограничен #### Cтавка #### 13% #### Частичное снятие #### Без ограничений"
+  },
+  {
+   "t": 18.2,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: hamkorbank.uz",
+   "url": "https://hamkorbank.uz/physical/deposits/omad/",
+   "phase": "start",
+   "domain": "hamkorbank.uz"
+  },
+  {
+   "t": 20.91,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Вклад Omad | Hamkorbank",
+   "url": "https://hamkorbank.uz/physical/deposits/omad/",
+   "phase": "done",
+   "domain": "hamkorbank.uz",
+   "title": "Вклад Omad | Hamkorbank",
+   "excerpt": "…онлайн или в офисе банка Подробнее от 100 000 сум Сумма вклада 16% Годовая процентная ставка 12 месяца Срок вклада ежемесячно Выплаты по вкладу ## Рассчитать вклад Сумма вклада 100 тыс сум250.1 млн сум500 млн сум Срок вклада 1 мес7 мес12 мес Ежемесячный доход 0 сум Сумма сбережений за срок вклада 0…",
+   "trusted": true
+  },
+  {
+   "t": 20.91,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: ipakyulibank.uz",
+   "url": "https://ipakyulibank.uz/physical/omonatlar/somli-omonatlar/kelajak-16-omonati",
+   "phase": "start",
+   "domain": "ipakyulibank.uz"
+  },
+  {
+   "t": 23.06,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Ipak Yuli Bank",
+   "url": "https://ipakyulibank.uz/physical/omonatlar/somli-omonatlar/kelajak-16-omonati",
+   "phase": "done",
+   "domain": "ipakyulibank.uz",
+   "title": "Ipak Yuli Bank",
+   "excerpt": "…onlayn yoki bank filialida rasmiylashtiriladi. Omonat muddati — 18 oy. Foizlar har oy to‘lanadi. Hisoblangan foizlar kapitalizatsiya qilinmaydi (asosiy summaga qo‘shilmaydi). Minimal summa — 1 000 000 so‘m. Maksimal summa — 10 000 000 000 so‘m. Yo‘q. Qo‘shimcha mablag‘ kiritish imkoniyati mavjud…",
+   "trusted": true
+  },
+  {
+   "t": 26.25,
+   "do": "say",
+   "kind": "note",
+   "text": "Recording both deposits, then I'll read Anorbank and ABB Davr deposit pages.",
+   "url": null
+  },
+  {
+   "t": 26.26,
+   "do": "offer",
+   "offer": 3,
+   "quote": "от 100 000 сум Сумма вклада 16% Годовая процентная ставка 12 месяца Срок вклада"
+  },
+  {
+   "t": 26.27,
+   "do": "offer",
+   "offer": 4,
+   "quote": "Yillik stavka 16% Muddat 18 oy"
+  },
+  {
+   "t": 26.28,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: anorbank.uz",
+   "url": "https://anorbank.uz/deposit/milliy-har-kunlik/",
+   "phase": "start",
+   "domain": "anorbank.uz"
+  },
+  {
+   "t": 29.33,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Milliy Har-Kunlik — ежедневный депозит, условия | ANORBANK | ANORBANK",
+   "url": "https://anorbank.uz/deposit/milliy-har-kunlik/",
+   "phase": "done",
+   "domain": "anorbank.uz",
+   "title": "Milliy Har-Kunlik — ежедневный депозит, условия | ANORBANK | ANORBANK",
+   "excerpt": "…рабочих дней с даты принятия решения о ликвидации (закрытии) банка. - с 1 января 2026 года — в течение 15 рабочих дней; - с 1 января 2027 года — в течение 7 рабочих дней. Вклад MILLIY HAR KUNLIK - Срок вклада 24 месяца - Процентная ставка 20% - Минимальная сумма вклада от 1 000 000 сум ### Ответы…",
+   "trusted": true
+  },
+  {
+   "t": 29.33,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: abbdavr-bank.uz",
+   "url": "https://abbdavr-bank.uz/ru/deposits/individual-reliable-savings",
+   "phase": "start",
+   "domain": "abbdavr-bank.uz"
+  },
+  {
+   "t": 30.42,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: НАДЁЖНЫЕ СБЕРЕЖЕНИЯ",
+   "url": "https://abbdavr-bank.uz/ru/deposits/individual-reliable-savings",
+   "phase": "done",
+   "domain": "abbdavr-bank.uz",
+   "title": "НАДЁЖНЫЕ СБЕРЕЖЕНИЯ",
+   "excerpt": "…ставка 17% годовых Периодичность выплат по вкладу Один раз в месяц Срок вклада Неограничен Возможность частичного вывода средств Возможно Тип вклада До востребования (бессрочный) Оформление вклада Через мобильного приложение Davr Mobile 2.0 Минимальная сумма 1 000 Дополнительные условия…",
+   "trusted": true
+  },
+  {
+   "t": 33.86,
+   "do": "say",
+   "kind": "note",
+   "text": "Recording Anorbank and ABB Davr deposits, then I'll read the Kapitalbank listing and the NBU microcredit page.",
+   "url": null
+  },
+  {
+   "t": 33.88,
+   "do": "offer",
+   "offer": 5,
+   "quote": "Вклад MILLIY HAR KUNLIK - Срок вклада 24 месяца - Процентная ставка 20%"
+  },
+  {
+   "t": 33.89,
+   "do": "offer",
+   "offer": 6,
+   "quote": "Процентная ставка 17% годовых"
+  },
+  {
+   "t": 33.9,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: depozit.uz",
+   "url": "https://depozit.uz/ru/deposits",
+   "phase": "start",
+   "domain": "depozit.uz"
+  },
+  {
+   "t": 36.89,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Вклады в банках Узбекистана: где выгоднее открыть депозит в Ташкенте и по Узбекистану | D…",
+   "url": "https://depozit.uz/ru/deposits",
+   "phase": "done",
+   "domain": "depozit.uz",
+   "title": "Вклады в банках Узбекистана: где выгоднее открыть депозит в Ташкенте и по Узбекистану | Depozit.uz",
+   "excerpt": "…по вкладам, а также выбрать и оставить заявку по вкладам и депозитам. Подобрано 74 вкладов \"BARQAROR\" 3.4 \"BARQAROR\" 3.4 Ставка 22% Минимальная сумма 1,000,000 сум Срок 24 месяца Отправить заявку \"MILLIY HAR KUNLIK\" 3.4 \"MILLIY HAR KUNLIK\" 3.4 Ставка 21% Минимальная сумма 1,000,000 сум Срок 24…",
+   "trusted": true
+  },
+  {
+   "t": 40.28,
+   "do": "say",
+   "kind": "note",
+   "text": "Depozit.uz is an aggregator, so I won't record from it; next I'll read the NBU microcredit page and Hamkorbank's personal loan page.",
+   "url": null
+  },
+  {
+   "t": 40.29,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: nbu.uz",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-kredity/mikrozaym",
+   "phase": "start",
+   "domain": "nbu.uz"
+  },
+  {
+   "t": 41.94,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Микрозайм — НБУ",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-kredity/mikrozaym",
+   "phase": "done",
+   "domain": "nbu.uz",
+   "title": "Микрозайм — НБУ",
+   "excerpt": "…Республики Узбекистан www.nbu.uz Контакт центр: •• ••• •• ••, 1344 Раздел 1. Информация по кредиту 1. Вид кредита Микрозайм 2. Цель кредита На любые цели 3. Сумма кредита variable 4. Срок пользования кредитом variable 5. Процентная ставка на срок кредита (номинальная сумма) и сумма, подлежащая…",
+   "trusted": true
+  },
+  {
+   "t": 41.95,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: hamkorbank.uz",
+   "url": "https://hamkorbank.uz/physical/credits/personal-loan/",
+   "phase": "start",
+   "domain": "hamkorbank.uz"
+  },
+  {
+   "t": 42.81,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Потребительский кредит в Узбекистане — оформить кредит в Ташкенте | Hamkorbank",
+   "url": "https://hamkorbank.uz/physical/credits/personal-loan/",
+   "phase": "done",
+   "domain": "hamkorbank.uz",
+   "title": "Потребительский кредит в Узбекистане — оформить кредит в Ташкенте | Hamkorbank",
+   "excerpt": "…валют и обмен Чат Нет свободных операторов 0 (800) 1 200 200 Колл центр Интернет-банк Отделения и банкоматы Мобильное приложение Пользуйтесь приложением Hamkor, все услуги в один клик Курс валют и обмен Чат Нет свободных операторов 0 (800) 1 200 200 Колл центр Интернет-банк Отделения и банкоматы /…",
+   "trusted": true
+  },
+  {
+   "t": 46.38,
+   "do": "say",
+   "kind": "note",
+   "text": "Recording the consumer loans, then reading NBU's car loan page as the last item.",
+   "url": null
+  },
+  {
+   "t": 46.39,
+   "do": "offer",
+   "offer": 7,
+   "quote": "Срок кредита до 60 месяцев Процентная ставка Для лиц с официальным доходом – 28% годовых"
+  },
+  {
+   "t": 46.4,
+   "do": "offer",
+   "offer": 8,
+   "quote": "Процентная ставка - До 12 месяцев — 26% - До 24 месяцев — 28% - До 36 месяцев — 30%"
+  },
+  {
+   "t": 46.41,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: nbu.uz",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-kredity/standartnyy-avtokredit-na-novye-avto",
+   "phase": "start",
+   "domain": "nbu.uz"
+  },
+  {
+   "t": 47.84,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Стандартный автокредит на новые авто | NBU",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-kredity/standartnyy-avtokredit-na-novye-avto",
+   "phase": "done",
+   "domain": "nbu.uz",
+   "title": "Стандартный автокредит на новые авто | NBU",
+   "excerpt": "…период ###### Цена продукта 100000000 сум. ###### Срок кредита 12 мес ###### Ставка 21 ###### Предоплата 10000000 % ###### Льготный период 6 мес ###### Ежемесячный платеж сум. ###### Общая сумма сум. ###### Сумма кредита 50000000 сум. * Предварительный расчет носит информационный характер и не…",
+   "trusted": true
+  },
+  {
+   "t": 50.95,
+   "do": "say",
+   "kind": "note",
+   "text": "Recording the NBU car loan and using the last page on Hamkorbank's online credit.",
+   "url": null
+  },
+  {
+   "t": 50.96,
+   "do": "offer",
+   "offer": 9,
+   "quote": "при оплате первоначального взноса в 20% – 21% годовых"
+  },
+  {
+   "t": 50.97,
+   "do": "say",
+   "kind": "read",
+   "text": "Reading: hamkorbank.uz",
+   "url": "https://hamkorbank.uz/physical/credits/online-credit/",
+   "phase": "start",
+   "domain": "hamkorbank.uz"
+  },
+  {
+   "t": 53.61,
+   "do": "say",
+   "kind": "read",
+   "text": "Read: Кредит онлайн в Узбекистане — Микрозайм на карту за несколько минут | Hamkorbank",
+   "url": "https://hamkorbank.uz/physical/credits/online-credit/",
+   "phase": "done",
+   "domain": "hamkorbank.uz",
+   "title": "Кредит онлайн в Узбекистане — Микрозайм на карту за несколько минут | Hamkorbank",
+   "excerpt": "…валют и обмен Чат Нет свободных операторов 0 (800) 1 200 200 Колл центр Интернет-банк Отделения и банкоматы Мобильное приложение Пользуйтесь приложением Hamkor, все услуги в один клик Курс валют и обмен Чат Нет свободных операторов 0 (800) 1 200 200 Колл центр Интернет-банк Отделения и банкоматы /…",
+   "trusted": true
+  },
+  {
+   "t": 60.12,
+   "do": "say",
+   "kind": "note",
+   "text": "Recording Hamkorbank's online credit as the final offer.",
+   "url": null
+  },
+  {
+   "t": 60.13,
+   "do": "say",
+   "kind": "note",
+   "text": "I've reached the research limit: writing with what I found",
+   "url": null
+  },
+  {
+   "t": 64.11,
+   "do": "say",
+   "kind": "note",
+   "text": "I recorded seven so'm deposits — NBU \"Для всех\" (17% for 18 months) and \"Возможно всё\" (15%, free withdrawal), TBC's Odat (13%), Hamkorbank Omad (16% for 12 months), Ipak Yo'li Kelajak-16 (16% for 18 months), Anorbank Milliy Har Kunlik (20%, 24 months, partial withdrawal) and ABB Davr's \"Надёжные сбережения\" (17%, no fixed term, withdrawal allowed) — plus three so'm loans: NBU Microcredit (28%) an",
+   "url": null
+  }
+ ],
+ "offers": [
+  {
+   "kind": "deposit",
+   "bank": "O'zbekiston Milliy banki (NBU)",
+   "name": "Для всех",
+   "rate": 17.0,
+   "term_months": 18,
+   "min_amount": 0,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "note": "1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%",
+   "as_of": "2026-11-21"
+  },
+  {
+   "kind": "deposit",
+   "bank": "O'zbekiston Milliy banki (NBU)",
+   "name": "Возможно всё",
+   "rate": 15.0,
+   "term_months": 18,
+   "min_amount": 100000,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/vozmozno-vse",
+   "note": "3. Годовая процентная ставка по вкладу (в случае дифференцированной ставки или зависимости от способа оформления указывается отдельно) 15%",
+   "as_of": "2026-11-21"
+  },
+  {
+   "kind": "deposit",
+   "bank": "TBC Bank Uzbekistan",
+   "name": "Odat",
+   "rate": 13.0,
+   "term_months": null,
+   "min_amount": 1000,
+   "max_amount": null,
+   "flexible": true,
+   "capitalised": false,
+   "url": "https://tbcbank.uz/ru/product/depozity/",
+   "note": "#### Вклад Odat #### с простыми условиями #### Срок #### Не ограничен #### Cтавка #### 13% #### Частичное снятие #### Без ограничений",
+   "as_of": "2026-11-21"
+  },
+  {
+   "kind": "deposit",
+   "bank": "Hamkorbank",
+   "name": "Omad",
+   "rate": 16.0,
+   "term_months": 12,
+   "min_amount": 100000,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://hamkorbank.uz/physical/deposits/omad/",
+   "note": "от 100 000 сум Сумма вклада 16% Годовая процентная ставка 12 месяца Срок вклада",
+   "as_of": "2026-11-21"
+  },
+  {
+   "kind": "deposit",
+   "bank": "Ipak Yo'li banki",
+   "name": "Kelajak-16",
+   "rate": 16.0,
+   "term_months": 18,
+   "min_amount": 1000000,
+   "max_amount": 10000000000,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://ipakyulibank.uz/physical/omonatlar/somli-omonatlar/kelajak-16-omonati",
+   "note": "Yillik stavka 16% Muddat 18 oy",
+   "as_of": "2026-11-21"
+  },
+  {
+   "kind": "deposit",
+   "bank": "Anorbank",
+   "name": "MILLIY HAR KUNLIK",
+   "rate": 20.0,
+   "term_months": 24,
+   "min_amount": 1000000,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://anorbank.uz/deposit/milliy-har-kunlik/",
+   "note": "Вклад MILLIY HAR KUNLIK - Срок вклада 24 месяца - Процентная ставка 20%",
+   "as_of": "2026-11-21"
+  },
+  {
+   "kind": "deposit",
+   "bank": "ABB Davr Bank",
+   "name": "Надёжные сбережения",
+   "rate": 17.0,
+   "term_months": null,
+   "min_amount": 1000,
+   "max_amount": null,
+   "flexible": true,
+   "capitalised": false,
+   "url": "https://abbdavr-bank.uz/ru/deposits/individual-reliable-savings",
+   "note": "Процентная ставка 17% годовых",
+   "as_of": "2026-11-21"
+  },
+  {
+   "kind": "loan",
+   "bank": "O'zbekiston Milliy banki (NBU)",
+   "name": "Микрозайм",
+   "rate": 28.0,
+   "term_months": 60,
+   "min_amount": 0,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-kredity/mikrozaym",
+   "note": "Срок кредита до 60 месяцев Процентная ставка Для лиц с официальным доходом – 28% годовых",
+   "as_of": "2026-11-21"
+  },
+  {
+   "kind": "loan",
+   "bank": "Hamkorbank",
+   "name": "Потребительский кредит",
+   "rate": 26.0,
+   "term_months": 12,
+   "min_amount": 0,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://hamkorbank.uz/physical/credits/personal-loan/",
+   "note": "Процентная ставка - До 12 месяцев — 26% - До 24 месяцев — 28% - До 36 месяцев — 30%",
+   "as_of": "2026-11-21"
+  },
+  {
+   "kind": "loan",
+   "bank": "O'zbekiston Milliy banki (NBU)",
+   "name": "Стандартный автокредит на новые авто",
+   "rate": 21.0,
+   "term_months": 60,
+   "min_amount": 0,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-kredity/standartnyy-avtokredit-na-novye-avto",
+   "note": "при оплате первоначального взноса в 20% – 21% годовых",
+   "as_of": "2026-11-21"
+  }
+ ],
+ "words": [
+  {
+   "kind": "idle_deposit",
+   "match": "{\"params\": {\"amount\": 2100000, \"from\": \"card\", \"offer_id\": [\"deposit\", \"O'zbekiston Milliy banki (NBU)\", \"Для всех\", 13]}, \"type\": \"open_deposit\"}",
+   "title": "Put 2 100 000 UZS of idle money into a deposit at 18%",
+   "analysis": "Over the last 60 days your card balance never went below 6 412 300 UZS. Your spending is about 15 919 150 UZS a month, so part of that balance simply sits there.",
+   "understanding": "Keeping 4 279 900 UZS as a cushion (1 month of spending), 2 100 000 UZS is money you don't need day to day, and on the card it earns nothing. Your car goal is 18 months away, so the money has to be free by then.",
+   "decision": "Of the 8 deposits compared, O'zbekiston Milliy banki (NBU) “Для всех” pays the most: 18% a year for 13 months. That is about 31 500 UZS a month, 378 000 UZS a year.",
+   "risks": [
+    "The money is locked for 13 months; closing early lowers the rate. If you may need it sooner, ABB Davr Bank “Надёжные сбережения” at 17% a year lets you withdraw any time.",
+    "Deposits are guaranteed by the state up to 200 000 000 UZS per bank, and this amount is inside that limit."
+   ]
+  },
+  {
+   "kind": "subscription_overlap",
+   "match": "{\"params\": {\"amount\": 44900, \"counterparty\": \"Spotify\", \"recurring_key\": \"out:spotify\"}, \"type\": \"cancel_subscription\"}",
+   "title": "Cancel Spotify: Yandex Plus already includes music",
+   "analysis": "You pay for 2 services that include music: Yandex Plus (39 000 UZS) and Spotify (44 900 UZS). Together that is 83 900 UZS a month.",
+   "understanding": "Yandex Plus covers more than the other, since it brings music and video, so it is the one to keep. Spotify is the costlier duplicate, at 44 900 UZS.",
+   "decision": "Stop Spotify. That saves you 44 900 UZS a month, 538 800 UZS a year.",
+   "risks": [
+    "You lose what only Spotify has, such as your saved lists and downloads."
+   ]
+  },
+  {
+   "kind": "subscription_overlap",
+   "match": "{\"params\": {\"amount\": 129000, \"counterparty\": \"Netflix\", \"recurring_key\": \"out:netflix\"}, \"type\": \"cancel_subscription\"}",
+   "title": "Cancel Netflix: Yandex Plus already includes films and series",
+   "analysis": "You pay for 3 services that include films and series: Yandex Plus (39 000 UZS), iTV (35 000 UZS) and Netflix (129 000 UZS). Together that is 203 000 UZS a month.",
+   "understanding": "Yandex Plus covers more than the others, since it brings music and video, so it is the one to keep. Netflix is by far the costliest duplicate, at 129 000 UZS.",
+   "decision": "Stop Netflix. That saves you 129 000 UZS a month, 1 548 000 UZS a year.",
+   "risks": [
+    "You lose what only Netflix has, such as your saved lists and downloads."
+   ]
+  },
+  {
+   "kind": "rent_declaration",
+   "match": "{\"params\": {\"kind\": \"rent\", \"txn_ids\": 3, \"year\": 2026}, \"type\": \"prepare_declaration\"}",
+   "title": "Declare your rent income: 1 620 000 UZS of tax",
+   "analysis": "Aziz T. sends you 4 500 000 UZS every month. For 2026 that comes to 13 500 000 UZS so far.",
+   "understanding": "Rent a person receives is taxed at 12%, and nobody withholds it for you. The tax taken from your salary does not cover it, so this stays your own responsibility.",
+   "decision": "Declare 13 500 000 UZS of rent for 2026; the tax is 1 620 000 UZS. The declaration is due by 1 April 2027 and the payment by 1 June 2027.",
+   "risks": [
+    "This is an estimate from 3 months of statements; rent paid in cash is not included."
+   ]
+  },
+  {
+   "kind": "tuition_refund",
+   "match": "{\"params\": {\"kind\": \"tuition\", \"txn_ids\": 1, \"year\": 2026}, \"type\": \"prepare_declaration\"}",
+   "title": "Get 1 176 000 UZS of tax back for tuition",
+   "analysis": "In 2026 you paid 9 800 000 UZS for tuition to TDIU kontrakt to'lovi.",
+   "understanding": "Tuition at a university in Uzbekistan lowers your income tax: 12% of what you paid comes back, up to the 5 931 819 UZS withheld from your salary.",
+   "decision": "Claim 1 176 000 UZS in your declaration for 2026, due by 1 April 2027.",
+   "risks": [
+    "The tax office asks for the contract and the payment receipts."
+   ]
+  },
+  {
+   "kind": "goal_loan",
+   "match": "{\"params\": {\"amount\": 91120000, \"months\": 60, \"offer_id\": [\"loan\", \"Ipak Yo'li banki\", \"Birlamchi bozor avtokrediti\", 60]}, \"type\": \"loan_application\"}",
+   "title": "A loan for your goal: up to 91 120 000 UZS fits",
+   "analysis": "Your loan and instalment payments are 2 380 000 UZS a month, which is 16% of your confirmed income. In total you owe 24 880 000 UZS.",
+   "understanding": "The Central Bank sets two limits: payments may not pass 50% of income, and you have room for 4 870 000 UZS more a month. Total debt also may not pass 116 000 000 UZS for your income.",
+   "decision": "Ipak Yo'li banki “Birlamchi bozor avtokrediti” costs 20.90% a year over 60 months. Both limits leave room for a loan of up to 91 120 000 UZS, so for your 160 000 000 UZS car you would still need 68 880 000 UZS of your own.",
+   "risks": [
+    "A new loan lowers what you can save each month, and a late payment damages your credit history."
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 """Starting a review of a workspace's money and finding the latest one.
 
-POST /api/workspaces/{id}/runs          {lang?, plain?} -> the run; progress arrives on the
+POST /api/workspaces/{id}/runs          {lang?, plain?, replay?} -> the run; progress arrives on the
                                          workspace's event stream (/api/businesses/{id}/events)
 GET  /api/workspaces/{id}/runs/latest   -> {run}
 """
@@ -24,7 +24,9 @@ class RunIn(BaseModel):
     lang: str | None = None  # the screen's language; the workspace's when not given
     # True: make the review from the calculators and the dated products file, without the AI.
     plain: bool = False
-    replay: bool | None = None  # kept for the web's call; a review is always made fresh
+    # The first review of a sample persona replays a recorded real review; False asks
+    # for a fresh one, True for the recording on a later review too.
+    replay: bool | None = None
 
 
 def _workspace(db: Session, workspace_id: str) -> Business:
@@ -42,7 +44,8 @@ def start_review(
     business = _workspace(db, workspace_id)
     language = (body.lang if body else None) or lang
     plain = bool(body and body.plain)
-    return runs.run_view(runs.start_review_run(db, business, language, plain=plain))
+    replay = body.replay if body else None
+    return runs.run_view(runs.start_review_run(db, business, language, plain=plain, replay=replay))
 
 
 @router.get("/workspaces/{workspace_id}/runs/latest")

@@ -101,9 +101,26 @@ Unverified figures are loaded but flagged; calculators refuse to use a figure ma
 ## 5. Runs and events
 
 Run kind `review` (`AgentRun.kind`), for personal and business workspaces. Steps (ids):
-`read` → `sort` → `research` → `calc` → `propose`. Two runners behind the same events:
-`app/agent/review.py:run_review` (the AI, tool loop) and `app/agent/review_plain.py:run_review`
-(no network: calculators + rules + the products file; used to build the canvas and as fallback).
+`read` → `sort` → `research` → `calc` → `propose`. Three runners behind the same events:
+
+- `app/agent/review.py:run_review`, the AI review. Code reads, sorts and counts. The model
+  researches the banks' own pages (`web_search`, `read_page`, `record_offer`: a rate counts
+  only if it stands on a page read in this run) and words each finding (`propose_action`:
+  title, analysis, understanding, decision, risks; every number is checked against the
+  finding's own figures). The `action` step text is always the code's.
+- `app/agent/review_plain.py:run_review`: no network (calculators + rules + the dated
+  products file). Used with `plain: true`, without keys, and as what fills in whenever the
+  model or the web fails.
+- `app/agent/review_replay.py:replay`: the first review of an unchanged sample persona
+  replays a recorded real AI review (`app/agent/review_recordings/<persona>-<lang>.json`,
+  made by `scripts/record_review.py`). The research lines, the offers (with the date they were
+  read on) and the wording come from the recording; everything else is done again, and the
+  wording passes the same number check. The run's `detail` starts with `replay=` and its view
+  says `replay: true`.
+
+`calc` re-reads the ledger first, so an answer given while the review runs (see `ask`) counts.
+A proposal whose action is in the mandate's `auto` tier is carried out by the review itself
+(`decided_by: "mandate"`), with a `note` line that carries its `action_id`.
 
 `run.activity` payloads (all carry `kind`, `text`, optional `topic`):
 
@@ -150,18 +167,28 @@ Mandate: defaults `transfer: ask`, `open_deposit: ask`, `cancel_subscription: as
 - `GET /workspaces/{id}` → `{id, kind, language, profile, accounts, summary, recurring, idle,
   debt, score, health, tax, cashflow?, obligations, offers, proposals, actions, mandate, run}`.
 - `GET /workspaces/{id}/transactions?limit=&offset=&category=&q=`.
-- `PATCH /workspaces/{id}/transactions/{txn_id}` `{category?, lane?}`.
-- `POST /workspaces/{id}/runs` `{lang, replay?}` → run view. Events come over the existing
-  `GET /businesses/{id}/events` stream.
+- `PATCH /workspaces/{id}/transactions/{txn_id}` `{category?, lane?, same_payer?}` →
+  `{txn, changed}`. `same_payer` gives the same answer to every row with that counterparty and
+  direction (the canvas answers an `ask` question this way, with the option's `id` as the
+  category). When no rent is left, a waiting `rent_declaration` proposal is declined.
+- `POST /workspaces/{id}/runs` `{lang, plain?, replay?}` → run view. `replay: false` asks for a
+  fresh review where a recording would be replayed; `true` asks for the recording on a later
+  review too. Events come over the existing `GET /businesses/{id}/events` stream.
 - `POST /workspaces/{id}/proposals/{pid}/approve` `{amount?}` → `{action}` (409 if the mandate
   says `never`).
 - `POST /workspaces/{id}/proposals/{pid}/decline`.
 - `POST /workspaces/{id}/actions/{aid}/undo`.
 - `PUT /workspaces/{id}/mandate` `{rules: [{action_type, tier, limit}]}`.
 - `POST /workspaces/{id}/entries` `{text}` and `POST /workspaces/{id}/entries/voice` (audio) →
-  `{transcript, entries: [{kind, amount, counterparty, category, date, heard}], question?}`;
-  `POST /workspaces/{id}/entries/confirm` `{entries}` → saved rows.
-- `GET /money/samples` → the downloadable sample statements.
+  `{transcript, entries: [{kind, amount, counterparty, category, date, due?, heard}],
+  question, say, language?}` (`question`: something asked together with the entries; `say`:
+  what to tell the user when nothing could be taken); `POST /workspaces/{id}/entries/confirm`
+  `{entries}` → `{saved}`.
+- `POST /workspaces/{id}/ask` `{text}` → `{answer, source: "ai" | "rules", question}`. The model
+  answers from the workspace's own figures; an answer with any other number is asked for
+  again once and then replaced by the plain headline figures (`source: "rules"`).
+- `GET /money/samples` → `{samples: [{name, url, persona, kind, format}]}`;
+  `GET /money/samples/{filename}` → the CSV or XLSX statement.
 
 ## 8. Demo personas (frozen: generated once by `scripts/make_personas.py` with a fixed seed
 into `app/money/personas/*.json`; never regenerated at run time)

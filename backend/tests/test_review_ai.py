@@ -7,11 +7,11 @@ import pytest
 from sqlalchemy import select
 
 from app import db as database
-from app.agent import compat, review, runs
+from app.agent import compat, review, review_replay, runs
 from app.config import get_settings
 from app.db import Business, Event
 from app.money import personas, rules
-from app.money.models import Offer, Proposal
+from app.money.models import Offer, Proposal, Txn
 from app.plan import fmt
 from app.research import search
 from app.research.session import Research
@@ -64,6 +64,8 @@ def world(monkeypatch, tmp_path):
     monkeypatch.setattr(compat, "_client", lambda timeout: httpx.Client(transport=transport))
     monkeypatch.setattr(compat, "_pause", lambda seconds: None)
     monkeypatch.setattr(search, "enabled", lambda: True)
+    # No recordings here: a sample persona's first review would replay one.
+    monkeypatch.setattr(review_replay, "RECORDINGS_DIR", tmp_path / "no-recordings")
     monkeypatch.setattr(Research, "_fetch", lambda self, url, timeout: (url, "Вклады", PAGE))
     with database.session() as db:
         business = Business(kind="personal", business_type="personal", language="en")
@@ -80,9 +82,8 @@ def notes(db) -> list[str]:
     return [e.payload.get("text", "") for e in rows if e.payload.get("kind") == "note"]
 
 
-def test_the_model_researches_and_words_the_findings_and_code_keeps_the_numbers(world):
-    db, business, script, requests = world
-    bank_page = rules.load_deposits()[0].url
+def scripted(bank_page: str) -> list:
+    """One page read, one offer taken and one refused, one finding worded and one refused."""
     m = lambda value: fmt.money(value, "en")
     recorded = {
         "kind": "deposit",
@@ -92,7 +93,7 @@ def test_the_model_researches_and_words_the_findings_and_code_keeps_the_numbers(
         "source_url": bank_page,
         "quote": "Ставка 19% годовых, срок 13 месяцев.",
     }
-    script += [
+    return [
         answer("I am opening the bank's deposit page.", call("c1", "read_page", url=bank_page)),
         answer(
             None,
@@ -126,6 +127,13 @@ def test_the_model_researches_and_words_the_findings_and_code_keeps_the_numbers(
         answer("done"),
         answer("done"),
     ]
+
+
+def test_the_model_researches_and_words_the_findings_and_code_keeps_the_numbers(world):
+    db, business, script, requests = world
+    bank_page = rules.load_deposits()[0].url
+    m = lambda value: fmt.money(value, "en")
+    script += scripted(bank_page)
     run = runs.start_review_run(db, business, "en", background=False)
     assert (run.status, run.mode) == ("done", "ai")
     assert not script
@@ -171,3 +179,108 @@ def test_a_provider_that_fails_leaves_a_whole_review(world):
     assert len(found) == 6 and all(p.author == "rules" for p in found)
     assert all(o.source == "file" for o in db.scalars(select(Offer)))
     assert any("saved list" in text for text in notes(db))
+
+
+def test_a_recorded_review_replays_without_the_model_or_the_web(world, monkeypatch, tmp_path):
+    db, business, script, requests = world
+    m = lambda value: fmt.money(value, "en")
+    script += scripted(rules.load_deposits()[0].url)
+    run = runs.start_review_run(db, business, "en", background=False, replay=False)
+    assert (run.status, run.mode) == ("done", "ai")
+    made = review_replay.export(db, run.id)
+    assert made["meta"]["persona"] == "sardor" and made["meta"]["lang"] == "en"
+    assert [item["do"] for item in made["timeline"]].count("offer") == 1
+    assert len(made["words"]) == 1
+    folder = tmp_path / "recordings"
+    folder.mkdir()
+    (folder / "sardor-en.json").write_text(json.dumps(made, ensure_ascii=False), "utf-8")
+    monkeypatch.setattr(review_replay, "RECORDINGS_DIR", folder)
+
+    def no_web(self, url, timeout):
+        raise AssertionError("a replay must not read the web")
+
+    monkeypatch.setattr(Research, "_fetch", no_web)
+    asked = len(requests)
+    other = Business(kind="personal", business_type="personal", language="en")
+    db.add(other)
+    db.flush()
+    personas.seed(db, other, "sardor")
+    db.commit()
+
+    again = runs.start_review_run(db, other, "en", background=False)
+
+    assert again.status == "done", again.detail
+    assert again.detail.startswith("replay=sardor-en of: ")
+    assert runs.run_view(again)["replay"] is True
+    assert len(requests) == asked  # the model was not asked
+    web = db.scalars(
+        select(Offer).where(Offer.business_id == other.id, Offer.source == "web")
+    ).all()
+    assert [(o.rate, o.term_months, o.name) for o in web] == [(19.0, 13, "Yangi imkoniyat")]
+    assert web[0].as_of.isoformat() == made["meta"]["recorded_on"]
+    said = [
+        e.payload
+        for e in db.scalars(select(Event).where(Event.business_id == other.id).order_by(Event.id))
+        if e.type == "run.activity" and e.payload.get("run_id") == again.id
+    ]
+    shown = [p for p in said if p.get("kind") == "offer" and p["offer"]["source"] == "web"]
+    assert len(shown) == 1 and "Read on the bank's page on" in shown[0]["text"]
+    assert any(p.get("kind") == "read" for p in said)
+    found = db.scalars(
+        select(Proposal).where(Proposal.business_id == other.id).order_by(Proposal.id)
+    ).all()
+    # The recorded words, checked against today's figures; the action points at this
+    # workspace's own offer.
+    assert found[0].author == "agent"
+    assert found[0].title == f"Let your spare {m(2_100_000)} earn 19%"
+    assert found[0].action["params"]["offer_id"] == web[0].id
+    assert found[1].author == "rules"
+
+    # The next review of the same workspace is a fresh one.
+    assert runs.start_review_run(db, other, "en", background=False, plain=True).detail[:7] != (
+        "replay="
+    )
+    # A changed statement is no longer the recorded persona.
+    row = db.scalars(
+        select(Txn).where(Txn.business_id == other.id, Txn.source == "statement")
+    ).first()
+    row.amount += 1
+    db.commit()
+    assert review_replay.find(db, other, "en") is None
+    assert review_replay.find(db, business, "ru") is None
+
+
+def test_the_shipped_recordings_fit_the_sample_personas_and_their_words_still_pass(monkeypatch):
+    """Each recording belongs to its persona's statement as it is today, and every finding
+    worded by the model keeps those words on replay: nothing falls back to plain wording."""
+    monkeypatch.setenv("APP_EXAMPLE_STEP_SECONDS", "0")
+    monkeypatch.setenv("APP_ACTION_STEP_SECONDS", "0")
+    monkeypatch.setenv("APP_RUN_IN_BACKGROUND", "false")
+    get_settings.cache_clear()
+    found = review_replay.recordings()
+    assert {path.stem for path, _ in found} == {
+        f"{persona}-{lang}" for persona in ("sardor", "shirin") for lang in ("uz", "ru", "en")
+    }
+    for path, recording in found:
+        meta = recording["meta"]
+        database.init_engine("sqlite://")
+        with database.session() as db:
+            business = Business(
+                kind=meta["kind"],
+                business_type="personal" if meta["kind"] == "personal" else "confectionery",
+                language=meta["lang"],
+            )
+            db.add(business)
+            db.flush()
+            personas.seed(db, business, meta["persona"])
+            db.commit()
+            run = runs.start_review_run(db, business, meta["lang"], background=False)
+            assert run.status == "done" and run.detail.startswith(f"replay={path.stem} of: ")
+            made = db.scalars(select(Proposal).where(Proposal.business_id == business.id)).all()
+            worded = [p for p in made if p.author == "agent"]
+            assert len(worded) == len(recording["words"]), path.stem
+            web = db.scalars(
+                select(Offer).where(Offer.business_id == business.id, Offer.source == "web")
+            ).all()
+            assert len(web) == len(recording["offers"]), path.stem
+    get_settings.cache_clear()
