@@ -322,6 +322,26 @@ def test_a_sweep_rule_and_its_undo(w):
     assert to_card.status == "failed"
 
 
+def test_ordering_a_cashback_card_moves_nothing_and_undo_removes_the_order(w):
+    action = {
+        "type": "order_card",
+        "params": {"bank": "TBC Bank Uzbekistan", "name": "TBC Salom", "rate": 1},
+    }
+    proposal, entry = carry_out(w, action, "cashback_card")
+    assert proposal.tier == "ask" and entry.status == "done"
+    assert balances(w.db, w.business.id) == {"card": CARD} and ledger(w) == []
+    (rule,) = bank.rules(w.db, w.business.id)
+    assert (rule["kind"], rule["params"]["name"], rule["params"]["rate"]) == (
+        "cashback",
+        "TBC Salom",
+        1,
+    )
+    assert receipt_lines(entry)["Cashback"] == "1% of purchases made through a terminal"
+
+    actions.undo(w.db, w.business, entry.id)
+    assert bank.rules(w.db, w.business.id) == []
+
+
 def test_setting_money_aside_opens_the_pot_and_undo_removes_both(w):
     action = {"type": "set_setaside", "params": {"percent": 1, "pot": "Tax", "monthly": 570_000}}
     proposal, entry = carry_out(w, action, "tax_pot")
@@ -510,6 +530,7 @@ EXAMPLES = {
     "set_sweep": {"keep": 5_000_000, "to_account": "Flexible"},
     "set_setaside": {"percent": 1, "pot": "Tax"},
     "open_pot": {"name": "Trip", "purpose": "Summer"},
+    "order_card": {"bank": "TBC Bank Uzbekistan", "name": "TBC Salom", "rate": 1},
     "prepare_declaration": {"year": 2026, "kind": "rent"},
     "send_reminder": {"obligation_id": 1},
     "loan_application": {"offer_id": 2, "amount": 20_000_000, "months": 24},

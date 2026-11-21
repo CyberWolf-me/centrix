@@ -11,7 +11,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Fragment, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Check, ChevronDown, CircleSlash, Globe, Loader2, ReceiptText, RotateCcw, ShieldCheck, ShieldOff, TriangleAlert, Undo2 } from 'lucide-react'
+import { Check, ChevronDown, CircleSlash, Gauge, Globe, Loader2, ReceiptText, RotateCcw, ShieldCheck, ShieldOff, TriangleAlert, Undo2 } from 'lucide-react'
 import type { Lang } from '@/lib/api'
 import { moneyApi, type Proposal, type Receipt } from '@/lib/money'
 import { clock, figureText, fullDate } from '@/lib/money-text'
@@ -185,6 +185,8 @@ export function ProposalCard({
   const status = proposal.status
   const blocked = proposal.tier === 'never' && status === 'proposed'
   const neutral = proposal.impact_monthly === 0 && proposal.impact_yearly === 0
+  // How a bank may score the person (our estimate), on a deposit or a loan.
+  const scored = proposal.evidence.figures.find((figure) => figure.key === 'bank_score')
   // What it is worth: the proposal's own label, else its effect in money a month (or a year).
   const gain = proposal.impact_monthly !== 0 ? proposal.impact_monthly : proposal.impact_yearly
   const worth =
@@ -362,13 +364,22 @@ export function ProposalCard({
                       {t('money.card.sources', { n: unnamed })}
                     </li>
                   )}
-                  {proposal.evidence.figures.slice(0, 2).map((figure) => (
+                  {proposal.evidence.figures
+                    .filter((figure) => figure.key !== 'bank_score')
+                    .slice(0, 2)
+                    .map((figure) => (
                     <li key={figure.label} className={chip}>
                       <span className="truncate">{figure.label}</span>
                       <span className="num font-medium text-ink">{figureText(figure, lang)}</span>
                     </li>
                   ))}
                 </ul>
+              )}
+              {step === 'decision' && scored && (
+                <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-violet-wash px-2.5 py-1 text-[0.76rem] leading-none font-medium text-violet-ink">
+                  <Gauge className="size-3.5 shrink-0" aria-hidden="true" />
+                  {t('money.card.score', { n: scored.value })}
+                </p>
               )}
               {step === 'decision' && proposal.risks.length > 0 && (
                 <p className="mt-2 flex items-start gap-1.5 text-[0.76rem] leading-snug text-quiet">

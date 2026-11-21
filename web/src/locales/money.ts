@@ -158,6 +158,7 @@ const money: Record<string, [string, string, string]> = {
     'Когда цифры проверены, мои предложения появятся здесь.',
     'My proposals land here once the figures are checked.',
   ],
+  'money.card.score': ['Bank bahosi: {n} / 100 (taxmin)', 'Скоринговый балл: {n} из 100 (оценка)', 'Bank score: {n} / 100 (estimate)'],
   'money.card.chain': ['Qanday xulosaga keldim', 'Как я к этому пришёл', 'How I got here'],
   'money.card.step.analysis': ['Tahlil', 'Анализ', 'Analysis'],
   'money.card.step.understanding': ['Tushunish', 'Понимание', 'Understanding'],

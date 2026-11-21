@@ -187,7 +187,7 @@ def test_a_persona_workspace_shows_the_analysis_and_the_action_side_together(cli
     assert view["proposals"] == [] and view["actions"] == []
     assert view["bank"] == {"rules": [], "cancelled": []}
     tiers = {rule["action_type"]: rule["tier"] for rule in view["mandate"]}
-    assert len(tiers) == 10 and tiers["loan_application"] == "never"
+    assert len(tiers) == 11 and tiers["loan_application"] == "never"
     assert (view["run"]["kind"], view["run"]["status"]) == ("review", "running")
 
 

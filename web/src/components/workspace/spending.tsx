@@ -7,13 +7,16 @@ import { useDeferredValue, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { money } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
-import { moneyApi, type Recurring, type Txn } from '@/lib/money'
+import { moneyApi, type ActionType, type Recurring, type Txn } from '@/lib/money'
 import { cn } from '@/lib/utils'
 import { categoryName, shortDate, useWorkspaceData, type WorkspaceData } from '@/lib/workspace'
-import { Card, Empty, ShareBar, ViewHead } from './parts'
+import { viewPath } from './nav'
+import { Card, Empty, ProposalRow, ShareBar, ViewHead } from './parts'
 
 const SWATCHES = ['bg-ink', 'bg-violet', 'bg-teal', 'bg-brand', 'bg-rose', 'bg-gold', 'bg-quiet']
 const PAGE = 10
+// What Mizon suggests about spending: subscriptions to drop, a cashback card.
+const RELATED: ActionType[] = ['cancel_subscription', 'order_card']
 
 function TxnRow({ txn, workspace }: { txn: Txn; workspace: WorkspaceData }) {
   const { t } = useTranslation()
@@ -152,6 +155,8 @@ export default function Spending() {
   const workspace = useWorkspaceData()
   const summary = workspace.summary
   const out = workspace.recurring.filter((series) => series.direction !== 'in')
+  const related = workspace.proposals.filter((proposal) => RELATED.includes(proposal.action.type))
+  const id = String(workspace.id)
 
   return (
     <>
@@ -186,6 +191,19 @@ export default function Spending() {
           )}
         </Card>
       </div>
+      {related.length > 0 && (
+        <div className="mt-4">
+          <Card title={t('ws.over.proposals')}>
+            <ul className="grid grid-cols-1 gap-2 @3xl:grid-cols-2">
+              {related.map((proposal) => (
+                <li key={proposal.id}>
+                  <ProposalRow proposal={proposal} to={`${viewPath(id, 'actions')}#p${proposal.id}`} />
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </div>
+      )}
       <div className="mt-4">
         <Transactions workspace={workspace} title={t('ws.txns.title')} />
       </div>

@@ -20,6 +20,7 @@ REGISTRY: dict[str, type[Action]] = {
         banking.SetSweep,
         banking.SetSetaside,
         banking.OpenPot,
+        banking.OrderCard,
         drafts.PrepareDeclaration,
         drafts.SendReminder,
         drafts.LoanApplication,

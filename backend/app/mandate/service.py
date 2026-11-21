@@ -26,6 +26,7 @@ DEFAULTS: dict[str, tuple[str, int]] = {
     "set_sweep": ("ask", 0),
     "set_setaside": ("auto", 1_000_000),
     "open_pot": ("ask", 0),
+    "order_card": ("ask", 0),
     "prepare_declaration": ("ask", 0),
     "send_reminder": ("ask", 0),
     "loan_application": ("never", 0),

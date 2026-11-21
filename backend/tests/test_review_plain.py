@@ -78,8 +78,13 @@ def test_the_review_reads_sorts_researches_counts_and_proposes(sardor):
 
     offers = db.scalars(select(Offer)).all()
     assert offers and all(o.source == "file" and o.url.startswith("https://") for o in offers)
-    assert len(activities(db, "offer")) == len(offers)
-    assert {a["tool"] for a in activities(db, "calc")} >= {"idle.idle_balance", "debt.load"}
+    # The cashback card is an offer too, but it comes with its own figure, not into the table.
+    assert len(activities(db, "offer")) == len([o for o in offers if o.kind != "cashback"])
+    assert {a["tool"] for a in activities(db, "calc")} >= {
+        "idle.idle_balance",
+        "debt.load",
+        "cashback.estimate",
+    }
     assert [a["finding"]["kind"] for a in activities(db, "tax")] == [
         "rent_undeclared",
         "tuition_refund",
@@ -96,6 +101,7 @@ def test_the_proposals_carry_the_calculators_figures(sardor):
         "idle_deposit",
         "subscription_overlap",
         "subscription_overlap",
+        "cashback_card",
         "rent_declaration",
         "tuition_refund",
         "goal_loan",

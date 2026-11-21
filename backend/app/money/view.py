@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 from app.db import Business, InputSet
 from app.lang import pick
 from app.money.calc import (
+    cashback,
     cashflow,
     debt,
     health,
@@ -30,8 +31,8 @@ from app.money.calc import (
     tax_business,
     tax_personal,
 )
-from app.money.models import BankAccount, BankCancelled, Obligation, Txn
-from app.money.rules import figure, load_categories, load_merchants, need
+from app.money.models import BankAccount, BankCancelled, BankRule, Obligation, Txn
+from app.money.rules import figure, load_cashback, load_categories, load_merchants, need
 
 WINDOW_DAYS = 60
 DEBT_KINDS = ("loan", "instalment")
@@ -316,6 +317,41 @@ def _cashflow(card_rows: list[Txn], series: list[dict], obligations, balance, as
 # ---------------------------------------------------------------- the whole view
 
 
+def _cashback(db: Session, business: Business, rows: list[Txn], names, lang: str) -> dict | None:
+    """What the best published cashback card would return on the card's shop purchases; None
+    when there is nothing to gain (no such spending, cashback already coming in, or the card
+    already ordered in the practice bank)."""
+    products = [p for p in load_cashback() if p.verified]
+    if not products or cashback.already_paid(rows):
+        return None
+    ordered = db.scalars(
+        select(BankRule).where(
+            BankRule.business_id == business.id,
+            BankRule.kind == "cashback",
+            BankRule.active.is_(True),
+        )
+    ).first()
+    if ordered is not None:
+        return None
+    product = max(products, key=lambda p: p.rate)
+    paid = [t for t in rows if t.direction == "out" and t.channel == "card"]
+    found = cashback.estimate(spending.summary(paid)["by_category"], product.rate)
+    if found["monthly"] <= 0:
+        return None
+    for part in found["parts"]:
+        part["name"] = pick(lang, *(names.get(part["category"]) or names["other"]).name)
+    found["txn_ids"] = [t.id for t in paid if t.category in cashback.IN_STORE][-3:]
+    found["product"] = {
+        "bank": product.bank,
+        "name": product.name,
+        "rate": product.rate,
+        "url": product.url,
+        "as_of": product.as_of.isoformat() if product.as_of else None,
+        "quote": product.quote,
+    }
+    return found
+
+
 def overview(db: Session, business: Business, lang: str) -> dict:
     """`{profile, months, summary, recurring, overlaps, idle, debt, score, health, tax,
     cashflow (business only), obligations}` plus `as_of` and `categories`."""
@@ -463,6 +499,8 @@ def overview(db: Session, business: Business, lang: str) -> dict:
         "health": wellbeing,
         "obligations": obligations,
     }
+    if kind == "personal":
+        out["cashback"] = _cashback(db, business, rows, names, lang)
     if not rows:
         out["tax"] = {"kind": kind, "findings": []}
     elif kind == "business":

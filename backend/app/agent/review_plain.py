@@ -574,6 +574,40 @@ def count(
                 ],
             )
             _pause(pause)
+    back = over.get("cashback")
+    if back:
+        product = back["product"]
+        log.activity(
+            "calc",
+            pick(
+                lang,
+                f"Do'kondagi xaridlaringizdan oyiga {fmt.money(back['monthly'], lang)} keshbek qaytishi mumkin.",
+                f"С покупок в магазинах может возвращаться {fmt.money(back['monthly'], lang)} кешбэка в месяц.",
+                f"{fmt.money(back['monthly'], lang)} of cashback a month could come back on your shopping.",
+            ),
+            url=product["url"],
+            topic="calc",
+            tool="cashback.estimate",
+            figures=[
+                _figure(
+                    pick(
+                        lang,
+                        "Do'kondagi xaridlar, oyiga",
+                        "Покупки в магазинах, в месяц",
+                        "Shop purchases a month",
+                    ),
+                    back["eligible_monthly"],
+                    "som",
+                ),
+                _figure(f"{product['bank']} · {product['name']}", product["rate"], "percent"),
+                _figure(
+                    pick(lang, "Qaytadi, oyiga", "Вернётся в месяц", "Comes back a month"),
+                    back["monthly"],
+                    "som",
+                ),
+            ],
+        )
+        _pause(pause)
     for finding in analysis.findings:
         rule = finding.get("rule")
         if not isinstance(rule, dict):
@@ -617,6 +651,26 @@ def _undo(lang: str) -> str:
         "В течение 15 минут это можно отменить.",
         "You can undo it for 15 minutes.",
     )
+
+
+def _score_figure(analysis: Analysis, lang: str) -> list[dict]:
+    """How a bank may score this person (our estimate, 0-100), for a deposit or a loan card."""
+    score = analysis.overview.get("score") or {}
+    if score.get("points") is None:
+        return []
+    return [
+        _figure(
+            pick(
+                lang,
+                "Bank bahosi (taxmin)",
+                "Скоринговый балл (оценка)",
+                "Bank score (estimate)",
+            ),
+            score["points"],
+            "points",
+            "bank_score",
+        )
+    ]
 
 
 def _idle_deposit(ctx: ToolContext, analysis: Analysis, offers: list[Offer]) -> list[Candidate]:
@@ -748,7 +802,8 @@ def _idle_deposit(ctx: ToolContext, analysis: Analysis, offers: list[Offer]) -> 
                         best["yearly_interest"],
                         "som",
                     ),
-                ],
+                ]
+                + _score_figure(analysis, lang),
             },
             facts={
                 "idle": idle,
@@ -847,6 +902,108 @@ def _overlaps(ctx: ToolContext, analysis: Analysis) -> list[Candidate]:
             )
         )
     return out
+
+
+def _cashback(ctx: ToolContext, analysis: Analysis) -> list[Candidate]:
+    """A card that pays back a share of what is spent in shops, where the statement shows
+    such spending and no cashback coming in."""
+    lang = ctx.lang
+    found = analysis.overview.get("cashback")
+    if not found:
+        return []
+    m = lambda value: fmt.money(value, lang)
+    product = found["product"]
+    bank, name = product["bank"], product["name"]
+    rate = fmt.rate(product["rate"] / 100, lang)
+    eligible, monthly, yearly = found["eligible_monthly"], found["monthly"], found["yearly"]
+    listed = ", ".join(f"{part['name']} ({m(part['monthly'])})" for part in found["parts"])
+    # The card as an offer of this workspace, so the proposal can show its page and its date.
+    offer = next(
+        (o for o in known_offers(ctx, "cashback") if (o.bank, o.name) == (bank, name)), None
+    )
+    if offer is None:
+        match = next((p for p in rules.load_cashback() if (p.bank, p.name) == (bank, name)), None)
+        if match is None:
+            return []
+        offer = _saved_offer(ctx, match, match.as_of or date.today())
+    return [
+        Candidate(
+            kind="cashback_card",
+            action={
+                "type": "order_card",
+                "params": {"bank": bank, "name": name, "rate": product["rate"]},
+            },
+            title=pick(
+                lang,
+                f"Do'kondagi xaridlar uchun {rate} keshbekli karta: oyiga taxminan {m(monthly)}",
+                f"Карта с кешбэком {rate} на покупки: около {m(monthly)} в месяц",
+                f"A {rate} cashback card for your shopping: about {m(monthly)} a month",
+            ),
+            steps={
+                "analysis": pick(
+                    lang,
+                    f"Do'kon, kafe va dorixonalarda kartangiz bilan oyiga taxminan {m(eligible)} to'laysiz: {listed}.",
+                    f"В магазинах, кафе и аптеках вы платите картой около {m(eligible)} в месяц: {listed}.",
+                    f"You pay about {m(eligible)} a month by card in shops, cafés and pharmacies: {listed}.",
+                ),
+                "understanding": pick(
+                    lang,
+                    f"Ko'chirmada bu xaridlardan keshbek qaytgani ko'rinmaydi. {bank} sahifasida yozilgan: «{name}» kartasi terminal orqali har bir xariddan {rate} qaytaradi.",
+                    f"В выписке не видно, чтобы с этих покупок возвращался кешбэк. На странице {bank} написано: карта «{name}» возвращает {rate} с каждой покупки через терминал.",
+                    f"Your statement shows no cashback coming back on them. {bank}'s page says its “{name}” card returns {rate} of every purchase made through a terminal.",
+                ),
+                "decision": pick(
+                    lang,
+                    f"Do'kondagi xaridlarni shu karta bilan to'lasangiz, oyiga taxminan {m(monthly)}, yiliga {m(yearly)} qaytadi.",
+                    f"Если платить в магазинах этой картой, вернётся около {m(monthly)} в месяц, {m(yearly)} в год.",
+                    f"Pay in shops with this card and about {m(monthly)} a month comes back, {m(yearly)} a year.",
+                ),
+                "action": pick(
+                    lang,
+                    f"Ruxsatingiz bilan mashq bankida shu kartaga buyurtma beraman. {_undo(lang)}",
+                    f"С вашего разрешения закажу эту карту в учебном банке. {_undo(lang)}",
+                    f"With your OK I order this card in the practice bank. {_undo(lang)}",
+                ),
+            },
+            impact_monthly=monthly,
+            impact_yearly=yearly,
+            risks=[
+                pick(
+                    lang,
+                    "Bank qaytariladigan summaga chegara qo'yadi va uni ballarda to'laydi; internetdagi xaridlar hisobga kirmaydi.",
+                    "Банк ограничивает сумму возврата и платит её баллами; покупки в интернете не считаются.",
+                    "The bank caps the amount returned and pays it in points; online purchases do not count.",
+                )
+            ],
+            evidence={
+                "txn_ids": found.get("txn_ids") or [],
+                "fact_ids": [],
+                "offer_ids": [offer.id],
+                "figures": [
+                    _figure(
+                        pick(
+                            lang,
+                            "Do'kondagi xaridlar, oyiga",
+                            "Покупки в магазинах, в месяц",
+                            "Shop purchases a month",
+                        ),
+                        eligible,
+                        "som",
+                    ),
+                    _figure(
+                        pick(lang, "Keshbek", "Кешбэк", "Cashback"), product["rate"], "percent"
+                    ),
+                    _figure(
+                        pick(lang, "Qaytadi, oyiga", "Вернётся в месяц", "Comes back a month"),
+                        monthly,
+                        "som",
+                    ),
+                ],
+            },
+            confidence="medium",
+            facts={"cashback": found},
+        )
+    ]
 
 
 def _taxes(ctx: ToolContext, analysis: Analysis) -> list[Candidate]:
@@ -1131,7 +1288,8 @@ def _goal_loan(ctx: ToolContext, analysis: Analysis, offers: list[Offer]) -> lis
                         amount,
                         "som",
                     ),
-                ],
+                ]
+                + _score_figure(analysis, lang),
             },
             confidence="medium",
             facts={
@@ -1156,6 +1314,7 @@ def candidates(ctx: ToolContext, analysis: Analysis, offers: list[Offer]) -> lis
     else:
         found += _idle_deposit(ctx, analysis, offers)
         found += _overlaps(ctx, analysis)
+        found += _cashback(ctx, analysis)
         found += _taxes(ctx, analysis)
         found += _goal_loan(ctx, analysis, offers)
     return found

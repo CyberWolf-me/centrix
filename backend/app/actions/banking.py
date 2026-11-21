@@ -638,6 +638,85 @@ def undo_open_pot(db: Session, business: Business, params: dict) -> None:
     db.flush()
 
 
+# ---------------------------------------------------------------- order_card
+
+
+class OrderCardParams(BaseModel):
+    bank: str = Field(min_length=1, max_length=80)
+    name: str = Field(min_length=1, max_length=80)
+    rate: float = Field(gt=0, le=30)  # percent of a purchase that comes back
+
+
+class OrderCard(Action):
+    """Order a cashback card. In the practice bank it is a standing note on the card: nothing
+    moves, and taking it back removes the order."""
+
+    type = "order_card"
+    Params = OrderCardParams
+    target = ("bank", "name")
+
+    @classmethod
+    def moves(cls, params: BaseModel) -> int:
+        return 0
+
+    def _rate(self, lang: str) -> str:
+        shown = f"{self.p.rate:g}".replace(".", "," if lang != "en" else ".")
+        return f"{shown}%"
+
+    def title(self, lang: str) -> str:
+        return pick(
+            lang,
+            f"«{self.p.name}» keshbek kartasiga buyurtma berish",
+            f"Заказать карту с кешбэком «{self.p.name}»",
+            f"Order the cashback card “{self.p.name}”",
+        )
+
+    def steps(self, lang: str) -> list[str]:
+        return [
+            pick(
+                lang,
+                "Bunday karta hali yo'qligini tekshiryapman",
+                "Проверяю, что такой карты ещё нет",
+                "Checking you do not have this card yet",
+            ),
+            pick(
+                lang,
+                f"{self.p.bank}: «{self.p.name}» kartasiga ariza to'ldiryapman",
+                f"{self.p.bank}: заполняю заявку на карту «{self.p.name}»",
+                f"{self.p.bank}: filling in the request for the “{self.p.name}” card",
+            ),
+            pick(lang, "Buyurtmani yuboryapman", "Отправляю заказ", "Sending the order"),
+        ]
+
+    def run(self, lang: str, reference: str) -> Outcome:
+        rule, replaced = bank.set_rule(
+            self.db,
+            self.business,
+            "cashback",
+            {"bank": self.p.bank, "name": self.p.name, "rate": self.p.rate},
+        )
+        lines = [
+            practice_bank_line(lang),
+            line(pick(lang, "Karta", "Карта", "Card"), f"{self.p.bank} · {self.p.name}"),
+            line(
+                pick(lang, "Keshbek", "Кешбэк", "Cashback"),
+                pick(
+                    lang,
+                    f"terminal orqali xaridlardan {self._rate(lang)}",
+                    f"{self._rate(lang)} с покупок через терминал",
+                    f"{self._rate(lang)} of purchases made through a terminal",
+                ),
+            ),
+            line(
+                pick(lang, "Buyurtma sanasi", "Дата заказа", "Ordered on"), day(bank.today(), lang)
+            ),
+        ]
+        return Outcome(
+            receipt={"title": self.title(lang), "lines": lines, "reference": reference},
+            undo={"type": "remove_rule", "params": {"rule_id": rule.id, "restore": replaced}},
+        )
+
+
 # ---------------------------------------------------------------- schedule_payment
 
 

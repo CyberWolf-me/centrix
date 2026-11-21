@@ -384,6 +384,7 @@ const workspace: Record<string, [string, string, string]> = {
   'ws.action.cancel_subscription': ['Obunani bekor qilish', 'Отменить подписку', 'Cancel a subscription'],
   'ws.action.set_sweep': ['Ortiqcha pulni avtomatik o‘tkazish', 'Автоперевод лишнего', 'Sweep spare money automatically'],
   'ws.action.set_setaside': ['Soliq uchun ajratib qo‘yish', 'Откладывать на налог', 'Set aside for tax'],
+  'ws.action.order_card': ['Keshbek karta buyurtma qilish', 'Заказать карту с кешбэком', 'Order a cashback card'],
   'ws.action.open_pot': ['Jamg‘arma idishi ochish', 'Открыть копилку', 'Open a pot'],
   'ws.action.prepare_declaration': ['Deklaratsiya tayyorlash', 'Подготовить декларацию', 'Prepare a declaration'],
   'ws.action.send_reminder': ['Eslatma matni', 'Текст напоминания', 'Draft a reminder'],

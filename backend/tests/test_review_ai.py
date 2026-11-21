@@ -176,7 +176,7 @@ def test_a_provider_that_fails_leaves_a_whole_review(world):
     run = runs.start_review_run(db, business, "en", background=False)
     assert run.status == "done"
     found = db.scalars(select(Proposal)).all()
-    assert len(found) == 6 and all(p.author == "rules" for p in found)
+    assert len(found) == 7 and all(p.author == "rules" for p in found)
     assert all(o.source == "file" for o in db.scalars(select(Offer)))
     assert any("saved list" in text for text in notes(db))
 

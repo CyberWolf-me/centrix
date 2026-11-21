@@ -90,6 +90,7 @@ export type ActionType =
   | 'set_sweep'
   | 'set_setaside'
   | 'open_pot'
+  | 'order_card'
   | 'prepare_declaration'
   | 'send_reminder'
   | 'loan_application'

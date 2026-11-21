@@ -21,9 +21,9 @@ from app.money.models import BankAccount, BankCancelled, BankRule, Txn
 
 BANK_NAME = ("Amaliyot banki", "Учебный банк", "Practice bank")
 CARD_NAME = ("Asosiy karta", "Основная карта", "Main card")
-RULE_KINDS = ("sweep", "setaside", "scheduled")
+RULE_KINDS = ("sweep", "setaside", "scheduled", "cashback")
 # Rules of these kinds replace the one already standing; scheduled payments add up.
-_SINGLE = ("sweep", "setaside")
+_SINGLE = ("sweep", "setaside", "cashback")
 # How the ledger files money moved between the user's own accounts: the tax class says it is
 # neither income nor spending; the categories are the nearest ones in the fixed list
 # (app/money/rules/categories.yaml has none for money put aside).
