@@ -169,7 +169,7 @@ export default function Ledger() {
     <>
       <ViewHead icon={<BookOpenText strokeWidth={1.75} />} kicker={t('ws.view.ledger')} title={t('ws.ledger.title')} lead={t('ws.ledger.lead')} />
 
-      <div className="grid gap-4 @4xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="space-y-4">
           <section className="rounded-[22px] border border-line bg-white p-2 shadow-window">
             <div className="flex items-end gap-3 px-3 pt-3 sm:px-4">

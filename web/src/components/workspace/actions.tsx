@@ -163,7 +163,7 @@ export default function Actions() {
   return (
     <>
       <ViewHead icon={<ShieldCheck strokeWidth={1.75} />} kicker={t('ws.view.actions')} title={t('ws.act.title')} lead={t('ws.act.lead')} />
-      <div className="grid gap-4 @5xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 @5xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           {justDone.length > 0 && (
             <section>

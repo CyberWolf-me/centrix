@@ -123,7 +123,7 @@ export default function Overview() {
           </MizonSays>
         </div>
       ) : (
-        <div className="grid gap-4 @4xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <div className="space-y-4">
             {health && <Health health={health} />}
             <Card>

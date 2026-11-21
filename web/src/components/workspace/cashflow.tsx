@@ -77,7 +77,7 @@ export default function CashflowView() {
       {!flow || days.length < 2 ? (
         <Empty>{t('ws.cash.none')}</Empty>
       ) : (
-        <div className="grid gap-4 @4xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <Card>
             <div className="mb-5 grid gap-5 sm:grid-cols-3">
               <Stat label={t('ws.cash.today')} value={days[0].balance} />

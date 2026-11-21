@@ -111,7 +111,7 @@ export default function Loans() {
   return (
     <>
       <ViewHead icon={<HandCoins strokeWidth={1.75} />} kicker={t('ws.view.loans')} title={t('ws.loan.title')} lead={t('ws.loan.lead')} />
-      <div className="grid gap-4 @4xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
         <div className="space-y-4">
           {workspace.debt && <Load debt={workspace.debt} />}
           {workspace.score && <Score score={workspace.score} />}

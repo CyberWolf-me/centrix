@@ -25,7 +25,7 @@ export default function Savings() {
   return (
     <>
       <ViewHead icon={<PiggyBank strokeWidth={1.75} />} kicker={t('ws.view.savings')} title={t('ws.save.title')} lead={t('ws.save.lead')} />
-      <div className="grid gap-4 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+      <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <div className="space-y-4">
           <Card tone={idle && idle.idle > 0 ? 'wash' : 'paper'}>
             <Stat

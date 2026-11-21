@@ -212,6 +212,8 @@ def replay_lines(lang: str) -> list[tuple[str, str]] | None:
 
 
 def main(argv: list[str]) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # a Windows console may not be UTF-8
     os.environ["APP_RUN_IN_BACKGROUND"] = "false"
     from app import db, voice
     from app.agent import recording

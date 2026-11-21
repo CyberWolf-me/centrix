@@ -156,7 +156,7 @@ export default function Spending() {
   return (
     <>
       <ViewHead icon={<ArrowLeftRight strokeWidth={1.75} />} kicker={t('ws.view.spending')} title={t('ws.spend.title')} lead={t('ws.spend.lead')} />
-      <div className="grid gap-4 @4xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
         <Card title={t('ws.spend.categories')} hint={summary ? `${t('ws.tile.outflow')}: ${money(summary.outflow_monthly, lang)}` : undefined}>
           {summary?.by_category.length ? (
             <div className="space-y-3.5">

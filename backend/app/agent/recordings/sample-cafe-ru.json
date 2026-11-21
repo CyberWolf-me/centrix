@@ -3,21 +3,21 @@
   "fingerprint": "9d4ce2f98e8f7b5bc4ea5910",
   "lang": "ru",
   "business_type": "cafe",
-  "recorded_at": "2026-11-18T09:19:59Z",
+  "recorded_at": "2026-11-21T08:58:42Z",
   "mode": "ai",
   "status": "done",
-  "seconds": 192.3,
-  "detail": "runner=compat model=deepseek-ai/DeepSeek-V4.1-Flash stop=end requests=32 research=tavily searches=8 reads=6"
+  "seconds": 221.5,
+  "detail": "runner=compat model=deepseek-ai/DeepSeek-V4.1-Flash stop=end requests=30 research=tavily searches=6 reads=8"
  },
  "timeline": [
   {
-   "t": 0.01,
+   "t": 0.02,
    "do": "say",
    "type": "run.step",
    "step": "read"
   },
   {
-   "t": 0.02,
+   "t": 0.04,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
@@ -44,15 +44,15 @@
    ]
   },
   {
-   "t": 1.31,
+   "t": 26.73,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "I'll start by reading the plan with all its numbers.",
+   "text": "Начну с чтения плана и базовых данных по району.",
    "url": null
   },
   {
-   "t": 1.35,
+   "t": 26.77,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
@@ -83,21 +83,13 @@
    ]
   },
   {
-   "t": 3.84,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "Сначала соберу официальную статистику по району и ориентиры команды.",
-   "url": null
-  },
-  {
-   "t": 3.84,
+   "t": 26.77,
    "do": "say",
    "type": "run.step",
    "step": "market"
   },
   {
-   "t": 3.84,
+   "t": 26.78,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
@@ -106,13 +98,13 @@
    "tool": "market_snapshot"
   },
   {
-   "t": 3.91,
+   "t": 26.89,
    "do": "tool",
    "name": "market_snapshot",
    "args": {}
   },
   {
-   "t": 3.91,
+   "t": 26.9,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -137,7 +129,7 @@
    ]
   },
   {
-   "t": 3.92,
+   "t": 26.9,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -162,7 +154,7 @@
    ]
   },
   {
-   "t": 3.92,
+   "t": 26.91,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -187,7 +179,7 @@
    ]
   },
   {
-   "t": 3.92,
+   "t": 26.91,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -212,7 +204,7 @@
    ]
   },
   {
-   "t": 3.93,
+   "t": 26.91,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -237,7 +229,7 @@
    ]
   },
   {
-   "t": 3.94,
+   "t": 26.93,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
@@ -258,120 +250,160 @@
    ]
   },
   {
-   "t": 5.9,
+   "t": 30.8,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Теперь поищу аренду помещения и зарплаты в Чиланзарском районе.",
+   "text": "Теперь исследую рынок: аренда, зарплаты, конкуренты и налоги.",
    "url": null
   },
   {
-   "t": 5.9,
+   "t": 30.8,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Ищу: аренда помещения под кафе Чиланзарский район Ташкент (olx.uz, uybor.uz, realting.uz)",
+   "text": "Ищу: Чиланзарский район аренда помещения под кафе Ташкент (olx.uz, uybor.uz)",
    "url": null,
    "phase": "start",
-   "query": "аренда помещения под кафе Чиланзарский район Ташкент",
+   "query": "Чиланзарский район аренда помещения под кафе Ташкент",
    "sites": [
     "olx.uz",
-    "uybor.uz",
-    "realting.uz"
+    "uybor.uz"
    ]
   },
   {
-   "t": 12.89,
+   "t": 33.17,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
    "text": "Нашёл результатов: 8 — olx.uz",
    "url": null,
    "phase": "results",
-   "query": "аренда помещения под кафе Чиланзарский район Ташкент",
+   "query": "Чиланзарский район аренда помещения под кафе Ташкент",
    "results": [
     {
-     "title": "кафе аренда ташкент - Снять помещение в аренду на OLX.uz",
-     "url": "https://olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/q-%D0%BA%D0%B0%D1%84%D0%B5-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D1%82%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82",
+     "title": "аренда помещения под кафе в ташкенте - Недвижимость - OLX.uz - Страница 3",
+     "url": "https://www.olx.uz/nedvizhimost/q-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BF%D0%BE%D0%B4-%D0%BA%D0%B0%D1%84%D0%B5-%D0%B2-%D1%82%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%D0%B5?page=3",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "кафе аренда ташкент — Аренда коммерческой недвижимости. Аренда It-park Махтумкули вдоль дороги кафе, ресторан, бутик. Ташкент, Яшнабадский район - Сегодня в 06:26. Аренда кафе / I…"
+     "snippet": "Аренда помещения вдоль дороги 62м2 Ор-р Райхон, 8 Квартал Аренда помещения вдоль дороги 62м2 Ор-р Райхон, 8 Квартал 12 013 900 сумДоговорная Ташкент, Чиланзарский район - 17 ноябр…"
     },
     {
-     "title": "кафе - Коммерческие помещения: аренда и продажа - OLX.uz",
-     "url": "https://olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/q-%D0%BA%D0%B0%D1%84%D0%B5",
+     "title": "chilonzor кафе - Снять помещение в аренду Ташкент на OLX.uz",
+     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-chilonzor-%D0%BA%D0%B0%D1%84%D0%B5",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "кафе — Коммерческие помещения. Kafe sotiladi, navoiy shahar. Навои - Сегодня в 12:53. Продается кафе, гостиница, пекарня, магазин 70 соток. Кунград - Сегодня в 13:35. Аренда кафе…"
+     "snippet": "Аренда кафе готовый чиланзар 19 98 546 241 сум Ташкент, Чиланзарский район - 09 ноября 2026 г. Мукимий ул.Катартал напротив Спорттовары недалеко метро Новза 400 кв.м Мукимий ул.Ка…"
     },
     {
-     "title": "аренда помещения под цех - Снять помещение в аренду Ташкент на OLX.uz",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BF%D0%BE%D0%B4-%D1%86%D0%B5%D1%85",
+     "title": "кафе ресторан чиланзар - Снять помещение в аренду Ташкент ...",
+     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%BA%D0%B0%D1%84%D0%B5-%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD-%D1%87%D0%B8%D0%BB%D0%B0%D0%BD%D0%B7%D0%B0%D1%80?page=12",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "Аренда помещения, СКЛАД/ЦЕХ 60 070 сумДоговорная Ташкент, Сергелийский район - 20 октября 2026 г. Сдается здание 224 кв м Сдается здание 224 кв м 9 611 120 сум Ташкент, Яккасарайс…"
+     "snippet": "Аренда коммерческой недвижимости Ташкент - кафе ресторан чиланзар - Страница 12 ; 14 448 600 сум. Ташкент, Чиланзарский район - 15 октября 2026 г. 60 м² ; 192 648"
     },
     {
-     "title": "аренда помещения - Снять помещение в аренду Ташкент на OLX.uz",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F",
+     "title": "кафе ресторан чиланзар - Коммерческие помещения: аренда и продажа Ташкент - OLX.uz - Страница 7",
+     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/tashkent/q-%D0%BA%D0%B0%D1%84%D0%B5-%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD-%D1%87%D0%B8%D0%BB%D0%B0%D0%BD%D0%B7%D0%B0%D1%80?page=25",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "Аренда помещения в Чиланзар Ул Макуми Ор Перекрёсток Пионерская Аренда помещения в Чиланзар Ул Макуми Ор Перекрёсток Пионерская 9 611 120 сум Ташкент, Чиланзарский район - 10 нояб…"
+     "snippet": "Уведомления кафе ресторан чиланзар Ташкент — Коммерческие помещения - Страница 7 Категория Подкатегория Валюта: Чиланзар-6 катартал круг евро нежилое помещение 83кв.м первая линия…"
     },
     {
-     "title": "аренда помещения 100кв - Снять помещение в аренду Ташкент на OLX.uz",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-100%D0%BA%D0%B2",
+     "title": "кафе на аренду ташкенте - Снять помещение в аренду Ташкент на OLX.uz",
+     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%BA%D0%B0%D1%84%D0%B5-%D0%BD%D0%B0-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D1%83-%D1%82%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%D0%B5",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "12 014 сум Ташкент, Яшнабадский район - 17 ноября 2026 г. Сдается в аренду !! 5500кв.м Склад А-Класс Серглий Сдается в аренду !! 5500кв.м Склад А-Класс Серглий 100 000 сум Ташкент…"
+     "snippet": "Кафе ижарага берилади. Сдается готовое кафе. Чиланзар Кафе ижарага берилади. Сдается готовое кафе. Чиланзар 42 048 650 сум Ташкент, Чиланзарский район - 13 ноября 2026 г. Коммерче…"
     },
     {
-     "title": "аренда помещения под офис - Недвижимость - OLX.uz",
-     "url": "https://www.olx.uz/nedvizhimost/from_developer/q-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BF%D0%BE%D0%B4-%D0%BE%D1%84%D0%B8%D1%81",
+     "title": "чиланзар аренда - Коммерческие помещения - OLX.uz",
+     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/q-%D1%87%D0%B8%D0%BB%D0%B0%D0%BD%D0%B7%D0%B0%D1%80-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "Сдается помещение под офис Яккасарай 4 326 948 сум Ташкент, Яккасарайский район - 10 ноября 2026 г. Сдается офис 30 м² на Чиланзаре ул. Пионерская / ресторан. Verona Сдается офис…"
+     "snippet": "здаю в аренду на чиланзаре по офис магазин кафе бутик учебный центр. 15 616 120 сум. Ташкент, Чиланзарский район - 17 ноября 2026 г. 60 м². Сдается офис 30 м²"
     },
     {
-     "title": "аренда здание под клинику - Коммерческие помещения: аренда и продажа Ташкент - OLX.uz",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/tashkent/q-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE%D0%B4-%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA%D1%83",
+     "title": "кафе ресторан аренда ташкент - Снять помещение в ... - OLX.uz",
+     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%BA%D0%B0%D1%84%D0%B5-%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D1%82%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "14 416 680 сум Ташкент, Мирзо-Улугбекский район - 14 ноября 2026 г. Сдаётся в аренду/ijaraga beriladi Сдаётся в аренду/ijaraga beriladi 66 076 450 сум Ташкент, Чиланзарский район…"
+     "snippet": "Аренда кафе ориентир Фархадиский Базар - 5. Аренда кафе ориентир Фархадиский Базар. 24 146 400 сум. Ташкент, Чиланзарский район - Сегодня в 02:26. 100 м²."
     },
     {
-     "title": "аренда 100 м2 - Посуточная аренда в Ташкент - OLX.uz",
-     "url": "https://www.olx.uz/nedvizhimost/posutochno_pochasovo/tashkent/q-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-100-%D0%BC2",
+     "title": "аренда место под кафе в ташкенте - Снять помещение в аренду на OLX.uz - Страница 10",
+     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/q-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D0%BC%D0%B5%D1%81%D1%82%D0%BE-%D0%BF%D0%BE%D0%B4-%D0%BA%D0%B0%D1%84%D0%B5-%D0%B2-%D1%82%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%D0%B5?page=43",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "6 028 900 сум Ташкент, Алмазарский район - 01 ноября 2026 г. 4 220 230 сум Ташкент, Бектемирский район - 03 ноября 2026 г. 144 694 сум Ташкент, Чиланзарский район - 13 ноября 2026…"
+     "snippet": "аренда место под кафе в ташкенте — Коммерческие площади в аренду в Узбекистане ➤ Снять помещение для вашего бизнеса по доступной цене ☝ Удобный поиск и выгодные предложения на OLX…"
     }
    ]
   },
   {
-   "t": 12.9,
+   "t": 33.17,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Ищу: зарплата официант повар кафе Ташкент вакансия (hh.uz, olx.uz)",
+   "text": "Ищу: вакансия официант повар Ташкент зарплата (hh.uz)",
    "url": null,
    "phase": "start",
-   "query": "зарплата официант повар кафе Ташкент вакансия",
+   "query": "вакансия официант повар Ташкент зарплата",
    "sites": [
-    "hh.uz",
-    "olx.uz"
+    "hh.uz"
    ]
   },
   {
-   "t": 15.91,
+   "t": 35.98,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Нашёл результатов: 8 — tashkent.hh.uz, hh.uz, olx.uz",
+   "text": "Нашёл результатов: 8 — hh.uz, tashkent.hh.uz",
    "url": null,
    "phase": "results",
-   "query": "зарплата официант повар кафе Ташкент вакансия",
+   "query": "вакансия официант повар Ташкент зарплата",
    "results": [
+    {
+     "title": "Работа официантом в Узбекистане: свежие вакансии на hh.uz",
+     "url": "https://hh.uz/vacancies/oficiant",
+     "domain": "hh.uz",
+     "trusted": true,
+     "snippet": "Официант. 150 000 – 400 000 so'm за смену, на руки · Бармен. от 250 000 so'm за смену, до вычета налогов · Ночной официант. Опыт 1-3 года · Официант. 8 000 000 –"
+    },
+    {
+     "title": "Работа поваром в Ташкенте: свежие вакансии на tashkent.hh.uz",
+     "url": "https://tashkent.hh.uz/vacancies/povar",
+     "domain": "tashkent.hh.uz",
+     "trusted": true,
+     "snippet": "Работа поваром в Ташкенте · Шеф-повар европейской и японской кухни. 1 300 – 1 500 $ за месяц, на руки · Повар-универсал в ресторан Суши Тайм · Материальный"
+    },
+    {
+     "title": "Работа официантом в ресторане в Узбекистане: свежие вакансии на hh.uz",
+     "url": "https://hh.uz/vacancies/oficiant_v_restoran",
+     "domain": "hh.uz",
+     "trusted": true,
+     "snippet": "Шеф-повар. от 400 000 so'm за смену, до вычета налогов. Опыт 1-3 года ... Официант в гостиницу Hampton by Hilton Tashkent. от 3 300 000 so'm за месяц"
+    },
+    {
+     "title": "Найти работу с питанием: актуальные вакансии в Узбекистане на hh.uz.",
+     "url": "https://hh.uz/vacancies/s_pitaniem",
+     "domain": "hh.uz",
+     "trusted": true,
+     "snippet": "Работа с питанием в Узбекистане. 1. Сейчас смотрят 5 человек. ООО TRAVELER’S COFFEE TASHKENT. от 8 000 000 so'm за месяц, на руки. Ташкент, улица Себзар, 34/3. \"с питанием\" or \"бе…"
+    },
+    {
+     "title": "Работа поваром в ресторане на полный день в Узбекистане. Поиск свежих вакансий повара в ресторане на полный день на hh.uz",
+     "url": "https://hh.uz/vacancies/povar_v_restoran/polniy_den",
+     "domain": "hh.uz",
+     "trusted": true,
+     "snippet": "Работа поваром в ресторане на полный день в Узбекистане · Шеф-повар ресторана. 18 000 000 – 25 000 000 so'm за месяц, на руки · Повар. 8 000 000 so'm за месяц, до"
+    },
+    {
+     "title": "Работа официантом с проживанием в Узбекистане: свежие вакансии на hh.uz",
+     "url": "https://hh.uz/vacancies/oficiant-s-prozhivaniem",
+     "domain": "hh.uz",
+     "trusted": true,
+     "snippet": "Работа официантом с проживанием в Узбекистане. , 4 вакансии. Шеф-повар. от 400 000 so'm за смену, до вычета налогов. Опыт 1-3 года. Выплаты: Раз в месяц."
+    },
     {
      "title": "Работа официантом в кафе в Ташкенте: свежие вакансии на tashkent.hh.uz",
      "url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
@@ -380,222 +412,24 @@
      "snippet": "Работа официантом в кафе в Ташкенте. , 11 вакансий. Хостес. 5 000 000 – 6 000 000 so'm за месяц, до вычета налогов. Опыт 1-3 года. Выплаты: Два раза в месяц."
     },
     {
-     "title": "Работа официантом в ресторане в Узбекистане: свежие вакансии на hh.uz",
-     "url": "https://hh.uz/vacancies/oficiant_v_restoran",
+     "title": "Работа вечерним официантом в Узбекистане: свежие вакансии на hh.uz",
+     "url": "https://hh.uz/vacancies/vechernij-ofitsiant",
      "domain": "hh.uz",
      "trusted": true,
-     "snippet": "Официант. Опыт 1-3 года · Официант. 8 000 000 – 12 000 000 so'm за месяц, на руки · Официант. 8 000 000 – 10 000 000 so'm за месяц, на руки · Бармен в ресторан"
-    },
-    {
-     "title": "работы на не полную ставку - Работа в ресторанах и барах Ташкент - Вакансии на OLX.uz",
-     "url": "https://www.olx.uz/rabota/bary-restorany-razvlecheniya/tashkent/q-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B-%D0%BD%D0%B0-%D0%BD%D0%B5-%D0%BF%D0%BE%D0%BB%D0%BD%D1%83%D1%8E-%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D1%83",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "300 000 - 600 000 сум. Если появятся похожие объявления, мы сообщим. работы на не полную ставку — Работа в барах и ресторанах ⭐ вакансии для поваров, официантов и администраторов…"
-    },
-    {
-     "title": "Работа официанткой в Узбекистане: свежие вакансии на hh.uz",
-     "url": "https://hh.uz/vacancies/oficiantka",
-     "domain": "hh.uz",
-     "trusted": true,
-     "snippet": "Официант. 150 000 – 400 000 so'm за смену, на руки · Хостес. 5 000 000 – 6 000 000 so'm за месяц, до вычета налогов · Официант. Опыт 1-3 года · Официант. 8 000 000"
-    },
-    {
-     "title": "Работа сотрудником ресторана в Ташкенте: свежие вакансии на tashkent.hh.uz",
-     "url": "https://tashkent.hh.uz/vacancies/sotrudnik-restorana",
-     "domain": "tashkent.hh.uz",
-     "trusted": true,
-     "snippet": "Официант в ресторан. 8 000 000 – 15 000 000 so'm за месяц, на руки. Опыт 1-3 ... Повар холодного цеха в ресторан Key town. 250 000 – 350 000 so'm за смену"
-    },
-    {
-     "title": "вакансия повар - Работа Официант - Вакансии на OLX.uz",
-     "url": "https://www.olx.uz/rabota/bary-restorany-razvlecheniya/oficiant/q-%D0%B2%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D1%8F-%D0%BF%D0%BE%D0%B2%D0%B0%D1%80",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Работа официантом - вакансия повар. Требуется персонал в ресторан. Требуется офитциантки. Вакансия Помощник Повара. Требуются повара. Набор в новый ресторан соотрудников. Требуетс…"
-    },
-    {
-     "title": "кафе поваром - Работа Ташкент - Вакансии на OLX.uz",
-     "url": "https://www.olx.uz/rabota/tashkent/q-%D0%BA%D0%B0%D1%84%D0%B5-%D0%BF%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%BC",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "кафе поваром - Вакансии Ташкент. Требуется повара в кафе бистро. 200 000 - 350 000 сум. Посудомойщица-уборщица, повар сушист, официантки в кафе. Требуется стаф повар. Вакансия Пом…"
-    },
-    {
-     "title": "Работа поваром европейской кухни от прямых работодателей в Узбекистане. Поиск свежих вакансий повара европейской кухни на hh.uz",
-     "url": "https://hh.uz/vacancies/povar_evropeyskoy_kukhni/ot_pryamih_rabotodateley",
-     "domain": "hh.uz",
-     "trusted": true,
-     "snippet": "Повар в ресторан. 8 000 000 – 25 000 000 so'm за месяц, до вычета налогов · ООО SEZAM GARDEN FOOD ; Повар-универсал. 300 000 – 400 000 so'm за смену, на руки · ООО"
+     "snippet": "200 000 – 500 000 so'm за смену, до вычета налогов. 5 000 000 – 10 000 000 so'm за месяц, до вычета налогов. backurl=%2Fvacancies%2Fvechernij-ofitsiant\"},\"uxfeedback\":{\"iframeSrc\"…"
     }
    ]
   },
   {
-   "t": 18.24,
+   "t": 38.07,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Прочитаю страницы с объявлениями об аренде и вакансиями.",
+   "text": "Читаю страницы с объявлениями об аренде в Чиланзаре и вакансиями.",
    "url": null
   },
   {
-   "t": 18.25,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "Читаю: olx.uz",
-   "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F",
-   "phase": "start",
-   "domain": "olx.uz"
-  },
-  {
-   "t": 21.65,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "Прочитал: аренда помещения - Снять помещение в аренду Ташкент на OLX.uz",
-   "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F/",
-   "phase": "done",
-   "domain": "olx.uz",
-   "title": "аренда помещения - Снять помещение в аренду Ташкент на OLX.uz",
-   "excerpt": "Перейти к основному разделу Перейти к нижнему колонтитулу - Мобильные приложения - Помощь и Обратная связь - Платные услуги - Бизнес на OLX - Условия использования - Политика конфиденциальности - Правила безопасности - Карта сайта - Карта регионов - Карта бизнес-страницы - Популярные запросы - Как…",
-   "trusted": true
-  },
-  {
-   "t": 21.65,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "Читаю: tashkent.hh.uz",
-   "url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
-   "phase": "start",
-   "domain": "tashkent.hh.uz"
-  },
-  {
-   "t": 24.39,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "Прочитал: Работа официантом в кафе в Ташкенте: свежие вакансии на tashkent.hh.uz",
-   "url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
-   "phase": "done",
-   "domain": "tashkent.hh.uz",
-   "title": "Работа официантом в кафе в Ташкенте: свежие вакансии на tashkent.hh.uz",
-   "excerpt": "…без резюме Откликнуться Официант 120 000 – 200 000 so'm за смену, до вычета налогов Опыт 1-3 года Выплаты: Два раза в месяц ООО Testo by Zamira&Co Ташкент, улица Садыка Азимова, 54 Откликнуться Раннер/официант 100 000 – 120 000 so'm за смену, до вычета налогов Без опыта Выплаты: Ежедневно СП ООО…",
-   "trusted": true
-  },
-  {
-   "t": 27.26,
-   "do": "fact",
-   "label": "Зарплата официанта в кафе в Ташкенте, нижняя граница диапазона (hh.uz)",
-   "value": 8000000.0,
-   "unit": "сум в месяц",
-   "source_url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
-   "source_title": "Работа официантом в кафе в Ташкенте: свежие вакансии на tashkent.hh.uz — tashkent.hh.uz",
-   "quote": "Официант в проект ROOFTOP & CAFE' 8 000 000 – 13 000 000 so'm за месяц, до вычета налогов"
-  },
-  {
-   "t": 27.27,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "calc",
-   "text": "Записываю источник: Зарплата официанта в кафе в Ташкенте, нижняя граница диапазона (hh.uz) (tashkent.hh.uz)",
-   "url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
-   "tool": "record_fact",
-   "fact": {
-    "label": "Зарплата официанта в кафе в Ташкенте, нижняя граница диапазона (hh.uz)",
-    "value": 8000000.0,
-    "unit": "сум в месяц",
-    "quote": "Официант в проект ROOFTOP & CAFE' 8 000 000 – 13 000 000 so'm за месяц, до вычета налогов",
-    "figure": "8 000 000",
-    "url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
-    "domain": "tashkent.hh.uz",
-    "title": "Работа официантом в кафе в Ташкенте: свежие вакансии на tashkent.hh.uz — tashkent.hh.uz"
-   }
-  },
-  {
-   "t": 27.27,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "Ищу: Чиланзар ижарага берилади кафе ошхона бино (olx.uz)",
-   "url": null,
-   "phase": "start",
-   "query": "Чиланзар ижарага берилади кафе ошхона бино",
-   "sites": [
-    "olx.uz"
-   ]
-  },
-  {
-   "t": 29.44,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "Нашёл результатов: 8 — olx.uz, m.olx.uz",
-   "url": null,
-   "phase": "results",
-   "query": "Чиланзар ижарага берилади кафе ошхона бино",
-   "results": [
-    {
-     "title": "кафе ижарага - Коммерческие помещения: аренда и продажа ...",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/q-%D0%BA%D0%B0%D1%84%D0%B5-%D0%B8%D0%B6%D0%B0%D1%80%D0%B0%D0%B3%D0%B0",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Кафе ижарага берилади. Сдается готовое кафе. Чиланзар - 1. Кафе ижарага берилади. ... Под магазин,ошхона ... Бино Ижарага Берилади - 5 · Бино Ижарага Берилади. 6"
-    },
-    {
-     "title": "кафе в аренду ташкенте - Коммерческие помещения: аренда и ...",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/q-%D0%BA%D0%B0%D1%84%D0%B5-%D0%B2-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D1%83-%D1%82%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%D0%B5?page=2",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "86 м². Нотурар бино ижарага берилади ... КАФЕ ОШХОНА ишлаб Турган Жой АРЕНДАГА Берилади. 17 981 400 сум ... Сдаётся кафе, помещение - Чиланзар."
-    },
-    {
-     "title": "ижарага кафе - Снять помещение в аренду Ташкент на OLX.uz",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%B8%D0%B6%D0%B0%D1%80%D0%B0%D0%B3%D0%B0-%D0%BA%D0%B0%D1%84%D0%B5",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Кафе ижарага берилади. Сдается готовое кафе. Чиланзар. 42 067 550 сум ... Бино Ижарага берилади, Сдается в Аренду здание, Яккасарай. 96 154 400 сум."
-    },
-    {
-     "title": "chilonzor кафе - Снять помещение в аренду Ташкент на OLX.uz",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-chilonzor-%D0%BA%D0%B0%D1%84%D0%B5",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Аренда Нежилое Помещение Метро Новза 50м2 Аренда Нежилое Помещение Метро Новза 50м2 18 028 950 сум Ташкент, Чиланзарский район - 11 ноября 2026 г. Oshhona,Magazin,Klinika,Uquv mar…"
-    },
-    {
-     "title": "кафе кафе - Снять помещение в аренду Янгиюль на OLX.uz",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/yangiyul/q-%D0%BA%D0%B0%D1%84%D0%B5-%D0%BA%D0%B0%D1%84%D0%B5",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Кафе ижарага берилади. Сдается готовое кафе. Чиланзар. 41 758 850 сум. Ташкент ... Arenda Kafe Аренда Кафе Столовой Ошхона Stolovoy oshhona. 23 862 200"
-    },
-    {
-     "title": "кафе - Снять помещение в аренду Ташкентская область на OLX.uz",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/toshkent-oblast/q-%D0%BA%D0%B0%D1%84%D0%B5?page=3",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Чойхона кафе ижарага берилади. 14 358 000 сум. Чирчик - Сегодня в 06:34. 600 ... Аренда кафе готовый чиланзар 19. 98 101 035 сум. Ташкент, Чиланзарский"
-    },
-    {
-     "title": "кафе, чойхона, аренда - Недвижимость - OLX.uz",
-     "url": "https://m.olx.uz/nedvizhimost/q-%D0%BA%D0%B0%D1%84%D0%B5%2C-%D1%87%D0%BE%D0%B9%D1%85%D0%BE%D0%BD%D0%B0%2C-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0",
-     "domain": "m.olx.uz",
-     "trusted": true,
-     "snippet": "Офис, дукон ёки чойхона у-н 2 каватли (+подвал) бино, 1000 м2 (3 336). ... Чойхона кафе ижарага берилади. - 7. Чойхона кафе ижарага берилади. - 8 ... Чойхона кафе"
-    },
-    {
-     "title": "ижарага кафе бар - Снять помещение в аренду Ташкент на OLX ...",
-     "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%B8%D0%B6%D0%B0%D1%80%D0%B0%D0%B3%D0%B0-%D0%BA%D0%B0%D1%84%D0%B5-%D0%B1%D0%B0%D1%80?page=3",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Аренда коммерческой недвижимости Ташкент - ижарага кафе бар - Страница 3 ; 301 830 сум. Ташкент, Мирабадский район - 13 октября 2026 г. ; 120 732 сум. Ташкент,"
-    }
-   ]
-  },
-  {
-   "t": 32.43,
+   "t": 38.08,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -605,7 +439,7 @@
    "domain": "olx.uz"
   },
   {
-   "t": 35.54,
+   "t": 40.52,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -618,224 +452,552 @@
    "trusted": true
   },
   {
-   "t": 37.88,
+   "t": 40.52,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "Читаю: tashkent.hh.uz",
+   "url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
+   "phase": "start",
+   "domain": "tashkent.hh.uz"
+  },
+  {
+   "t": 41.65,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "Прочитал: Работа официантом в кафе в Ташкенте: свежие вакансии на tashkent.hh.uz",
+   "url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
+   "phase": "done",
+   "domain": "tashkent.hh.uz",
+   "title": "Работа официантом в кафе в Ташкенте: свежие вакансии на tashkent.hh.uz",
+   "excerpt": "…Можно без резюме Откликнуться Сейчас смотрит 1 человек Официант 120 000 – 200 000 so'm за смену, до вычета налогов Опыт 1-3 года Выплаты: Два раза в месяц ООО Testo by Zamira&Co Ташкент, улица Садыка Азимова, 54 Откликнуться Сейчас смотрит 1 человек Раннер/официант 100 000 – 120 000 so'm за смену,…",
+   "trusted": true
+  },
+  {
+   "t": 45.88,
+   "do": "fact",
+   "label": "Зарплата официанта в кафе в Ташкенте — нижняя граница в вакансии (hh.uz)",
+   "value": 8000000.0,
+   "unit": "сум в месяц",
+   "source_url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
+   "source_title": "Работа официантом в кафе в Ташкенте: свежие вакансии на tashkent.hh.uz — tashkent.hh.uz",
+   "quote": "Официант в проект ROOFTOP & CAFE' 8 000 000 – 13 000 000 so'm за месяц, до вычета налогов"
+  },
+  {
+   "t": 45.89,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "calc",
+   "text": "Записываю источник: Зарплата официанта в кафе в Ташкенте — нижняя граница в вакансии (hh.uz) (tashkent.hh.uz)",
+   "url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
+   "tool": "record_fact",
+   "fact": {
+    "label": "Зарплата официанта в кафе в Ташкенте — нижняя граница в вакансии (hh.uz)",
+    "value": 8000000.0,
+    "unit": "сум в месяц",
+    "quote": "Официант в проект ROOFTOP & CAFE' 8 000 000 – 13 000 000 so'm за месяц, до вычета налогов",
+    "figure": "8 000 000",
+    "url": "https://tashkent.hh.uz/vacancies/oficiant_v_kafe",
+    "domain": "tashkent.hh.uz",
+    "title": "Работа официантом в кафе в Ташкенте: свежие вакансии на tashkent.hh.uz — tashkent.hh.uz"
+   }
+  },
+  {
+   "t": 45.89,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "Читаю: olx.uz",
+   "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%BA%D0%B0%D1%84%D0%B5-%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D1%82%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82",
+   "phase": "start",
+   "domain": "olx.uz"
+  },
+  {
+   "t": 47.99,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "Прочитал: кафе ресторан аренда ташкент - Снять помещение в аренду Ташкент на OLX.uz",
+   "url": "https://www.olx.uz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-%D0%BA%D0%B0%D1%84%D0%B5-%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD-%D0%B0%D1%80%D0%B5%D0%BD%D0%B4%D0%B0-%D1%82%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82/",
+   "phase": "done",
+   "domain": "olx.uz",
+   "title": "кафе ресторан аренда ташкент - Снять помещение в аренду Ташкент на OLX.uz",
+   "excerpt": "Перейти к основному разделу Перейти к нижнему колонтитулу - Мобильные приложения - Помощь и Обратная связь - Платные услуги - Бизнес на OLX - Условия использования - Политика конфиденциальности - Правила безопасности - Карта сайта - Карта регионов - Карта бизнес-страницы - Популярные запросы - Как…",
+   "trusted": true
+  },
+  {
+   "t": 49.68,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "OLX отдаёт пустую страницу без объявлений — поищу аренду на uybor.uz и realting.uz.",
+   "text": "OLX отдаёт пустую страницу. Пробую другой сайт объявлений и вакансии повара.",
    "url": null
   },
   {
-   "t": 37.88,
+   "t": 49.68,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Ищу: аренда коммерческого помещения Чиланзарский район цена за м2 (uybor.uz, realting.uz)",
+   "text": "Ищу: аренда коммерческого помещения Чиланзар цена за м2 Ташкент (uybor.uz, realting.uz)",
    "url": null,
    "phase": "start",
-   "query": "аренда коммерческого помещения Чиланзарский район цена за м2",
+   "query": "аренда коммерческого помещения Чиланзар цена за м2 Ташкент",
    "sites": [
     "uybor.uz",
     "realting.uz"
    ]
   },
   {
-   "t": 44.38,
+   "t": 51.81,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
    "text": "Нашёл результатов: 8 — realting.uz",
    "url": null,
    "phase": "results",
-   "query": "аренда коммерческого помещения Чиланзарский район цена за м2",
+   "query": "аренда коммерческого помещения Чиланзар цена за м2 Ташкент",
    "results": [
     {
-     "title": "Аренда ресторанов, кафе, баров на длительный срок в Узбекистане",
-     "url": "https://realting.uz/property-to-rent/restaurants",
+     "title": "Аренда АРЕНДУ КОММЕРЧЕСКОЕ ПОМЕЩЕНИЕ 233м2 Чиланзар 1 линия, 233 м², $15 - Ташкент, Узбекистан | #3835885",
+     "url": "https://realting.uz/property-to-rent/3835885",
      "domain": "realting.uz",
      "trusted": true,
-     "snippet": "254 м² 🔥 АРЕНДА ПОМЕЩЕНИЕ от КНТ 🔹 Идеально под: 🔹Офис Крупной Компании 🔹Клиника 🔹Шоур… Цена по запросу Аренда Ресторан Кафе 2000м2 Чиланзарский район 2 000 м² 3 ЧИЛАНЗАРСКИЙ РАЙО…"
+     "snippet": "🔹 Общая площадь: 233 м² 🔹 2 этажа — сдаются вместе одним лотом. 🔹 Первая линия с отличной видимостью и высоким автомобильным и пешеходным трафиком. 🔹 Большие панорамные витражные…"
     },
     {
-     "title": "Купить кафе, ресторан в Узбекистане, цены на помещения под кафе",
-     "url": "https://realting.uz/commercial/restaurants",
+     "title": "Долгосрочная аренда Коммерческое помещение, 350 м², $5 000 - Ташкент, Узбекистан | #3387579",
+     "url": "https://realting.uz/property-to-rent/3387579",
      "domain": "realting.uz",
      "trusted": true,
-     "snippet": "Языки общения English, Русский, Español, Italiano, Türkçe, 简体中文, Српски, Oʻzbekcha Продается Ресторан Кафе 2000м2 ЧИЛАНЗАРСКИЙ РАЙОН в Ташкент, Узбекистан Продается Ресторан Кафе…"
+     "snippet": "Площадь: 350 квадратов Цена: 15 долларов за квадрат Ориентир: Метро Чиланзар Сдаётся в аренду просторное помещение площадью 350 м², всего в 3 минутах пешком от метро Чиланзар! Отл…"
     },
     {
-     "title": "Купить кафе, ресторан в Узбекистане, цены на помещения под кафе",
-     "url": "https://realting.uz/uz/commercial/restaurants",
+     "title": "Аренда АРЕНДА нежилого помещения Торговый центр Чиланзар, 250 м², $1 800 - Ташкент, Узбекистан | #3874041",
+     "url": "https://realting.uz/property-to-rent/3874041",
      "domain": "realting.uz",
      "trusted": true,
-     "snippet": "Языки общения English, Русский, Español, Italiano, Türkçe, 简体中文, Српски, Oʻzbekcha Продается Ресторан Кафе 2000м2 ЧИЛАНЗАРСКИЙ РАЙОН в Ташкент, Узбекистан Продается Ресторан Кафе…"
+     "snippet": "— отлично подойдет под офис, учебный центр, медицинский/сервисный центр, IT-компанию, представительство, салон или другой коммерческий проект. Место действительно отличное — помещ…"
     },
     {
-     "title": "Снять квартиру на длительный срок в Чиланзарском районе, Узбекистан",
-     "url": "https://realting.uz/uz/chilanzar-district/property-to-rent/apartments",
+     "title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан, страница 2",
+     "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials?page=2",
      "domain": "realting.uz",
      "trusted": true,
-     "snippet": "English, Русский Telegram Написать в Telegram Оставить заявку Квартира 1 комната в Ташкент, Узбекистан Квартира 1 комната Ташкент, Узбекистан Число комнат 1 Площадь 30 м² Этаж 3/4…"
+     "snippet": "$2 700 в месяц ComFort Аренда коммерческого помещения в Nest One Office 40 м² Nest One Е блок 3 этаж Площадь 40 м2 с ремонтом. Цена за 1м2 = 40$ Ремонт билан Сануз… $40 в месяц 🏭…"
     },
     {
-     "title": "Снять квартиру на длительный срок в Чиланзарском районе, Узбекистан",
-     "url": "https://realting.uz/chilanzar-district/property-to-rent/apartments",
+     "title": "Аренда Коммерческое Помещение под Офис торговый центр Чиланзар, 16 м², $500 - Ташкент, Узбекистан | #3382763",
+     "url": "https://realting.uz/property-to-rent/3382763",
      "domain": "realting.uz",
      "trusted": true,
-     "snippet": "English, Русский Telegram Написать в Telegram Оставить заявку Квартира 1 комната в Ташкент, Узбекистан Квартира 1 комната Ташкент, Узбекистан Число комнат 1 Площадь 30 м² Этаж 3/4…"
+     "snippet": "Коммерческое Помещение под Офис торговый центр Чиланзар Узбекистан, Ташкент Архивная цена $500 Продано или неактуально Похожие объекты Коммерческое помещение 168 м² в Ташкент, Узб…"
     },
     {
-     "title": "Аренда недвижимости в Узбекистане на длительный срок - Аренда на месяц, год",
-     "url": "https://realting.uz/property-to-rent",
+     "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 500 - Ташкент, Узбекистан | #3839407",
+     "url": "https://realting.uz/property-to-rent/3839407",
      "domain": "realting.uz",
      "trusted": true,
-     "snippet": "SquareLab innovative property solutions Агентство SquareLab innovative property solutions Языки общения English, Русский, Oʻzbekcha Telegram Написать в Telegram Оставить заявку СД…"
+     "snippet": "Узбекистан, Ташкент $3 500 в месяц ID: 3839407 Сдаётся в аренду коммерческое помещение, идеально подходящее под кафе, ресторан или другой бизнес. Локация: г. Ташкент, Чиланзарский…"
     },
     {
-     "title": "Снять офис в аренду на долгий срок в Ташкенте, Узбекистан - Аренда помещений под офис",
-     "url": "https://realting.uz/tashkent/property-to-rent/offices",
+     "title": "Снять офис в аренду на долгий срок в Чиланзарском районе, Узбекистан - Аренда помещений под офис",
+     "url": "https://realting.uz/chilanzar-district/property-to-rent/offices",
      "domain": "realting.uz",
      "trusted": true,
-     "snippet": "Аренда офиса на долгий срок в Ташкенте, Узбекистан Мирзо-Улугбекский район 24 Юнусабадский район 24 Мирабадский район 43 Яккасарайский район 23 Чиланзарский район 4 Яшнабадский ра…"
+     "snippet": "Закрыть Пожалуйста, скажите арендодателю, что Вы нашли это объявление на Realting.uz REITATW Агентство REITATW Языки общения English, Русский, Oʻzbekcha Telegram Написать в Telegr…"
     },
     {
-     "title": "Снять недвижимость на месяц в Ташкенте, Узбекистан - Долгосрочная аренда недвижимости, страница 2",
-     "url": "https://realting.uz/tashkent/property-to-rent?page=2",
+     "title": "Аренда недвижимости в Чиланзарском районе, Узбекистан на длительный срок - Аренда на месяц, год, страница 2",
+     "url": "https://realting.uz/chilanzar-district/property-to-rent?page=2",
      "domain": "realting.uz",
      "trusted": true,
-     "snippet": "Снять недвижимость на длительный срок в Ташкенте, Узбекистан, страница 2 Мирзо-Улугбекский район 901 Мирабадский район 869 Яккасарайский район 638 Юнусабадский район 665 Шайхантах…"
+     "snippet": "$450 в месяц Квартира 4 комнаты 7/8 Чиланзарский район, Ц квартал , Ориентир: метро Чиланзар • Комнат: 4 • Санузлов: 2 • Площад… АРЕНДУ КОММЕРЧЕСКОЕ ПОМЕЩЕНИЕ 233м2 Чиланзар 1 лин…"
     }
    ]
   },
   {
-   "t": 47.63,
+   "t": 51.81,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "Читаю: tashkent.hh.uz",
+   "url": "https://tashkent.hh.uz/vacancies/povar",
+   "phase": "start",
+   "domain": "tashkent.hh.uz"
+  },
+  {
+   "t": 53.58,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "Прочитал: Работа поваром в Ташкенте: свежие вакансии на tashkent.hh.uz",
+   "url": "https://tashkent.hh.uz/vacancies/povar",
+   "phase": "done",
+   "domain": "tashkent.hh.uz",
+   "title": "Работа поваром в Ташкенте: свежие вакансии на tashkent.hh.uz",
+   "excerpt": "…Сейчас смотрят 7 человек Повар в ресторан 8 500 000 – 25 000 000 so'm за месяц, на руки Опыт 1-3 года Выплаты: Ежедневно ООО YAKKA SAROY HORECA Ташкент, улица Шота Руставели, 44А Можно без резюме Откликнуться Сейчас смотрят 6 человек Повар 9 000 000 – 21 000 000 so'm за месяц, до вычета налогов…",
+   "trusted": true
+  },
+  {
+   "t": 59.98,
+   "do": "fact",
+   "label": "Зарплата повара в кафе Ташкента — нижняя граница в вакансии (hh.uz)",
+   "value": 5000000.0,
+   "unit": "сум в месяц",
+   "source_url": "https://tashkent.hh.uz/vacancies/povar",
+   "source_title": "Работа поваром в Ташкенте: свежие вакансии на tashkent.hh.uz — tashkent.hh.uz",
+   "quote": "Повар горячего цеха от 5 000 000 so'm за месяц, на руки"
+  },
+  {
+   "t": 59.99,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "calc",
+   "text": "Записываю источник: Зарплата повара в кафе Ташкента — нижняя граница в вакансии (hh.uz) (tashkent.hh.uz)",
+   "url": "https://tashkent.hh.uz/vacancies/povar",
+   "tool": "record_fact",
+   "fact": {
+    "label": "Зарплата повара в кафе Ташкента — нижняя граница в вакансии (hh.uz)",
+    "value": 5000000.0,
+    "unit": "сум в месяц",
+    "quote": "Повар горячего цеха от 5 000 000 so'm за месяц, на руки",
+    "figure": "5 000 000",
+    "url": "https://tashkent.hh.uz/vacancies/povar",
+    "domain": "tashkent.hh.uz",
+    "title": "Работа поваром в Ташкенте: свежие вакансии на tashkent.hh.uz — tashkent.hh.uz"
+   }
+  },
+  {
+   "t": 59.99,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
    "text": "Читаю: realting.uz",
-   "url": "https://realting.uz/property-to-rent/restaurants",
+   "url": "https://realting.uz/property-to-rent/3839407",
    "phase": "start",
    "domain": "realting.uz"
   },
   {
-   "t": 48.69,
+   "t": 61.07,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
-   "text": "Прочитал: Аренда ресторанов, кафе, баров на длительный срок в Узбекистане",
-   "url": "https://realting.uz/property-to-rent/restaurants",
+   "text": "Прочитал: Долгосрочная аренда Коммерческое помещение, 369 м², $3 500 - Ташкент, Узбекистан | #38394…",
+   "url": "https://realting.uz/property-to-rent/3839407",
    "phase": "done",
    "domain": "realting.uz",
-   "title": "Аренда ресторанов, кафе, баров на длительный срок в Узбекистане",
-   "excerpt": "…Пожалуйста, скажите арендодателю, что Вы нашли это объявление на Realting.uz Частный продавец Языки общения Русский Ресторан, кафе 700 м² Ташкент, Узбекистан 700 м² 1/1 тел 908123878 Деятельность Готовый бизнес ресторан #ID6 #Аренда помещение 1 этаж #Мирзо У… $3 500",
+   "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 500 - Ташкент, Узбекистан | #3839407",
+   "excerpt": "…20.11.2026 В Чиланзаре появится искусственное озеро: что построят в махалле Бешёгоч и как изменится район 20.11.2026 Логистика Узбекистана: почему стране не хватает железных дорог и современных складов 18.11.2026 Как оформить квартиру в наследство в Узбекистане 18.11.2026 В Узбекистане исключили из…",
    "trusted": true
   },
   {
-   "t": 51.93,
+   "t": 72.6,
+   "do": "fact",
+   "label": "Цена аренды за квадратный метр в том же объявлении в Чиланзаре",
+   "value": 9.0,
+   "unit": "долларов США за м² в мес",
+   "source_url": "https://realting.uz/property-to-rent/3839407",
+   "source_title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 500 - Ташкент, Узбекистан | #3839407 — realting.uz",
+   "quote": "Цена за м² $9/м²"
+  },
+  {
+   "t": 72.61,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "calc",
+   "text": "Записываю источник: Цена аренды за квадратный метр в том же объявлении в Чиланзаре (realting.uz)",
+   "url": "https://realting.uz/property-to-rent/3839407",
+   "tool": "record_fact",
+   "fact": {
+    "label": "Цена аренды за квадратный метр в том же объявлении в Чиланзаре",
+    "value": 9.0,
+    "unit": "долларов США за м² в мес",
+    "quote": "Цена за м² $9/м²",
+    "figure": "9",
+    "url": "https://realting.uz/property-to-rent/3839407",
+    "domain": "realting.uz",
+    "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 500 - Ташкент, Узбекистан | #3839407 — realting.uz"
+   }
+  },
+  {
+   "t": 76.08,
+   "do": "fact",
+   "label": "Аренда готового помещения под кафе в Чиланзарском районе, ул. Мукими",
+   "value": 3500.0,
+   "unit": "долларов США в месяц",
+   "source_url": "https://realting.uz/property-to-rent/3839407",
+   "source_title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 500 - Ташкент, Узбекистан | #3839407 — realting.uz",
+   "quote": "Стоимость: 3,500 $ / месяц"
+  },
+  {
+   "t": 76.09,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "calc",
+   "text": "Записываю источник: Аренда готового помещения под кафе в Чиланзарском районе, ул. Мукими (realting.uz)",
+   "url": "https://realting.uz/property-to-rent/3839407",
+   "tool": "record_fact",
+   "fact": {
+    "label": "Аренда готового помещения под кафе в Чиланзарском районе, ул. Мукими",
+    "value": 3500.0,
+    "unit": "долларов США в месяц",
+    "quote": "Стоимость: 3,500 $ / месяц",
+    "figure": "3,500",
+    "url": "https://realting.uz/property-to-rent/3839407",
+    "domain": "realting.uz",
+    "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 500 - Ташкент, Узбекистан | #3839407 — realting.uz"
+   }
+  },
+  {
+   "t": 95.21,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "Читаю: realting.uz",
+   "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials?page=2",
+   "phase": "start",
+   "domain": "realting.uz"
+  },
+  {
+   "t": 95.98,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "Прочитал: Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекиста…",
+   "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials?page=2",
+   "phase": "done",
+   "domain": "realting.uz",
+   "title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан, страница 2",
+   "excerpt": "…1/4 Евро офис под магазин ТЕЛ: 908123878 #ID14 #Аренда помещение #Чиланзар район #Полностью об… $1 400 в месяц Показать контакты Пожалуйста, скажите арендодателю, что Вы нашли это объявление на Realting.uz Агентство ComFort Языки общения Русский Ресторан, кафе 360 м² Ташкент, Узбекистан 360 м² 1/1…",
+   "trusted": true
+  },
+  {
+   "t": 95.98,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Ищу: Чиланзар ижара ошхона 100 кв м ойлик ижара нархи (uybor.uz)",
+   "text": "Ищу: порог оборота для упрощённого режима налогообложения 2026 общепит Узбекистан (soliq.uz, lex.uz, norma.uz)",
    "url": null,
    "phase": "start",
-   "query": "Чиланзар ижара ошхона 100 кв м ойлик ижара нархи",
+   "query": "порог оборота для упрощённого режима налогообложения 2026 общепит Узбекистан",
    "sites": [
-    "uybor.uz"
+    "soliq.uz",
+    "lex.uz",
+    "norma.uz"
    ]
   },
   {
-   "t": 53.75,
+   "t": 98.78,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Нашёл результатов: 8 — uybor.uz",
+   "text": "Нашёл результатов: 8 — norma.uz, lex.uz, static.norma.uz",
    "url": null,
    "phase": "results",
-   "query": "Чиланзар ижара ошхона 100 кв м ойлик ижара нархи",
+   "query": "порог оборота для упрощённого режима налогообложения 2026 общепит Узбекистан",
    "results": [
     {
-     "title": "Распределение Ташкента по зонам | Uybor.uz",
-     "url": "https://uybor.uz/blog/raspredelenie-tashkenta-po-zonam",
-     "domain": "uybor.uz",
+     "title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ",
+     "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
+     "domain": "norma.uz",
      "trusted": true,
-     "snippet": "1 кв.м. - 365 сум. Зона-3: частично Учтепинский, Алмазарский,Шайхонтаурский, Юнунсабадский, Мирзоулугбекский, Мирабадский, Яккасарйский, Яшнабадский и Чиланзарские районы. Станции…"
+     "snippet": "№ УП-100 «О создании еще более благоприятных экономических и административных условий для роста субъектов малого бизнеса», направленный на совершенствование налоговой системы для…"
     },
     {
-     "title": "Первый или последний: на каком этаже лучше жить | Uybor.uz",
-     "url": "https://uybor.uz/blog/storey",
-     "domain": "uybor.uz",
+     "title": "Как изменится налоговая система Узбекистана: сравнительная таблица | NORMA.UZ",
+     "url": "https://www.norma.uz/nashi_obzori/kak_izmenitsya_nalogovaya_sistema_uzbekistana_sravnitelnaya_tablica",
+     "domain": "norma.uz",
      "trusted": true,
-     "snippet": "грозит большим дискомфортом: придется долго подниматься и спускаться по лестнице. Если выхлопные газы и пыль не долетают выше пятого — седьмого этажей, то выбросы вредных веществ…"
+     "snippet": "4) НДС Ставка налога – 20% Не являются плательщиками НДС, предприятия, осуществляющие деятельность по упрощенному порядку налогообложения, – плательщики ЕНП, ЕЗН и ФН. В зачет НДС…"
     },
     {
-     "title": "Как в мире решали проблему устаревшего жилья и сноса | Uybor.uz",
-     "url": "https://uybor.uz/blog/construction",
-     "domain": "uybor.uz",
+     "title": "УП-100-сон 26.05.2026. О создании более благоприятных экономических и административных условий для развития субъектов малого бизнеса",
+     "url": "https://www.lex.uz/mact/8237115?ONDATE=28.08.2026+00",
+     "domain": "lex.uz",
      "trusted": true,
-     "snippet": "Как в мире решали проблему устаревшего жилья и сноса. Как в мире решали проблему устаревшего жилья. К концу 1980-х годов значительная часть жилых строений в центре китайской столи…"
+     "snippet": "(а) ставка налога на добавленную стоимость устанавливается в размере 6 процентов относительно всех оборотов по реализации товаров (услуг);. (б) ставка налога на"
     },
     {
-     "title": "Uybor - Умный поиск недвижимости Узбекистана - Ташкент",
-     "url": "https://uybor.uz?C=M%3BO%3DA",
-     "domain": "uybor.uz",
+     "title": "УП-100-сон 26.05.2026. О создании более благоприятных ...",
+     "url": "https://lex.uz/doc-passport/8237115",
+     "domain": "lex.uz",
      "trusted": true,
-     "snippet": "www.uybor.uz – площадка для купли, продажи и аренды недвижимости в Узбекистане. Вы хотите купить или сдать в аренду квартиру, дом, офис в Ташкенте, Самарканде, Андижане или других…"
+     "snippet": "Согласно Указу, с 1 июня 2026 года предельный размер для перехода на общеустановленный порядок налогообложения установлен в 12-тысячекратном размере БРВ. С 1"
     },
     {
-     "title": "Поиск недвижимости | Uybor.uz",
-     "url": "https://uybor.uz/ru/arenda-kvartir/kvartiry-v-tashkente",
-     "domain": "uybor.uz",
+     "title": "ЗРУ-1108-сон 25.12.2025. О внесении изменений и дополнений в некоторые законодательные акты Республики Узбекистан в связи с принятием основ…",
+     "url": "https://lex.uz/uz/docs/7951016",
+     "domain": "lex.uz",
      "trusted": true,
-     "snippet": "Русский Русский O'zbekcha English у.е. у.е. сум Продажа Аренда Жилые комплексы Добавить объявление Найдено 0 объявлений Сортировка На карте"
+     "snippet": "Закон Республики Узбекистан, от 25.12.2025 г. О внесении изменений и дополнений в некоторые законодательные акты Республики Узбекистан в связи с принятием основных направлений нал…"
     },
     {
-     "title": "Цены на квартиры в Ташкенте в апреле показали рост | Uybor.uz",
-     "url": "https://uybor.uz/blog/pricesApr",
-     "domain": "uybor.uz",
+     "title": "Как перейти на НДС с наименьшими издержками – предложения эксперта | NORMA.UZ",
+     "url": "https://www.norma.uz/nashi_obzori/kak_pereyti_na_nds_s_naimenshimi_izderjkami_-_predlojeniya_eksperta",
+     "domain": "norma.uz",
      "trusted": true,
-     "snippet": "В зависимости от количества комнат средняя цена квадратного метра в феврале была такой: однокомнатные — 651 у. е. (без изменений), двухкомнатные — 641 (+1%), трехкомнатные — 661 (…"
+     "snippet": "В этом упрощенном механизме расчета НДС для плательщика налог превращается в налог с оборота, так как отсутствует право зачета. Одновременно"
     },
     {
-     "title": "Цены на квартиры в Ташкенте в феврале не изменились | Uybor.uz",
-     "url": "https://uybor.uz/blog/pricesFeb",
-     "domain": "uybor.uz",
+     "title": "22.09.1994. Кодекс Республики Узбекистан об административной ответственности",
+     "url": "https://lex.uz/docs/97661",
+     "domain": "lex.uz",
      "trusted": true,
-     "snippet": "Цены на квартиры в Ташкенте в феврале не изменились. Средняя цена предложения на вторичном квартирном рынке Ташкента практически не менялась с ноября. Средняя цена предложения на…"
+     "snippet": "Задачи законодательства об административной ответственности;). Принципы законодательства об административной ответственности;). Компетенция Республики Узбекистан в области законод…"
     },
     {
-     "title": "Содержание недвижимости в Германии | Uybor.uz",
-     "url": "https://uybor.uz/blog/%D0%93%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F",
-     "domain": "uybor.uz",
+     "title": "Концепция Стратегии развития Республики Узбекистан до 2035 г.",
+     "url": "https://static.norma.uz/official_texts/%D0%9A%D0%BE%D0%BD%D1%86%D0%B5%D0%BF%D1%86%D0%B8%D1%8F-%D0%A0%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D1%8F-%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D0%B0-RUS.pdf",
+     "domain": "static.norma.uz",
      "trusted": true,
-     "snippet": "Расходы на содержание недвижимости в Германии складываются из налогов, страховки, оплаты услуг управляющей компании и коммунальных платежей. В среднем, содержание квартиры обходит…"
+     "snippet": "– 8065 сум за 1 доллар (средневзвешенное значение курса, стабильность поддерживается своевременными мерами по регулированию оттока и притока капитала) • Темп роста населения – 1,5…"
     }
    ]
   },
   {
-   "t": 53.76,
+   "t": 106.7,
+   "do": "fact",
+   "label": "Аренда готового кафе в Чиланзарском районе через агентство ComFort",
+   "value": 2700.0,
+   "unit": "долларов США в месяц",
+   "source_url": "https://realting.uz/chilanzar-district/property-to-rent/commercials?page=2",
+   "source_title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан, страница 2 — realting.uz",
+   "quote": "Ресторан, кафе 360 м² Ташкент, Узбекистан 360 м² 1/1 Деятельность Готовый бизнес кафе для 2 арендаторов 1 арендатор Вьетнамская кухня 2 аре… $2 700 в месяц"
+  },
+  {
+   "t": 106.71,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "calc",
+   "text": "Записываю источник: Аренда готового кафе в Чиланзарском районе через агентство ComFort (realting.uz)",
+   "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials?page=2",
+   "tool": "record_fact",
+   "fact": {
+    "label": "Аренда готового кафе в Чиланзарском районе через агентство ComFort",
+    "value": 2700.0,
+    "unit": "долларов США в месяц",
+    "quote": "Ресторан, кафе 360 м² Ташкент, Узбекистан 360 м² 1/1 Деятельность Готовый бизнес кафе для 2 арендаторов 1 арендатор Вьетнамская кухня 2 аре… $2 700 в месяц",
+    "figure": "2 700",
+    "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials?page=2",
+    "domain": "realting.uz",
+    "title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан, страница 2 — realting.uz"
+   }
+  },
+  {
+   "t": 106.71,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "Читаю: norma.uz",
+   "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
+   "phase": "start",
+   "domain": "norma.uz"
+  },
+  {
+   "t": 107.17,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "Прочитал: Повышен порог обязательного перехода на общие налоги | NORMA.UZ",
+   "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
+   "phase": "done",
+   "domain": "norma.uz",
+   "title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ",
+   "excerpt": "…системы расчетов. С 1 июня 2026 года порог перехода субъектов малого бизнеса на общий налоговый режим привязан к БРВ и повышается с 1 до почти 5 млрд сумов (12 тыс. БРВ). В соответствии с новым порядком с 1.06.2026 г. до 01.01.2030 г. предприниматели (кроме предприятий с госучастием и крупных…",
+   "trusted": true
+  },
+  {
+   "t": 117.12,
+   "do": "fact",
+   "label": "Курс доллара США на 21 ноября 2026 года (norma.uz)",
+   "value": 12004.48,
+   "unit": "сум за доллар США",
+   "source_url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
+   "source_title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ — norma.uz",
+   "quote": "- USD:12004.48 (+0.00) сум"
+  },
+  {
+   "t": 117.13,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "calc",
+   "text": "Записываю источник: Курс доллара США на 21 ноября 2026 года (norma.uz) (norma.uz)",
+   "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
+   "tool": "record_fact",
+   "fact": {
+    "label": "Курс доллара США на 21 ноября 2026 года (norma.uz)",
+    "value": 12004.48,
+    "unit": "сум за доллар США",
+    "quote": "- USD:12004.48 (+0.00) сум",
+    "figure": "12004.48",
+    "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
+    "domain": "norma.uz",
+    "title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ — norma.uz"
+   }
+  },
+  {
+   "t": 117.13,
+   "do": "fact",
+   "label": "Порог перехода на общий налоговый режим с 1 июня 2026 года",
+   "value": 5000000000.0,
+   "unit": "сум в год (12 тыс. БРВ)",
+   "source_url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
+   "source_title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ — norma.uz",
+   "quote": "С 1 июня 2026 года порог перехода субъектов малого бизнеса на общий налоговый режим привязан к БРВ и повышается с 1 до почти 5 млрд сумов (12 тыс. БРВ)."
+  },
+  {
+   "t": 117.14,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "calc",
+   "text": "Записываю источник: Порог перехода на общий налоговый режим с 1 июня 2026 года (norma.uz)",
+   "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
+   "tool": "record_fact",
+   "fact": {
+    "label": "Порог перехода на общий налоговый режим с 1 июня 2026 года",
+    "value": 5000000000.0,
+    "unit": "сум в год (12 тыс. БРВ)",
+    "quote": "С 1 июня 2026 года порог перехода субъектов малого бизнеса на общий налоговый режим привязан к БРВ и повышается с 1 до почти 5 млрд сумов (12 тыс. БРВ).",
+    "figure": "5 млрд",
+    "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
+    "domain": "norma.uz",
+    "title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ — norma.uz"
+   }
+  },
+  {
+   "t": 119.97,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Ищу: кафе Ташкент средний чек посещаемость ресторанный рынок 2026 (spot.uz, gazeta.uz, kursiv.media)",
+   "text": "Ищу: средний чек в кафе Ташкента 2026 цены обед бизнес-ланч (spot.uz, review.uz, gazeta.uz, kursiv.media)",
    "url": null,
    "phase": "start",
-   "query": "кафе Ташкент средний чек посещаемость ресторанный рынок 2026",
+   "query": "средний чек в кафе Ташкента 2026 цены обед бизнес-ланч",
    "sites": [
     "spot.uz",
+    "review.uz",
     "gazeta.uz",
     "kursiv.media"
    ]
   },
   {
-   "t": 56.3,
+   "t": 121.46,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Нашёл результатов: 8 — spot.uz, kz.kursiv.media, gazeta.uz",
+   "text": "Нашёл результатов: 8 — gazeta.uz, spot.uz, kz.kursiv.media",
    "url": null,
    "phase": "results",
-   "query": "кафе Ташкент средний чек посещаемость ресторанный рынок 2026",
+   "query": "средний чек в кафе Ташкента 2026 цены обед бизнес-ланч",
    "results": [
+    {
+     "title": "2GIS выпустил справочник с картой в Ташкенте – Новости Узбекистана – Gazeta",
+     "url": "https://www.gazeta.uz/ru/2019/08/31/map",
+     "domain": "gazeta.uz",
+     "trusted": true,
+     "snippet": "«Пешие специалисты 2GIS собрали информацию о 37 тысячах подъездов жилых домов с диапазонами квартир. Это значит, что по номеру квартиры можно узнать, в какой подъезд заходить», —…"
+    },
     {
      "title": "Как texnomart удвоил средний чек и ускорил продажи за счет рассрочки – Spot",
      "url": "https://www.spot.uz/ru/2025/12/23/alif",
@@ -851,27 +1013,6 @@
      "snippet": "Если раньше разница между Ташкентом и регионами была заметной, то сейчас процент покупателей, выбирающих рассрочку, практически одинаковый по всей стране. Это совпадает с динамико…"
     },
     {
-     "title": "Алматинка сняла серию видео о закрывшихся заведениях города",
-     "url": "https://kz.kursiv.media/2025-11-26/aina-deystvitelno-li-v-almaty-massovo-zakryvayutsya-kafe-i-restorany",
-     "domain": "kz.kursiv.media",
-     "trusted": true,
-     "snippet": "Владислав Есев подчеркнул, что это уже не разовые истории, а системная перестройка рынка, где слабые проекты уходят, а те, кто умеет адаптироваться, выживают. Многим бизнесменам н…"
-    },
-    {
-     "title": "Средний чек в $1000 и 27 нишевых брендов: как Саида Азим построила концепт-стор Moona и кто покупает брендовую одежду – Spot",
-     "url": "https://www.spot.uz/ru/2026/10/21/moona-shop",
-     "domain": "spot.uz",
-     "trusted": true,
-     "snippet": "Саида Азим переехала из Москвы в Ташкент в конце 2022 года и решила создать пространство, где можно было бы собрать нишевые модные бренды, ранее практически недоступные в Узбекист…"
-    },
-    {
-     "title": "Ташкент рассматривает выход на международный рынок капитала через выпуск облигаций – Новости Узбекистана – Gazeta",
-     "url": "https://www.gazeta.uz/ru/2026/10/22/municipal-bonds-tashkent",
-     "domain": "gazeta.uz",
-     "trusted": true,
-     "snippet": "Ужин со звёздами. «Газета» — о ресторанах из гида The Michelin Guide Dubai 2026, ради которых стоит отправиться в путешествие Узбекистан обсуждает с Казахстаном и Кыргызстаном вве…"
-    },
-    {
      "title": "Сколько стоят ифтар-сеты в Алматы и Астане в Рамазан-2026",
      "url": "https://kz.kursiv.media/2026-02-16/aina-skolko-stoit-auyzashar-v-almaty-i-astane-v-2026-godu",
      "domain": "kz.kursiv.media",
@@ -879,415 +1020,188 @@
      "snippet": "Jolly Cafe & Bakery – это сеть городских кофеен в Алматы, специализирующаяся на завтраках, свежей выпечке и блюдах европейской кухни. Средний чек в заведениях составляет от 3 000…"
     },
     {
-     "title": "Материалы с тегом «кафе»",
-     "url": "https://spot.uz/ru/tag/%D0%BA%D0%B0%D1%84%D0%B5",
+     "title": "AI-ланч о внедрении искусственного интеллекта в бизнес – Spot",
+     "url": "https://www.spot.uz/ru/2026/09/28/ai-lunch",
      "domain": "spot.uz",
      "trusted": true,
-     "snippet": "Файзуллоевна Адрес: 100007, Ташкент, ул. Паркент, 26А Почта: …@… [...] Бывшее кафе Jum под эстакадой столичного аэропорта начали реконструировать 7 июля 2023, 19:00 Предпринимател…"
+     "snippet": "29 сентября в Ташкенте пройдет закрытый AI-ланч, организованный совместно с AICA. Мероприятие рассчитано на представителей бизнеса и специалистов, которые уже используют искусстве…"
     },
     {
-     "title": "Юлия Исакина, Aviasales.kz: «Средний чек по международным направлениям вырос примерно на 20%»",
-     "url": "https://kz.kursiv.media/2021-11-12/yuliya-isakina-aviasaleskz-sredniy-chek-po-mezhdunarodnym-napravleniyam-vyros",
-     "domain": "kz.kursiv.media",
+     "title": "В аэропорту Ташкента появятся книжный магазин, камера хранения и кафе на террасе – Spot",
+     "url": "https://www.spot.uz/ru/2024/12/24/airport-lots",
+     "domain": "spot.uz",
      "trusted": true,
-     "snippet": "Один из самых серьезных ударов коронавируса принял на себя туризм: в первые полгода пандемии отрасль была практически остановлена, почти никто не брался делать прогнозы о том, что…"
+     "snippet": "В зале вылета терминала международных авиалиний разыгрывается площадь 8 кв. м под организацию автоматизированной камеры хранения. Стартовая стоимость лота — 144 млн сумов в год (б…"
+    },
+    {
+     "title": "В аэропорту Ташкента открылся бизнес-зал — Anjir Business Lounge – Spot",
+     "url": "https://spot.uz/ru/2025/02/25/anjir-lounge",
+     "domain": "spot.uz",
+     "trusted": true,
+     "snippet": "25 февраля 2025, 12:26 Новости Бизнес. В аэропорту Ташкента открылся бизнес-зал — Anjir Business Lounge. Он рассчитан на 116 человек и управляется компанией VIP Services Group из…"
+    },
+    {
+     "title": "В аэропорту Ташкента заработала официальная служба такси. Цены – Spot",
+     "url": "https://www.spot.uz/ru/2022/09/13/taxi-airport-tashkent",
+     "domain": "spot.uz",
+     "trusted": true,
+     "snippet": "В аэропорту Ташкента заработала официальная служба такси. Как ранее писал Spot, аэропорт Ташкента выбрал официального оператора такси. По итогам аукциона им стала компания Bobur D…"
     }
    ]
   },
   {
-   "t": 59.45,
+   "t": 124.53,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Ищу: Чиланзарский район аренда помещения 100 м2 коммерческое realting (realting.uz, olx.uz)",
+   "text": "Ищу: рынок общепита Узбекистана 2026 рост кафе рестораны Ташкент (spot.uz, review.uz, gazeta.uz, daryo.uz, kun.uz)",
    "url": null,
    "phase": "start",
-   "query": "Чиланзарский район аренда помещения 100 м2 коммерческое realting",
+   "query": "рынок общепита Узбекистана 2026 рост кафе рестораны Ташкент",
    "sites": [
-    "realting.uz",
-    "olx.uz"
+    "spot.uz",
+    "review.uz",
+    "gazeta.uz",
+    "daryo.uz",
+    "kun.uz"
    ]
   },
   {
-   "t": 61.93,
+   "t": 125.92,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Нашёл результатов: 8 — realting.uz",
+   "text": "Нашёл результатов: 8 — spot.uz, gazeta.uz",
    "url": null,
    "phase": "results",
-   "query": "Чиланзарский район аренда помещения 100 м2 коммерческое realting",
+   "query": "рынок общепита Узбекистана 2026 рост кафе рестораны Ташкент",
    "results": [
     {
-     "title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан",
-     "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
-     "domain": "realting.uz",
+     "title": "Идея для бизнеса: как открыть в Узбекистане специализированное кафе и сколько на этом можно заработать – Spot",
+     "url": "https://www.spot.uz/ru/2021/05/19/cafe",
+     "domain": "spot.uz",
      "trusted": true,
-     "snippet": "Этаж 1 Аренда (НЕ ЖИЛОЕ) КОММЕРЧЕСКАЯ НЕДВИЖИМОСТИ!!! Чиланзарский район Ориентир: 3 квартал / Т… $1 200 в месяц Нравится Суперлайк Рекомендовать Рекомендовать Telegram Показать к…"
+     "snippet": "Когда я закрыл эту точку, то понял, что принял правильное решение. На ошибках учатся, я сделал свой вывод. Теперь мы планируем открыть следующее заведение уже с посадочными местам…"
     },
     {
-     "title": "Долгосрочная аренда Коммерческое помещение, 1 100 м², $4 - Ташкент, Узбекистан | #3844227",
-     "url": "https://realting.uz/property-to-rent/3844227",
-     "domain": "realting.uz",
+     "title": "Итоги: 8 трендов в общепите Узбекистана в 2022 году – Spot",
+     "url": "https://www.spot.uz/ru/2022/12/22/restaurants",
+     "domain": "spot.uz",
      "trusted": true,
-     "snippet": "Оплата осуществляется в нацвалюте по курсу ЦБ РУз. Местоположения: г.Ташкент, Чиланзарский район, (ориентир Чиланзар промзона) Телефоны: 908051447, 996297930 Если не отвечаем на з…"
+     "snippet": "Таким образом, игрокам этой отрасли важно вовремя отслеживать и выявлять актуальные тренды, которые во многом предопределят вектор развития рынка на следующий год. Почему доставка…"
     },
     {
-     "title": "Купить коммерческую недвижимость в Чиланзарском районе, Узбекистан, цены",
-     "url": "https://realting.uz/chilanzar-district/commercial",
-     "domain": "realting.uz",
+     "title": "Отсутствие меню на узбекском и цен, нарушение норм. Комитет ...",
+     "url": "https://www.gazeta.uz/ru/2024/10/21/public-catering",
+     "domain": "gazeta.uz",
      "trusted": true,
-     "snippet": "2 075 м² 4 В Чиланзарском районе продается отдельно стоящее здание с готовым гостиничным бизнесом. Объе… $2,00 млн ESTATE AGENT Коммерческое помещение 100 м² 100 м² Продаётся своя…"
+     "snippet": "Комитет по конкуренции выборочно изучил около 700 ресторанов, кафе и столовых по всему Узбекистану. Исследование показало,"
     },
     {
-     "title": "Аренда АРЕНДУ КОММЕРЧЕСКОЕ ПОМЕЩЕНИЕ 233м2 Чиланзар 1 линия, 233 м², $15 - Ташкент, Узбекистан | #3835885",
-     "url": "https://realting.uz/property-to-rent/3835885",
-     "domain": "realting.uz",
+     "title": "Итоги 2019: Санжар Максудов о том, как меняется ресторанный ...",
+     "url": "https://www.spot.uz/ru/2019/12/28/maksudov",
+     "domain": "spot.uz",
      "trusted": true,
-     "snippet": "Мукими улица, Meram Метро Novza (~ 100 м) Описание 🏢 СДАЁТСЯ В АРЕНДУ КОММЕРЧЕСКОЕ ПОМЕЩЕНИЕ ПРЕМИУМ-КЛАССА 📍 Чиланзарский район, в шаговой доступности от станции метро «Новза». О…"
+     "snippet": "Как повлиял приход франшиз на узбекский рынок, что изменится в ресторанной среде в ближайшее время — своим мнением поделился для Spot"
     },
     {
-     "title": "Аренда недвижимости в Чиланзарском районе, Узбекистан на длительный срок - Аренда на месяц, год",
-     "url": "https://realting.uz/chilanzar-district/property-to-rent",
-     "domain": "realting.uz",
+     "title": "Общепиту снизят налог на прибыль в два раза и вернут часть ...",
+     "url": "https://www.gazeta.uz/ru/2024/09/04/public-catering",
+     "domain": "gazeta.uz",
      "trusted": true,
-     "snippet": "Коммерческое помещение 90 м² Ташкент, Узбекистан Площадь 90 м² Этаж 1 Срочно коммерческое помещение в центре города Ц-5 вдоль дороги! Идеальное место для бизнеса… $2 000 в месяц Н…"
+     "snippet": "Предприятиям общепита в Узбекистане в два раза снизят ставку налога на прибыль до 2028 года. Им также возвратят часть НДС в виде кешбэка —"
     },
     {
-     "title": "Снять помещения под производство на месяц в Чиланзарском районе, Узбекистан",
-     "url": "https://realting.uz/chilanzar-district/property-to-rent/manufactures",
-     "domain": "realting.uz",
+     "title": "Узбекистан откроет логистический центр в порту Поти в 2027 году и отменит сборы на импорт грузовиков – Новости Узбекистана – Gazeta",
+     "url": "https://www.gazeta.uz/ru/2026/08/18/projets-uzbekistan",
+     "domain": "gazeta.uz",
      "trusted": true,
-     "snippet": "$7 000 в месяц Частный продавец Русский 🏭 Аренда производственного помещения — 1 000 м², Ташкент (Чиланзар) 🏭 Аренда производственного помещения — 1 000 м², Ташкент (Чиланзар) Сда…"
+     "snippet": "Порог перехода на уплату НДС был повышен с 1 млрд до 5 млрд сумов. Кафе и ресторанам вернули 100 млрд сумов НДС в виде кешбэка. За счёт введения нулевой ставки НДС на сельскохозяй…"
     },
     {
-     "title": "Аренда АРЕНДА нежилого помещения Торговый центр Чиланзар, 250 м², $1 800 - Ташкент, Узбекистан | #3874041",
-     "url": "https://realting.uz/property-to-rent/3874041",
-     "domain": "realting.uz",
+     "title": "В Ташкенте внедрят «бухарский опыт» с открытием на крышах ...",
+     "url": "https://www.gazeta.uz/ru/2022/06/07/roof-cafe",
+     "domain": "gazeta.uz",
      "trusted": true,
-     "snippet": "ID: 3874041 ID объекта на Realting Нравится Суперлайк Рекомендовать Рекомендовать Местонахождение Показать на карте Страна Узбекистан Город Ташкент Район Чиланзарский район Метро…"
+     "snippet": "В Бухаре на крышах гостиниц и магазинов открывают заведения общепита, а также планируют на первых этажах зданий госучреждений, расположенных на"
     },
     {
-     "title": "Снять офис в аренду на долгий срок в Чиланзарском районе, Узбекистан - Аренда помещений под офис",
-     "url": "https://realting.uz/chilanzar-district/property-to-rent/offices",
-     "domain": "realting.uz",
+     "title": "«Рестораны делают города пешеходными» — урбанисты ...",
+     "url": "https://www.gazeta.uz/ru/2024/10/11/horeca",
+     "domain": "gazeta.uz",
      "trusted": true,
-     "snippet": "Площадь 50 м² Количество этажей 1 В аренду нежилое помещение Халклар Дустлиги 100 м от метро вторая линия Площадь 50 КВ… $700 в месяц Нравится Суперлайк Рекомендовать Рекомендоват…"
+     "snippet": "Общепит развивает городскую среду, задаёт ритм жизни и создаёт облик города. Кафе и рестораны являются неотъемлемой частью городской"
     }
    ]
   },
   {
-   "t": 67.34,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "Читаю: realting.uz",
-   "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
-   "phase": "start",
-   "domain": "realting.uz"
-  },
-  {
-   "t": 68.41,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "Прочитал: Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан",
-   "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
-   "phase": "done",
-   "domain": "realting.uz",
-   "title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан",
-   "excerpt": "…Оставить заявку Катартал / Перекресток Шухрат 2 этажа / 536м2 Ташкент, Узбекистан 536 м² 2 Аренда коммерческого собственного помещения. Район: Чиланзарский район Улица: Катар… $10 720 в месяц Показать контакты Пожалуйста, скажите арендодателю, что Вы нашли это объявление на Realting.uz Агентство…",
-   "trusted": true
-  },
-  {
-   "t": 74.1,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "Ищу: налог с оборота порог 2026 кафе общественное питание ставка (soliq.uz, lex.uz, norma.uz)",
-   "url": null,
-   "phase": "start",
-   "query": "налог с оборота порог 2026 кафе общественное питание ставка",
-   "sites": [
-    "soliq.uz",
-    "lex.uz",
-    "norma.uz"
-   ]
-  },
-  {
-   "t": 78.29,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "Нашёл результатов: 8 — gazeta.norma.uz, norma.uz, vopros.norma.uz",
-   "url": null,
-   "phase": "results",
-   "query": "налог с оборота порог 2026 кафе общественное питание ставка",
-   "results": [
-    {
-     "title": "Какие изменения ожидаются в Налоговом кодексе на 2026 год",
-     "url": "https://gazeta.norma.uz/publish/doc/text212725_kakie_izmeneniya_ojidayutsya_v_nalogovom_kodekse_na_2026_god?paper=ntv",
-     "domain": "gazeta.norma.uz",
-     "trusted": true,
-     "snippet": "Индивидуальные предприниматели и самозанятые теперь будут уплачивать налог с оборота со всей суммы, не превышающей 1 млрд сум. (ст. 461 НК). Для них вводится единая ставка налога…"
-    },
-    {
-     "title": "Какие изменения ожидаются в Налоговом кодексе на 2026 год",
-     "url": "https://gazeta.norma.uz/publish/doc/text212725_kakie_izmeneniya_ojidayutsya_v_nalogovom_kodekse_na_2026_god",
-     "domain": "gazeta.norma.uz",
-     "trusted": true,
-     "snippet": "Индивидуальные предприниматели и самозанятые теперь будут уплачивать налог с оборота со всей суммы, не превышающей 1 млрд сум. (ст. 461 НК). Для них вводится единая ставка налога…"
-    },
-    {
-     "title": "Что ждет бухгалтера при заполнении новой формы Расчета налога с оборота",
-     "url": "https://gazeta.norma.uz/publish/doc/text168869_chto_jdet_buhgaltera_pri_zapolnenii_novoy_formy_rascheta_naloga_s_oborota",
-     "domain": "gazeta.norma.uz",
-     "trusted": true,
-     "snippet": "Но в данном случае малое предприятие общепита имеет преференцию при определении порога для перехода на НДС и налог на прибыль, поэтому сумму дохода, полученного от физлиц с примен…"
-    },
-    {
-     "title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ",
-     "url": "https://www.norma.uz/uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-     "domain": "norma.uz",
-     "trusted": true,
-     "snippet": "С 1 июня 2026 года в гостиницах и ресторанах официально разрешено принимать наличные платежи при продаже алкогольной и табачной продукции. При покупке напитков коды цифровой марки…"
-    },
-    {
-     "title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ",
-     "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-     "domain": "norma.uz",
-     "trusted": true,
-     "snippet": "С 1 июня 2026 года в гостиницах и ресторанах официально разрешено принимать наличные платежи при продаже алкогольной и табачной продукции. При покупке напитков коды цифровой марки…"
-    },
-    {
-     "title": "Каталог вопросов | vopros.norma.uz",
-     "url": "http://www.vopros.norma.uz/question/group/606",
-     "domain": "vopros.norma.uz",
-     "trusted": true,
-     "snippet": "Показать ответ В данной ситуации у ИП возникает обязательство по уплате налога с оборота. Далее 13.01.2026 [ ответов: 1] Применение упрощенного порядка налогообложения налогом на…"
-    },
-    {
-     "title": "№09 газеты «Налоговые и таможенные вести» от 27 февраля 2024 года – Gazeta.Norma.uz",
-     "url": "https://gazeta.norma.uz?paper=ntv&issue=51119",
-     "domain": "gazeta.norma.uz",
-     "trusted": true,
-     "snippet": "налог, предназначенный для предприятий с совокупным доходом до 500 млн сум. – 25 млн в год. За январь оплатили исходя из этой суммы. Однако районная налоговая инспекция инкассовым…"
-    },
-    {
-     "title": "С каких доходов не надо платить налог с оборота",
-     "url": "https://gazeta.norma.uz/publish/doc/text171157_s_kakih_dohodov_ne_nado_platit_nalog_s_oborota",
-     "domain": "gazeta.norma.uz",
-     "trusted": true,
-     "snippet": "первоначального вклада ООО «АВС» на 15 000 тыс. сум. (45 000 – 30 000). Сумма в 15 000 сум. считается дивидендами, облагается налогом у источника выплаты по ставке 5 % (п. 11 ч. 1…"
-    }
-   ]
-  },
-  {
-   "t": 82.14,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "Бюджет поиска исчерпан; прочитаю ещё одну страницу о налоговом пороге и запишу факты об аренде.",
-   "url": null
-  },
-  {
-   "t": 82.15,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "Читаю: norma.uz",
-   "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-   "phase": "start",
-   "domain": "norma.uz"
-  },
-  {
-   "t": 83.21,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "Прочитал: Повышен порог обязательного перехода на общие налоги | NORMA.UZ",
-   "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-   "phase": "done",
-   "domain": "norma.uz",
-   "title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ",
-   "excerpt": "…прозрачной системы расчетов. С 1 июня 2026 года порог перехода субъектов малого бизнеса на общий налоговый режим привязан к БРВ и повышается с 1 до почти 5 млрд сумов (12 тыс. БРВ). В соответствии с новым порядком с 1.06.2026 г. до 01.01.2030 г. предприниматели (кроме предприятий с госучастием и…",
-   "trusted": true
-  },
-  {
-   "t": 83.22,
+   "t": 130.87,
    "do": "fact",
-   "label": "Аренда помещения на первой линии вдоль дороги в Чиланзарском районе, долларов в месяц",
-   "value": 2500.0,
+   "label": "Аренда коммерческого помещения в Чиланзарском районе, объявление агентства Domio",
+   "value": 1500.0,
    "unit": "долларов США в месяц",
-   "source_url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
-   "source_title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан — realting.uz",
-   "quote": "$2 500"
+   "source_url": "https://realting.uz/chilanzar-district/property-to-rent/commercials?page=2",
+   "source_title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан, страница 2 — realting.uz",
+   "quote": "Коммерческое помещение 100 м² Ташкент, Узбекистан 1 100 м² 1 $1 500 в месяц"
   },
   {
-   "t": 83.23,
+   "t": 130.87,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
-   "text": "Записываю источник: Аренда помещения на первой линии вдоль дороги в Чиланзарском районе, долларов в месяц (realting.uz)",
-   "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
+   "text": "Записываю источник: Аренда коммерческого помещения в Чиланзарском районе, объявление агентства Domio (realting.uz)",
+   "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials?page=2",
    "tool": "record_fact",
    "fact": {
-    "label": "Аренда помещения на первой линии вдоль дороги в Чиланзарском районе, долларов в месяц",
-    "value": 2500.0,
+    "label": "Аренда коммерческого помещения в Чиланзарском районе, объявление агентства Domio",
+    "value": 1500.0,
     "unit": "долларов США в месяц",
-    "quote": "$2 500",
-    "figure": "2 500",
-    "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
+    "quote": "Коммерческое помещение 100 м² Ташкент, Узбекистан 1 100 м² 1 $1 500 в месяц",
+    "figure": "1 500",
+    "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials?page=2",
     "domain": "realting.uz",
-    "title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан — realting.uz"
+    "title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан, страница 2 — realting.uz"
    }
   },
   {
-   "t": 91.27,
-   "do": "fact",
-   "label": "Курс доллара США к суму на 18.11.2026 (norma.uz)",
-   "value": 12010.45,
-   "unit": "сум за доллар",
-   "source_url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-   "source_title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ — norma.uz",
-   "quote": "Курс валют 2026-11-18 - USD:12010.45 (+0.00) сум"
-  },
-  {
-   "t": 91.27,
+   "t": 130.88,
    "do": "say",
    "type": "run.activity",
-   "kind": "calc",
-   "text": "Записываю источник: Курс доллара США к суму на 18.11.2026 (norma.uz) (norma.uz)",
-   "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-   "tool": "record_fact",
-   "fact": {
-    "label": "Курс доллара США к суму на 18.11.2026 (norma.uz)",
-    "value": 12010.45,
-    "unit": "сум за доллар",
-    "quote": "Курс валют 2026-11-18 - USD:12010.45 (+0.00) сум",
-    "figure": "12010.45",
-    "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-    "domain": "norma.uz",
-    "title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ — norma.uz"
-   }
+   "kind": "read",
+   "text": "Читаю: gazeta.uz",
+   "url": "https://www.gazeta.uz/ru/2026/08/18/projets-uzbekistan",
+   "phase": "start",
+   "domain": "gazeta.uz"
   },
   {
-   "t": 91.28,
-   "do": "fact",
-   "label": "Порог перехода малого бизнеса на общий налоговый режим с 1 июня 2026 года, в базовых расчётных величинах",
-   "value": 12000.0,
-   "unit": "БРВ",
-   "source_url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-   "source_title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ — norma.uz",
-   "quote": "С 1 июня 2026 года порог перехода субъектов малого бизнеса на общий налоговый режим привязан к БРВ и повышается с 1 до почти 5 млрд сумов (12 тыс. БРВ)."
-  },
-  {
-   "t": 91.28,
+   "t": 132.4,
    "do": "say",
    "type": "run.activity",
-   "kind": "calc",
-   "text": "Записываю источник: Порог перехода малого бизнеса на общий налоговый режим с 1 июня 2026 года, в базовых расчётных величинах (norma.uz)",
-   "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-   "tool": "record_fact",
-   "fact": {
-    "label": "Порог перехода малого бизнеса на общий налоговый режим с 1 июня 2026 года, в базовых расчётных величинах",
-    "value": 12000.0,
-    "unit": "БРВ",
-    "quote": "С 1 июня 2026 года порог перехода субъектов малого бизнеса на общий налоговый режим привязан к БРВ и повышается с 1 до почти 5 млрд сумов (12 тыс. БРВ).",
-    "figure": "12 тыс",
-    "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-    "domain": "norma.uz",
-    "title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ — norma.uz"
-   }
+   "kind": "read",
+   "text": "Прочитал: Узбекистан откроет логистический центр в порту Поти в 2027 году и отменит сборы на импорт…",
+   "url": "https://www.gazeta.uz/ru/2026/08/18/projets-uzbekistan/",
+   "phase": "done",
+   "domain": "gazeta.uz",
+   "title": "Узбекистан откроет логистический центр в порту Поти в 2027 году и отменит сборы на импорт грузовиков – Новости Узбекистана – Gazeta",
+   "excerpt": "…перевозок. Ўзбек тилида O‘zbek tilida 18 августа 2026, 11:55 Экономика В Узбекистане в 2026 году планируется начать реализацию 105 новых промышленных и инфраструктурных проектов общей стоимостью 27 млрд долларов. Об этом президент Шавкат Мирзиёев сообщил 18 августа на открытом диалоге с…",
+   "trusted": true
   },
   {
-   "t": 91.29,
-   "do": "fact",
-   "label": "Минимальный размер оплаты труда в Узбекистане (norma.uz, 18.11.2026)",
-   "value": 1360000.0,
-   "unit": "сум в месяц",
-   "source_url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-   "source_title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ — norma.uz",
-   "quote": "- МРОТ: 1 360 000 сум"
-  },
-  {
-   "t": 91.3,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "calc",
-   "text": "Записываю источник: Минимальный размер оплаты труда в Узбекистане (norma.uz, 18.11.2026) (norma.uz)",
-   "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-   "tool": "record_fact",
-   "fact": {
-    "label": "Минимальный размер оплаты труда в Узбекистане (norma.uz, 18.11.2026)",
-    "value": 1360000.0,
-    "unit": "сум в месяц",
-    "quote": "- МРОТ: 1 360 000 сум",
-    "figure": "1 360 000",
-    "url": "https://www.norma.uz/novoe_v_zakonodatelstve/povyshen_porog_obyazatelnogo_perehoda_na_obshchie_nalogi",
-    "domain": "norma.uz",
-    "title": "Повышен порог обязательного перехода на общие налоги | NORMA.UZ — norma.uz"
-   }
-  },
-  {
-   "t": 96.23,
+   "t": 151.28,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Проверю режим для ИП и вариант кредита с льготным периодом.",
+   "text": "Данных достаточно: аренда, зарплаты, статистика района и порог по налогам. Теперь пишу разделы плана.",
    "url": null
   },
   {
-   "t": 96.24,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "calc",
-   "text": "Сравниваю налоговые режимы",
-   "url": null,
-   "tool": "compare_tax_regimes",
-   "figures": [
-    {
-     "key": "tax_year",
-     "value": 24760000,
-     "unit": "uzs_year"
-    },
-    {
-     "key": "sales_year",
-     "value": 1728000000,
-     "unit": "uzs_year"
-    }
-   ],
-   "regime": "turnover_tax"
-  },
-  {
-   "t": 96.26,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "calc",
-   "text": "Считаю платёж по кредиту",
-   "url": null,
-   "tool": "what_if_loan",
-   "figures": [
-    {
-     "key": "payment",
-     "value": 8929984,
-     "unit": "uzs_month"
-    },
-    {
-     "key": "interest",
-     "value": 91899539,
-     "unit": "uzs"
-    }
-   ]
-  },
-  {
-   "t": 119.53,
+   "t": 151.29,
    "do": "say",
    "type": "run.step",
    "step": "write"
   },
   {
-   "t": 119.55,
+   "t": 151.31,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1297,16 +1211,16 @@
    "title": "Описание бизнеса и продукта"
   },
   {
-   "t": 119.57,
+   "t": 151.34,
    "do": "tool",
    "name": "save_section",
    "args": {
     "section_id": "business",
-    "markdown": "Это новое кафе в Чиланзарском районе Ташкента, оформленное как ООО (МЧЖ). В описании владелец указал только формат и место — «Kafe, Chilonzor tumani», поэтому меню, концепция и размер зала в расчёте не заложены: план считает выручку от двух вещей — среднего чека 60 000 сум и числа гостей в день. Гости — жители окрестных кварталов и люди, которые проходят или проезжают мимо точки; кафе работает 30 дней в месяц, без выходных. Перед подачей заявки в банк владельцу стоит дописать одну страницу: какая кухня, сколько посадочных мест и чем кафе отличается от соседних."
+    "markdown": "Это новое кафе в Чиланзарском районе Ташкента. Форма — ООО (МЧЖ), режим — налог с оборота. Владелец описал бизнес коротко: кафе в Чиланзаре, поэтому меню, формат зала и адрес в плане не расписаны — их ещё предстоит определить до подачи заявки в банк.\n\nРасчёт построен на пяти работниках, среднем чеке 60 000 сум и 80 клиентах в день в ожидаемом сценарии. Это кафе на 81–198 млн сум выручки в месяц в зависимости от потока, то есть небольшая точка, которая живёт за счёт ежедневных гостей из окружающих махаллей и тех, кто работает рядом.\n\nКлиенты — жители окрестных домов, сотрудники ближних офисов и магазинов, семьи и молодёжь района. Ниша не задана: чем кафе будет отличаться от восьми заведений в радиусе 500 метров, владельцу нужно решить до открытия, иначе он будет конкурировать только ценой."
    }
   },
   {
-   "t": 127.64,
+   "t": 155.21,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1316,16 +1230,16 @@
    "title": "Рынок и конкуренты"
   },
   {
-   "t": 127.69,
+   "t": 155.24,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Чиланзарский район — густонаселённый: на начало 2026 года здесь живут 263 700 человек, по данным Агентства статистики (stat.uz). Услуги по проживанию и питанию в районе за 2025 год составили 1 774,6 млрд сум против 1 386,2 млрд сум годом раньше — рынок растёт, по тем же данным stat.uz. При этом конкуренция рядом с выбранной точкой плотная: в радиусе 500 метров не меньше 8 заведений (Dolce Freddo в 89 м, Green в 117 м, Bistro в 146 м), по открытым картам. Аренда в районе заметная: помещения вдоль дороги предлагают по 2 500 долларов в месяц за 160 м², а готовое кафе на 369 м² — по 3 500 долларов в месяц, по объявлениям realting.uz (на 18.11.2026 курс 12 010,45 сум за доллар, norma.uz). Картина уверенная по населению и обороту отрасли, но не по спросу именно на вашу точку: чтобы понять её, нужны наблюдения за потоком людей у входа.",
+    "markdown": "Чиланзар — плотный жилой район: на начало 2026 года здесь 263,7 тыс. постоянных жителей, по данным Агентства статистики (stat.uz). Оборот услуг по проживанию и питанию в районе за 2025 год составил 1 774,6 млрд сум против 1 386,2 млрд сум за 2024 год по stat.uz — спрос на еду вне дома в районе растёт. Действующих субъектов предпринимательства в районе 11 043 на 1 января 2026 года (stat.uz).\n\nКонкуренция рядом с точкой высокая: по открытым картам в радиусе 500 метров не меньше 8 кафе, кофеен и десертных, в том числе Dolce Freddo в 89 м, Green в 117 м и Bistro в 146 м. Это минимум, часть точек на карты не попала. Вокруг около 7 100 жителей и не меньше 15 мест, которые приводят клиентов.\n\nАренда в районе: по объявлениям realting.uz готовое помещение под кафе на ул. Мукими площадью 369 м² сдаётся за 3 500 $ в месяц, это 9 $ за м²; готовый бизнес кафе на 360 м² — 2 700 $ в месяц, помещение 100 м² — 1 500 $ в месяц. Курс на 21 ноября 2026 года — 12 004,48 сум за доллар (norma.uz). Заложенная в плане аренда 24 млн сум в месяц выглядит реальной для небольшого помещения, но не для большой площади в первой линии.\n\nНасколько картина надёжна: статистика района официальная, аренда — по нескольким текущим объявлениям, число конкурентов — нижняя граница по картам. Число клиентов и средний чек измерить заранее нельзя, это оценка.",
     "section_id": "market"
    }
   },
   {
-   "t": 127.69,
+   "t": 155.25,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
@@ -1333,36 +1247,36 @@
    "url": null
   },
   {
-   "t": 131.38,
+   "t": 158.5,
    "do": "fact",
-   "label": "Аренда готового кафе в Чиланзарском районе, долларов в месяц",
-   "value": 3500.0,
-   "unit": "долларов США в месяц",
-   "source_url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
-   "source_title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан — realting.uz",
-   "quote": "$3 500"
+   "label": "Площадь помещения под кафе на ул. Мукими в объявлении realting.uz",
+   "value": 369.0,
+   "unit": "м²",
+   "source_url": "https://realting.uz/property-to-rent/3839407",
+   "source_title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 500 - Ташкент, Узбекистан | #3839407 — realting.uz",
+   "quote": "Общая площадь: 369 м²"
   },
   {
-   "t": 131.38,
+   "t": 158.5,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
-   "text": "Записываю источник: Аренда готового кафе в Чиланзарском районе, долларов в месяц (realting.uz)",
-   "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
+   "text": "Записываю источник: Площадь помещения под кафе на ул. Мукими в объявлении realting.uz (realting.uz)",
+   "url": "https://realting.uz/property-to-rent/3839407",
    "tool": "record_fact",
    "fact": {
-    "label": "Аренда готового кафе в Чиланзарском районе, долларов в месяц",
-    "value": 3500.0,
-    "unit": "долларов США в месяц",
-    "quote": "$3 500",
-    "figure": "3 500",
-    "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
+    "label": "Площадь помещения под кафе на ул. Мукими в объявлении realting.uz",
+    "value": 369.0,
+    "unit": "м²",
+    "quote": "Общая площадь: 369 м²",
+    "figure": "369",
+    "url": "https://realting.uz/property-to-rent/3839407",
     "domain": "realting.uz",
-    "title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан — realting.uz"
+    "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 500 - Ташкент, Узбекистан | #3839407 — realting.uz"
    }
   },
   {
-   "t": 136.48,
+   "t": 162.82,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1372,16 +1286,16 @@
    "title": "Рынок и конкуренты"
   },
   {
-   "t": 136.5,
+   "t": 162.85,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Чиланзарский район — густонаселённый: на начало 2026 года здесь живут 263 700 человек, по данным Агентства статистики (stat.uz). Услуги по проживанию и питанию в районе за 2025 год составили 1 774,6 млрд сум, и это заметно больше, чем годом раньше, по тем же данным stat.uz: рынок растёт. Но конкуренция рядом с точкой плотная — в радиусе 500 метров не меньше 8 заведений (Dolce Freddo в 89 м, Green в 117 м, Bistro в 146 м), по открытым картам. Аренда в районе недешёвая: помещение на первой линии вдоль дороги предлагают за 2 500 долларов в месяц, готовое кафе под аренду — за 3 500 долларов в месяц, по объявлениям realting.uz (на 18.11.2026 курс 12 010,45 сум за доллар, norma.uz). Картина уверенная по числу жителей и по обороту отрасли, но не по спросу на конкретную точку: сколько людей пройдёт мимо входа в обед и вечером, знает только наблюдение на месте.",
+    "markdown": "Чиланзар — плотный жилой район: на начало 2026 года здесь 263,7 тыс. постоянных жителей, по данным Агентства статистики (stat.uz). Оборот услуг по проживанию и питанию в районе за 2025 год составил 1 774,6 млрд сум, по stat.uz — спрос на еду вне дома в районе большой. Действующих субъектов предпринимательства в районе 11 043 на 1 января 2026 года (stat.uz).\n\nКонкуренция рядом с точкой высокая: по открытым картам в радиусе 500 метров не меньше 8 кафе, кофеен и десертных, в том числе Dolce Freddo в 89 м, Green в 117 м и Bistro в 146 м. Это минимум, часть точек на карты не попала. Вокруг около 7 100 жителей и не меньше 15 мест, которые приводят клиентов.\n\nАренда в районе: по объявлениям realting.uz готовое помещение под кафе на ул. Мукими сдаётся за 3 500 $ в месяц, это 9 $ за м²; готовый бизнес кафе — 2 700 $ в месяц. Курс на 21 ноября 2026 года — 12 004,48 сум за доллар (norma.uz). Заложенная в плане аренда 24 млн сум в месяц выглядит реальной для небольшого помещения, но не для большой площади в первой линии.\n\nНасколько картина надёжна: статистика района официальная, аренда — по нескольким текущим объявлениям, число конкурентов — нижняя граница по картам. Число клиентов и средний чек заранее измерить нельзя, это оценка.",
     "section_id": "market"
    }
   },
   {
-   "t": 139.92,
+   "t": 165.22,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1391,16 +1305,16 @@
    "title": "План продаж"
   },
   {
-   "t": 139.96,
+   "t": 165.25,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "План стоит на двух цифрах: средний чек 60 000 сум и число гостей. Плохой сценарий — 45 гостей в день (выручка 81 000 000 сум в месяц), ожидаемый — 80 гостей (144 000 000 сум), хороший — 110 гостей (198 000 000 сум). Средний чек 60 000 сум — нижняя граница ориентира команды для кафе в Ташкенте (60 000 – 140 000 сум), то есть план осторожный по чеку; по числу гостей ожидаемые 80 в день попадают в диапазон 60 – 220 из той же оценки команды, надёжность которой низкая. 30 рабочих дней в месяц — это работа без выходных, проверьте, что персонал и вы сами это выдержите. Напомню: цифры взяты из вашего ввода, а не измерены на месте.",
+    "markdown": "Сценарии различаются только числом гостей в день. Средний чек 60 000 сум одинаковый во всех трёх: это нижняя граница типичного диапазона для Ташкента (60 000–140 000 сум) по оценке команды, а не измеренные данные, надёжность низкая.\n\nПлохой сценарий — 45 гостей в день, это 81 млн сум в месяц. Ожидаемый — 80 гостей, 144 млн сум в месяц и 1 728 млн сум в год. Хороший — 110 гостей, 198 млн сум в месяц. Расчёт на 30 рабочих дней.\n\nОжидаемые 80 гостей в день — выше нижней границы типичного диапазона (60–220 в день, оценка команды), но ближе к нижней части. Для нового кафе в районе, где в радиусе 500 метров уже не меньше 8 конкурентов, это скорее смелая, чем осторожная оценка: первые месяцы обычно слабее. Проверяйте фактические чеки каждую неделю.",
     "section_id": "sales"
    }
   },
   {
-   "t": 146.61,
+   "t": 173.26,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1410,43 +1324,16 @@
    "title": "Организация деятельности"
   },
   {
-   "t": 146.64,
+   "t": 173.3,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Аренда 24 000 000 сум в месяц — главный постоянный расход. По объявлениям realting.uz готовое кафе в Чиланзарском районе сдают за 3 500 долларов в месяц, а при курсе 12 010,45 сум за доллар (norma.uz, 18.11.2026) это около 42 млн сум — значит, ваша ставка 24 000 000 сум для района скорее скромная, и при подборе помещения в хорошем месте её придётся пересмотреть. Продукты и напитки — 35% выручки (50 400 000 сум в ожидаемом сценарии); в Ташкенте эта доля обычно определяется меню, поэтому при кухне с большим количеством мяса проверьте её отдельно. Прочие расходы 6 000 000 сум в месяц покрывают коммунальные услуги, уборку, POS-терминал, маркетинг и мелочи — при зале с кондиционерами летом и отоплением зимой этой суммы может не хватить, заложите резерв. Заведения работают 30 дней в месяц, то есть без выходных; закупки и график поставок нужно строить под это.",
+    "markdown": "Аренда 24 млн сум в месяц — самая крупная постоянная статья. По объявлениям realting.uz в Чиланзарском районе готовое помещение под кафе сдаётся за 3 500 $ в месяц (9 $ за м²), готовый бизнес кафе — 2 700 $ в месяц; курс 12 004,48 сум за доллар на 21 ноября 2026 года (norma.uz). То есть 24 млн сум — это примерно уровень небольшого помещения, а не большой площади в первой линии: при 9 $ за м² этого хватит не более чем на маленький зал. Если арендодатель просит больше, ломается вся экономика.\n\nПродукты и напитки — 35% от выручки, в ожидаемом сценарии 50 400 000 сум в месяц. Прочие постоянные расходы — 6 млн сум: коммунальные услуги, интернет, вывоз мусора, санитария, реклама, расходники. Коммунальные платежи в кафе зависят от кухни и вытяжки, поэтому заложите их проверку по счётчикам до подписания договора аренды.\n\nРабота 30 дней в месяц означает график без выходных — для кафе в жилом районе это нормально, но требует смен и подмены повара на время отпуска и больничного.",
     "section_id": "operations"
    }
   },
   {
-   "t": 146.64,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "Проверка отклонила цифр: 1, исправляю",
-   "url": null
-  },
-  {
-   "t": 151.33,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "write",
-   "text": "Пишу раздел «Организация деятельности»",
-   "url": null,
-   "section": "operations",
-   "title": "Организация деятельности"
-  },
-  {
-   "t": 151.38,
-   "do": "tool",
-   "name": "save_section",
-   "args": {
-    "markdown": "Аренда 24 000 000 сум в месяц — главный постоянный расход. По объявлениям realting.uz готовое кафе в Чиланзарском районе сдают за 3 500 долларов в месяц; курс на 18.11.2026 — 12 010,45 сум за доллар (norma.uz), так что сравнивайте ставку в сумах с рыночной ценой в долларах сами, до подписания договора. Продукты и напитки — 35% выручки (50 400 000 сум в ожидаемом сценарии); эта доля сильно зависит от меню, при кухне с большим количеством мяса проверьте её отдельно. Прочие расходы 6 000 000 сум в месяц покрывают коммунальные услуги, уборку, терминал, маркетинг и мелочи — при зале с кондиционерами летом и отоплением зимой этой суммы может не хватить, заложите резерв. Заведение работает 30 дней в месяц, без выходных; закупки и график поставок нужно строить под это.",
-    "section_id": "operations"
-   }
-  },
-  {
-   "t": 155.39,
+   "t": 186.68,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1456,43 +1343,16 @@
    "title": "Персонал"
   },
   {
-   "t": 155.41,
+   "t": 186.71,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Пять человек с фондом оплаты труда 30 000 000 сум в месяц — это в среднем 6 000 000 сум на работника. Для кафе этого мало: вакансии официантов в Ташкенте на hh.uz указывают 8 000 000 – 13 000 000 сум в месяц до вычета налогов, а среднемесячная зарплата по Чиланзарскому району за 2025 год — 7 282 875,8 сум, по данным Агентства статистики (stat.uz). Если платить по рынку, фонд оплаты труда вырастет, и прибыль в ожидаемом сценарии уменьшится. Социальный налог — 43 200 000 сум в год, он начисляется сверх зарплаты и входит в расходы. НДФЛ 43 200 000 сум в год удерживается из зарплаты работников и расходом бизнеса не является. Пятеро — это минимум: повар, два официанта, кассир-администратор и уборщик; при 80 гостях в день без выходных подмены придётся закладывать заранее.",
+    "markdown": "Пять работников, фонд оплаты труда 30 млн сум в месяц, в среднем 6 млн сум на человека. По вакансиям на hh.uz в Ташкенте официант в кафе получает от 8 000 000 сум в месяц до вычета налогов, повар — от 5 000 000 сум на руки; значит, 6 млн сум в среднем — реальная, но не высокая зарплата, за такие деньги людей придётся искать и удерживать.\n\nСоциальный налог — 43 200 000 сум в год, он входит в расчёт прибыли. НДФЛ 43 200 000 сум в год удерживается из зарплаты работника и расходом бизнеса не является.\n\nПять человек на 80 гостей в день — это повар, два сотрудника на зале или кассе, кухонный работник и управляющий или сменщик. При хорошем сценарии (110 гостей) рук может не хватить, при плохом — персонал будет простаивать: штат стоит пересматривать по факту загрузки первых месяцев.",
     "section_id": "staff"
    }
   },
   {
-   "t": 155.41,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "Проверка отклонила цифр: 1, исправляю",
-   "url": null
-  },
-  {
-   "t": 158.12,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "write",
-   "text": "Пишу раздел «Персонал»",
-   "url": null,
-   "section": "staff",
-   "title": "Персонал"
-  },
-  {
-   "t": 158.17,
-   "do": "tool",
-   "name": "save_section",
-   "args": {
-    "markdown": "Пять человек с фондом оплаты труда 30 000 000 сум в месяц — это в среднем 6 000 000 сум на работника. Для кафе этого мало: вакансия официанта в Ташкенте на hh.uz указывает 8 000 000 сум в месяц до вычета налогов и выше, а среднемесячная зарплата по Чиланзарскому району за 2025 год — 7 282 875,8 сум, по данным Агентства статистики (stat.uz). Если платить по рынку, фонд оплаты труда вырастет, и прибыль в ожидаемом сценарии уменьшится. Социальный налог — 43 200 000 сум в год, он начисляется сверх зарплаты и входит в расходы бизнеса. НДФЛ 43 200 000 сум в год удерживается из зарплаты работников и расходом бизнеса не является. Пятеро — это минимум: повар, два официанта, кассир-администратор и уборщик; при 80 гостях в день без выходных подмену нужно предусмотреть заранее.",
-    "section_id": "staff"
-   }
-  },
-  {
-   "t": 162.25,
+   "t": 191.36,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1502,43 +1362,16 @@
    "title": "Стартовые затраты и источники финансирования"
   },
   {
-   "t": 162.27,
+   "t": 191.4,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Старт стоит 350 000 000 сум. Из них 150 000 000 сум — ваши собственные деньги (42,9%), остальные 200 000 000 сум вы просите у банка. Разрыва в финансировании нет: своих средств и кредита ровно хватает на смету. Смета в расчёте дана одной строкой, «стартовые затраты всего», без разбивки; банк попросит расшифровку, и её нужно составить до подачи заявки: ремонт и вывеска, кухонное и холодильное оборудование, мебель и посуда, касса и POS, первый запас продуктов, депозит по аренде, регистрация и разрешения. Держите 10–15% сметы как резерв на непредвиденное — ремонт почти всегда дороже первого расчёта. Просить стоит ровно 200 000 000 сум: чем больше сумма, тем выше платёж, а платёж в плохом сценарии не покрывается (об этом в разделе «Финансовый прогноз»).",
+    "markdown": "Нужно 350 000 000 сум. Из них 150 000 000 сум — собственные средства владельца (42,9%), 200 000 000 сум — запрашиваемый кредит. Недостающей суммы нет: источники покрывают стоимость проекта ровно.\n\n350 000 000 сум — верхняя граница типичного диапазона стартовых затрат для кафе в Ташкенте (200 000 000–350 000 000 сум, оценка команды, не измеренные данные). Цель кредита в плане — основные средства: оборудование кухни, мебель, ремонт и оснащение зала.\n\nСлабое место заявки: в плане стартовые затраты стоят одной строкой, без разбивки по статьям. Банк почти наверняка попросит смету с ценами поставщиков — на оборудование, вентиляцию, мебель, посуду, вывеску, депозит по аренде и оборотный капитал на первые месяцы. Без такой сметы причина отказа будет в оформлении, а не в цифрах.",
     "section_id": "startup"
    }
   },
   {
-   "t": 162.28,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "Проверка отклонила цифр: 1, исправляю",
-   "url": null
-  },
-  {
-   "t": 166.73,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "write",
-   "text": "Пишу раздел «Стартовые затраты и источники финансирования»",
-   "url": null,
-   "section": "startup",
-   "title": "Стартовые затраты и источники финансирования"
-  },
-  {
-   "t": 166.75,
-   "do": "tool",
-   "name": "save_section",
-   "args": {
-    "markdown": "Старт стоит 350 000 000 сум. Из них 150 000 000 сум — ваши собственные деньги (42,9%), остальные 200 000 000 сум вы просите у банка. Разрыва в финансировании нет: своих средств и кредита ровно хватает на смету. Смета в расчёте дана одной строкой, «стартовые затраты всего», без разбивки; банк попросит расшифровку, и её нужно составить до подачи заявки: ремонт и вывеска, кухонное и холодильное оборудование, мебель и посуда, касса и POS, первый запас продуктов, депозит по аренде, регистрация и разрешения. Держите часть сметы неиспользованной как резерв на непредвиденное — ремонт почти всегда дороже первого расчёта. Просить стоит ровно 200 000 000 сум: чем больше сумма, тем выше платёж, а платёж в плохом сценарии не покрывается (об этом в разделе «Финансовый прогноз»).",
-    "section_id": "startup"
-   }
-  },
-  {
-   "t": 170.32,
+   "t": 194.46,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1548,16 +1381,43 @@
    "title": "Финансовый прогноз"
   },
   {
-   "t": 170.34,
+   "t": 194.49,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "В ожидаемом сценарии кафе зарабатывает 24 240 000 сум в месяц до платежа по кредиту и 16 393 429 сум после платежа 7 846 571 сум. В хорошем сценарии после платежа остаётся 49 333 429 сум. В плохом сценарии при 45 гостях в день выручка 81 000 000 сум не покрывает расходы: убыток 14 190 000 сум до кредита и 22 036 571 сум после него — то есть платёж банку платить нечем, и разницу придётся вносить из своих денег. Без кредита безубыточность наступает при 57,9 клиентах в день, с платежом — при 65,1. Это половина зала, которая должна быть занята каждый день, включая понедельник и праздники. Ожидаемые 80 гостей выше этого порога примерно на четверть — запас есть, но небольшой. Окупаемость стартовых затрат в ожидаемом сценарии — 14,4 месяца.",
+    "markdown": "В ожидаемом сценарии кафе зарабатывает 24 240 000 сум в месяц до платежа по кредиту и 16 393 429 сум после него. Это в 3,09 раза больше платежа — банк такое обычно принимает.\n\nВ хорошем сценарии прибыль до платежа 57 180 000 сум, после — 49 333 429 сум, покрытие 7,29 раза. В плохом сценарии кафе теряет 14 190 000 сум в месяц ещё до кредита и 22 036 571 сум после платежа: платить нечем, убыток покрывается только из других денег владельца. Это главный риск заявки, и его надо назвать прямо.\n\nТочка безубыточности — 57,9 гостя в день, с учётом платежа по кредиту — 65,1 гостя. Простыми словами: при 66 гостях в день кафе ещё сводит концы с концами и платит банку, при 58 — работает в ноль без кредита. Ожидаемый план (80 гостей) выше этой планки на 23%. Запас есть, но он невелик: если поток упадёт на треть от плана, кафе уйдёт в убыток.\n\nСтартовые затраты окупаются за 14,4 месяца в ожидаемом сценарии.",
     "section_id": "finance"
    }
   },
   {
-   "t": 176.2,
+   "t": 194.5,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "note",
+   "text": "Проверка отклонила цифр: 1, исправляю",
+   "url": null
+  },
+  {
+   "t": 197.2,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "write",
+   "text": "Пишу раздел «Финансовый прогноз»",
+   "url": null,
+   "section": "finance",
+   "title": "Финансовый прогноз"
+  },
+  {
+   "t": 197.23,
+   "do": "tool",
+   "name": "save_section",
+   "args": {
+    "markdown": "В ожидаемом сценарии кафе зарабатывает 24 240 000 сум в месяц до платежа по кредиту и 16 393 429 сум после него. Это в 3,09 раза больше платежа — банк такое обычно принимает.\n\nВ хорошем сценарии прибыль до платежа 57 180 000 сум, после — 49 333 429 сум, покрытие 7,29 раза. В плохом сценарии кафе теряет 14 190 000 сум в месяц ещё до кредита и 22 036 571 сум после платежа: платить нечем, убыток покрывается только из других денег владельца. Это главный риск заявки, и его надо назвать прямо.\n\nТочка безубыточности — 57,9 гостя в день, с учётом платежа по кредиту — 65,1 гостя. Простыми словами: чуть выше 65 гостей в день кафе сводит концы с концами и платит банку, при 58 — работает в ноль без кредита. Ожидаемый план (80 гостей) выше этой планки на 23%. Запас есть, но он невелик: если поток упадёт на треть от плана, кафе уйдёт в убыток.\n\nСтартовые затраты окупаются за 14,4 месяца в ожидаемом сценарии.",
+    "section_id": "finance"
+   }
+  },
+  {
+   "t": 204.29,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1567,16 +1427,16 @@
    "title": "Налоги"
   },
   {
-   "t": 176.22,
+   "t": 204.32,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "В плане выбран налог с оборота — самый дешёвый из разрешённых режимов для ООО: 112 320 000 сум в год, из них 69 120 000 сум сам налог с оборота и 43 200 000 сум социальный налог. Упрощённый НДС обошёлся бы в 141 011 321 сум, общий режим — в 180 514 285 сум, так что выбор очевиден. Один важный момент: если бы вы работали как индивидуальный предприниматель (ЯТТ), тот же оборот дал бы 24 760 000 сум налогов в год — ООО стоит вам заметно дороже; это цена ограниченной ответственности и выбранной формы. Что изменит картину: превышение порога оборота. В Налоговом кодексе порог всё ещё указан как 1 000 000 000 сум, а указом от 26 мая 2026 года он поднят до 12 тыс. БРВ (norma.uz). Мы исходили из указа, но по кодексу вы достигнете порога примерно 31 июля — уточните это в налоговой инспекции заранее, потому что переход на НДС и налог на прибыль меняет расчёт. Налог с оборота платится до 15-го числа, соцналог — тоже до 15-го.",
+    "markdown": "План считает налог с оборота для ООО (МЧЖ): 112 320 000 сум в год при годовой выручке 1 728 000 000 сум. Это самый дешёвый из допустимых режимов по расчёту: упрощённый НДС дал бы 141 011 321 сум, общий режим — 180 514 285 сум. В составе налогов 69 120 000 сум налога с оборота и 43 200 000 сум социального налога.\n\nОбратите внимание на разницу по форме бизнеса: тот же оборот у ИП (ЯТТ) обошёлся бы в 24 760 000 сум в год. Для ООО сумма налогов другая — это одна из причин ещё раз взвесить форму до регистрации.\n\nЧто изменит картину: превышение порога оборота и переход на общий режим. В Налоговом кодексе порог всё ещё указан как 1 000 000 000 сум, а по указу от 26 мая 2026 года — 12 тыс. БРВ, почти 5 млрд сум (norma.uz пишет: «с 1 до почти 5 млрд сумов»). В плане мы исходили из указа. По чтению кодекса порог будет достигнут примерно 31 июля — уточните в налоговом органе до подачи заявки, потому что от этого зависит годовая сумма налогов.\n\nУплата: налог с оборота и социальный налог — ежемесячно до 15-го числа, годовой отчёт — до 15 февраля.",
     "section_id": "taxes"
    }
   },
   {
-   "t": 180.07,
+   "t": 208.59,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1586,16 +1446,35 @@
    "title": "Кредит"
   },
   {
-   "t": 180.1,
+   "t": 208.62,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Запрос: 200 000 000 сум на 36 месяцев под 24% годовых, равными платежами — 7 846 571 сум в месяц. Всего процентов 82 476 529 сум, к возврату 282 476 529 сум, эффективная ставка с учётом всех платежей 26,8%. Залог 250 000 000 сум — это обычные для банков 125% суммы кредита. Кредит покрывается прибылью в ожидаемом сценарии в 3,09 раза и в хорошем в 7,29 раза, а общепринятый запас прочности — 1,2–1,3 раза, так что запас есть. В плохом сценарии прибыли нет вовсе: минус 14 190 000 сум до платежа, платёж не покрывается, об этом прямо сказано в разделе рисков. Из опубликованных продуктов ближе всего три: микрокредит для малого бизнеса Бизнесни ривожлантириш банки под 19%–23%, Hamkorbank «Biznes start» под 25% и Ipak Yo'li «Ilk qadam» под 25% — по ним платёж выходит от 7 741 944 сум до 7 951 965 сум, чуть выше или ниже запрошенного. Anorbank «Biznes Start» под 35,99%–44,99% не подходит: платёж 10 212 920 сум, для кафе это дорого. Государственные программы «Oilaviy tadbirkorlik» (12%–17,50%), «Yoshlar startap loyihalari», «Yosh tadbirkor» и «Imkoniyat» не подходят по сумме или по категории заёмщика, а SQB, Ipoteka bank, Hamkorbank и TBC Bank отсекают новые компании без истории работы. Льготный период не спасает: при шести месяцах платёж вырастает до 8 929 984 сум, а проценты — до 91 899 539 сум. Условия взяты с открытых страниц банков и ориентировочны, окончательное решение за банком.",
+    "markdown": "Запрос: 200 000 000 сум на 36 месяцев под 24% годовых, аннуитет, без льготного периода. Платёж — 7 846 571 сум в месяц, всего процентов 82 476 529 сум, к возврату 282 476 529 сум. Эффективная ставка 26,8%. Предлагаемый залог — 250 000 000 сум, это обычные для банков 125% от суммы кредита.\n\nПокрытие платежа: в ожидаемом сценарии прибыль до платежа 24 240 000 сум — в 3,09 раза больше платежа. В плохом сценарии прибыль минус 14 190 000 сум, платёж не покрывается: банк должен видеть этот вариант, вы его тоже.\n\nКакие продукты подходят. Biznesni rivojlantirish banki, микрокредит по госпрограмме под 19%–23%, даёт платёж 7 741 944 сум — меньше нашего; Hamkorbank «Biznes start» и Ipak Yo'li «Ilk qadam» под 25% — по 7 951 965 сум; Anorbank «Biznes Start» под 35,99%–44,99% — 10 212 920 сум, дорого. По всем этим банк не публикует требования к сроку деятельности и залогу, поэтому их надо уточнить лично, особенно потому, что бизнес новый (0 месяцев).\n\nЧто не подходит. SQB, Ipoteka bank, Hamkorbank (основной кредит), TBC Bank и Mikrokreditbank Business online-2 отпадают из-за недостаточного срока деятельности — это прямо в условиях продуктов. Госпрограммы «Oilaviy tadbirkorlik», «Yoshlar startap», «Yosh tadbirkor» и «Imkoniyat» не подходят по сумме, сроку или категории заёмщика. Кредиты под 26%–38% дают платёж 8 058 124–10 212 920 сум, то есть заметно дороже запрошенного.",
     "section_id": "loan"
    }
   },
   {
-   "t": 185.08,
+   "t": 213.21,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "write",
+   "text": "Пишу раздел «Кредит»",
+   "url": null,
+   "section": "loan",
+   "title": "Кредит"
+  },
+  {
+   "t": 213.24,
+   "do": "tool",
+   "name": "save_section",
+   "args": {
+    "markdown": "Запрос: 200 000 000 сум на 36 месяцев под 24% годовых, аннуитет, без льготного периода. Платёж — 7 846 571 сум в месяц, всего процентов 82 476 529 сум, к возврату 282 476 529 сум. Эффективная ставка 26,8%. Предлагаемый залог — 250 000 000 сум, это обычные для банков 125% от суммы кредита.\n\nПокрытие платежа: в ожидаемом сценарии прибыль до платежа 24 240 000 сум — в 3,09 раза больше платежа. В плохом сценарии прибыль минус 14 190 000 сум, платёж не покрывается: банк должен видеть этот вариант, вы его тоже.\n\nКакие продукты подходят. Biznesni rivojlantirish banki, микрокредит по госпрограмме под 19%–23%, даёт платёж 7 741 944 сум — меньше нашего; Hamkorbank «Biznes start» и Ipak Yo'li «Ilk qadam» под 25% — по 7 951 965 сум; Anorbank «Biznes Start» под 35,99%–44,99% — 10 212 920 сум, дорого. По всем этим банк не публикует требования к сроку деятельности и залогу, поэтому их надо уточнить лично, особенно потому, что бизнес новый (0 месяцев).\n\nЧто не подходит. SQB, Ipoteka bank, Hamkorbank (основной кредит), TBC Bank и Mikrokreditbank Business online-2 отпадают из-за недостаточного срока деятельности — это прямо в условиях продуктов. Госпрограммы «Oilaviy tadbirkorlik», «Yoshlar startap», «Yosh tadbirkor» и «Imkoniyat» не подходят по сумме, сроку или категории заёмщика. Кредиты под 26%–38% дают платёж от 8 058 124 до 9 389 991 сум, то есть заметно дороже запрошенного.",
+    "section_id": "loan"
+   }
+  },
+  {
+   "t": 216.51,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1605,16 +1484,16 @@
    "title": "Риски и меры по их снижению"
   },
   {
-   "t": 185.1,
+   "t": 216.54,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Главный риск: спрос ниже плана. В плохом сценарии 45 гостей в день дают убыток 14 190 000 сум в месяц — платить по кредиту нечем. Что делать: до запуска две недели считать прохожих у входа в обед и вечером, а первые три месяца вести ежедневный учёт гостей и среднего чека; если за две недели гостей меньше 65 в день, сокращать меню, переговорить об арендной ставке или менять помещение до подписания долгого договора.\n\nВторой риск: расходы на труд и аренду выше расчётных. Средняя зарплата по району за 2025 год — 7 282 875,8 сум (stat.uz), а в плане заложено в среднем 6 000 000 сум на человека; готовое кафе в Чиланзарском районе на realting.uz сдают за 3 500 долларов в месяц. Что делать: до подачи заявки получить от арендодателя письменные условия минимум на год и считать фонд оплаты труда по реальным вакансиям hh.uz, а не по желаемой ставке.\n\nТретий риск: налоговая неопределённость с порогом оборота. В Налоговом кодексе порог всё ещё 1 000 000 000 сум, в указе от 26 мая 2026 года — 12 тыс. БРВ (norma.uz). По кодексу ожидаемая выручка 1 728 000 000 сум в год превышает порог примерно 31 июля, и тогда придётся перейти на НДС и налог на прибыль. Что делать: до открытия получить письменное разъяснение в районной налоговой инспекции и проверить расчёт под режим НДС, если порог сработает.\n\nОтдельно: 30 рабочих дней в месяц без выходных — это тяжёлый режим для пяти человек, планируйте подмены, иначе качество обслуживания и выручка просядут.",
+    "markdown": "Риск первый — поток гостей ниже плана. В плохом сценарии (45 гостей в день) кафе теряет 22 036 571 сум в месяц после платежа. Что сделать: до подписания договора аренды постоять у выбранной точки в разное время дня и посчитать проходящих людей, а первые три месяца вести ежедневный учёт чеков и сравнивать с точкой безубыточности 65,1 гостя в день.\n\nРиск второй — аренда и площадь. По объявлениям realting.uz готовое помещение под кафе в районе сдаётся за 3 500 $ в месяц; при курсе 12 004,48 сум за доллар (norma.uz) это заметно больше, чем 24 млн сум в плане. Что сделать: договариваться о площади под реальный поток и фиксировать ставку и срок в договоре, а не соглашаться на первую цену в первой линии.\n\nРиск третий — налоги и форма бизнеса. В Налоговом кодексе порог оборота указан как 1 000 000 000 сум, а по указу от 26 мая 2026 года — почти 5 млрд сум (norma.uz). При чтении по кодексу кафе выйдет за порог уже в первый год работы и попадёт на более дорогой режим. Что сделать: до подачи заявки получить письменное разъяснение в налоговом органе и пересчитать годовые налоги — разница между режимами в плане составляет десятки миллионов сум в год.\n\nОтдельно: конкуренция. В радиусе 500 метров не меньше 8 кафе и десертных по открытым картам. Что сделать: выбрать одно понятное отличие (кухня, цена, скорость обеда, доставка) до открытия, иначе гости будут сравнивать только по цене.",
     "section_id": "risks"
    }
   },
   {
-   "t": 189.18,
+   "t": 219.46,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1624,34 +1503,34 @@
    "title": "Резюме и запрос на кредит"
   },
   {
-   "t": 189.21,
+   "t": 219.49,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Кафе в Чиланзарском районе Ташкента, ООО (МЧЖ), новый бизнес. Просим 200 000 000 сум на 36 месяцев под 24% годовых — 7 846 571 сум в месяц; 150 000 000 сум (42,9% проекта) вкладывает владелец, залог 250 000 000 сум. В ожидаемом сценарии при 80 гостях в день и среднем чеке 60 000 сум выручка 144 000 000 сум в месяц, прибыль до платежа 24 240 000 сум, после платежа 16 393 429 сум — покрытие платежа в 3,09 раза. Точка безубыточности 65,1 гостя в день с учётом кредита. Главная слабость заявки: в плохом сценарии при 45 гостях в день бизнес убыточен, и платёж по кредиту покрывается только из других средств; поэтому перед запуском нужен замер потока гостей у входа и письменные условия аренды. Запас прочности в 1,2–1,3 раза банк увидит в ожидаемом и хорошем сценариях, но не в плохом.",
+    "markdown": "Кафе в Чиланзарском районе Ташкента: ООО (МЧЖ), налог с оборота, стоимость проекта 350 000 000 сум, из которых 150 000 000 сум — собственные средства владельца, 200 000 000 сум — кредит на 36 месяцев под 24% с платежом 7 846 571 сум в месяц и залогом 250 000 000 сум.\n\nПри 80 гостях в день и среднем чеке 60 000 сум выручка 144 000 000 сум в месяц, прибыль до платежа 24 240 000 сум, после платежа — 16 393 429 сум, это 3,09 раза к платежу. Точка безубыточности с кредитом — 65,1 гостя в день, то есть план выше неё на 23%, стартовые затраты окупаются за 14,4 месяца. В плохом сценарии (45 гостей в день) прибыль минус 14 190 000 сум и платёж не покрывается — этот риск надо признать прямо.\n\nЧто владельцу стоит доделать перед подачей: смету стартовых затрат по статьям, подтверждение аренды по ставке не выше 24 млн сум в месяц и письменное разъяснение налогового органа по порогу оборота, где кодекс и указ расходятся.",
     "section_id": "summary"
    }
   },
   {
-   "t": 192.25,
+   "t": 221.48,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Все разделы бизнес-плана на русском языке сохранены: описание, рынок, продажи, организация, персонал, старт, финансы, налоги, кредит, риски и резюме.",
+   "text": "Все разделы плана сохранены; последний — резюме с кредитным запросом на 200 000 000 сум.",
    "url": null
   },
   {
-   "t": 192.27,
+   "t": 221.51,
    "do": "say",
    "type": "run.step",
    "step": "check"
   },
   {
-   "t": 192.27,
+   "t": 221.51,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
-   "text": "С расчётами сверено цифр: 118.",
+   "text": "С расчётами сверено цифр: 163.",
    "url": null
   }
  ]

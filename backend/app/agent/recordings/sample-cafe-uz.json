@@ -3,21 +3,21 @@
   "fingerprint": "9d4ce2f98e8f7b5bc4ea5910",
   "lang": "uz",
   "business_type": "cafe",
-  "recorded_at": "2026-11-18T09:19:57Z",
+  "recorded_at": "2026-11-21T08:52:50Z",
   "mode": "ai",
   "status": "done",
-  "seconds": 179.4,
-  "detail": "runner=compat model=deepseek-ai/DeepSeek-V4.1-Flash stop=end requests=32 research=tavily searches=7 reads=6"
+  "seconds": 182.9,
+  "detail": "runner=compat model=deepseek-ai/DeepSeek-V4.1-Flash stop=end requests=28 research=tavily searches=8 reads=7"
  },
  "timeline": [
   {
-   "t": 0.05,
+   "t": 0.02,
    "do": "say",
    "type": "run.step",
    "step": "read"
   },
   {
-   "t": 0.06,
+   "t": 0.04,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
@@ -44,15 +44,15 @@
    ]
   },
   {
-   "t": 1.52,
+   "t": 1.15,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Avval biznes ma'lumotlarini o'qib chiqaman.",
+   "text": "Avval biznes ma'lumotlarini va hisob-kitoblarni o'qib chiqaman.",
    "url": null
   },
   {
-   "t": 1.55,
+   "t": 1.18,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
@@ -83,21 +83,21 @@
    ]
   },
   {
-   "t": 3.08,
+   "t": 3.1,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Endi bozor ma'lumotlarini yig'aman: rasmiy statistika va tarmoq bo'yicha taxminiy ko'rsatkichlar.",
+   "text": "Endi bozor ma’lumotlarini yig’aman: avval rasmiy tuman statistikasi va jamoa baholarini ko’raman.",
    "url": null
   },
   {
-   "t": 3.08,
+   "t": 3.1,
    "do": "say",
    "type": "run.step",
    "step": "market"
   },
   {
-   "t": 3.08,
+   "t": 3.11,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
@@ -106,13 +106,13 @@
    "tool": "market_snapshot"
   },
   {
-   "t": 3.2,
+   "t": 3.24,
    "do": "tool",
    "name": "market_snapshot",
    "args": {}
   },
   {
-   "t": 3.2,
+   "t": 3.25,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -137,7 +137,7 @@
    ]
   },
   {
-   "t": 3.21,
+   "t": 3.25,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -162,7 +162,7 @@
    ]
   },
   {
-   "t": 3.21,
+   "t": 3.26,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -187,7 +187,7 @@
    ]
   },
   {
-   "t": 3.21,
+   "t": 3.26,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -212,7 +212,7 @@
    ]
   },
   {
-   "t": 3.22,
+   "t": 3.26,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -237,7 +237,7 @@
    ]
   },
   {
-   "t": 3.23,
+   "t": 3.28,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
@@ -258,118 +258,117 @@
    ]
   },
   {
-   "t": 5.35,
+   "t": 5.61,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Chilonzor bo'yicha ijara narxlari va kafe xodimlari uchun ish haqini qidiraman.",
+   "text": "Endi Chilonzorda ijara narxlari va kafe xodimlari uchun ish haqini qidiraman.",
    "url": null
   },
   {
-   "t": 5.36,
+   "t": 5.63,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Qidiryapman: Chilonzor tumani kafe binosi ijaraga oylik to'lov (olx.uz, uybor.uz, realting.uz)",
+   "text": "Qidiryapman: Chilonzor tumani kafe uchun ijara joy Toshkent (olx.uz, uybor.uz)",
    "url": null,
    "phase": "start",
-   "query": "Chilonzor tumani kafe binosi ijaraga oylik to'lov",
+   "query": "Chilonzor tumani kafe uchun ijara joy Toshkent",
    "sites": [
     "olx.uz",
-    "uybor.uz",
-    "realting.uz"
+    "uybor.uz"
    ]
   },
   {
-   "t": 8.55,
+   "t": 7.9,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "8 ta natija topildi: olx.uz",
+   "text": "8 ta natija topildi: olx.uz, m.olx.uz",
    "url": null,
    "phase": "results",
-   "query": "Chilonzor tumani kafe binosi ijaraga oylik to'lov",
+   "query": "Chilonzor tumani kafe uchun ijara joy Toshkent",
    "results": [
     {
-     "title": "ijaraga - Toshkent viloyatida tijorat noturar joylari: ijara va savdo - OLX.uz",
-     "url": "https://olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/toshkent-oblast/q-ijaraga",
+     "title": "kafe uchun joy - Toshkent viloyatida tijorat noturar joylari: ijara va ...",
+     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/toshkent-oblast/q-kafe-uchun-joy",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "19 230 880 so’m Toshkent, Olmazor tumani - Bugunda 10:54 166-maktab yonida tijorat binosi ijaraga beriladi. 166-maktab yonida tijorat binosi ijaraga beriladi. 11 418 335 so’mKelis…"
+     "snippet": "Toshkent, Chilonzor tumani - Bugunda 00:30. 45 m². Нархи тушди 129.000 минг 1200. Арендатори бор хар ойига стабил даромад - 1. Нархи тушди 129.000 минг 1200"
     },
     {
-     "title": "kvartira ijaraga chilonzor 2 - Toshkentda kvartiralar: ijara va savdo - OLX.uz",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kvartiry/tashkent/q-kvartira-ijaraga-chilonzor-2",
-     "domain": "olx.uz",
+     "title": "kafe uchun joy - Toshkent viloyatida uzoq muddatli kvartira ijarasi - OLX.uz’da kvartira ijaraga olish",
+     "url": "https://m.olx.uz/oz/nedvizhimost/kvartiry/arenda-dolgosrochnaya/toshkent-oblast/q-kafe-uchun-joy",
+     "domain": "m.olx.uz",
      "trusted": true,
-     "snippet": "Toshkent, Chilonzor tumani - 14/11/2026 7 200 000 so’m Toshkent, Chilonzor tumani - 23/10/2026 1 200 000 so’m Toshkent, Chilonzor tumani - 24/10/2026 1 802 895 so’m Toshkent, Yakk…"
+     "snippet": "Bildirishnoma kafe uchun joy Toshkent viloyati — Uzoq muddatli ijara Rukn Ichki toifa valyuta. : Bez Makler Chilonzorda Marco Polo Hotel ichida xona uzoq muddatga 24/7 Bez Makler…"
     },
     {
-     "title": "toshkent chilonzor ijara uy - O‘zbekistonda uzoq muddatli kvartira ijarasi - OLX.uz’da kvartira ijaraga olish",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-toshkent-chilonzor-ijara-uy",
+     "title": "ijara kafe toshkent - Ko'chmas mulk - OLX.uz",
+     "url": "https://www.olx.uz/oz/nedvizhimost/q-ijara-kafe-toshkent",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "900 000 so’m Toshkent, Chilonzor tumani - 03/11/2026 toshkent chilonzor ijara uy — O‘zbekistonda uzoq muddatli kvartira ijarasi ➤ Egalaridan fotosurat va tavsifli e’lonlar ☝ OLX.u…"
+     "snippet": "Toshkent, Chilonzor tumani - 2026-07-25. 100 m². Kvartira ijara uchun - 1. Kvartira ijara uchun - 2. Kvartira ijara uchun - 3. Kvartira ijara uchun - 4."
     },
     {
-     "title": "ijaraga hovli - Ko‘chmas mulk - OLX.uz",
-     "url": "https://olx.uz/oz/nedvizhimost/q-ijaraga-hovli",
+     "title": "ijara joy toshkent - Toshkent viloyatida noturar joyni ijaraga olish ...",
+     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/toshkent-oblast/q-ijara-joy-toshkent",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "Qurilish mollari dökoni uchun ijaraga beriladi Qurilish mollari dökoni uchun ijaraga beriladi 1 201 930 so’m Muborak - 16/11/2026 СРОЧНО Eshonguzarda kvartira sotiladi 2 xona 3 xo…"
+     "snippet": "Toshkent, Chilonzor tumani - 2026-09-30. 33 m². Yunusobodda oshxona kafe uchun tayyor joy Irrigatsiya instituti - 1. Yunusobodda oshxona kafe uchun tayyor joy"
     },
     {
-     "title": "chilonzor uchtepa tumani kvartira - O‘zbekistonda uzoq muddatli kvartira ijarasi - OLX.uz’da kvartira ijaraga olish",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-chilonzor-uchtepa-tumani-kvartira",
+     "title": "arenda joy kafe - Toshkentda noturar joyni ijaraga olish - OLX.uz’da",
+     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-arenda-joy-kafe",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "Chilonzor 11-kvartal .Al- xorazimiy maydoni 841 351 so’m Toshkent, Uchtepa tumani - 13/11/2026 Arzon kvartira hotel mehmonhona (oylik 800 ming, kunlik 50 ming) Arzon kvartira hote…"
+     "snippet": "ЧиланзарЦ возле метро 15м² 30м² под офис или учебный центр 2 100 000 so’m Toshkent, Chilonzor tumani - 17/11/2026 АККУРГАНСКАЯ(кафе Вечер)! Полуподвал! Риэлтор! Срочно сдам!!! АКК…"
     },
     {
-     "title": "ijaraga hovli - Ko‘chmas mulk - OLX.uz",
-     "url": "http://olx.uz/oz/nedvizhimost/q-ijaraga-hovli",
+     "title": "kafe arenda chilonzor - Eshonguzarda noturar joyni ijaraga olish - OLX.uz’da",
+     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/eshanguzar/q-kafe-arenda-chilonzor",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "6 009 650 so’m Toshkent, Bektemir tumani - 09/11/2026 1 200 000 so’mKelishilgan Mirobod - 15/11/2026 3 004 825 so’m Toshkent, Bektemir tumani - 20/10/2026 1 442 316 so’m Toshkent,…"
+     "snippet": "Rukn Ichki toifa valyuta. : Biz bu masofa doirasida biror bir natija topmadik. Bu qidiruv bo’yicha kattaroq masofada natijalarni ko’rish: 240 278 000 so’m Toshkent, Chilonzor tuma…"
     },
     {
-     "title": "ijaraga podval - Tijorat noturar joylari: ijara va savdo - OLX.uz - Sahifa 3",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/q-ijaraga-podval?page=3",
+     "title": "kafe restoran arenda - Toshkentda noturar joyni ijaraga olish - OLX.uz’da - Sahifa 2",
+     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-kafe-restoran-arenda?page=2",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "Rukn Ichki toifa valyuta. : 50 000 so’m Toshkent, Sirg‘ali tumani - 15/11/2026 180 000 so’mKelishilgan Toshkent, Yunusobod tumani - 13/11/2026 5 889 457 so’mKelishilgan Toshkent,…"
+     "snippet": "Аренда Ресторан Кафе 2000м2 Чиланзарский район Аренда Ресторан Кафе 2000м2 Чиланзарский район 240 278 000 so’m Toshkent, Chilonzor tumani - 16/11/2026 Аренда салона 57 м², Яккасар…"
     },
     {
-     "title": "Sutkalik ijarasi O'zbekistonda: OLX.uz da Sutkalik ijarasi bo'limidagi e'lonlar",
-     "url": "https://olx.uz/oz/nedvizhimost/posutochno_pochasovo/toshkent-oblast/q-ijaraga",
+     "title": "kafe arenda chilonzor - Noturar joyni ijaraga olish - OLX.uz'da",
+     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/q-kafe-arenda-chilonzor",
      "domain": "olx.uz",
      "trusted": true,
-     "snippet": "40 000 so’m Toshkent, Chilonzor tumani - 09/11/2026 39 999 so’m Toshkent, Chilonzor tumani - 15/11/2026 100 000 so’m Toshkent, Chilonzor tumani - 16/11/2026 250 000 so’m Toshkent,…"
+     "snippet": "kafe arenda chilonzor — Tijorat ko'chmas mulki ijarasi ; Арендага дукон берилади магазин в аренду. 144 000 so'm · 20/10/2026. 200 m² ; Сдаётся офисс с мебелью"
     }
    ]
   },
   {
-   "t": 8.56,
+   "t": 7.9,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
-   "text": "Qidiryapman: Toshkent kafe oshpaz ofitsiant ish haqi vakansiya (hh.uz)",
+   "text": "Qidiryapman: oshpaz ofitsiant ish haqi Toshkent kafe vakansiya (hh.uz)",
    "url": null,
    "phase": "start",
-   "query": "Toshkent kafe oshpaz ofitsiant ish haqi vakansiya",
+   "query": "oshpaz ofitsiant ish haqi Toshkent kafe vakansiya",
    "sites": [
     "hh.uz"
    ]
   },
   {
-   "t": 11.49,
+   "t": 10.4,
    "do": "say",
    "type": "run.activity",
    "kind": "search",
    "text": "8 ta natija topildi: hh.uz, tashkent.hh.uz",
    "url": null,
    "phase": "results",
-   "query": "Toshkent kafe oshpaz ofitsiant ish haqi vakansiya",
+   "query": "oshpaz ofitsiant ish haqi Toshkent kafe vakansiya",
    "results": [
     {
      "title": "Работа официантом в баре от прямых работодателей в Узбекистане. Поиск свежих вакансий официанта в баре на hh.uz",
@@ -411,7 +410,7 @@
      "url": "https://tashkent.hh.uz/employer/12105873",
      "domain": "tashkent.hh.uz",
      "trusted": true,
-     "snippet": "фотографии офиса, производства, сотрудников, корпоративных мероприятий. Разбавьте текст привлекающими внимание изображениями. Используйте инфографику, фирменный стиль.\",\"employer.…"
+     "snippet": "настройка видимости «Всем компаниям, кроме перечисленных». Вакансия «{0}» принадлежит менеджеру, который работает в компанях: {1}. После отклика компании {1} будут удалены из этог…"
     },
     {
      "title": "Работа в компании «Toshkent Metallurgiya Zavodi» в Ташкенте — 2 вакансии на hh.uz",
@@ -430,96 +429,38 @@
    ]
   },
   {
-   "t": 13.93,
+   "t": 12.28,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Ijara e'lonlarini aniqroq qidiraman va bir sahifani o'qiyman.",
+   "text": "Ijara e'lonlari va ish haqi sahifalarini o'qib chiqaman.",
    "url": null
   },
   {
-   "t": 13.93,
+   "t": 12.28,
    "do": "say",
    "type": "run.activity",
-   "kind": "search",
-   "text": "Qidiryapman: Chilonzor tijorat noturar joy ijaraga oshxona kafe uchun (olx.uz)",
-   "url": null,
+   "kind": "read",
+   "text": "O'qiyapman: olx.uz",
+   "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-arenda-joy-kafe",
    "phase": "start",
-   "query": "Chilonzor tijorat noturar joy ijaraga oshxona kafe uchun",
-   "sites": [
-    "olx.uz"
-   ]
+   "domain": "olx.uz"
   },
   {
-   "t": 17.16,
+   "t": 14.52,
    "do": "say",
    "type": "run.activity",
-   "kind": "search",
-   "text": "8 ta natija topildi: olx.uz, m.olx.uz",
-   "url": null,
-   "phase": "results",
-   "query": "Chilonzor tijorat noturar joy ijaraga oshxona kafe uchun",
-   "results": [
-    {
-     "title": "oshxona kafe - Toshkentda tijorat noturar joylari: ijara va savdo - OLX.uz",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/tashkent/q-oshxona-kafe",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Tayyor 42 Xona Premium Hotel Biznesi Ijaraga Beriladi Chilonzor 24/7 Tayyor 42 Xona Premium Hotel Biznesi Ijaraga Beriladi Chilonzor 24/7 252 291 900 so’m Toshkent, Chilonzor tuma…"
-    },
-    {
-     "title": "arenda joy kafe - Noturar joyni ijaraga olish",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/q-arenda-joy-kafe/popular",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "O'zbekistonda tijorat joylari ijarasi … kafe oshxona uchun b - Offisse, uy. Chilonzor tumani - 2026-11-15"
-    },
-    {
-     "title": "arenda kafe chilonzor - Noturar joyni ijaraga olish",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/q-arenda-kafe-chilonzor",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "arenda kafe chilonzor — O'zbekistonda tijorat joylari ijarasi ・ uchun joy 12-131 m², Chilonzor, Lutfiy 47 ・ tijorat joylari ijarasi"
-    },
-    {
-     "title": "kafe ijaraga beriladi - Tijorat noturar joylari: ijara va savdo",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/q-kafe-ijaraga-beriladi",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "kafe ijaraga beriladi — Tijorat noturar joylari ; Арендага дукон берилади магазин в аренду. 144 000 so'm. Toshkent, Chilonzor tumani - 2026-10-14 ; Здания под"
-    },
-    {
-     "title": "kafe arenda - Toshkent viloyatida noturar joyni ijaraga olish",
-     "url": "https://m.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/toshkent-oblast/q-kafe-arenda?page=3",
-     "domain": "m.olx.uz",
-     "trusted": true,
-     "snippet": "Toshkent viloyatida tijorat joylari ijarasi ➤ Biznesingiz uchun qulay narxda joy ijaraga ... noturar ... Oshxona kafe uchun qulay joy. 176 711 so'm."
-    },
-    {
-     "title": "arendaga joy kafe - Toshkent viloyatida noturar joyni ijaraga olish - OLX.uz’da",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/toshkent-oblast/q-arendaga-joy-kafe",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Bildirishnoma Toshkent viloyatida tijorat noturar ko‘chmas mulki ijarasi - arendaga joy kafe Rukn Ichki toifa valyuta. : Арендага дукон берилади магазин в аренду Арендага дукон бе…"
-    },
-    {
-     "title": "oshxona - Toshkentda noturar joyni ijaraga olish",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-oshxona",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Toshkentda tijorat noturar ko'chmas mulki ijarasi - oshxona ; Yunusobodda oshxona kafe uchun tayyor joy Irrigatsiya instituti. 14 122 320 so'm ; Аренда 2000м² под"
-    },
-    {
-     "title": "arenda joy kafe - Toshkentda noturar joyni ijaraga olish",
-     "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-arenda-joy-kafe",
-     "domain": "olx.uz",
-     "trusted": true,
-     "snippet": "Toshkentda tijorat noturar ko'chmas mulki ijarasi - arenda joy kafe ... Arendaga joy beriladi. 5 901 500 so'm. Toshkent, Bektemir tumani - 2026-09"
-    }
-   ]
+   "kind": "read",
+   "text": "O'qidim: arenda joy kafe - Toshkentda noturar joyni ijaraga olish - OLX.uz’da",
+   "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-arenda-joy-kafe/",
+   "phase": "done",
+   "domain": "olx.uz",
+   "title": "arenda joy kafe - Toshkentda noturar joyni ijaraga olish - OLX.uz’da",
+   "excerpt": "Asosiy kontentga oʻtish Futerga oʻtish - Mobil ilovalar - Yordam - Pullik xizmatlar - OLX da biznes - Foydalanish shartlari - Maxfiylik siyosati - Xavfsizlik qoidalari - Sayt xaritasi - Mintaqalar xaritasi - Biznes-sahifa xaritasi - Ommaviy so‘rovlar - Qanday sotib olish va sotish? - Contact -…",
+   "trusted": true
   },
   {
-   "t": 17.16,
+   "t": 14.52,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -529,7 +470,7 @@
    "domain": "hh.uz"
   },
   {
-   "t": 19.91,
+   "t": 16.83,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
@@ -538,36 +479,616 @@
    "phase": "done",
    "domain": "tashkent.hh.uz",
    "title": "Работа официантом в баре от прямых работодателей в Ташкенте. Поиск свежих вакансий официанта в баре на tashkent.hh.uz",
-   "excerpt": "…от 5 000 000 so'm за месяц, до вычета налогов Опыт 1-3 года Выплаты: Два раза в месяц ООО Radisson Blu Hotel Tashkent Ташкент, проспект Амира Темура, 88А Можно без резюме Откликнуться Сейчас смотрит 1 человек Официант — помощник бариста 150 000 – 250 000 so'm за смену, на руки Опыт 1-3 года…",
+   "excerpt": "…(Официантка) в ресторан Palinger 5 000 000 – 10 000 000 so'm за месяц, до вычета налогов Опыт 1-3 года Выплаты: Два раза в месяц ООО Infinity Roses Ташкент, улица Тараса Шевченко, 40А Можно без резюме Откликнуться Сейчас смотрят 4 человека Официант — помощник бариста 150 000 – 250 000 so'm за…",
    "trusted": true
   },
   {
-   "t": 22.48,
+   "t": 19.72,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
    "text": "O'qiyapman: olx.uz",
-   "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/q-arenda-kafe-chilonzor",
+   "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/eshanguzar/q-kafe-arenda-chilonzor",
    "phase": "start",
    "domain": "olx.uz"
   },
   {
-   "t": 26.32,
+   "t": 21.77,
    "do": "say",
    "type": "run.activity",
    "kind": "read",
-   "text": "O'qidim: arenda kafe chilonzor - Noturar joyni ijaraga olish - OLX.uz’da",
-   "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/q-arenda-kafe-chilonzor/",
+   "text": "O'qidim: kafe arenda chilonzor - Eshonguzarda noturar joyni ijaraga olish - OLX.uz’da",
+   "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/eshanguzar/q-kafe-arenda-chilonzor/",
    "phase": "done",
    "domain": "olx.uz",
-   "title": "arenda kafe chilonzor - Noturar joyni ijaraga olish - OLX.uz’da",
+   "title": "kafe arenda chilonzor - Eshonguzarda noturar joyni ijaraga olish - OLX.uz’da",
    "excerpt": "Asosiy kontentga oʻtish Futerga oʻtish - Mobil ilovalar - Yordam - Pullik xizmatlar - OLX da biznes - Foydalanish shartlari - Maxfiylik siyosati - Xavfsizlik qoidalari - Sayt xaritasi - Mintaqalar xaritasi - Biznes-sahifa xaritasi - Ommaviy so‘rovlar - Qanday sotib olish va sotish? - Contact -…",
    "trusted": true
   },
   {
-   "t": 26.33,
+   "t": 21.77,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "Qidiryapman: aylanmadan olinadigan soliq chegarasi 2026 yil savdo yoki umumiy ovqatlanish (soliq.uz, norma.uz, lex.uz)",
+   "url": null,
+   "phase": "start",
+   "query": "aylanmadan olinadigan soliq chegarasi 2026 yil savdo yoki umumiy ovqatlanish",
+   "sites": [
+    "soliq.uz",
+    "norma.uz",
+    "lex.uz"
+   ]
+  },
+  {
+   "t": 24.82,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "8 ta natija topildi: norma.uz, lex.uz",
+   "url": null,
+   "phase": "results",
+   "query": "aylanmadan olinadigan soliq chegarasi 2026 yil savdo yoki umumiy ovqatlanish",
+   "results": [
+    {
+     "title": "Umumiy soliqlarga majburiy oʻtish chegarasi oshirildi | NORMA.UZ",
+     "url": "https://www.norma.uz/oz/qonunchilikda_yangi/umumiy_soliqlarga_majburiy_utish_chegarasi_oshirildi",
+     "domain": "norma.uz",
+     "trusted": true,
+     "snippet": "Bundan tashqari, savdo, xizmat koʻrsatish va turizm sohalari, jumladan, mehmonxona biznesi, umumiy ovqatlanish va turistik xizmatlar uchun QQS toʻlashning soddalashtirilgan tartib…"
+    },
+    {
+     "title": "Soliq va budjet siyosatining 2026-yilga moʻljallangan asosiy yoʻnalishlari qabul qilinganligi munosabati bilan Oʻzbekiston Respublikasining…",
+     "url": "https://lex.uz/docs/-7944527?type=pdf",
+     "domain": "lex.uz",
+     "trusted": true,
+     "snippet": "quyidagi mazmundagi oʻn uchinchi qism bilan toʻldirilsin: “2026-yil 1-yanvardan boshlab ilk marotaba soliq toʻlashga oʻtgan aylanmadan olinadigan soliq toʻlovchilar — soliq toʻlas…"
+    },
+    {
+     "title": "30.12.2019. Oʻzbekiston Respublikasining Soliq kodeksi",
+     "url": "https://lex.uz/docs/-4674902?otherlang=1",
+     "domain": "lex.uz",
+     "trusted": true,
+     "snippet": "2026-yil 1-yanvardan boshlab ilk marotaba soliq toʻlashga oʻtgan aylanmadan olinadigan soliq toʻlovchilar — soliq toʻlashga oʻtgan yildan keyingi bir soliq davri mobaynida soliq t…"
+    },
+    {
+     "title": "30.12.2019. Oʻzbekiston Respublikasining Soliq kodeksi",
+     "url": "https://lex.uz/mact/-4674902?ONDATE=12.12.2026+01",
+     "domain": "lex.uz",
+     "trusted": true,
+     "snippet": "2026-yil 1-yanvardan boshlab ilk marotaba soliq toʻlashga oʻtgan aylanmadan olinadigan soliq toʻlovchilar — soliq toʻlashga oʻtgan yildan keyingi bir soliq davri mobaynida soliq t…"
+    },
+    {
+     "title": "2146-22-сон 10.08.2026. Budjet tasnifini qoʻllash boʻyicha yoʻriqnomaga qoʻshimcha va oʻzgartirishlar kiritish toʻgʻrisida",
+     "url": "https://www.lex.uz/uz/docs/8387489",
+     "domain": "lex.uz",
+     "trusted": true,
+     "snippet": "3 112 501 Aylanmadan olinadigan soliq (yirik, Qoraqalpogʻiston Respublikasi, viloyatlar va Toshkent shahar soliq boshqarmalarida hisobi yuritiladigan soliq toʻlovchilar hamda yakk…"
+    },
+    {
+     "title": "PQ-70-сон 21.02.2026. Qoraqalpogʻiston Respublikasini 2026-yilda ijtimoiy-iqtisodiy rivojlantirish va kelgusi yillar uchun moʻljallangan da…",
+     "url": "https://lex.uz/uz/mact/-8066619?ONDATE=28.02.2026+00",
+     "domain": "lex.uz",
+     "trusted": true,
+     "snippet": "(a) Oʻzbekiston Respublikasi Prezidentining 2022-yil 31-avgustdagi PF-213-son Farmoni 2-bandining “a” kichik bandida nazarda tutilgan soliq imtiyozlarini (bundan aylanmadan olinad…"
+    },
+    {
+     "title": "Qoraqalpogʻiston Respublikasini 2026-yilda ijtimoiy-iqtisodiy ...",
+     "url": "https://lex.uz/docs/-8066619?type=pdf",
+     "domain": "lex.uz",
+     "trusted": true,
+     "snippet": "chora-tadbirlari toʻgʻrisida”gi PF-213-son Farmoni 2-bandining “a” kichik bandida nazarda tutilgan soliq imtiyozlarining (bundan aylanmadan olinadigan soliq mustasno) amal qilish…"
+    },
+    {
+     "title": "O‘RQ-1108-сон 25.12.2025. Soliq va budjet siyosatining 2026-yilga moʻljallangan asosiy yoʻnalishlari qabul qilinganligi munosabati bilan Oʻ…",
+     "url": "https://lex.uz/en/docs/-7944527?ONDATE=01.01.2026",
+     "domain": "lex.uz",
+     "trusted": true,
+     "snippet": "1 litr uchun 562 soʻm/ 1 tonna uchun 680 000 soʻm suyultirilgan gaz 1 litr uchun 525 soʻm/ 1 tonna uchun 1 000 000 soʻm 1 litr uchun 562 soʻm/ 1 tonna uchun 1 070 000 soʻm siqilga…"
+    }
+   ]
+  },
+  {
+   "t": 26.46,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "note",
+   "text": "Norma.uz maqolasini o'qiyman va ijara e'lonlari uchun boshqa manbani ko'raman.",
+   "url": null
+  },
+  {
+   "t": 26.46,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "O'qiyapman: norma.uz",
+   "url": "https://www.norma.uz/oz/qonunchilikda_yangi/umumiy_soliqlarga_majburiy_utish_chegarasi_oshirildi",
+   "phase": "start",
+   "domain": "norma.uz"
+  },
+  {
+   "t": 26.99,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "O'qidim: Umumiy soliqlarga majburiy oʻtish chegarasi oshirildi | NORMA.UZ",
+   "url": "https://www.norma.uz/oz/qonunchilikda_yangi/umumiy_soliqlarga_majburiy_utish_chegarasi_oshirildi",
+   "phase": "done",
+   "domain": "norma.uz",
+   "title": "Umumiy soliqlarga majburiy oʻtish chegarasi oshirildi | NORMA.UZ",
+   "excerpt": "…2026 yil 1 iyundan boshlab kichik biznes sub’yektlarining umumiy soliq rejimiga oʻtish chegarasi BHMga bogʻlanadi va 1 mlrd soʻmdan qariyb 5 mlrd soʻmgacha (BHMning 12 ming baravari) oshiriladi. Yangi tartibga muvofiq, 1.06.2026 yildan 01.01.2030 yilgacha tadbirkorlar (davlat ishtirokidagi…",
+   "trusted": true
+  },
+  {
+   "t": 26.99,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "Qidiryapman: Chilonzor noturar joy ijara narxi oyiga so'm do'kon (uybor.uz)",
+   "url": null,
+   "phase": "start",
+   "query": "Chilonzor noturar joy ijara narxi oyiga so'm do'kon",
+   "sites": [
+    "uybor.uz"
+   ]
+  },
+  {
+   "t": 30.61,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "2 ta natija topildi: uybor.uz",
+   "url": null,
+   "phase": "results",
+   "query": "Chilonzor noturar joy ijara narxi oyiga so'm do'kon",
+   "results": [
+    {
+     "title": "Uy-joy va ko`chmas mulk e`lonlari | Online uy bozori – Uybor.uz",
+     "url": "https://uybor.uz/uz",
+     "domain": "uybor.uz",
+     "trusted": true,
+     "snippet": "Русский O'zbekcha English sh.b so'm E lon qo shish Aql bilan top! Masalan: Yunusobod tumani Qo'yliq massivi Новостройки в Ташкенте Toshkentda yangi binolar Turar joy majmuasiBirla…"
+    },
+    {
+     "title": "О нас | Uybor.uz",
+     "url": "https://uybor.uz/en/page/about_us",
+     "domain": "uybor.uz",
+     "trusted": true,
+     "snippet": "Русский O'zbekcha English usd so'm To add an advert О нас - площадка для покупки, продажи и аренды недвижимости в Узбекистане. Вы хотите купить или сдать в аренду квартиру, дом, о…"
+    }
+   ]
+  },
+  {
+   "t": 34.3,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "note",
+   "text": "Ijara e'lonlari uchun realting.uz va uybor.uz dan qidiraman.",
+   "url": null
+  },
+  {
+   "t": 34.31,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "Qidiryapman: Chilonzor tumani noturar joy arenda oyiga (realting.uz)",
+   "url": null,
+   "phase": "start",
+   "query": "Chilonzor tumani noturar joy arenda oyiga",
+   "sites": [
+    "realting.uz"
+   ]
+  },
+  {
+   "t": 36.18,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "8 ta natija topildi: realting.uz",
+   "url": null,
+   "phase": "results",
+   "query": "Chilonzor tumani noturar joy arenda oyiga",
+   "results": [
+    {
+     "title": "Снять квартиру на длительный срок в Чиланзарском районе, Узбекистан",
+     "url": "https://realting.uz/chilanzar-district/property-to-rent/apartments",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Аренда квартир и апартаментов на месяц в Чиланзарском районе, Узбекистан однокомнатные 27 двухкомнатные 8 трехкомнатные 5 Квартира Удалить Очистить 342 объекта найдено Квартира 1…"
+    },
+    {
+     "title": "Снять квартиру на длительный срок в Чиланзарском районе, Узбекистан",
+     "url": "https://realting.uz/uz/chilanzar-district/property-to-rent/apartments",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Аренда квартир и апартаментов на месяц в Чиланзарском районе, Узбекистан однокомнатные 27 двухкомнатные 8 трехкомнатные 5 Квартира Удалить Очистить 342 объекта найдено Квартира 1…"
+    },
+    {
+     "title": "Аренда ресторанов, кафе, баров на длительный срок в Ташкенте, Узбекистан",
+     "url": "https://realting.uz/uz/tashkent/property-to-rent/restaurants",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Показать контакты Закрыть Пожалуйста, скажите арендодателю, что Вы нашли это объявление на Realting.uz Soffice Агентство Soffice Языки общения Русский, Oʻzbekcha Telegram Написать…"
+    },
+    {
+     "title": "Долгосрочная аренда Коммерческое помещение, 200 м², $1 200 - Ташкент, Узбекистан | #1902214",
+     "url": "https://realting.uz/uz/property-to-rent/1902214",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "$1 600 в месяц СДАЁТСЯ НЕЖИЛОЕ ПОМЕЩЕНИЕ 92 м2 Себзор 92 м² 9 Адрес: Шайхантахурский район, Себзор Ориентир: С задней стороны банка НБУ Общая Площадь… 8 Обновлено: 21.11.2025 Стра…"
+    },
+    {
+     "title": "Снять офис в аренду на долгий срок в Ташкенте, Узбекистан - Аренда помещений под офис",
+     "url": "https://realting.uz/uz/tashkent/property-to-rent/offices",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Аренда офиса на долгий срок в Ташкенте, Узбекистан Мирзо-Улугбекский район 24 Юнусабадский район 24 Мирабадский район 43 Яккасарайский район 23 Чиланзарский район 4 Яшнабадский ра…"
+    },
+    {
+     "title": "Долгосрочная аренда Коммерческое помещение, 106 м², $1 500 - Ташкент, Узбекистан | #3395347",
+     "url": "https://realting.uz/uz/property-to-rent/3395347",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Аренда коммерческого помещения в центре Ташкента в Ташкент, Узбекистан TOP TOP Аренда коммерческого помещения в центре Ташкента Ташкент, Узбекистан Число комнат 3 Площадь 109 м² К…"
+    },
+    {
+     "title": "Долгосрочная аренда Коммерческое помещение, 80 м², $1 999 - Ташкент, Узбекистан | #3833529",
+     "url": "https://realting.uz/uz/property-to-rent/3833529",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Close Close Realting Realting UZ AE TR GR ES PT CY PL WW Узбекистан Коммерческое помещение 80 м² в Ташкенте, Узбекистан [...] Коммерческое помещение 80 м² в Ташкенте, Узбекистан К…"
+    },
+    {
+     "title": "Застройщик BETTER BEST Development",
+     "url": "https://realting.uz/uz/developers/better-best-development",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Тамдынский район, Узбекистан от $555 Год сдачи 2025 Новостройка в городе Ташкенте от застройщика BETTER BEST Development ЖК Chigil Residence! Этот комплекс включает в себя уютные…"
+    }
+   ]
+  },
+  {
+   "t": 36.19,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "Qidiryapman: Chilonzor kafe umumiy ovqatlanish raqobat yangi kafe ochilishi Toshkent (gazeta.uz, kun.uz, spot.uz)",
+   "url": null,
+   "phase": "start",
+   "query": "Chilonzor kafe umumiy ovqatlanish raqobat yangi kafe ochilishi Toshkent",
+   "sites": [
+    "gazeta.uz",
+    "kun.uz",
+    "spot.uz"
+   ]
+  },
+  {
+   "t": 39.13,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "8 ta natija topildi: gazeta.uz, kun.uz, spot.uz",
+   "url": null,
+   "phase": "results",
+   "query": "Chilonzor kafe umumiy ovqatlanish raqobat yangi kafe ochilishi Toshkent",
+   "results": [
+    {
+     "title": "«kafe» tegli maqolalar – Gazeta",
+     "url": "https://gazeta.uz/oz/tag/kafe",
+     "domain": "gazeta.uz",
+     "trusted": true,
+     "snippet": "EN РУ ЎЗ O‘Z. 29 aprel, chorshanba Ob-havo Zira Vakansiyalar. «kafe» tegli maqolalar. Restoran va kafelarda “obsluga” uchun majburiy ravishda pul undirish qonunga xilof — Raqobat…"
+    },
+    {
+     "title": "O‘zbekchasi yo‘q taomnoma, ish rejimi va narxnomalardagi kamchiliklar. Raqobat qo‘mitasi umumiy ovqatlanish korxonalarida o‘rganish o‘tkazd…",
+     "url": "https://gazeta.uz/oz/2024/10/21/raqobat-qomitasi",
+     "domain": "gazeta.uz",
+     "trusted": true,
+     "snippet": "O‘zbekchasi yo‘q taomnoma, ish rejimi va narxnomalardagi kamchiliklar. Raqobat qo‘mitasi umumiy ovqatlanish korxonalarida o‘rganish o‘tkazdi. O‘zbekchasi yo‘q taomnoma, ish rejimi…"
+    },
+    {
+     "title": "Raqobat qo‘mitasi kafe va restoranlarni Ramazonda iste’molchilarga “setlar”ni majburlab sotmaslikka chaqirdi – O‘zbekiston yangiliklari – G…",
+     "url": "https://gazeta.uz/oz/2026/02/17/ramadan-sets",
+     "domain": "gazeta.uz",
+     "trusted": true,
+     "snippet": "Qo‘mita umumiy ovqatlanish korxonalari xizmat ko‘rsatish jarayonida mijozlarni qo‘shimcha mahsulot va xizmatlarni olishga qistamasligi, “set”dan bosh tortgan taqdirda taomnomadagi…"
+    },
+    {
+     "title": "Toshkentda metro estakadalari ostida Berlindagi kabi umumiy ovqatlanish shoxobchalari va do‘konlar ochilishi mumkin – O‘zbekiston yangilikl…",
+     "url": "https://gazeta.uz/oz/2023/04/05/metro",
+     "domain": "gazeta.uz",
+     "trusted": true,
+     "snippet": "EN РУ ЎЗ O‘Z. 29 aprel, chorshanba Ob-havo Zira Vakansiyalar. Toshkentda metro estakadalari ostida Berlindagi kabi umumiy ovqatlanish shoxobchalari va do‘konlar ochilishi mumkin.…"
+    },
+    {
+     "title": "Raqobat qömitasi kafe va restoranlarni Ramazonda iste’molçilarga «set»larni majburlab sotmaslikka çaqirdi — Kun.uz",
+     "url": "https://kun.uz/news/2026/02/17/raqobat-qomitasi-kafe-va-restoranlarni-ramazonda-istemolchilarga-setlarni-majburlab-sotmaslikka-chaqirdi",
+     "domain": "kun.uz",
+     "trusted": true,
+     "snippet": "Qömita umumiy ovqatlaniş korxonalari xizmat körsatiş jarayonida mijozlarni qöşimça mahsulot va xizmatlarni olişga qistamasligi, «set»dan boş tortgan taqdirda taomnomadagi boşqa ta…"
+    },
+    {
+     "title": "Raqobat qo‘mitasi restoran va kafelarni xizmat haqi va depozitlar bo‘yicha ogohlantirdi – Spot",
+     "url": "https://spot.uz/oz/2025/11/21/restaurants-warned",
+     "domain": "spot.uz",
+     "trusted": true,
+     "snippet": "21 noyabr 2025, 12:46 Yangiliklar Tadbirkorlik Qonunchilik. Raqobat qo‘mitasi restoran va kafelarni xizmat haqi va depozitlar bo‘yicha ogohlantirdi. Qo‘mita ovqatlanish muassasala…"
+    },
+    {
+     "title": "Raqobat qo‘mitasi restoran va kafelarni xizmat haqi va depozitlar bo‘yicha ogohlantirdi – Spot",
+     "url": "https://www.spot.uz/oz/2025/11/21/restaurants-warned",
+     "domain": "spot.uz",
+     "trusted": true,
+     "snippet": "21 noyabr 2025, 12:46 Yangiliklar Tadbirkorlik Qonunchilik. Raqobat qo‘mitasi restoran va kafelarni xizmat haqi va depozitlar bo‘yicha ogohlantirdi. Qo‘mita ovqatlanish muassasala…"
+    },
+    {
+     "title": "Les Ailes tarixi: Ahmad Meliboyev O'zbekistonda fastfudning yangi ...",
+     "url": "https://www.spot.uz/oz/2019/10/15/les-ailes",
+     "domain": "spot.uz",
+     "trusted": true,
+     "snippet": "Yangi bo'lim ochilishi jarayoni oralig'ida o'rtacha bir necha oy o'tadi. Biz yangi kafe foydaga kirmaguncha yarim yil vaqt beramiz, chiqimli"
+    }
+   ]
+  },
+  {
+   "t": 46.92,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "note",
+   "text": "Realting.uz dagi kafe/restoran ijaralari sahifasini o'qiyman.",
+   "url": null
+  },
+  {
+   "t": 46.92,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "O'qiyapman: realting.uz",
+   "url": "https://realting.uz/uz/tashkent/property-to-rent/restaurants",
+   "phase": "start",
+   "domain": "realting.uz"
+  },
+  {
+   "t": 47.75,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "O'qidim: Аренда ресторанов, кафе, баров на длительный срок в Ташкенте, Узбекистан",
+   "url": "https://realting.uz/tashkent/property-to-rent/restaurants",
+   "phase": "done",
+   "domain": "realting.uz",
+   "title": "Аренда ресторанов, кафе, баров на длительный срок в Ташкенте, Узбекистан",
+   "excerpt": "…Аренда: 5,000$ (Предоплата 2… $5 000 в месяц Показать контакты Пожалуйста, скажите арендодателю, что Вы нашли это объявление на Realting.uz Агентство Prime Property Tashkent Языки общения Русский Ресторан, кафе 700 м² Ташкент, Узбекистан 700 м² 1/1 тел 908123878 Деятельность Готовый бизнес ресторан…",
+   "trusted": true
+  },
+  {
+   "t": 58.56,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "note",
+   "text": "Chilonzordagi aniq ijara e'loni sahifasini o'qiyman.",
+   "url": null
+  },
+  {
+   "t": 58.56,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "O'qiyapman: realting.uz",
+   "url": "https://realting.uz/uz/property-to-rent/1902214",
+   "phase": "start",
+   "domain": "realting.uz"
+  },
+  {
+   "t": 59.34,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "O'qidim: Долгосрочная аренда Коммерческое помещение, 200 м², $1 200 - Ташкент, Узбекистан | #19022…",
+   "url": "https://realting.uz/property-to-rent/1902214",
+   "phase": "done",
+   "domain": "realting.uz",
+   "title": "Долгосрочная аренда Коммерческое помещение, 200 м², $1 200 - Ташкент, Узбекистан | #1902214",
+   "excerpt": "…в Узбекистане 20.11.2026 В Чиланзаре появится искусственное озеро: что построят в махалле Бешёгоч и как изменится район 20.11.2026 Логистика Узбекистана: почему стране не хватает железных дорог и современных складов 18.11.2026 Как оформить квартиру в наследство в Узбекистане 18.11.2026 В…",
+   "trusted": true
+  },
+  {
+   "t": 59.35,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "Qidiryapman: Чиланзарский район аренда коммерческое помещение кафе $ за месяц (realting.uz)",
+   "url": null,
+   "phase": "start",
+   "query": "Чиланзарский район аренда коммерческое помещение кафе $ за месяц",
+   "sites": [
+    "realting.uz"
+   ]
+  },
+  {
+   "t": 61.02,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "8 ta natija topildi: realting.uz",
+   "url": null,
+   "phase": "results",
+   "query": "Чиланзарский район аренда коммерческое помещение кафе $ за месяц",
+   "results": [
+    {
+     "title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан",
+     "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Площадь 369 м² TAYYOR BIZNES: CHILONZORDA KAFE Ijaraga beraman ! 369 kv.m.dan iborat alohida bino. ijaraga … $3 495 в месяц Нравится Суперлайк Рекомендовать Рекомендовать Telegram…"
+    },
+    {
+     "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 502 - Ташкент, Узбекистан | #3863039",
+     "url": "https://realting.uz/property-to-rent/3863039",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Узбекистан, Ташкент $3 502 в месяц ID: 3863039 In CRM: 65546171 Аренда Здание Под кафе и офис Чиланзарский район улица Мукумий дол дароги \\- Общая площадь: 369 м² \\- Этажность: 2…"
+    },
+    {
+     "title": "Аренда ресторанов, кафе, баров на длительный срок в Узбекистане",
+     "url": "https://realting.uz/property-to-rent/restaurants",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "254 м² 🔥 АРЕНДА ПОМЕЩЕНИЕ от КНТ 🔹 Идеально под: 🔹Офис Крупной Компании 🔹Клиника 🔹Шоур… Цена по запросу Аренда Ресторан Кафе 2000м2 Чиланзарский район 2 000 м² 3 ЧИЛАНЗАРСКИЙ РАЙО…"
+    },
+    {
+     "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 500 - Ташкент, Узбекистан | #3839407",
+     "url": "https://realting.uz/property-to-rent/3839407",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Узбекистан, Ташкент $3 500 в месяц ID: 3839407 Сдаётся в аренду коммерческое помещение, идеально подходящее под кафе, ресторан или другой бизнес. Локация: г. Ташкент, Чиланзарский…"
+    },
+    {
+     "title": "Аренда недвижимости в Чиланзарском районе, Узбекистан на длительный срок - Аренда на месяц, год",
+     "url": "https://realting.uz/chilanzar-district/property-to-rent",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Закрыть Пожалуйста, скажите арендодателю, что Вы нашли это объявление на Realting.uz КупиДом Агентство КупиДом Языки общения English, Русский, Oʻzbekcha Telegram Написать в Telegr…"
+    },
+    {
+     "title": "Краткосрочная аренда кафе, баров, ресторанов в Чиланзарском районе, Узбекистан",
+     "url": "https://realting.uz/chilanzar-district/short-term-rental/restaurants",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Этаж 1/4 Сдается помещение 126 м2 М Ойбек Яккасарайский район, Мирабская улица , Ориентир: Гра… $2 400 в месяц Нравится Суперлайк Рекомендовать Рекомендовать Telegram Показать кон…"
+    },
+    {
+     "title": "Аренда ресторанов, кафе, баров на длительный срок в Чиланзарском районе, Узбекистан",
+     "url": "https://realting.uz/chilanzar-district/property-to-rent/restaurants",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Снять кафе, бар, ресторан в аренду на долгий срок в Чиланзарском районе, Узбекистан Ресторан, кафе Удалить Очистить 1 объект найдено Ресторан, кафе 360 м² в Ташкент, Узбекистан Ре…"
+    },
+    {
+     "title": "Аренда 🏢 Готовое кафе / коммерческое помещение в аренду, 369 м², $3 500 - Ташкент, Узбекистан | #3783373",
+     "url": "https://realting.uz/property-to-rent/3783373",
+     "domain": "realting.uz",
+     "trusted": true,
+     "snippet": "Описание 📍 Локация: г. Ташкент, Чиланзарский район, ул. Мукими 3/2 Удобное расположение с хорошим трафиком и развитой инфраструктурой. 🔹 Основные характеристики: 🏢 Отдельно стояще…"
+    }
+   ]
+  },
+  {
+   "t": 63.58,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "O'qiyapman: realting.uz",
+   "url": "https://realting.uz/chilanzar-district/property-to-rent/restaurants",
+   "phase": "start",
+   "domain": "realting.uz"
+  },
+  {
+   "t": 64.12,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "read",
+   "text": "O'qidim: Аренда ресторанов, кафе, баров на длительный срок в Чиланзарском районе, Узбекистан",
+   "url": "https://realting.uz/chilanzar-district/property-to-rent/restaurants",
+   "phase": "done",
+   "domain": "realting.uz",
+   "title": "Аренда ресторанов, кафе, баров на длительный срок в Чиланзарском районе, Узбекистан",
+   "excerpt": "…в аренду на долгий срок в Чиланзарском районе, Узбекистан Ресторан, кафе Очистить 1 объект найдено Ресторан, кафе 360 м² Ташкент, Узбекистан 360 м² 1/1 Деятельность Готовый бизнес кафе для 2 арендаторов 1 арендатор Вьетнамская кухня 2 аре… $2 700 в месяц Показать контакты Пожалуйста, скажите…",
+   "trusted": true
+  },
+  {
+   "t": 64.13,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "Qidiryapman: oshpaz kafe vakansiya Toshkent ish haqi so'mda (hh.uz)",
+   "url": null,
+   "phase": "start",
+   "query": "oshpaz kafe vakansiya Toshkent ish haqi so'mda",
+   "sites": [
+    "hh.uz"
+   ]
+  },
+  {
+   "t": 66.66,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "search",
+   "text": "8 ta natija topildi: tashkent.hh.uz, hh.uz",
+   "url": null,
+   "phase": "results",
+   "query": "oshpaz kafe vakansiya Toshkent ish haqi so'mda",
+   "results": [
+    {
+     "title": "Вакансия Ish o'rganuvchi (Internship) Toshkent в Ташкенте, работа в компании InFinBank (вакансия в архиве c 26 апреля 2026)",
+     "url": "https://tashkent.hh.uz/vacancy/131594039",
+     "domain": "tashkent.hh.uz",
+     "trusted": true,
+     "snippet": "Вакансия в архиве Работодатель, вероятно, уже нашел нужного кандидата и больше не принимает отклики на эту вакансию Создавайте будущее вместе с нами вместе с нами Присоединяйтесь…"
+    },
+    {
+     "title": "Вакансия Менеджер онлайн продаж в Ташкенте, работа в компании Toshkent Gullari (вакансия в архиве c 19 января 2023)",
+     "url": "https://tashkent.hh.uz/vacancy/75764599",
+     "domain": "tashkent.hh.uz",
+     "trusted": true,
+     "snippet": "Требования: Грамотное владение письменным русским и узбекским языком Коммуникабельность, вежливость Работа в офисе Стрессоустойчивость, ответственность Желание расти и развиваться…"
+    },
+    {
+     "title": "Вакансия Deputy General Director for Marketing, Sales, and Service в Ташкенте, работа в компании Toshkent Traktor Zavodi (вакансия в архиве…",
+     "url": "https://tashkent.hh.uz/vacancy/133156159",
+     "domain": "tashkent.hh.uz",
+     "trusted": true,
+     "snippet": "Deputy General Director for Marketing, Sales, and Service В архиве с 15 июня 2026 Toshkent Traktor Zavodi Вакансия в архиве"
+    },
+    {
+     "title": "Вакансия Специалист по обслуживанию автосервисов и реализации запасных частей в Ташкенте, работа в компании СП ООО JAC MOTORS TOSHKENT (вак…",
+     "url": "https://tashkent.hh.uz/vacancy/129541834",
+     "domain": "tashkent.hh.uz",
+     "trusted": true,
+     "snippet": "Условия: Конкурентная заработная плата; Оформление по ТК; Работа в стабильной международной производственной компании; Возможность карьерного роста и профессионального развития в…"
+    },
+    {
+     "title": "Работа в компании «Toshkent Metallurgiya Zavodi» в Ташкенте — 2 вакансии на hh.uz",
+     "url": "https://hh.uz/employer/3204779",
+     "domain": "hh.uz",
+     "trusted": true,
+     "snippet": "Если подходящую вакансию вы не нашли, но очень хотите работать в ТМЗ, присылайте резюме с описанием работы-мечты на наш сайт www.tashkentsteel.uz . Мы внесем Вас в базу кандидатов…"
+    },
+    {
+     "title": "Работа в компании СП ООО JAC MOTORS TOSHKENT в Ташкенте — 1 вакансия на tashkent.hh.uz",
+     "url": "https://tashkent.hh.uz/employer/12105873",
+     "domain": "tashkent.hh.uz",
+     "trusted": true,
+     "snippet": "настройка видимости «Всем компаниям, кроме перечисленных». Вакансия «{0}» принадлежит менеджеру, который работает в компанях: {1}. После отклика компании {1} будут удалены из этог…"
+    },
+    {
+     "title": "Работа senior software developer в Ташкенте: свежие вакансии на tashkent.hh.uz",
+     "url": "https://tashkent.hh.uz/vacancies/senior-software-developer",
+     "domain": "tashkent.hh.uz",
+     "trusted": true,
+     "snippet": "Опыт 3-6 лет ООО TIME PAY Ташкент, Юнусабадский район, массив Юнусабад, 12-й квартал Откликнуться Другие пользователи ищут в Ташкенте Быстрые фильтры подбора вакансий в Ташкенте […"
+    },
+    {
+     "title": "Работа технологом машиностроения в Узбекистане: свежие вакансии на hh.uz",
+     "url": "https://hh.uz/vacancies/tekhnolog_mashinostroeniya",
+     "domain": "hh.uz",
+     "trusted": true,
+     "snippet": "1. Компании для вас По вашему запросу ещё будут появляться новые вакансии. Присылать вам?технолог машиностроенияУзбекистанКлючевые слова в названии вакансии, в названии компании и…"
+    }
+   ]
+  },
+  {
+   "t": 74.36,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "note",
+   "text": "Qidiruv limiti tugadi; endi o'qigan sahifalarimdagi raqamlarni qayd etaman.",
+   "url": null
+  },
+  {
+   "t": 74.38,
    "do": "fact",
-   "label": "Toshkentda ofitsiant uchun e'lon qilingan oylik ish haqi (quyi chegarasi)",
+   "label": "Ofitsiant ish haqi (Palinger restorani e'loni), oyiga eng past",
    "value": 5000000.0,
    "unit": "so'm",
    "source_url": "https://tashkent.hh.uz/vacancies/ofitsiant-v-bar/ot_pryamih_rabotodateley",
@@ -575,15 +1096,15 @@
    "quote": "Официант (Официантка) в ресторан Palinger 5 000 000 – 10 000 000 so'm за месяц, до вычета налогов"
   },
   {
-   "t": 26.34,
+   "t": 74.38,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
-   "text": "Manbani yozib qo'ydim: Toshkentda ofitsiant uchun e'lon qilingan oylik ish haqi (quyi chegarasi) (tashkent.hh.uz)",
+   "text": "Manbani yozib qo'ydim: Ofitsiant ish haqi (Palinger restorani e'loni), oyiga eng past (tashkent.hh.uz)",
    "url": "https://tashkent.hh.uz/vacancies/ofitsiant-v-bar/ot_pryamih_rabotodateley",
    "tool": "record_fact",
    "fact": {
-    "label": "Toshkentda ofitsiant uchun e'lon qilingan oylik ish haqi (quyi chegarasi)",
+    "label": "Ofitsiant ish haqi (Palinger restorani e'loni), oyiga eng past",
     "value": 5000000.0,
     "unit": "so'm",
     "quote": "Официант (Официантка) в ресторан Palinger 5 000 000 – 10 000 000 so'm за месяц, до вычета налогов",
@@ -594,596 +1115,79 @@
    }
   },
   {
-   "t": 28.77,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "OLX sahifasi bo'sh chiqdi; boshqa e'lon sahifasini va uybor.uz ni ko'raman.",
-   "url": null
-  },
-  {
-   "t": 28.77,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "O'qiyapman: olx.uz",
-   "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-oshxona",
-   "phase": "start",
-   "domain": "olx.uz"
-  },
-  {
-   "t": 32.53,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "O'qidim: oshxona - Toshkentda noturar joyni ijaraga olish - OLX.uz’da",
-   "url": "https://www.olx.uz/oz/nedvizhimost/kommercheskie-pomeshcheniya/arenda/tashkent/q-oshxona/",
-   "phase": "done",
-   "domain": "olx.uz",
-   "title": "oshxona - Toshkentda noturar joyni ijaraga olish - OLX.uz’da",
-   "excerpt": "Asosiy kontentga oʻtish Futerga oʻtish - Mobil ilovalar - Yordam - Pullik xizmatlar - OLX da biznes - Foydalanish shartlari - Maxfiylik siyosati - Xavfsizlik qoidalari - Sayt xaritasi - Mintaqalar xaritasi - Biznes-sahifa xaritasi - Ommaviy so‘rovlar - Qanday sotib olish va sotish? - Contact -…",
-   "trusted": true
-  },
-  {
-   "t": 32.53,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "Qidiryapman: Chilonzor tijorat joyi ijara 1 m2 narxi oyiga (uybor.uz)",
-   "url": null,
-   "phase": "start",
-   "query": "Chilonzor tijorat joyi ijara 1 m2 narxi oyiga",
-   "sites": [
-    "uybor.uz"
-   ]
-  },
-  {
-   "t": 36.51,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "8 ta natija topildi: uybor.uz",
-   "url": null,
-   "phase": "results",
-   "query": "Chilonzor tijorat joyi ijara 1 m2 narxi oyiga",
-   "results": [
-    {
-     "title": "Распределение Ташкента по зонам | Uybor.uz",
-     "url": "https://uybor.uz/blog/raspredelenie-tashkenta-po-zonam",
-     "domain": "uybor.uz",
-     "trusted": true,
-     "snippet": "1 га - 75.000.000 сум. Ставка налога для ИЖС за 1 кв.м. - 430 сум. Зона-2: частично Мирабадский, Яккасарайский, Мирзо Улугбекский, Яшнабадский, Юнусабадский,Чиланзарский, Себзарск…"
-    },
-    {
-     "title": "Uy-joy va ko`chmas mulk e`lonlari | Online uy bozori – Uybor.uz",
-     "url": "https://uybor.uz/uz",
-     "domain": "uybor.uz",
-     "trusted": true,
-     "snippet": "Снять в квартиру 1 - xona2 - xona3 - xonaKvartira studiyaXonadon ijarasiEng arzonlari Купить квартиру 1 - xona2 - xona3 - xonaKvartira studiyaIkkilamchi bozorXonadon sotuvi Частны…"
-    },
-    {
-     "title": "Купить или продать 1-комнатную квартиру в Ташкенте | Лучшие предложения на рынке | Uybor.uz",
-     "url": "https://uybor.uz/1-komnatnaya-prodaja-vtorichka-tashkent",
-     "domain": "uybor.uz",
-     "trusted": true,
-     "snippet": "Продажа и покупка 1-комнатных квартир в Ташкенте Купить или продать 1-комнатную квартиру в Ташкенте стало проще с нашими услугами. Объявления о продаже 1-комнатных квартир в Ташке…"
-    },
-    {
-     "title": "Uybor - Умный поиск недвижимости Узбекистана - Ташкент",
-     "url": "https://uybor.uz",
-     "domain": "uybor.uz",
-     "trusted": true,
-     "snippet": "Снять в квартиру 1 - комнатные2 - комнатные3 - комнатныеКвартира студияАренда квартирыСамые дешевые Купить квартиру 1 - комнатные2 - комнатные3 - комнатныеКвартира студияВторичный…"
-    },
-    {
-     "title": "Цены на квартиры в Ташкенте в апреле показали рост | Uybor.uz",
-     "url": "https://uybor.uz/blog/pricesApr",
-     "domain": "uybor.uz",
-     "trusted": true,
-     "snippet": "В зависимости от количества комнат средняя цена квадратного метра в феврале была такой: однокомнатные — 651 у. е. (без изменений), двухкомнатные — 641 (+1%), трехкомнатные — 661 (…"
-    },
-    {
-     "title": "Uybor - Smart -search, real estate platform in Uzbekistan - Tashkent",
-     "url": "https://uybor.uz/en",
-     "domain": "uybor.uz",
-     "trusted": true,
-     "snippet": "Купить квартиру 1 - room2 - room3 - roomStudio apartmentSecondary marketApartment sale Частные дома Purchase and sale of a private houseCottages in TashkentHouse rentSingle storey…"
-    },
-    {
-     "title": "Uybor - Умный поиск недвижимости Узбекистана - Ташкент",
-     "url": "https://uybor.uz?C=M%3BO%3DA",
-     "domain": "uybor.uz",
-     "trusted": true,
-     "snippet": "www.uybor.uz – площадка для купли, продажи и аренды недвижимости в Узбекистане. Вы хотите купить или сдать в аренду квартиру, дом, офис в Ташкенте, Самарканде, Андижане или других…"
-    },
-    {
-     "title": "Поиск недвижимости | Uybor.uz",
-     "url": "https://uybor.uz/ru/arenda-kvartir/kvartiry-v-tashkente",
-     "domain": "uybor.uz",
-     "trusted": true,
-     "snippet": "Русский Русский O'zbekcha English у.е. у.е. сум Продажа Аренда Жилые комплексы Добавить объявление Найдено 0 объявлений Сортировка На карте"
-    }
-   ]
-  },
-  {
-   "t": 39.49,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "Uybor va realting bo'yicha tijorat joylari ijarasini qidiraman.",
-   "url": null
-  },
-  {
-   "t": 39.49,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "Qidiryapman: Аренда коммерческого помещения Чиланзарский район Ташкент месяц (uybor.uz, realting.uz)",
-   "url": null,
-   "phase": "start",
-   "query": "Аренда коммерческого помещения Чиланзарский район Ташкент месяц",
-   "sites": [
-    "uybor.uz",
-    "realting.uz"
-   ]
-  },
-  {
-   "t": 41.81,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "8 ta natija topildi: realting.uz",
-   "url": null,
-   "phase": "results",
-   "query": "Аренда коммерческого помещения Чиланзарский район Ташкент месяц",
-   "results": [
-    {
-     "title": "Снять в аренду коммерческое помещение на длительный срок в Чиланзарском районе, Узбекистан",
-     "url": "https://realting.uz/chilanzar-district/property-to-rent/commercials",
-     "domain": "realting.uz",
-     "trusted": true,
-     "snippet": "1 ЛИНИЯ, ВДОЛЬ ДОРОГИ Адрес: Чиланзарский район, Ориентир: Мечеть Новза Общая площадь:… $2 500 в месяц Нравится Суперлайк Рекомендовать Рекомендовать Telegram Показать контакты За…"
-    },
-    {
-     "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 502 - Ташкент, Узбекистан | #3863039",
-     "url": "https://realting.uz/property-to-rent/3863039",
-     "domain": "realting.uz",
-     "trusted": true,
-     "snippet": "Узбекистан, Ташкент $3 502 в месяц ID: 3863039 In CRM: 65546171 Аренда Здание Под кафе и офис Чиланзарский район улица Мукумий дол дароги \\- Общая площадь: 369 м² \\- Этажность: 2…"
-    },
-    {
-     "title": "Снять в аренду коммерческое помещение на длительный срок в Ташкенте, Узбекистан, страница 27",
-     "url": "https://realting.uz/tashkent/property-to-rent/commercials?page=27",
-     "domain": "realting.uz",
-     "trusted": true,
-     "snippet": "Русский Коммерческое помещение 1 000 м² в Ташкент, Узбекистан Коммерческое помещение 1 000 м² Ташкент, Узбекистан Площадь 1 000 м² Количество этажей 3 Адрес: Чиланзарский район 🔹…"
-    },
-    {
-     "title": "Аренда Аренда коммерческое помещение 75 м² в Чиланзарском районе (№7), 75 м², $1 500 - Ташкент, Узбекистан | #3800957",
-     "url": "https://realting.uz/property-to-rent/3800957",
-     "domain": "realting.uz",
-     "trusted": true,
-     "snippet": "UP UP Сдаеться в аренду нежилое помещение Ташкент, Узбекистан Число комнат 5 Количество спален 3 Кол-во ванных комнат 2 Площадь 220 м² Количество этажей 4 Сдаю нежилое помещение п…"
-    },
-    {
-     "title": "Аренда АРЕНДУ КОММЕРЧЕСКОЕ ПОМЕЩЕНИЕ 233м2 Чиланзар 1 линия, 233 м², $15 - Ташкент, Узбекистан | #3835885",
-     "url": "https://realting.uz/property-to-rent/3835885",
-     "domain": "realting.uz",
-     "trusted": true,
-     "snippet": "Узбекистан, Ташкент $15 в месяц Адрес Описание Параметры На карте 3 АРЕНДУ КОММЕРЧЕСКОЕ ПОМЕЩЕНИЕ 233м2 Чиланзар 1 линия АРЕНДУ КОММЕРЧЕСКОЕ ПОМЕЩЕНИЕ 233м2 Чиланзар 1 линия АРЕНД…"
-    },
-    {
-     "title": "Аренда недвижимости в Чиланзарском районе, Узбекистан на длительный срок - Аренда на месяц, год, страница 2",
-     "url": "https://realting.uz/chilanzar-district/property-to-rent?page=2",
-     "domain": "realting.uz",
-     "trusted": true,
-     "snippet": "90 м² Срочно коммерческое помещение в центре города Ц-5 вдоль дороги! Идеальное место для бизнеса… $2 000 в месяц SV Real Estate Нежилое помещение 110 м² в аренду — под офис, логи…"
-    },
-    {
-     "title": "Снять помещения под производство на месяц в Чиланзарском районе, Узбекистан",
-     "url": "https://realting.uz/chilanzar-district/property-to-rent/manufactures",
-     "domain": "realting.uz",
-     "trusted": true,
-     "snippet": "3 объекта найдено Производство 2 272 м² Ташкент, Узбекистан 7 3 2 272 м² Сдается в аренду завод на Чиланзаре ул. Бунёдкор шох. Общая площадь 0.28 га. 2272 м2.е… $6 в месяц Пожалуй…"
-    },
-    {
-     "title": "Аренда складов и складских помещений на месяц в Чиланзарском районе, Узбекистан, цены",
-     "url": "https://realting.uz/chilanzar-district/property-to-rent/warehouses",
-     "domain": "realting.uz",
-     "trusted": true,
-     "snippet": "$800 в месяц Нравится Суперлайк Рекомендовать Рекомендовать Telegram Показать контакты Закрыть Пожалуйста, скажите арендодателю, что Вы нашли это объявление на Realting.uz Частный…"
-    }
-   ]
-  },
-  {
-   "t": 41.81,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "Qidiryapman: 2026 yil aylanmadan olinadigan soliq chegarasi umumiy ovqatlanish korxonalari (soliq.uz, lex.uz, norma.uz)",
-   "url": null,
-   "phase": "start",
-   "query": "2026 yil aylanmadan olinadigan soliq chegarasi umumiy ovqatlanish korxonalari",
-   "sites": [
-    "soliq.uz",
-    "lex.uz",
-    "norma.uz"
-   ]
-  },
-  {
-   "t": 44.46,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "8 ta natija topildi: norma.uz, lex.uz",
-   "url": null,
-   "phase": "results",
-   "query": "2026 yil aylanmadan olinadigan soliq chegarasi umumiy ovqatlanish korxonalari",
-   "results": [
-    {
-     "title": "Umumiy soliqlarga majburiy oʻtish chegarasi oshirildi | NORMA.UZ",
-     "url": "https://www.norma.uz/oz/qonunchilikda_yangi/umumiy_soliqlarga_majburiy_utish_chegarasi_oshirildi",
-     "domain": "norma.uz",
-     "trusted": true,
-     "snippet": "Bundan tashqari, savdo, xizmat koʻrsatish va turizm sohalari, jumladan, mehmonxona biznesi, umumiy ovqatlanish va turistik xizmatlar uchun QQS toʻlashning soddalashtirilgan tartib…"
-    },
-    {
-     "title": "O'RQ-1108-сон 25.12.2025. Soliq va budjet siyosatining 2026-yilga ...",
-     "url": "https://lex.uz/en/docs/-7944527?ONDATE=01.01.2026",
-     "domain": "lex.uz",
-     "trusted": true,
-     "snippet": "“2026-yil 1-yanvardan boshlab ilk marotaba soliq toʻlashga oʻtgan aylanmadan olinadigan ... korxonalari 2025-yil 1-sentabrdan 2028-yil 1-sentabrga qadar"
-    },
-    {
-     "title": "2146-22-сон 10.08.2026. Budjet tasnifini qoʻllash boʻyicha ...",
-     "url": "https://www.lex.uz/uz/docs/8387489",
-     "domain": "lex.uz",
-     "trusted": true,
-     "snippet": "... soliq agenti orqali undiriladigan aylanmadan olinadigan soliq (tuman va shahar soliq inspeksiyalari boʻyicha); ... Umumiy ovqatlanish korxonalari tomonidan"
-    },
-    {
-     "title": "30.12.2019. Oʻzbekiston Respublikasining Soliq kodeksi",
-     "url": "https://lex.uz/mact/-4674902?ONDATE=12.12.2026+01",
-     "domain": "lex.uz",
-     "trusted": true,
-     "snippet": "2026-yil 1-yanvardan boshlab ilk marotaba soliq toʻlashga oʻtgan aylanmadan olinadigan soliq toʻlovchilar — soliq toʻlashga oʻtgan yildan keyingi bir soliq davri mobaynida soliq t…"
-    },
-    {
-     "title": "Soliq va budjet siyosatining 2026-yilga moʻljallangan asosiy ...",
-     "url": "https://lex.uz/docs/-7944527?type=pdf",
-     "domain": "lex.uz",
-     "trusted": true,
-     "snippet": "“2026-yil 1-yanvardan boshlab ilk marotaba soliq toʻlashga oʻtgan aylanmadan olinadigan soliq toʻlovchilar — soliq toʻlashga oʻtgan yildan"
-    },
-    {
-     "title": "35-сон 29.01.2026. Ijtimoiy reyestrga kiritilgan oilalarni qoʻllab-quvvatlash tizimini takomillashtirishning qoʻshimcha chora-tadbirlari to…",
-     "url": "https://lex.uz/uz/docs/-8027513",
-     "domain": "lex.uz",
-     "trusted": true,
-     "snippet": "2. Soliq qoʻmitasi 1. Mehnatga haq toʻlash tarzidagi daromadlar, mulkiy daromadlar, Oʻzbekiston Respublikasi qonunchilik hujjatlari bilan belgilangan daromadlar toʻgʻrisida maʼlum…"
-    },
-    {
-     "title": "O'RQ-1014-сон 24.12.2024. Soliq va budjet siyosatining 2025-yilga ...",
-     "url": "https://lex.uz/ru/docs/-7279923?ONDATE=01.01.2026",
-     "domain": "lex.uz",
-     "trusted": true,
-     "snippet": "2022-yil 1-sentabrdan keyin ilk marotaba soliq toʻlashga oʻtgan aylanmadan olinadigan soliq toʻlovchilar — soliq toʻlovchi soliq toʻlashga oʻtgan yildan"
-    },
-    {
-     "title": "PQ-70-сон 21.02.2026. Qoraqalpogʻiston Respublikasini ... - LEX.UZ",
-     "url": "https://lex.uz/uz/mact/-8066619?ONDATE=28.02.2026+00",
-     "domain": "lex.uz",
-     "trusted": true,
-     "snippet": "(a) 2026-yil yakuniga qadar: (i) yalpi hududiy mahsulot hajmini 8,1 foizga, sanoat mahsulotlari ishlab chiqarish hajmini 8 foizga oshirish;. (ii)"
-    }
-   ]
-  },
-  {
-   "t": 48.15,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "Realting.uz dagi Chilonzor ijaralari va soliq yangiligini o'qiyman.",
-   "url": null
-  },
-  {
-   "t": 48.16,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "O'qiyapman: realting.uz",
-   "url": "https://realting.uz/property-to-rent/3863039",
-   "phase": "start",
-   "domain": "realting.uz"
-  },
-  {
-   "t": 49.27,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "O'qidim: Долгосрочная аренда Коммерческое помещение, 369 м², $3 502 - Ташкент, Узбекистан | #38630…",
-   "url": "https://realting.uz/property-to-rent/3863039",
-   "phase": "done",
-   "domain": "realting.uz",
-   "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 502 - Ташкент, Узбекистан | #3863039",
-   "excerpt": "…в Ташкенте в 2026 году 17.11.2026 В Узбекистане исключили из законопроекта штрафы за незаконное строительство: что теперь грозит застройщикам 16.11.2026 Долевое строительство в Узбекистане: какие изменения ждут покупателей квартир в новостройках 16.11.2026 Сколько стоит квартира в Самарканде в 2026…",
-   "trusted": true
-  },
-  {
-   "t": 49.28,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "O'qiyapman: norma.uz",
-   "url": "https://www.norma.uz/oz/qonunchilikda_yangi/umumiy_soliqlarga_majburiy_utish_chegarasi_oshirildi",
-   "phase": "start",
-   "domain": "norma.uz"
-  },
-  {
-   "t": 50.22,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "O'qidim: Umumiy soliqlarga majburiy oʻtish chegarasi oshirildi | NORMA.UZ",
-   "url": "https://www.norma.uz/oz/qonunchilikda_yangi/umumiy_soliqlarga_majburiy_utish_chegarasi_oshirildi",
-   "phase": "done",
-   "domain": "norma.uz",
-   "title": "Umumiy soliqlarga majburiy oʻtish chegarasi oshirildi | NORMA.UZ",
-   "excerpt": "…va yanada shaffof hisob-kitob tizimini yaratishdir. 2026 yil 1 iyundan boshlab kichik biznes sub’yektlarining umumiy soliq rejimiga oʻtish chegarasi BHMga bogʻlanadi va 1 mlrd soʻmdan qariyb 5 mlrd soʻmgacha (BHMning 12 ming baravari) oshiriladi. Yangi tartibga muvofiq, 1.06.2026 yildan 01.01.2030…",
-   "trusted": true
-  },
-  {
-   "t": 55.86,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "Foydali raqamlarni yozib olaman.",
-   "url": null
-  },
-  {
-   "t": 55.88,
+   "t": 76.91,
    "do": "fact",
-   "label": "Chilonzor tumanida kafe uchun binoning 1 m² uchun oylik ijara narxi",
-   "value": 9.0,
-   "unit": "AQSH dollari",
-   "source_url": "https://realting.uz/property-to-rent/3863039",
-   "source_title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 502 - Ташкент, Узбекистан | #3863039 — realting.uz",
-   "quote": "Цена за м² $9/м²"
+   "label": "Chilonzorda tayyor kafe binosi ijarasi, oyiga",
+   "value": 2700.0,
+   "unit": "AQSh dollari",
+   "source_url": "https://realting.uz/chilanzar-district/property-to-rent/restaurants",
+   "source_title": "Аренда ресторанов, кафе, баров на длительный срок в Чиланзарском районе, Узбекистан — realting.uz",
+   "quote": "Деятельность Готовый бизнес кафе для 2 арендаторов 1 арендатор Вьетнамская кухня 2 аре… $2 700 в месяц"
   },
   {
-   "t": 55.89,
+   "t": 76.91,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
-   "text": "Manbani yozib qo'ydim: Chilonzor tumanida kafe uchun binoning 1 m² uchun oylik ijara narxi (realting.uz)",
-   "url": "https://realting.uz/property-to-rent/3863039",
+   "text": "Manbani yozib qo'ydim: Chilonzorda tayyor kafe binosi ijarasi, oyiga (realting.uz)",
+   "url": "https://realting.uz/chilanzar-district/property-to-rent/restaurants",
    "tool": "record_fact",
    "fact": {
-    "label": "Chilonzor tumanida kafe uchun binoning 1 m² uchun oylik ijara narxi",
-    "value": 9.0,
-    "unit": "AQSH dollari",
-    "quote": "Цена за м² $9/м²",
-    "figure": "9",
-    "url": "https://realting.uz/property-to-rent/3863039",
+    "label": "Chilonzorda tayyor kafe binosi ijarasi, oyiga",
+    "value": 2700.0,
+    "unit": "AQSh dollari",
+    "quote": "Деятельность Готовый бизнес кафе для 2 арендаторов 1 арендатор Вьетнамская кухня 2 аре… $2 700 в месяц",
+    "figure": "2 700",
+    "url": "https://realting.uz/chilanzar-district/property-to-rent/restaurants",
     "domain": "realting.uz",
-    "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 502 - Ташкент, Узбекистан | #3863039 — realting.uz"
+    "title": "Аренда ресторанов, кафе, баров на длительный срок в Чиланзарском районе, Узбекистан — realting.uz"
    }
   },
   {
-   "t": 59.21,
+   "t": 76.92,
    "do": "fact",
-   "label": "Chilonzor tumanida kafe uchun tayyor binoning oylik ijarasi (AQSH dollarida)",
-   "value": 3502.0,
-   "unit": "AQSH dollari",
-   "source_url": "https://realting.uz/property-to-rent/3863039",
-   "source_title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 502 - Ташкент, Узбекистан | #3863039 — realting.uz",
-   "quote": "$3 502"
-  },
-  {
-   "t": 59.21,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "calc",
-   "text": "Manbani yozib qo'ydim: Chilonzor tumanida kafe uchun tayyor binoning oylik ijarasi (AQSH dollarida) (realting.uz)",
-   "url": "https://realting.uz/property-to-rent/3863039",
-   "tool": "record_fact",
-   "fact": {
-    "label": "Chilonzor tumanida kafe uchun tayyor binoning oylik ijarasi (AQSH dollarida)",
-    "value": 3502.0,
-    "unit": "AQSH dollari",
-    "quote": "$3 502",
-    "figure": "3 502",
-    "url": "https://realting.uz/property-to-rent/3863039",
-    "domain": "realting.uz",
-    "title": "Долгосрочная аренда Коммерческое помещение, 369 м², $3 502 - Ташкент, Узбекистан | #3863039 — realting.uz"
-   }
-  },
-  {
-   "t": 64.01,
-   "do": "fact",
-   "label": "Kichik biznes uchun umumiy soliq rejimiga o'tish chegarasi (BHMga bog'langan)",
-   "value": 5000000000.0,
-   "unit": "so'm",
+   "label": "Kichik biznesning umumiy soliq rejimiga o'tish chegarasi BHMning necha baravari",
+   "value": 12000.0,
+   "unit": "baravar",
    "source_url": "https://www.norma.uz/oz/qonunchilikda_yangi/umumiy_soliqlarga_majburiy_utish_chegarasi_oshirildi",
    "source_title": "Umumiy soliqlarga majburiy oʻtish chegarasi oshirildi | NORMA.UZ — norma.uz",
    "quote": "2026 yil 1 iyundan boshlab kichik biznes sub’yektlarining umumiy soliq rejimiga oʻtish chegarasi BHMga bogʻlanadi va 1 mlrd soʻmdan qariyb 5 mlrd soʻmgacha (BHMning 12 ming baravari) oshiriladi."
   },
   {
-   "t": 64.02,
+   "t": 76.93,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
-   "text": "Manbani yozib qo'ydim: Kichik biznes uchun umumiy soliq rejimiga o'tish chegarasi (BHMga bog'langan) (norma.uz)",
+   "text": "Manbani yozib qo'ydim: Kichik biznesning umumiy soliq rejimiga o'tish chegarasi BHMning necha baravari (norma.uz)",
    "url": "https://www.norma.uz/oz/qonunchilikda_yangi/umumiy_soliqlarga_majburiy_utish_chegarasi_oshirildi",
    "tool": "record_fact",
    "fact": {
-    "label": "Kichik biznes uchun umumiy soliq rejimiga o'tish chegarasi (BHMga bog'langan)",
-    "value": 5000000000.0,
-    "unit": "so'm",
+    "label": "Kichik biznesning umumiy soliq rejimiga o'tish chegarasi BHMning necha baravari",
+    "value": 12000.0,
+    "unit": "baravar",
     "quote": "2026 yil 1 iyundan boshlab kichik biznes sub’yektlarining umumiy soliq rejimiga oʻtish chegarasi BHMga bogʻlanadi va 1 mlrd soʻmdan qariyb 5 mlrd soʻmgacha (BHMning 12 ming baravari) oshiriladi.",
-    "figure": "5 mlrd",
+    "figure": "12 ming",
     "url": "https://www.norma.uz/oz/qonunchilikda_yangi/umumiy_soliqlarga_majburiy_utish_chegarasi_oshirildi",
     "domain": "norma.uz",
     "title": "Umumiy soliqlarga majburiy oʻtish chegarasi oshirildi | NORMA.UZ — norma.uz"
    }
   },
   {
-   "t": 67.5,
+   "t": 95.95,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Oshpaz ish haqi bo'yicha yana bitta qidiruv qilaman.",
+   "text": "Endi bo'limlarni navbat bilan yozaman — avval biznes tavsifi.",
    "url": null
   },
   {
-   "t": 67.5,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "Qidiryapman: повар кафе Ташкент зарплата вакансия (hh.uz)",
-   "url": null,
-   "phase": "start",
-   "query": "повар кафе Ташкент зарплата вакансия",
-   "sites": [
-    "hh.uz"
-   ]
-  },
-  {
-   "t": 73.67,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "search",
-   "text": "8 ta natija topildi: hh.uz, tashkent.hh.uz",
-   "url": null,
-   "phase": "results",
-   "query": "повар кафе Ташкент зарплата вакансия",
-   "results": [
-    {
-     "title": "Работа поваром в Узбекистане: свежие вакансии на hh.uz",
-     "url": "https://hh.uz/vacancies/povar",
-     "domain": "hh.uz",
-     "trusted": true,
-     "snippet": "Работа поваром в Узбекистане. 1 500 $ за месяц, на руки. RUZIYEV SHUXRAT SHOVKAT O‘G‘LI. Ташкент, Мирабадский район, махаллинский сход граждан Салар. 6 500 000 – 10 000 000 so'm з…"
-    },
-    {
-     "title": "Вакансия Рекрутер в Ташкенте, работа в компании MARJON FARM SERVIS (вакансия в архиве c 29 апреля 2026)",
-     "url": "https://tashkent.hh.uz/vacancy/131674027",
-     "domain": "tashkent.hh.uz",
-     "trusted": true,
-     "snippet": "Вакансия Рекрутер в Ташкенте, работа в компании MARJON FARM SERVIS Рекрутер. от 4 000 000 до 5 000 000 so'm за месяц до вычета налогов. Опыт работы: 1–3 года. Формат работы: на ме…"
-    },
-    {
-     "title": "Работа поваром в ресторане в Узбекистане: свежие вакансии на hh.uz",
-     "url": "https://hh.uz/vacancies/povar_v_restoran",
-     "domain": "hh.uz",
-     "trusted": true,
-     "snippet": "Работа поваром в ресторане в Узбекистане. Ташкент, улица Шота Руставели, 44А. повар в ресторанУзбекистанКлючевые слова в названии вакансии, в названии компании и в описании ваканс…"
-    },
-    {
-     "title": "Работа шеф-поваром в Узбекистане: свежие вакансии на hh.uz",
-     "url": "https://hh.uz/vacancies/shef_povar",
-     "domain": "hh.uz",
-     "trusted": true,
-     "snippet": "Работа шеф-поваром в Узбекистане. Ташкент, Сергелийский район, улица Мирзы Турсунзаде. шеф-поварУзбекистанКлючевые слова в названии вакансии, в названии компании и в описании вака…"
-    },
-    {
-     "title": "Вакансия Территориальный менеджер (Ташкент) в Ташкенте, работа в компании First Group (вакансия в архиве c 23 августа 2023)",
-     "url": "https://tashkent.hh.uz/vacancy/81034933",
-     "domain": "tashkent.hh.uz",
-     "trusted": true,
-     "snippet": "Работодатель, вероятно, уже нашел нужного кандидата и больше не принимает отклики на эту вакансию. Осуществление поиска и подбора кандидатов в команду. Проведение полевых выездов…"
-    },
-    {
-     "title": "Вакансия Senior Java developer в Ташкенте, работа в компании HUMAN AND CAPITAL (вакансия в архиве c 11 ноября 2025)",
-     "url": "https://tashkent.hh.uz/vacancy/127533172",
-     "domain": "tashkent.hh.uz",
-     "trusted": true,
-     "snippet": "Произошла ошибка. Попробуйте перезагрузить страницу. Создать резюме Войти Войти Senior Java developer В архиве с 11 ноября 2025 от 20 000 000 до 30 000 000 so'm за месяц, на руки…"
-    },
-    {
-     "title": "Вакансия Супервайзер (Ташкент) в Ташкенте, работа в компании POS RETAIL (вакансия в архиве c 17 сентября 2026)",
-     "url": "https://hh.uz/vacancy/137062008",
-     "domain": "hh.uz",
-     "trusted": true,
-     "snippet": "Супервайзер (Ташкент) В архиве с 17 сентября 2026. Опыт работы: 1–3 года. Вакансия в архиве. Работодатель, вероятно, уже нашел нужного кандидата и больше не принимает отклики на э…"
-    },
-    {
-     "title": "Вакансия Генеральный директор / Country Manager (Узбекистан, Ташкент) в Ташкенте, работа в компании Antal International Tashkent Xususiy Ba…",
-     "url": "https://tashkent.hh.uz/vacancy/132610682",
-     "domain": "tashkent.hh.uz",
-     "trusted": true,
-     "snippet": "Генеральный директор / Country Manager (Узбекистан, Ташкент) В архиве с. Antal International Tashkent Xususiy Bandlik Agentligi. Вакансия в архиве. Работодатель, вероятно, уже наш…"
-    }
-   ]
-  },
-  {
-   "t": 77.73,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "O'qiyapman: hh.uz",
-   "url": "https://hh.uz/vacancies/povar",
-   "phase": "start",
-   "domain": "hh.uz"
-  },
-  {
-   "t": 80.97,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "read",
-   "text": "O'qidim: Работа поваром в Ташкенте: свежие вакансии на tashkent.hh.uz",
-   "url": "https://tashkent.hh.uz/vacancies/povar",
-   "phase": "done",
-   "domain": "tashkent.hh.uz",
-   "title": "Работа поваром в Ташкенте: свежие вакансии на tashkent.hh.uz",
-   "excerpt": "…кухни 5 000 000 – 15 000 000 so'm за месяц, до вычета налогов Опыт 3-6 лет MUBEENS Restaurant Ташкент, Сергелийский район, улица Мирзы Турсунзаде Откликнуться Сейчас смотрят 4 человека Повар в ресторан 8 500 000 – 25 000 000 so'm за месяц, на руки Опыт 1-3 года Выплаты: Ежедневно ООО YAKKA SAROY…",
-   "trusted": true
-  },
-  {
-   "t": 83.37,
-   "do": "fact",
-   "label": "Toshkentda oshpaz uchun e'lon qilingan oylik ish haqi (quyi chegarasi)",
-   "value": 6000000.0,
-   "unit": "so'm",
-   "source_url": "https://tashkent.hh.uz/vacancies/povar",
-   "source_title": "Работа поваром в Ташкенте: свежие вакансии на tashkent.hh.uz — tashkent.hh.uz",
-   "quote": "Повар 6 000 000 – 10 000 000 so'm за месяц, на руки"
-  },
-  {
-   "t": 83.37,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "calc",
-   "text": "Manbani yozib qo'ydim: Toshkentda oshpaz uchun e'lon qilingan oylik ish haqi (quyi chegarasi) (tashkent.hh.uz)",
-   "url": "https://tashkent.hh.uz/vacancies/povar",
-   "tool": "record_fact",
-   "fact": {
-    "label": "Toshkentda oshpaz uchun e'lon qilingan oylik ish haqi (quyi chegarasi)",
-    "value": 6000000.0,
-    "unit": "so'm",
-    "quote": "Повар 6 000 000 – 10 000 000 so'm за месяц, на руки",
-    "figure": "6 000 000",
-    "url": "https://tashkent.hh.uz/vacancies/povar",
-    "domain": "tashkent.hh.uz",
-    "title": "Работа поваром в Ташкенте: свежие вакансии на tashkent.hh.uz — tashkent.hh.uz"
-   }
-  },
-  {
-   "t": 109.77,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "Raqamlar va manbalar yetarli. Endi bo'limlarni yozaman — birinchi navbatda biznes tavsifidan boshlayman.",
-   "url": null
-  },
-  {
-   "t": 109.78,
+   "t": 95.96,
    "do": "say",
    "type": "run.step",
    "step": "write"
   },
   {
-   "t": 109.79,
+   "t": 96.0,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1193,16 +1197,16 @@
    "title": "Biznes va mahsulot tavsifi"
   },
   {
-   "t": 109.81,
+   "t": 96.04,
    "do": "tool",
    "name": "save_section",
    "args": {
     "section_id": "business",
-    "markdown": "Bu Chilonzor tumanida noldan ochiladigan kichik kafe: MChJ shaklida, umumiy ovqatlanish xizmati bilan, bitta manzilda. Xo'jayin joy va formatni tanlagan, lekin menyu, xona va jihozlar haqidagi tafsilotlar rejada yo'q — ularni bank bilan suhbatdan oldin yozib qo'yish kerak, chunki kredit aynan shu tafsilotlarga qarab baholanadi.\n\nMijozlar — tuman aholisi, yaqin atrofdagi ish joylari xodimlari va ko'chadan o'tuvchilar; reja shu guruhga tayanadi. Kafe o'z mablag'i 150 000 000 so'm va 200 000 000 so'm kredit hisobiga ochiladi, jami loyiha qiymati 350 000 000 so'm.\n\nReja raqamlar asosida tuzilgan: kutilgan holatda kuniga 80 mijoz va 60 000 so'm o'rtacha chek. Menyu yoki narxlar bu rejada tasdiqlanmagan, shuning uchun ularni o'zingizning haqiqiy narx ro'yxatingiz bilan almashtirishingiz kerak bo'ladi."
+    "markdown": "Bu Chilonzor tumanida (Toshkent shahri) yangi ochiladigan kafe. Biznes MChJ sifatida ro'yxatdan o'tadi va umumiy ovqatlanish sohasida ishlaydi. Mijozlar — tuman ichidagi mahalla aholisi, yaqin atrofdagi ishxonalar va o'quv yurtlari xodimlari; hisob-kitobda kafe oyiga 30 kun ishlaydi va o'rtacha chek 60 000 so'm deb olingan. Reja 5 kishilik jamoa va oyiga 24 000 000 so'mlik ijara asosida tuzilgan.\n\nAniq manzil, menyu va jihozlar ro'yxati hali tanlanmagan — shuning uchun bu rejada ular bo'yicha hech qanday taxmin yo'q."
    }
   },
   {
-   "t": 115.58,
+   "t": 101.48,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1212,24 +1216,24 @@
    "title": "Bozor va raqobatchilar"
   },
   {
-   "t": 115.61,
+   "t": 101.52,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Chilonzor katta tuman: stat.uz ma'lumotiga ko'ra 2026-yil boshida doimiy aholi 263 700 kishi, 2025-yilda chakana savdo hajmi 20 226 mlrd so'm, yashash va ovqatlanish xizmatlari hajmi esa 1 774,6 mlrd so'm bo'lgan — bu tumanda umumiy ovqatlanishga talab bor va o'sgan (2024-yilda 1 386,2 mlrd so'm edi). Tuman bo'yicha faoliyat ko'rsatayotgan tadbirkorlik subyektlari soni 11 043 ta. Demak mijoz ham, raqobat ham ko'p.\n\nTanlangan nuqtadan 500 m radiusda ochiq xaritalar bo'yicha kamida 8 raqobatchi ko'rinadi: Dolce Freddo (89 m va 277 m), Green (117 m), Bistro (146 m), Kulikov (219 m). Shu radiusda taxminan 7 100 kishi yashaydi. Bu sonlar kamida — xaritaga tushmagan kafelar hisobga olinmagan. Raqobatning jonli ekanini realting.uz e'lonlari ham tasdiqlaydi: Chilonzorning Mukimiy ko'chasida 369 m², tayyor oshxonasi va mebeli bilan bino oyiga 3 502 dollarga, 1 m² uchun 9 dollarga taklif qilinyapti — ya'ni kafe maydoniga talab bor.\n\nIshonchlilik: rasmiy statistika va xarita ma'lumotlari ishonchli, lekin aniq ko'cha bo'yicha piyoda oqimi, yaqin atrofdagi kafelarning narxi va to'la bandligi o'lchanmagan. Tarmoq bo'yicha jamoa bahosi (o'lchangan ma'lumot emas, ishonchlilik past): kuniga 60–120 mijoz, o'rtacha chek 60 000–90 000 so'm. O'z raqamlaringizni joyiga borib, hisoblab ko'ring: bir kunda oynadan nechta odam o'tadi, qo'shni kafeda bir stol qancha turadi.",
+    "markdown": "Chilonzor — Toshkentning eng gavjum tumanlaridan biri: 2026-yil boshida doimiy aholi 263 700 kishi, 2025-yilda chakana savdo hajmi 20 226 mlrd so'm bo'lgan (stat.uz). Yashash va ovqatlanish xizmatlari hajmi 2025-yilda 1 774,6 mlrd so'm, 2024-yildagidan ancha yuqori (stat.uz) — ya'ni odamlar tashqarida ovqatlanishga ko'proq pul sarflayapti. Tumanda 11 043 ta faol tadbirkorlik subyekti ro'yxatga olingan (stat.uz, 2026-yil 1-yanvar).\n\nRaqobat kuchli. Tanlangan nuqta atrofidagi 500 metr ichida kamida 8 ta kafe, qahvaxona va shirinliklar kafesi bor (Dolce Freddo, Green, Bistro va boshqalar, ochiq xaritalar ma'lumoti), shu radiusda taxminan 7 100 kishi yashaydi. Realting.uz e'lonlariga ko'ra Chilonzorda 360 m² tayyor kafe binosi oyiga 2 700 dollarga taklif qilinmoqda — bu katta format, kichik kafe uchun narx yuqori.\n\nJamoa bahosiga ko'ra (o'lchangan ma'lumot emas, ishonchlilik past) Toshkentda bunday kafe kuniga 60–220 mijoz qabul qiladi, o'rtacha chek 60 000–140 000 so'm. Rasm aniq emas: aniq manzil bo'yicha oqim o'lchanmagan, shuning uchun raqobat va talabni joyga chiqib sanash kerak.",
     "section_id": "market"
    }
   },
   {
-   "t": 115.61,
+   "t": 101.52,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Tekshiruv 2 ta raqamni qabul qilmadi, tuzatyapman",
+   "text": "Tekshiruv 1 ta raqamni qabul qilmadi, tuzatyapman",
    "url": null
   },
   {
-   "t": 118.82,
+   "t": 124.6,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1239,16 +1243,16 @@
    "title": "Bozor va raqobatchilar"
   },
   {
-   "t": 118.85,
+   "t": 124.67,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Chilonzor katta tuman: stat.uz ma'lumotiga ko'ra 2026-yil boshida doimiy aholi 263 700 kishi, 2025-yilda chakana savdo hajmi 20 226 mlrd so'm, yashash va ovqatlanish xizmatlari hajmi esa 1 774,6 mlrd so'm bo'lgan — bu tumanda umumiy ovqatlanishga talab bor. Tuman bo'yicha faoliyat ko'rsatayotgan tadbirkorlik subyektlari soni 11 043 ta. Demak mijoz ham, raqobat ham ko'p.\n\nTanlangan nuqtadan 500 m radiusda ochiq xaritalar bo'yicha kamida 8 raqobatchi ko'rinadi: Dolce Freddo (89 m va 277 m), Green (117 m), Bistro (146 m), Kulikov (219 m). Shu radiusda taxminan 7 100 kishi yashaydi. Bu sonlar kamida — xaritaga tushmagan kafelar hisobga olinmagan. Raqobatning jonli ekanini realting.uz e'lonlari ham tasdiqlaydi: Chilonzorning Mukimiy ko'chasida tayyor oshxonasi va mebeli bilan bino oyiga 3 502 dollarga, 1 m² uchun 9 dollarga taklif qilinyapti — ya'ni kafe maydoniga talab bor.\n\nIshonchlilik: rasmiy statistika va xarita ma'lumotlari ishonchli, lekin aniq ko'cha bo'yicha piyoda oqimi, yaqin atrofdagi kafelarning narxi va to'la bandligi o'lchanmagan. Tarmoq bo'yicha jamoa bahosi (o'lchangan ma'lumot emas, ishonchlilik past): kuniga 60–120 mijoz, o'rtacha chek 60 000–90 000 so'm. O'z raqamlaringizni joyiga borib, hisoblab ko'ring: bir kunda oynadan nechta odam o'tadi, qo'shni kafeda bir stol qancha turadi.",
+    "markdown": "Chilonzor — Toshkentning eng gavjum tumanlaridan biri: 2026-yil boshida doimiy aholi 263 700 kishi, 2025-yilda chakana savdo hajmi 20 226 mlrd so'm bo'lgan (stat.uz). Yashash va ovqatlanish xizmatlari hajmi 2025-yilda 1 774,6 mlrd so'm, 2024-yildagidan ancha yuqori (stat.uz) — ya'ni odamlar tashqarida ovqatlanishga ko'proq pul sarflayapti. Tumanda 11 043 ta faol tadbirkorlik subyekti ro'yxatga olingan (stat.uz, 2026-yil 1-yanvar).\n\nRaqobat kuchli. Tanlangan nuqta atrofidagi 500 metr ichida kamida 8 ta kafe, qahvaxona va shirinliklar kafesi bor (Dolce Freddo, Green, Bistro va boshqalar, ochiq xaritalar ma'lumoti), shu radiusda taxminan 7 100 kishi yashaydi. Realting.uz e'lonlariga ko'ra Chilonzorda tayyor kafe binosi oyiga 2 700 dollarga taklif qilinmoqda — bu katta formatdagi bino, kichik kafe uchun narx yuqori.\n\nJamoa bahosiga ko'ra (o'lchangan ma'lumot emas, ishonchlilik past) Toshkentda bunday kafe kuniga 60–220 mijoz qabul qiladi, o'rtacha chek 60 000–140 000 so'm. Rasm aniq emas: aniq manzil bo'yicha oqim o'lchanmagan, shuning uchun raqobat va talabni joyga chiqib sanash kerak.",
     "section_id": "market"
    }
   },
   {
-   "t": 129.45,
+   "t": 129.07,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1258,35 +1262,16 @@
    "title": "Sotuv rejasi"
   },
   {
-   "t": 129.52,
+   "t": 129.12,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Uch holat ham bitta o'rtacha chek — 60 000 so'm — va oyiga 30 ish kuniga tayanadi. Yomon holatda kuniga 45 mijoz, kutilgan holatda 80, yaxshi holatda 110 mijoz. Bu oyiga 81 000 000 so'mdan 198 000 000 so'mgacha tushum degani.\n\nKutilgan 80 mijoz jamoa bahosining quyi qismiga to'g'ri keladi (bahoda 60–120 mijoz), ya'ni bu optimistik raqam emas. Lekin o'rtacha chek 60 000 so'm bahoning eng past chegarasi — agar kafeda nonushta va biznes-lanch bo'lsa, chek oshishi mumkin, agar faqat kofe va shirinlik sotsangiz, undan pastga tushadi.\n\nYomon holatdagi 45 mijoz — kuniga 3 stol atrofida. Yangi kafeda birinchi oylarda shunday bo'lishi odatiy hol; shuning uchun bu holatni asosiy sinov deb qabul qiling.",
+    "markdown": "Uch holat faqat kuniga mijozlar soni bilan farq qiladi, o'rtacha chek hamma holatda 60 000 so'm.\n\nYomon holatda kuniga 45 mijoz — bu jamoa bahosining eng past chegarasidan (kuniga 60) past, ya'ni savdo kutilgandan sezilarli zaif bo'lishi. Kutilgan holatda kuniga 80 mijoz, yaxshi holatda 110 mijoz; ikkalasi ham jamoa bahosi oralig'iga (60–220) to'g'ri keladi. O'rtacha chek 60 000 so'm — jamoa bahosidagi 60 000–140 000 oralig'ining eng past chekkasi, shuning uchun o'rtacha chekni oshirish uchun zaxira bor.\n\nKutilgan holatda oylik tushum 144 000 000 so'm, yillik 1 728 000 000 so'm. Yillik tushum kichik biznes uchun aylanmadan soliq chegarasidan past (BHMning 12 000 baravari, norma.uz), shuning uchun aylanmadan soliq rejimi saqlanadi.",
     "section_id": "sales"
    }
   },
   {
-   "t": 133.3,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "write",
-   "text": "«Sotuv rejasi» bo'limini yozyapman",
-   "url": null,
-   "section": "sales",
-   "title": "Sotuv rejasi"
-  },
-  {
-   "t": 133.33,
-   "do": "tool",
-   "name": "save_section",
-   "args": {
-    "markdown": "Uch holat ham bitta o'rtacha chek — 60 000 so'm — va oyiga 30 ish kuniga tayanadi. Yomon holatda kuniga 45 mijoz, kutilgan holatda 80, yaxshi holatda 110 mijoz. Bu oyiga 81 000 000 so'mdan 198 000 000 so'mgacha tushum degani.\n\nKutilgan 80 mijoz jamoa bahosi oralig'ining (kuniga 60–220 mijoz) eng past chetiga yaqin turadi, ya'ni bu optimistik raqam emas. Lekin o'rtacha chek 60 000 so'm ham bahoning eng quyi chegarasi (60 000–140 000 so'm): agar kafeda nonushta va tushlik bo'lsa chek oshadi, agar faqat kofe va shirinlik sotsangiz, undan pastga tushadi.\n\nYomon holatdagi 45 mijoz bahoning quyi chegarasidan past — bu yangi kafe uchun real sinov, shuning uchun butun reja shu holatga tayanib tekshiriladi.",
-    "section_id": "sales"
-   }
-  },
-  {
-   "t": 137.78,
+   "t": 129.12,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1296,16 +1281,43 @@
    "title": "Faoliyatni tashkil etish"
   },
   {
-   "t": 137.81,
+   "t": 129.16,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Rejada ijara oyiga 24 000 000 so'm, boshqa doimiy xarajatlar (kommunal, tozalash, idish, kichik ta'mir) oyiga 6 000 000 so'm. Mahsulot tannarxi tushumning 35 foizi — porsiya narxining uchdan bir qismi xomashyoga ketadi, qolgani ijara, ish haqi va foydaga.\n\nIjarani bozor bilan solishtirish muhim: realting.uz e'lonida Chilonzor, Mukimiy ko'chasida tayyor oshxonasi bilan bino oyiga 3 502 dollarga, 1 m² uchun 9 dollarga beriladi. Sizning 24 000 000 so'mlik ijarangiz shu e'longa qaraganda kichikroq yoki ichkaridagi xona bo'lishi mumkin, lekin dollardagi narx bilan yonma-yon qo'yib ko'ring: agar maydon katta bo'lsa, oyiga 24 000 000 so'm bozor narxidan past bo'lib chiqishi ham, yuqori bo'lishi ham mumkin.\n\nIkki narsani hisobga oling: birinchidan, qishda kommunal va elektr xarajati yozdagidan yuqori bo'ladi, shuning uchun 6 000 000 so'mni zaxira bilan rejalashtiring; ikkinchidan, mahsulot tannarxining 35 foizi oshxona chiqindisini o'z ichiga olmaydi — yangi kafeda birinchi oyda bu ulush yuqoriroq bo'ladi. Ijaraga uzoq muddatli shartnoma tuzing: bank ham, siz ham barqaror oylik to'lovni bilishingiz kerak.",
+    "markdown": "Iyara oyiga 24 000 000 so'm, boshqa doimiy xarajatlar (kommunal, tozalash, kichik ta'mirlash, reklama) oyiga 6 000 000 so'm. Mahsulot tannarxi tushumning 35% i, ya'ni kutilgan holatda oyiga 50 400 000 so'm.\n\nOshxona uchun xomashyo tannarxining 35% ulushi umumiy ovqatlanish uchun odatiy daraja, lekin narxlar mavsumga qarab o'zgaradi — oyda bir marta tannarxni qayta hisoblash kerak. Ijara eng katta doimiy xarajat: Realting.uz e'lonlariga ko'ra Chilonzorda tayyor kafe binosi oyiga 2 700 dollarga taklif qilinadi, ya'ni rejadagi 24 000 000 so'mdan qimmatroq — shuning uchun kichikroq yoki ikkinchi qatordagi joyni izlash arzonroq.\n\nKafe oyiga 30 kun ishlaydi deb olingan; bir kun to'xtash o'rtacha 4 800 000 so'm tushum yo'qotish demak (kutilgan holatda).",
     "section_id": "operations"
    }
   },
   {
-   "t": 142.0,
+   "t": 129.17,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "note",
+   "text": "Tekshiruv 1 ta raqamni qabul qilmadi, tuzatyapman",
+   "url": null
+  },
+  {
+   "t": 132.2,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "write",
+   "text": "«Faoliyatni tashkil etish» bo'limini yozyapman",
+   "url": null,
+   "section": "operations",
+   "title": "Faoliyatni tashkil etish"
+  },
+  {
+   "t": 132.24,
+   "do": "tool",
+   "name": "save_section",
+   "args": {
+    "markdown": "Ijara oyiga 24 000 000 so'm, boshqa doimiy xarajatlar (kommunal, tozalash, kichik ta'mirlash, reklama) oyiga 6 000 000 so'm. Mahsulot tannarxi tushumning 35% i, ya'ni kutilgan holatda oyiga 50 400 000 so'm.\n\nOshxona uchun xomashyo tannarxining 35% ulushi umumiy ovqatlanish uchun odatiy daraja, lekin narxlar mavsumga qarab o'zgaradi — oyda bir marta tannarxni qayta hisoblash kerak. Ijara eng katta doimiy xarajat: Realting.uz e'lonlariga ko'ra Chilonzorda tayyor kafe binosi oyiga 2 700 dollarga taklif qilinadi, ya'ni rejadagi 24 000 000 so'mdan qimmatroq — shuning uchun kichikroq yoki ikkinchi qatordagi joyni izlash arzonroq.\n\nKafe oyiga 30 kun ishlaydi deb olingan; to'xtab qolgan har bir kun tushumni kamaytiradi, shuning uchun jihozlar xizmatini oldindan rejalashtirish kerak.",
+    "section_id": "operations"
+   }
+  },
+  {
+   "t": 135.12,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1315,16 +1327,62 @@
    "title": "Xodimlar"
   },
   {
-   "t": 142.02,
+   "t": 135.17,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Rejada 5 xodim va oyiga 30 000 000 so'm ish haqi fondi bor: o'rtacha bir kishi uchun oyiga 6 000 000 so'm. Bu besh kishiga oshpaz, ikki ofitsiant, kassir va yordamchi xizmatchi kiradi deb tushuniladi; aniq taqsimotni o'zingiz belgilashingiz kerak.\n\nBozor bilan solishtirganda bu raqam real: hh.uz dagi Toshkent vakansiyalarida oshpazga oyiga 6 000 000–10 000 000 so'm, ofitsiantga 5 000 000–10 000 000 so'm (soliqdan oldin) taklif qilinyapti. Ya'ni o'rtacha 6 000 000 so'm bilan siz tajribali xodimni emas, boshlovchi yoki o'rta darajadagi xodimni topasiz — kadr almashinuvi tez bo'lishi mumkin.\n\nIjtimoiy soliq yiliga 43 200 000 so'm, ya'ni ish haqi fondining ustiga qo'shimcha xarajat. Xodimlarning ish haqidan ushlanadigan daromad solig'i (yiliga 43 200 000 so'm) esa biznesning xarajati emas, u xodimning maoshidan ushlanadi. Kredit yukini hisoblashda faqat ish haqi fondi va ijtimoiy soliqni hisobga oling.",
+    "markdown": "Jamoa 5 kishi, oylik ish haqi fondi 30 000 000 so'm, o'rtacha bir xodimga 6 000 000 so'm. Bu 5 kishi oshxona va zal uchun: oshpaz, yordamchi, ofitsiantlar va kassir — aniq taqsimotni ochilishdan oldin belgilash kerak.\n\nTuman bo'yicha o'rtacha nominal ish haqi 2025-yilda 7 282 875,8 so'm (stat.uz), ya'ni rejadagi o'rtacha 6 000 000 so'm bozor darajasidan past. hh.uz e'lonlariga ko'ra Toshkentda ofitsiant oyiga 5 000 000–10 000 000 so'm maosh bilan taklif qilinmoqda, shuning uchun yaxshi xodimni bu fondga topish qiyin bo'lishi mumkin — fondni oshirishga tayyor turing.\n\nIsh haqidan tashqari ijtimoiy soliq yiliga 43 200 000 so'm, ya'ni oyiga 3 600 000 so'm qo'shimcha xarajat. Daromad solig'i (yiliga 43 200 000 so'm) xodimning maoshidan ushlanadi, bu biznes uchun qo'shimcha xarajat emas.",
     "section_id": "staff"
    }
   },
   {
-   "t": 144.99,
+   "t": 135.18,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "note",
+   "text": "Tekshiruv 1 ta raqamni qabul qilmadi, tuzatyapman",
+   "url": null
+  },
+  {
+   "t": 137.52,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "write",
+   "text": "«Xodimlar» bo'limini yozyapman",
+   "url": null,
+   "section": "staff",
+   "title": "Xodimlar"
+  },
+  {
+   "t": 137.57,
+   "do": "tool",
+   "name": "save_section",
+   "args": {
+    "markdown": "Jamoa 5 kishi, oylik ish haqi fondi 30 000 000 so'm, o'rtacha bir xodimga 6 000 000 so'm. Bu 5 kishi oshxona va zal uchun: oshpaz, yordamchi, ofitsiantlar va kassir — aniq taqsimotni ochilishdan oldin belgilash kerak.\n\nTuman bo'yicha o'rtacha nominal ish haqi 2025-yilda 7 282 875,8 so'm (stat.uz), ya'ni rejadagi o'rtacha 6 000 000 so'm bozor darajasidan past. hh.uz e'lonlariga ko'ra Toshkentda ofitsiant oyiga 5 000 000–10 000 000 so'm maosh bilan taklif qilinmoqda, shuning uchun yaxshi xodimni bu fondga topish qiyin bo'lishi mumkin — fondni oshirishga tayyor turing.\n\nIsh haqidan tashqari ijtimoiy soliq yiliga 43 200 000 so'm to'lanadi, bu fonddan yuqori qo'shimcha xarajat. Daromad solig'i (yiliga 43 200 000 so'm) xodimning maoshidan ushlanadi, bu biznes uchun qo'shimcha xarajat emas.",
+    "section_id": "staff"
+   }
+  },
+  {
+   "t": 140.55,
+   "do": "say",
+   "type": "run.activity",
+   "kind": "write",
+   "text": "«Xodimlar» bo'limini yozyapman",
+   "url": null,
+   "section": "staff",
+   "title": "Xodimlar"
+  },
+  {
+   "t": 140.6,
+   "do": "tool",
+   "name": "save_section",
+   "args": {
+    "markdown": "Jamoa 5 kishi, oylik ish haqi fondi 30 000 000 so'm, o'rtacha bir xodimga 6 000 000 so'm. Bu 5 kishi oshxona va zal uchun: oshpaz, yordamchi, ofitsiantlar va kassir — aniq taqsimotni ochilishdan oldin belgilash kerak.\n\nTuman bo'yicha o'rtacha nominal ish haqi 2025-yilda 7 282 875,8 so'm (stat.uz), ya'ni rejadagi o'rtacha 6 000 000 so'm bozor darajasidan past. hh.uz e'lonlariga ko'ra Toshkentda ofitsiant oyiga 5 000 000–10 000 000 so'm maosh bilan taklif qilinmoqda, shuning uchun yaxshi xodimni bu fondga topish qiyin bo'lishi mumkin — fondni oshirishga tayyor turing.\n\nIsh haqidan tashqari ijtimoiy soliq yiliga 43 200 000 so'm to'lanadi, bu biznesning qo'shimcha xarajati. Daromad solig'i (yiliga 43 200 000 so'm) xodimning maoshidan ushlanadi, bu biznes uchun qo'shimcha xarajat emas.",
+    "section_id": "staff"
+   }
+  },
+  {
+   "t": 144.0,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1334,16 +1392,16 @@
    "title": "Boshlang'ich xarajatlar va moliyalashtirish manbalari"
   },
   {
-   "t": 145.01,
+   "t": 144.04,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Boshlash uchun jami 350 000 000 so'm kerak. Bu — taxminiy yaxlit summa: asbob-uskuna, oshxona jihozi, mebel, ta'mir, idish-tovoq, birinchi ijara va dastlabki aylanma mablag' shu ichida. Xarajat moddalari bo'yicha batafsil taqsimot rejada yo'q, bank esa aynan shu ro'yxatni so'raydi — har bir jihoz uchun taklif (proforma) yig'ib, ro'yxatni tayyorlang.\n\nManbalar: o'z mablag'i 150 000 000 so'm (loyihaning 42,9 foizi) va bank krediti 200 000 000 so'm. Yetishmayotgan summa yo'q — o'z mablag'i va kredit jami loyiha qiymatini qoplaydi, shuning uchun qo'shimcha mablag' qidirish shart emas.\n\nDiqqat: 350 000 000 so'm jamoa bahosining yuqori chegarasida (200 000 000–350 000 000 so'm, ishonchlilik past). Birinchi oylar uchun aylanma mablag' zaxirasini alohida ajratsangiz yaxshi bo'ladi, chunki kutilgan holatga chiqish bir necha oy olishi mumkin.",
+    "markdown": "Boshlash uchun jami 350 000 000 so'm kerak: binoni ta'mirlash, oshxona jihozlari, mebel, idishlar, kassa va dasturiy ta'minot, birinchi oylik ijara va xomashyo zaxirasi. Xarajatlarning batafsil ro'yxati hali tuzilmagan — bu summa umumiy baho, ochilishdan oldin har bir modda bo'yicha aniq taklif olish kerak.\n\nPulning 150 000 000 so'mi tadbirkorning o'z mablag'i, qolgan 200 000 000 so'mi kredit sifatida so'ralmoqda. O'z mablag'i ulushi 42,9% — bank uchun bu odatda yetarli darajadagi o'z hissa.\n\nBu summa jamoa bahosidagi boshlang'ich xarajat oralig'ining (Toshkent uchun 200 000 000–350 000 000 so'm, ishonchlilik past) yuqori chekkasida. Ya'ni reja bo'yicha zaxira yo'q: har bir qo'shimcha xarajat qo'shimcha pul talab qiladi, shuning uchun smetani ochilishdan oldin punktma-punkt tasdiqlash kerak.",
     "section_id": "startup"
    }
   },
   {
-   "t": 148.22,
+   "t": 148.65,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1353,16 +1411,16 @@
    "title": "Moliyaviy prognoz"
   },
   {
-   "t": 148.25,
+   "t": 148.68,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Kutilgan holatda oyiga 144 000 000 so'm tushum, kredit to'lovigacha 24 240 000 so'm foyda, kredit to'lovidan keyin 16 393 429 so'm foyda qoladi. Yaxshi holatda kredit to'lovidan keyin 49 333 429 so'm, yomon holatda esa minus 22 036 571 so'm — ya'ni yomon holatda kafe kredit to'lovini qoplamaydi va egasi qo'shimcha pul kiritishi kerak bo'ladi.\n\nZararsizlik nuqtasi kuniga 57,9 mijoz, kredit to'lovi bilan birga kuniga 65,1 mijoz. Oddiy so'z bilan: kuniga 58 mijoz topilsa, kafe nolga chiqadi (kreditni hisobga olmasa), 66 mijoz bo'lsa, kredit to'lovini ham to'lab, nolga chiqadi. Kutilgan 80 mijoz bu chegaradan 23 foiz yuqori — zaxira bor, lekin katta emas.\n\nBoshlang'ich xarajatlar kutilgan holatda 14,4 oyda qoplanadi. Bu faqat kutilgan holatga to'g'ri keladi; yomon holatda qoplanish muddati umuman yo'q, chunki oylik natija minus.",
+    "markdown": "Kutilgan holatda oyiga 144 000 000 so'm tushum, soliqlardan keyin kredit to'lovigacha 24 240 000 so'm foyda qoladi. Kredit to'lovi 7 846 571 so'mni ayirganda oyiga 16 393 429 so'm foyda qoladi — to'lov foydadan 3,09 baravar kichik, ya'ni bu holatda qulaylik bor. Yaxshi holatda to'lovdan keyin oyiga 49 333 429 so'm qoladi.\n\nYomon holatda (kuniga 45 mijoz) biznes kredit to'lovigacha ham zarar ko'radi: oyiga -14 190 000 so'm, to'lovdan keyin -22 036 571 so'm. Ya'ni savdo rejalashtirilgandan 44% ga kam bo'lsa, kredit to'lovi foydadan emas, balki boshqa mablag'dan to'lanadi.\n\nZararsizlik nuqtasi — kuniga 57,9 mijoz, kredit to'lovi bilan birga kuniga 65,1 mijoz. Oddiy so'z bilan: kuniga 65 kishi kelsa, kafe kreditni to'lab, nolga chiqadi; 80 kishi kelsa, oyiga taxminan 16 mln so'm qoladi. Kutilgan 80 mijoz zararsizlik chegarasidan 23% yuqori — zaxira katta emas, kuniga 15 kishi kam kelsa, foyda deyarli yo'q. Boshlang'ich xarajat kutilgan holatda taxminan 14,4 oyda qoplanadi.",
     "section_id": "finance"
    }
   },
   {
-   "t": 148.25,
+   "t": 148.68,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
@@ -1370,7 +1428,7 @@
    "url": null
   },
   {
-   "t": 151.66,
+   "t": 152.29,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1380,38 +1438,16 @@
    "title": "Moliyaviy prognoz"
   },
   {
-   "t": 151.69,
+   "t": 152.34,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Kutilgan holatda oyiga 144 000 000 so'm tushum, kredit to'lovigacha 24 240 000 so'm foyda, kredit to'lovidan keyin 16 393 429 so'm foyda qoladi. Yaxshi holatda kredit to'lovidan keyin 49 333 429 so'm, yomon holatda esa minus 22 036 571 so'm — ya'ni yomon holatda kafe kredit to'lovini qoplamaydi va egasi qo'shimcha pul kiritishi kerak bo'ladi.\n\nZararsizlik nuqtasi kuniga 57,9 mijoz, kredit to'lovi bilan birga kuniga 65,1 mijoz. Oddiy so'z bilan: kuniga 58 mijoz topilsa, kafe o'z xarajatlarini qoplaydi (kreditni hisobga olmasa), 65 mijoz bo'lsa, kredit to'lovini ham to'lab, nolga chiqadi. Kutilgan 80 mijoz bu chegaradan 23 foiz yuqori — zaxira bor, lekin katta emas.\n\nBoshlang'ich xarajatlar kutilgan holatda 14,4 oyda qoplanadi. Bu faqat kutilgan holatga to'g'ri keladi; yomon holatda qoplanish muddati umuman yo'q, chunki oylik natija minus.",
+    "markdown": "Kutilgan holatda oyiga 144 000 000 so'm tushum, soliqlardan keyin kredit to'lovigacha 24 240 000 so'm foyda qoladi. Kredit to'lovi 7 846 571 so'mni ayirganda oyiga 16 393 429 so'm foyda qoladi — to'lov foydadan 3,09 baravar kichik, ya'ni bu holatda qulaylik bor. Yaxshi holatda to'lovdan keyin oyiga 49 333 429 so'm qoladi.\n\nYomon holatda (kuniga 45 mijoz) biznes kredit to'lovigacha ham zarar ko'radi: oyiga -14 190 000 so'm, to'lovdan keyin -22 036 571 so'm. Ya'ni savdo kutilganidan sezilarli past bo'lsa, kredit to'lovi foydadan emas, balki boshqa mablag'dan to'lanadi.\n\nZararsizlik nuqtasi — kuniga 57,9 mijoz, kredit to'lovi bilan birga kuniga 65,1 mijoz. Oddiy so'z bilan: kuniga 65 kishi kelsa, kafe kreditni to'lab, nolga chiqadi; 80 kishi kelsa, oyiga taxminan 16 mln so'm qoladi. Kutilgan 80 mijoz zararsizlik chegarasidan 23% yuqori — zaxira katta emas, kuniga bir necha kishi kam kelsa foyda sezilarli tushadi. Boshlang'ich xarajat kutilgan holatda taxminan 14,4 oyda qoplanadi.",
     "section_id": "finance"
    }
   },
   {
-   "t": 154.81,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "calc",
-   "text": "Soliq rejimlarini solishtiryapman",
-   "url": null,
-   "tool": "compare_tax_regimes",
-   "figures": [
-    {
-     "key": "tax_year",
-     "value": 82080000,
-     "unit": "uzs_year"
-    },
-    {
-     "key": "sales_year",
-     "value": 972000000,
-     "unit": "uzs_year"
-    }
-   ],
-   "regime": "turnover_tax"
-  },
-  {
-   "t": 161.57,
+   "t": 155.57,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1421,16 +1457,16 @@
    "title": "Soliqlar"
   },
   {
-   "t": 161.61,
+   "t": 155.64,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Reja aylanmadan olinadigan soliqni (4 foiz) ishlatadi va bu MChJ uchun ruxsat etilgan eng arzon rejim: kutilgan yillik tushum 1 728 000 000 so'mda yiliga jami 112 320 000 so'm, shundan 69 120 000 so'mi aylanma solig'i, 43 200 000 so'mi ijtimoiy soliq. Soddalashtirilgan QQS 141 011 321 so'm, umumiy rejim 180 514 285 so'm bo'lardi — qimmatroq.\n\nNima o'zgartiradi: birinchidan, aylanma chegarasi. Soliq kodeksida chegara hali 1 000 000 000 so'm deb yozilgan, 2026-yil 26-maydagi PF-100 farmonida esa BHMning 12 ming baravari, ya'ni 5 280 000 000 so'm deb belgilangan (norma.uz). Reja farmonga tayanadi. Kodeks bo'yicha hisoblansa, kutilgan tushum 1 000 000 000 so'm chegaradan oshadi va taxminan 31-iyulda chegaraga yetasiz — buni soliq organidan yozma aniqlab oling, chunki bu butun soliq yukini o'zgartiradi. Ikkinchidan, agar YaTT sifatida ro'yxatdan o'tsangiz, xuddi shu tushumda soliq 24 760 000 so'm bo'lardi — ancha arzon, lekin YaTT bilan bank krediti va hamkorlik shartlari boshqacha bo'ladi, shuning uchun buni bank bilan maslahatlashib hal qiling.\n\nDeyarli barcha xaridlar QQS to'lovchilaridan bo'lmasa, soddalashtirilgan QQS foydasiz — reja shunday hisoblaydi. Agar oziq-ovqat yetkazib beruvchilarning ko'pchiligi QQS to'lovchisi bo'lsa, hisobni qayta ko'rish kerak. To'lov muddatlari: aylanma solig'i va ijtimoiy soliq har oy 15-sanagacha, yillik hisobot 15-fevralgacha.",
+    "markdown": "Rejada aylanmadan olinadigan soliq rejimi qo'llanilgan va bu MChJ uchun eng arzon variant: kutilgan yillik tushum 1 728 000 000 so'm bo'lganda yiliga 112 320 000 so'm soliq, shundan 69 120 000 so'mi aylanmadan soliq va 43 200 000 so'mi ijtimoiy soliq. Soddalashtirilgan QQS 6% bo'yicha MChJ uchun yiliga 141 011 321 so'm, umumiy rejimda 180 514 285 so'm chiqadi — ikkalasi ham qimmatroq. Taqqoslash jadvalida YaTT ham ko'rsatilgan, lekin bu biznes MChJ sifatida ro'yxatdan o'tadi.\n\nNimani o'zgartirishi mumkin: yillik tushum chegaradan oshsa, rejim majburiy o'zgaradi. Soliq kodeksida chegara hali 1 000 000 000 so'm deb yozilgan, 2026-yil 26-maydagi PF-100 farmonida esa BHMning 12 000 baravari, ya'ni qariyb 5 mlrd so'm (norma.uz). Biz farmonni asos qildik. Agar soliq organi kodeksdagi eski chegarani qo'llasa, kutilgan tushum bilan bu chegaraga taxminan 31-iyulda yetasiz — bu savolni soliq organidan oldindan aniqlab olish kerak, aks holda QQS va foyda solig'i rejasi kutilmaganda o'zgaradi.\n\nTo'lovlar: aylanmadan soliq har oy 15-sanagacha, yillik hisobot 15-fevralgacha; ijtimoiy soliq har oy 15-sanagacha.",
     "section_id": "taxes"
    }
   },
   {
-   "t": 165.99,
+   "t": 166.71,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1440,16 +1476,16 @@
    "title": "Kredit"
   },
   {
-   "t": 166.01,
+   "t": 166.75,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "So'rov: 200 000 000 so'm, 36 oy, yillik 24 foiz, teng (annuitet) to'lovda oyiga 7 846 571 so'm. Jami qaytariladigan summa 282 476 529 so'm, shundan 82 476 529 so'mi foiz; samarali yillik stavka 26,8 foiz. Garov sifatida 250 000 000 so'mlik mol-mulk taklif qilinyapti — bu banklar odatda so'raydigan kreditning 125 foiziga to'g'ri keladi. Kredit asosiy vositalarni (jihoz, mebel, oshxona uskunasi) olishga ketadi.\n\nEng muhim savol: yomon holatda foyda kredit to'lovini qopladimi? Yo'q. Yomon holatda oylik foyda kredit to'lovigacha minus 14 190 000 so'm, kredit to'lovidan keyin minus 22 036 571 so'm. Kutilgan holatda foyda to'lovdan 3,09 baravar, yaxshi holatda 7,29 baravar ko'p — lekin zaxira faqat kutilgan holatdan boshlab paydo bo'ladi.\n\nQaysi mahsulotlar mos: davlat dasturi doirasidagi Biznesni rivojlantirish banki mikrokrediti (19–23 foiz, taxminan oyiga 7 741 944 so'm), Hamkorbank \"Biznes start\" (25 foiz, 7 951 965 so'm) va Ipak Yo'li \"Ilk qadam\" (25 foiz, 7 951 965 so'm) — bu uchtasi shart jihatidan mos kelishi mumkin, lekin banklar faoliyat muddati va garov talabini e'lon qilmagan, shuning uchun ularni filialda aniqlashtirish kerak. Anorbank \"Biznes Start\" (35,99–44,99 foiz, 10 212 920 so'm) ham mumkin, lekin qimmat.\n\nMos kelmaydiganlari: Xalq banki, Mikrokreditbank, Agrobankning \"Oilaviy tadbirkorlik\" dasturi (12–17,50 foiz) — summa mahsulot chegarasidan katta va maxsus toifa uchun; NBU yoshlar startapi (15 foiz) va BRB \"Yosh tadbirkor\" (18 foiz) — maxsus toifa uchun; SQB, Ipoteka bank, Hamkorbankning oddiy biznes kreditlari, TBC Bank va Mikrokreditbank \"Business online-2\" — yangi biznesda faoliyat muddati yetarli emas. Ya'ni eng past foizli davlat dasturlari aynan sizga emas, boshqa toifaga mo'ljallangan.\n\nAmaliy maslahat: 24 foizdan pastroq taklif olsangiz, to'lov oyiga bir necha yuz ming so'mga tushadi — lekin buni faqat bank aytgan raqam bilan solishtiring, o'zingiz hisoblamang. Va birinchi 6 oy uchun imtiyozli davr (grace period) so'rab ko'ring: yangi kafeda aynan shu oylar eng qiyin.",
+    "markdown": "So'rov: 200 000 000 so'm, 36 oy, yillik 24%, teng to'lovli (annuitet), maqsad — asosiy vositalar. Oylik to'lov 7 846 571 so'm, jami foiz 82 476 529 so'm, qaytariladigan jami summa 282 476 529 so'm, samarali yillik stavka 26,8%. Garov sifatida 250 000 000 so'mlik mol-mulk taklif qilinadi — banklar odatda kreditning 125% ini so'raydi, ya'ni bu talabga to'g'ri keladi.\n\nKutilgan holatda foyda to'lovdan 3,09 baravar katta. Yomon holatda esa foyda (-22 036 571 so'm) to'lovni qoplamaydi — buni ochiq aytish kerak: agar savdo kuniga 45 mijozga tushsa, kredit to'lovi uchun qo'shimcha mablag' kerak bo'ladi.\n\nMahsulotlardan qaysi biri mos: Biznesni rivojlantirish bankining kichik biznes uchun mikrokrediti (19%–23%, oylik to'lov taxminan 7 741 944 so'm), Hamkorbankning \"Biznes start\" (25%) va Ipak Yo'lining \"Ilk qadam\" (25%) mahsulotlari shartlariga eng yaqin. Bular \"mos kelishi mumkin\" — bank faoliyat muddati va garov talablarini e'lon qilmagan, yakuniy qarorni bank beradi.\n\nQaysi biri mos emas va nima uchun: SQB, Ipoteka bank, Hamkorbankning oddiy kreditlari, TBC Bank va Mikrokreditbank mahsulotlari yangi biznesdan faoliyat muddatini talab qiladi, shuning uchun hozir mos emas. Xalq banki, Mikrokreditbank va Agrobankning oilaviy tadbirkorlik dasturi hamda NBUning yoshlar startapi maxsus toifalar uchun va summa chegaralari boshqacha, Anorbankning stavkasi (35,99%–44,99%) esa rejadagi foydani yeb qo'yadi.",
     "section_id": "loan"
    }
   },
   {
-   "t": 170.49,
+   "t": 177.37,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1459,43 +1495,16 @@
    "title": "Xatarlar va ularni kamaytirish"
   },
   {
-   "t": 170.51,
+   "t": 177.42,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "**1. Yomon holat: mijoz kam bo'lsa, kredit to'lovi qoplanmaydi.** Yomon holatda kredit to'lovigacha minus 14 190 000 so'm, to'lovdan keyin minus 22 036 571 so'm. Nima qilish kerak: bank bilan birinchi 6 oy uchun imtiyozli to'lov davrini so'rang va o'zingizda kamida 3 oylik kredit to'loviga (har oy 7 846 571 so'm) teng zaxira pul saqlang — bu bank bilan gaplashishda ham kuchli dalil bo'ladi.\n\n**2. Ijara va oshxona xarajati oshib ketishi.** Ijara oyiga 24 000 000 so'm — eng katta doimiy xarajat, qishda kommunal ham oshadi. Nima qilish kerak: shartnomada ijarani kamida 12 oyga qotib qo'ying va oyiga 6 000 000 so'mlik boshqa xarajatga 10–15 foiz zaxira qo'shing; buning uchun sizga aniq raqamni shartnoma asosida hisoblash kerak, chunki rejada u yaxlit olingan.\n\n**3. Raqobat va kadrlar.** 500 m radiusda kamida 8 raqobatchi bor, hh.uz dagi maoshlar esa o'rtacha 6 000 000 so'mdan yuqori — yaxshi oshpazni ushlab turish qiyin. Nima qilish kerak: menyuda yaqin kafelarda yo'q 2–3 ta taomni tanlang va birinchi navbatda ofitsiantlarni emas, oshpazni ishonchli toping; oshpaz ketishi kafeni bir haftada to'xtatadi.\n\n**4. Soliq chegarasi.** Soliq kodeksidagi chegara (1 000 000 000 so'm) va PF-100 farmonidagi chegara (5 280 000 000 so'm) bir xil emas; kodeks bo'yicha hisoblansa, kutilgan tushumda chegaraga taxminan 31-iyulda yetasiz va soliq rejimi o'zgaradi. Nima qilish kerak: birinchi oydan soliq organidan yozma javob oling va buxgalteringizga ikkala variantni hisoblatib qo'ying.",
+    "markdown": "Eng katta xatar — mijozlar soni rejalashtirilganidan kam bo'lishi. Kuniga 45 mijoz bo'lsa, oyiga 14 190 000 so'm zarar (kredit to'lovigacha) va kredit to'lovi qoplanmaydi. Nima qilish mumkin: ochilishdan oldin tanlangan joyda 1–2 hafta davomida piyodalar oqimini sanash va faqat shundan keyin ijara shartnomasini imzolash.\n\nIkkinchi xatar — ijara va xomashyo narxi. Realting.uz e'lonlarida Chilonzorda tayyor kafe binosi oyiga 2 700 dollarga taklif qilinadi, rejadagi 24 000 000 so'mdan qimmatroq; xomashyo narxi oshsa tannarxning 35% ulushi ham oshadi. Nima qilish mumkin: ijara shartnomasida kamida 12 oyga qat'iy summani kelishish va har oyda tannarxni qayta hisoblash.\n\nUchinchi xatar — soliq chegarasi masalasi: kodeksdagi 1 000 000 000 so'mlik eski chegara va farmondagi qariyb 5 mlrd so'mlik yangi chegara ikki xil o'qiladi. Nima qilish mumkin: faoliyatni boshlashdan oldin soliq organidan yozma aniqlik olish.\n\nXodimlar bilan bog'liq xatar ham bor: rejadagi o'rtacha 6 000 000 so'm maosh tumandagi o'rtacha 7 282 875,8 so'mdan (stat.uz) past, shuning uchun kadrlar almashinuvi bo'lishi mumkin — buni birinchi oylarda kuzatib borish kerak.",
     "section_id": "risks"
    }
   },
   {
-   "t": 170.52,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "note",
-   "text": "Tekshiruv 1 ta raqamni qabul qilmadi, tuzatyapman",
-   "url": null
-  },
-  {
-   "t": 173.9,
-   "do": "say",
-   "type": "run.activity",
-   "kind": "write",
-   "text": "«Xatarlar va ularni kamaytirish» bo'limini yozyapman",
-   "url": null,
-   "section": "risks",
-   "title": "Xatarlar va ularni kamaytirish"
-  },
-  {
-   "t": 173.93,
-   "do": "tool",
-   "name": "save_section",
-   "args": {
-    "markdown": "**1. Yomon holat: mijoz kam bo'lsa, kredit to'lovi qoplanmaydi.** Yomon holatda kredit to'lovigacha minus 14 190 000 so'm, to'lovdan keyin minus 22 036 571 so'm. Nima qilish kerak: bank bilan birinchi 6 oy uchun imtiyozli to'lov davrini so'rang va o'zingizda kamida 3 oylik kredit to'loviga (har oy 7 846 571 so'm) teng zaxira pul saqlang — bu bank bilan gaplashishda ham kuchli dalil bo'ladi.\n\n**2. Ijara va oshxona xarajati oshib ketishi.** Ijara oyiga 24 000 000 so'm — eng katta doimiy xarajat, qishda kommunal ham oshadi. Nima qilish kerak: shartnomada ijarani kamida 12 oyga qotib qo'ying va kommunal, tozalash, idish-tovoq kabi boshqa xarajatlar uchun alohida zaxira qatorini shartnomadagi haqiqiy raqamlar bilan to'ldiring, chunki rejada ular yaxlit 6 000 000 so'm qilib olingan.\n\n**3. Raqobat va kadrlar.** 500 m radiusda kamida 8 raqobatchi bor, hh.uz dagi maoshlar esa o'rtacha 6 000 000 so'mdan yuqori — yaxshi oshpazni ushlab turish qiyin. Nima qilish kerak: menyuda yaqin kafelarda yo'q 2–3 ta taomni tanlang va birinchi navbatda ofitsiantlarni emas, oshpazni ishonchli toping; oshpaz ketishi kafeni bir haftada to'xtatadi.\n\n**4. Soliq chegarasi.** Soliq kodeksidagi chegara (1 000 000 000 so'm) va PF-100 farmonidagi chegara (5 280 000 000 so'm) bir xil emas; kodeks bo'yicha hisoblansa, kutilgan tushumda chegaraga taxminan 31-iyulda yetasiz va soliq rejimi o'zgaradi. Nima qilish kerak: birinchi oydan soliq organidan yozma javob oling va buxgalteringizga ikkala variantni hisoblatib qo'ying.",
-    "section_id": "risks"
-   }
-  },
-  {
-   "t": 177.25,
+   "t": 180.33,
    "do": "say",
    "type": "run.activity",
    "kind": "write",
@@ -1505,34 +1514,34 @@
    "title": "Xulosa va kredit so'rovi"
   },
   {
-   "t": 177.28,
+   "t": 180.36,
    "do": "tool",
    "name": "save_section",
    "args": {
-    "markdown": "Chilonzor tumanida yangi kafe ochish uchun jami 350 000 000 so'm kerak: o'z mablag'i 150 000 000 so'm va bankdan 200 000 000 so'm so'ralyapti — 36 oyga, yillik 24 foiz, oyiga 7 846 571 so'm to'lov bilan, garov 250 000 000 so'm. Kutilgan holatda (kuniga 80 mijoz, 60 000 so'm o'rtacha chek) oyiga 144 000 000 so'm tushum va kredit to'lovidan keyin 16 393 429 so'm foyda qoladi; foyda to'lovdan 3,09 baravar ko'p, boshlang'ich xarajat 14,4 oyda qoplanadi.\n\nBank uchun halol xulosa: zaxira tor. Yomon holatda (kuniga 45 mijoz) oylik natija kredit to'lovidan keyin minus 22 036 571 so'm — ya'ni to'lovni qoplash uchun egasining qo'shimcha mablag'i kerak bo'ladi. Zararsizlik chegarasi kredit to'lovi bilan kuniga 65,1 mijoz. Shuning uchun so'rov bilan birga birinchi 6 oyga imtiyozli to'lov davri va o'z zaxira mablag'i taklif qilinyapti; yillik soliq yuki aylanmadan olinadigan soliq rejimida 112 320 000 so'm.",
+    "markdown": "Chilonzor tumanida yangi kafe uchun 200 000 000 so'm kredit so'ralmoqda: 36 oy, yillik 24%, oylik to'lov 7 846 571 so'm; loyihaning umumiy qiymati 350 000 000 so'm, shundan 150 000 000 so'mi — tadbirkorning o'z mablag'i (42,9%), garov 250 000 000 so'm. Kutilgan holatda kafe kuniga 80 mijoz, oyiga 144 000 000 so'm tushum bilan ishlaydi va kredit to'lovidan keyin oyiga 16 393 429 so'm foyda qoldiradi; to'lov foydadan 3,09 baravar kichik. Asosiy xatar: kuniga 45 mijozli yomon holatda biznes zarar ko'radi va to'lovni qoplay olmaydi, shuning uchun joy tanlash va piyodalar oqimini oldindan o'lchash hal qiluvchi ahamiyatga ega. Bu raqamlar taxminiy hisob-kitob, yakuniy shartlarni bank belgilaydi.",
     "section_id": "summary"
    }
   },
   {
-   "t": 179.4,
+   "t": 182.78,
    "do": "say",
    "type": "run.activity",
    "kind": "note",
-   "text": "Barcha bo'limlar saqlandi: Chilonzor tumanidagi kafe uchun 200 000 000 so'mlik kredit so'rovi, oylik to'lovi 7 846 571 so'm va zaxira torligi halol ko'rsatilgan reja tayyor.",
+   "text": "Reja matni barcha bo'limlar bo'yicha saqlandi; raqamlar hisob-kitoblar va o'qilgan manbalardan olingan.",
    "url": null
   },
   {
-   "t": 179.42,
+   "t": 182.83,
    "do": "say",
    "type": "run.step",
    "step": "check"
   },
   {
-   "t": 179.42,
+   "t": 182.84,
    "do": "say",
    "type": "run.activity",
    "kind": "calc",
-   "text": "151 ta raqam hisob-kitoblar bilan solishtirildi.",
+   "text": "125 ta raqam hisob-kitoblar bilan solishtirildi.",
    "url": null
   }
  ]
