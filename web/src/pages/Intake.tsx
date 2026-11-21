@@ -1,4 +1,4 @@
-// /start: the intake as a conversation. Mizon asks one thing at a time; the brief beside the
+// /start: the intake as a conversation. Centrix asks one thing at a time; the brief beside the
 // chat fills in as the owner answers. "Start research" creates the business and opens its run.
 
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
@@ -7,7 +7,7 @@ import { AnimatePresence, MotionConfig } from 'motion/react'
 import { useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import type { MizonMood } from '@/components/brand/mizon'
+import type { CentrixMood } from '@/components/brand/centrix'
 import { Logo } from '@/components/brand/logo'
 import { HexMap } from '@/components/map'
 import { byName, categoryOf, CATEGORIES, type Category } from '@/components/start/catalog'
@@ -47,11 +47,11 @@ function withType(answers: Answers, chosen: BusinessType): Answers {
   }
 }
 
-/** Figures a kind the owner named starts with left to Mizon: there is no typical figure to prefill. */
+/** Figures a kind the owner named starts with left to Centrix: there is no typical figure to prefill. */
 const CUSTOM_FIND_OUT: FigureName[] = ['startup_cost', 'avg_check', 'customers_per_day']
 
 /**
- * A kind the owner named: no typical figures are prefilled, so Mizon researches them unless the
+ * A kind the owner named: no typical figures are prefilled, so Centrix researches them unless the
  * owner chooses to enter their own ("Continue" never stops on an empty figure).
  */
 function withCustom(answers: Answers, kind: CustomKind): Answers {
@@ -69,7 +69,7 @@ function withCustom(answers: Answers, kind: CustomKind): Answers {
   }
 }
 
-/** Figures the owner said by voice are theirs: Mizon no longer needs to find them out. */
+/** Figures the owner said by voice are theirs: Centrix no longer needs to find them out. */
 function keepSpoken(answers: Answers, said: Partial<Answers>): Answers {
   if (!answers.findOut?.length) return answers
   const given: FigureName[] = []
@@ -80,14 +80,14 @@ function keepSpoken(answers: Answers, said: Partial<Answers>): Answers {
 }
 
 /** A figure the owner said they don't know, or now gives themselves. */
-function leaveToMizon(answers: Answers, figure: FigureName, unknown: boolean): Answers {
+function leaveToCentrix(answers: Answers, figure: FigureName, unknown: boolean): Answers {
   const rest = (answers.findOut ?? []).filter((item) => item !== figure)
   const findOut = unknown ? [...rest, figure] : rest
   // Without a cost there is no gap to borrow for yet: the report shows the banks once it's found.
   return { ...answers, findOut, ...(figure === 'startup_cost' && unknown ? { cost: undefined, loan: 0 } : {}) }
 }
 
-/** "Mizon will find this out", in place of a number field, with a way back to typing it. */
+/** "Centrix will find this out", in place of a number field, with a way back to typing it. */
 function FindOut({ label, note, back, onBack }: { label: string; note: string; back: string; onBack: () => void }) {
   return (
     <div>
@@ -197,13 +197,13 @@ export default function Intake() {
   const [mapFailed, setMapFailed] = useState(false)
   // The suggested spot under the mouse or focus: its pin is lifted on the map.
   const [hovered, setHovered] = useState<number | null>(null)
-  // The spot Mizon took itself when the owner went on with neither a pin nor a district.
+  // The spot Centrix took itself when the owner went on with neither a pin nor a district.
   const [autoSpot, setAutoSpot] = useState<LatLon | null>(null)
   // Once the map has drawn, a later hiccup (a tile, a layer) is not a reason to drop it.
   const mapReady = useRef(false)
   const [invalid, setInvalid] = useState(false)
 
-  // "Something else": what the owner typed, and Mizon's reading of it.
+  // "Something else": what the owner typed, and Centrix's reading of it.
   const [otherOpen, setOtherOpen] = useState(() => !!params.get('other') || !!params.get('custom'))
   const [otherText, setOtherText] = useState('')
   const [classified, setClassified] = useState<Classified | null>(null)
@@ -243,7 +243,7 @@ export default function Intake() {
   }
 
   // ---------------------------------------------------------------- told by voice
-  // The latest recording: the owner's words and Mizon's confirmation, shown in the chat.
+  // The latest recording: the owner's words and Centrix's confirmation, shown in the chat.
   const [fill, setFill] = useState<VoiceFill | null>(null)
   const filled = usePulse(fill, 2600)
   const stepRef = useRef(0)
@@ -312,7 +312,7 @@ export default function Intake() {
   const typeKey = custom ? `custom:${custom.competitors.join(',')}` : answers.type
   const leftOut = custom ? (answers.findOut ?? []) : []
   const unknown = (figure: FigureName) => leftOut.includes(figure)
-  const toggleUnknown = (figure: FigureName, value: boolean) => setAnswers((current) => leaveToMizon(current, figure, value))
+  const toggleUnknown = (figure: FigureName, value: boolean) => setAnswers((current) => leaveToCentrix(current, figure, value))
   const region = regionList.find((r) => r.code === answers.region)
   const district = region?.districts.find((d) => d.code === answers.district)
   const inTashkent = answers.region === TASHKENT
@@ -346,7 +346,7 @@ export default function Intake() {
     staleTime: Infinity,
   })
 
-  // Without a pin in a Tashkent district, Mizon suggests three spots there; with no district at
+  // Without a pin in a Tashkent district, Centrix suggests three spots there; with no district at
   // all, the three best across the city, one per district (nothing is saved).
   const cityWide = inTashkent && answers.district === 'all'
   const suggestions = useQuery({
@@ -370,7 +370,7 @@ export default function Intake() {
   const pickSpot = (index: number) => {
     if (takeSpot(index)) setAutoSpot(null)
   }
-  // Going on with neither a pin nor a district: Mizon starts from city-wide spot 1 and says so.
+  // Going on with neither a pin nor a district: Centrix starts from city-wide spot 1 and says so.
   const finishPlace = () => {
     const first = cityScope && !pin ? takeSpot(0) : null
     if (first?.district) setAutoSpot({ lat: first.lat, lon: first.lon })
@@ -414,10 +414,10 @@ export default function Intake() {
 
   const voiceInput = useVoiceInput(applyFill)
 
-  // ---------------------------------------------------------------- what Mizon says
+  // ---------------------------------------------------------------- what Centrix says
   const questions: Record<Step, string> = {
     type: t('intake.q.type'),
-    // Once Mizon has taken city-wide spot 1 itself, the place turn says so.
+    // Once Centrix has taken city-wide spot 1 itself, the place turn says so.
     place: autoUsed ? t('intake.say.autoSpot', { place: placeName }) : t('intake.q.place'),
     money: t(custom ? 'intake.q.moneyCustom' : 'intake.q.money'),
     sales: t(custom ? 'intake.q.salesCustom' : 'intake.q.sales'),
@@ -429,7 +429,7 @@ export default function Intake() {
   const profit = expected?.profit_after_loan ?? 0
   const key: Step = STEPS[step]
   let line = ''
-  let mood: MizonMood = 'listen'
+  let mood: CentrixMood = 'listen'
   if (create.isPending || create.isSuccess) {
     line = t('start.say.go')
     mood = 'celebrate'
@@ -518,7 +518,7 @@ export default function Intake() {
         : answers.loan > 0
           ? t('intake.say.money', { total: number(total), own: number(answers.own), loan: number(answers.loan) })
           : t('intake.say.moneyNoLoan', { total: number(total) }),
-    // With figures left to Mizon, no profit is said until the research has found them.
+    // With figures left to Centrix, no profit is said until the research has found them.
     sales: leftOut.length
       ? t('intake.say.findOut')
       : expected
@@ -945,7 +945,7 @@ export default function Intake() {
         </a>
         <header className="sticky top-0 z-40 bg-frost/75 backdrop-blur-md">
           <div className="mx-auto flex w-full max-w-[72rem] items-center justify-between gap-3 px-4 py-3 sm:px-8">
-            <Link to="/" aria-label="Mizon" className="rounded-full">
+            <Link to="/" aria-label="Centrix" className="rounded-full">
               <Logo className="[&>span:last-child]:hidden sm:[&>span:last-child]:inline" />
             </Link>
             <Progress step={step} />

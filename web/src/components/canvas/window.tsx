@@ -1,5 +1,5 @@
 // The chrome every window of the review canvas shares: a slim title bar (icon, title, a pulse
-// while Mizon works in it, a status on the right) over the body. The research screen's windows
+// while Centrix works in it, a status on the right) over the body. The research screen's windows
 // have the same look (components/run/windows.tsx); this one knows this canvas's window names.
 
 import type { ReactNode } from 'react'

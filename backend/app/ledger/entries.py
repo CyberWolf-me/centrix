@@ -208,7 +208,7 @@ def read(text: str, kind: str, lang: str, today: date | None = None) -> dict:
     }
 
 
-# ---------------------------------------------------------------- what Mizon says back
+# ---------------------------------------------------------------- what Centrix says back
 
 _KIND_WORDS = {
     "income": ("tushum", "приход", "income"),
@@ -244,7 +244,7 @@ def describe(entry: dict, lang: str) -> str:
 
 
 def say(entries: list[dict], question: str, lang: str) -> str:
-    """Mizon's short confirmation, in the first person, of exactly what it understood."""
+    """Centrix's short confirmation, in the first person, of exactly what it understood."""
     if not entries and not question:
         return pick(
             lang,

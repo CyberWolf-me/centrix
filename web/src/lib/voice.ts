@@ -1,24 +1,24 @@
-// Mizon's voice. The server turns a line into speech in the tone of Mizon's mood (VoiceLab,
+// Centrix's voice. The server turns a line into speech in the tone of Centrix's mood (VoiceLab,
 // cached, the key never leaves the server); this file plays it. One line plays at a time and at
 // most one waits: a newer line replaces the waiting one, so the voice never lags far behind the
-// screen. An AnalyserNode gives a 0..1 level for Mizon's LED mouth. Without a voice on the
+// screen. An AnalyserNode gives a 0..1 level for Centrix's LED mouth. Without a voice on the
 // server (no key), all of this does nothing and no toggle is shown. Speech to text (the intake's
 // voice input) can sit beside this, with its own section.
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import type { MizonMood } from '@/components/brand/mizon'
+import type { CentrixMood } from '@/components/brand/centrix'
 import type { Lang } from './api'
 
 /** The longest line the server speaks (app/api/voice.py). */
 export const MAX_SPOKEN = 400
-const STORAGE_KEY = 'mizon.voice'
+const STORAGE_KEY = 'centrix.voice'
 const KEEP_BUFFERS = 60
 
 interface Line {
   text: string
   lang: Lang
-  /** Mizon's mood: the server turns it into a tone (a speech tag and a speed). */
-  mood: MizonMood
+  /** Centrix's mood: the server turns it into a tone (a speech tag and a speed). */
+  mood: CentrixMood
 }
 
 interface State {
@@ -56,7 +56,7 @@ function subscribe(listener: () => void) {
 
 let meta: Promise<void> | null = null
 
-/** Asks the server once whether Mizon can speak. */
+/** Asks the server once whether Centrix can speak. */
 function loadMeta(): Promise<void> {
   meta ??= fetch('/api/meta/voice')
     .then((response) => (response.ok ? response.json() : { available: false }))
@@ -178,7 +178,7 @@ export function speakable(text: string, lang: Lang): boolean {
 /** Says `text` in the tone of `mood`, now or right after the line that is playing (replacing
  * any line waiting). A line with words in another alphabet is not said at all: each language
  * has its own voice, and it would read them as gibberish. */
-export function speak(text: string, lang: Lang, mood: MizonMood = 'listen') {
+export function speak(text: string, lang: Lang, mood: CentrixMood = 'listen') {
   const clean = text.replace(/\s+/g, ' ').trim()
   if (!state.available || !state.on || !clean || clean.length > MAX_SPOKEN || otherScript(clean, lang)) return
   const line = { text: clean, lang, mood }
@@ -275,16 +275,16 @@ export function useVoiceLevel(): number {
 export interface Voice {
   /** The server can speak (a VoiceLab key is set). False: render no voice controls. */
   available: boolean
-  /** The visitor has not muted Mizon. */
+  /** The visitor has not muted Centrix. */
   on: boolean
   toggle: () => void
-  speak: (text: string, lang: Lang, mood?: MizonMood) => void
+  speak: (text: string, lang: Lang, mood?: CentrixMood) => void
   stop: () => void
   /** A line is loading or playing. */
   speaking: boolean
 }
 
-/** Mizon's voice. The level for the LED mouth is `useVoiceLevel()`, kept apart so a page does
+/** Centrix's voice. The level for the LED mouth is `useVoiceLevel()`, kept apart so a page does
  * not re-render many times a second. */
 export function useVoice(): Voice {
   useEffect(() => {
@@ -436,7 +436,7 @@ export function useRecorder(onDone: (audio: Blob) => void): Recorder {
   const start = () => {
     if (status !== 'idle' || !canRecord()) return
     const session = sessionRef.current
-    stop() // Mizon stops talking to listen
+    stop() // Centrix stops talking to listen
     setProblem(null)
     setStatus('starting')
     navigator.mediaDevices

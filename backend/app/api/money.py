@@ -412,7 +412,7 @@ class MandateIn(BaseModel):
 
 @router.put("/workspaces/{workspace_id}/mandate")
 def put_mandate(workspace_id: str, body: MandateIn, db: Db) -> dict:
-    """Change what Mizon may do on its own. Rules not named stay as they are; the proposals
+    """Change what Centrix may do on its own. Rules not named stay as they are; the proposals
     still waiting show their new tier."""
     business = _workspace(db, workspace_id)
     try:

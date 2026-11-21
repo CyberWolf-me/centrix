@@ -60,8 +60,8 @@ def _stamp(moment: datetime | None) -> str | None:
 
 
 def reference(action: ActionLog) -> str:
-    """MZ-2026-000123: the year the action was made and its number."""
-    return f"MZ-{_aware(action.created_at).year}-{action.id:06d}"
+    """CX-2026-000123: the year the action was made and its number."""
+    return f"CX-{_aware(action.created_at).year}-{action.id:06d}"
 
 
 def can_undo(action: ActionLog) -> bool:

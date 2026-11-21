@@ -1,6 +1,6 @@
 """The ledger by voice or text: what was said becomes entries the user confirms.
 
-POST /api/workspaces/{id}/entries        {"text": "..."}      -> what Mizon understood
+POST /api/workspaces/{id}/entries        {"text": "..."}      -> what Centrix understood
 POST /api/workspaces/{id}/entries/voice  (audio body)         -> the same, from a recording
 POST /api/workspaces/{id}/entries/confirm {"entries": [...]}  -> saved rows
 POST /api/workspaces/{id}/ask            {"text": "..."}      -> a checked answer
@@ -99,7 +99,7 @@ class AskIn(BaseModel):
 
 
 @router.post("/workspaces/{workspace_id}/ask")
-async def ask_mizon(workspace_id: str, body: AskIn, db: Db, lang: Lang = "uz") -> dict:
+async def ask_centrix(workspace_id: str, body: AskIn, db: Db, lang: Lang = "uz") -> dict:
     """A question about the workspace's money: `{answer, source, question}`."""
     business = _workspace(db, workspace_id)
     if not _allow_intake():

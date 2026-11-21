@@ -5,7 +5,7 @@ import { Banknote, Check, ClipboardList, Info, MapPin, Mic, Pencil, ShoppingCart
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, CentrixSays, type CentrixMood } from '@/components/brand/centrix'
 import { AnchorBadge } from '@/components/map'
 import type { SuggestedSpot } from '@/lib/api'
 import { number, tidy } from '@/lib/format'
@@ -40,7 +40,7 @@ export function Progress({ step }: { step: number }) {
   )
 }
 
-/** One turn: Mizon's question (live when current), the rich input, and the owner's answer. */
+/** One turn: Centrix's question (live when current), the rich input, and the owner's answer. */
 export function Turn({
   question,
   hint,
@@ -52,7 +52,7 @@ export function Turn({
 }: {
   question: string
   hint?: string
-  mood: MizonMood
+  mood: CentrixMood
   current: boolean
   answer?: string
   onEdit?: () => void
@@ -68,11 +68,11 @@ export function Turn({
       className="list-none"
     >
       <div className="flex items-end gap-2 sm:gap-3">
-        <Mizon mood={current ? mood : 'idle'} size={current ? 64 : 44} className={cn('-mb-1 shrink-0 transition-[width,height]', !current && 'opacity-80')} />
-        <MizonSays tail="left" className={cn('max-w-[36rem] min-w-0', current ? 'text-[1.02rem]' : 'text-[0.92rem] text-ink/80')}>
+        <Centrix mood={current ? mood : 'idle'} size={current ? 64 : 44} className={cn('-mb-1 shrink-0 transition-[width,height]', !current && 'opacity-80')} />
+        <CentrixSays tail="left" className={cn('max-w-[36rem] min-w-0', current ? 'text-[1.02rem]' : 'text-[0.92rem] text-ink/80')}>
           {current ? <span aria-live="polite">{question}</span> : question}
           {hint && current && <span className="mt-1 block text-[0.88rem] text-quiet">{hint}</span>}
-        </MizonSays>
+        </CentrixSays>
       </div>
       {current && children && <div className="mt-4 sm:pl-[4.75rem]">{children}</div>}
       {!current && answer && (
@@ -92,7 +92,7 @@ export function Turn({
   )
 }
 
-/** What the owner told Mizon by voice, in their words, and Mizon's confirmation. */
+/** What the owner told Centrix by voice, in their words, and Centrix's confirmation. */
 export function VoiceExchange({ transcript, say }: { transcript: string; say: string }) {
   const { t } = useTranslation()
   return (
@@ -113,10 +113,10 @@ export function VoiceExchange({ transcript, say }: { transcript: string; say: st
         </p>
       </div>
       <div className="flex items-end gap-2 sm:gap-3">
-        <Mizon mood="happy" size={44} className="-mb-1 shrink-0" />
-        <MizonSays tail="left" className="max-w-[36rem] min-w-0 text-[0.95rem]">
+        <Centrix mood="happy" size={44} className="-mb-1 shrink-0" />
+        <CentrixSays tail="left" className="max-w-[36rem] min-w-0 text-[0.95rem]">
           {say}
-        </MizonSays>
+        </CentrixSays>
       </div>
     </motion.li>
   )
@@ -171,7 +171,7 @@ export function Brief({
   step: number
   figures: BriefFigures | null
   waiting: boolean
-  /** Why there are no figures yet (some are left to Mizon's research). */
+  /** Why there are no figures yet (some are left to Centrix's research). */
   pending?: string
   action?: ReactNode
   className?: string
@@ -240,7 +240,7 @@ export function Brief({
 }
 
 /**
- * Mizon's suggested spots as compact cards, numbered like the violet pins on the map: people
+ * Centrix's suggested spots as compact cards, numbered like the violet pins on the map: people
  * and same-type competitors within 500 m, and the nearest metro or bazaar. Facts only; `rule`
  * says how they were ordered. Without `actionLabel` the whole card is the button.
  */

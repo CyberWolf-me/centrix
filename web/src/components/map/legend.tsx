@@ -18,7 +18,7 @@ export function HexMapLegend({
   layers?: MapLayer[]
   radius?: number
   compact?: boolean
-  /** Mizon's numbered suggestions are on the map. */
+  /** Centrix's numbered suggestions are on the map. */
   suggested?: boolean
   className?: string
 }) {

@@ -6,7 +6,7 @@ every calculator, the map, the suggestions and the plan treat both alike.
 A custom kind ("private clinic") has names, an activity, map categories and notes from the
 classifier (`app.agent.classify`), never figures. Its typical figures are a ROUGH profile our
 own code computes: the median of our types with the same activity. They are labelled as such
-everywhere, and stand in only for what the owner left to Mizon until research replaces them.
+everywhere, and stand in only for what the owner left to Centrix until research replaces them.
 """
 
 from __future__ import annotations
@@ -19,11 +19,11 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from app.rules import BusinessType, StartupCost, load_benchmarks
 
 CUSTOM = "custom"
-# The figures an owner may leave to Mizon; research may set them from a recorded fact.
+# The figures an owner may leave to Centrix; research may set them from a recorded fact.
 FIGURES = ("avg_check", "customers_per_day", "startup_cost")
 FigureName = Literal["avg_check", "customers_per_day", "startup_cost"]
 Activity = Literal["catering", "trade", "services"]
-ROUGH_SOURCE = "rough: average of similar businesses Mizon knows"
+ROUGH_SOURCE = "rough: average of similar businesses Centrix knows"
 MAX_CATEGORIES = 6
 MAX_NOTES = 3
 
@@ -157,7 +157,7 @@ class CustomType(BaseModel):
         found = self.figures.get(figure)
         return found.source if found else "owner"
 
-    def left_to_mizon(self) -> list[str]:
+    def left_to_centrix(self) -> list[str]:
         """The figures the owner did not give and research has not found yet."""
         return [f for f in FIGURES if self.source_of(f) == "rough"]
 

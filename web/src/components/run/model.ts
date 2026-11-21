@@ -1,4 +1,4 @@
-// The research screen's model. The server's events are the facts (what Mizon did, in order);
+// The research screen's model. The server's events are the facts (what Centrix did, in order);
 // the player decides when the viewer sees each one: every step stays on screen long enough to
 // read, nothing is shown before it happened, and a long backlog plays faster so the screen
 // never lags far behind the real run. Nothing here invents a step.
@@ -116,7 +116,7 @@ export type BeatType =
   | 'calc' // a calculator
   | 'write' // a section being written
   | 'saved' // a section saved and checked
-  | 'note' // Mizon's own words
+  | 'note' // Centrix's own words
 
 export interface Beat {
   key: string
@@ -233,13 +233,13 @@ export interface Player {
   skipToEnd: () => void
 }
 
-/** The longest a beat waits for Mizon to finish saying its line, in ms. */
+/** The longest a beat waits for Centrix to finish saying its line, in ms. */
 export const HOLD_MAX = 7000
 /** A pause this short between two steps is not worth a "thinking" line, in ms. */
 export const WAIT_GRACE = 1200
 
 /**
- * `hold`: Mizon is still saying the line of the beat on screen. The beat then stays until the
+ * `hold`: Centrix is still saying the line of the beat on screen. The beat then stays until the
  * line ends (at most HOLD_MAX past its normal time), so voice and screen move together. A long
  * backlog does not wait: the screen keeps up with the run and the voice drops lines instead.
  */

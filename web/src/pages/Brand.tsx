@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, CentrixSays, type CentrixMood } from '@/components/brand/centrix'
 import { AgentCursor } from '@/components/brand/cursor'
 import { Logo, Mark } from '@/components/brand/logo'
 import { LanguageSwitch } from '@/components/start/language'
 
-// The brand sheet: Mizon in every mood, the cursors, the mark, the palette and the type.
-const MOODS: MizonMood[] = ['idle', 'listen', 'search', 'read', 'think', 'count', 'write', 'happy', 'celebrate', 'sleep']
+// The brand sheet: Centrix in every mood, the cursors, the mark, the palette and the type.
+const MOODS: CentrixMood[] = ['idle', 'listen', 'search', 'read', 'think', 'count', 'write', 'happy', 'celebrate', 'sleep']
 
 const SWATCHES: [string, string, string][] = [
   ['brand', '#1463ff', 'brand.swatch.brand'],
@@ -45,10 +45,10 @@ export default function Brand() {
             <p className="mt-4 max-w-[52ch] text-[1.05rem] text-quiet">{t('brand.lead')}</p>
           </div>
           <div className="flex items-end gap-4 justify-self-center">
-            <MizonSays tail="right" className="mb-24 max-w-[14rem]">
+            <CentrixSays tail="right" className="mb-24 max-w-[14rem]">
               {t('brand.hello')}
-            </MizonSays>
-            <Mizon mood="idle" look="follow" size={220} label="Mizon" />
+            </CentrixSays>
+            <Centrix mood="idle" look="follow" size={220} label="Centrix" />
           </div>
         </div>
 
@@ -56,7 +56,7 @@ export default function Brand() {
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {MOODS.map((mood) => (
               <li key={mood} className="flex flex-col items-center rounded-[1.25rem] border border-line bg-white px-3 pt-4 pb-3 shadow-card">
-                <Mizon mood={mood} size={132} />
+                <Centrix mood={mood} size={132} />
                 <p translate="no" className="mono mt-1 text-[0.8rem] text-quiet">{mood}</p>
                 <p className="text-center text-[0.85rem] font-medium text-ink">{t(`brand.mood.${mood}`)}</p>
               </li>
@@ -65,16 +65,16 @@ export default function Brand() {
           <div className="mt-4 flex flex-wrap items-end gap-5 rounded-[1.25rem] border border-line bg-white p-5 shadow-card">
             {[24, 32, 48, 64, 96].map((size) => (
               <div key={size} className="flex flex-col items-center gap-1">
-                <Mizon mood="idle" size={size} />
+                <Centrix mood="idle" size={size} />
                 <span className="mono text-[0.72rem] text-quiet">{size}</span>
               </div>
             ))}
-            <MizonSays tail="left" className="ml-2 max-w-sm">
+            <CentrixSays tail="left" className="ml-2 max-w-sm">
               {t('brand.says')}
-            </MizonSays>
-            <MizonSays tail="bottom" tone="dark" className="max-w-xs">
+            </CentrixSays>
+            <CentrixSays tail="bottom" tone="dark" className="max-w-xs">
               {t('brand.saysDark')}
-            </MizonSays>
+            </CentrixSays>
           </div>
         </Section>
 

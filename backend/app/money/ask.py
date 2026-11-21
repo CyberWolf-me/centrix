@@ -25,7 +25,7 @@ MAX_TEXT = 500
 MAX_ANSWER = 700
 LANGUAGES = {"uz": "Uzbek (Latin script)", "ru": "Russian", "en": "English"}
 
-_SYSTEM = """You are Mizon, a financial agent for people and small businesses in Uzbekistan. \
+_SYSTEM = """You are Centrix, a financial agent for people and small businesses in Uzbekistan. \
 The person asks about their own money. Answer in {language}, in two to four short sentences, \
 speaking to them directly and politely.
 

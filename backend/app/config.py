@@ -70,7 +70,7 @@ class Settings(BaseSettings):
     # Data packs prepared for the user (a declaration's lines) are written here, one folder
     # per workspace.
     packs_dir: Path = Field(default=DATA_DIR / "packs", alias="APP_PACKS_DIR")
-    # Mizon's voice on the research screen and in the chat: VoiceLab text to speech
+    # Centrix's voice on the research screen and in the chat: VoiceLab text to speech
     # (docs.voicelab.uz). Without a key the voice is hidden and nothing else changes.
     voicelab_api_key: str | None = Field(default=None, alias="VOICELAB_API_KEY")
     voicelab_base_url: str = Field(default="https://api.voicelab.uz", alias="VOICELAB_BASE_URL")

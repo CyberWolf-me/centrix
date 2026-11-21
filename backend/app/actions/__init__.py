@@ -1,4 +1,4 @@
-"""Actions Mizon carries out for the user, with their permission.
+"""Actions Centrix carries out for the user, with their permission.
 
 - `registry`: one executor per action type (docs/SPEC-money.md, section 6).
 - `runner`: carrying an action out step by step, and undoing it.

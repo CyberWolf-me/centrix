@@ -12,7 +12,7 @@ compat.providers(), so DeepSeek, then the VoiceLab backups) only reads; this mod
 - numbers must be positive and plausible for what they are (so'm, customers a day).
 
 Turning spoken words into digits ("bir yuz ellik million" -> 150000000) is reading, not
-calculating; nothing is added up or estimated. The confirmation Mizon says (`say`) is built
+calculating; nothing is added up or estimated. The confirmation Centrix says (`say`) is built
 here from templates, listing only what was filled, in the screen's language.
 """
 
@@ -282,7 +282,7 @@ def check(raw: dict, transcript: str) -> tuple[dict, dict]:
     return fields, heard
 
 
-# ---------------------------------------------------------------- what Mizon says back
+# ---------------------------------------------------------------- what Centrix says back
 
 SAY = {
     "uz": {
@@ -355,7 +355,7 @@ def _lower_first(name: str) -> str:
 
 
 def say(fields: dict, lang: str) -> str:
-    """Mizon's confirmation, from templates: only what was filled."""
+    """Centrix's confirmation, from templates: only what was filled."""
     lang = lang if lang in SAY else "uz"
     words = SAY[lang]
     if not fields:

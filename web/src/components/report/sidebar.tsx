@@ -1,7 +1,7 @@
 // The report's sidebar, after the calm app sidebars of studio tools: the logo, a box to switch
 // between the businesses made in this browser, the sections as a list with thin icons, the tools
-// (Ask Mizon, the research, the PDF), and pinned at the foot the sources, the language and
-// Mizon's voice. On a phone the same list slides out from a slim top bar.
+// (Ask Centrix, the research, the PDF), and pinned at the foot the sources, the language and
+// Centrix's voice. On a phone the same list slides out from a slim top bar.
 
 import { useQueries, useQuery } from '@tanstack/react-query'
 import {
@@ -24,7 +24,7 @@ import { useEffect, useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { Wordmark } from '@/components/app/brand'
-import { Mizon } from '@/components/brand/mizon'
+import { Centrix } from '@/components/brand/centrix'
 import { Mark } from '@/components/brand/logo'
 import { LanguageSwitch } from '@/components/start/language'
 import { TypeIcon } from '@/components/start/type-icon'
@@ -123,7 +123,7 @@ function BusinessSwitch({ view }: { view: BusinessView | undefined }) {
         className="group flex w-full items-center gap-3 rounded-[14px] border border-line bg-white p-2 pr-3 text-left shadow-[0_1px_2px_rgb(13_27_42/0.04)] transition-colors hover:border-ink/15 hover:bg-cloud data-[popup-open]:border-ink/15 data-[popup-open]:bg-cloud"
       >
         <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-brand-wash" aria-hidden="true">
-          <Mizon mood="idle" size={34} look="right" />
+          <Centrix mood="idle" size={34} look="right" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[0.9rem] font-semibold leading-tight text-ink">{name || '…'}</span>
@@ -392,7 +392,7 @@ export function MobileBar({ view }: { view: BusinessView | undefined }) {
         >
           <Menu className="size-5" strokeWidth={1.75} aria-hidden="true" />
         </button>
-        <Link to="/" aria-label="Mizon" className="shrink-0">
+        <Link to="/" aria-label="Centrix" className="shrink-0">
           <Mark className="size-7" />
         </Link>
         <span aria-hidden="true" className="mx-1 h-5 w-px bg-line" />
@@ -405,7 +405,7 @@ export function MobileBar({ view }: { view: BusinessView | undefined }) {
             current === 'ask' ? 'bg-brand-wash' : 'hover:bg-frost',
           )}
         >
-          <Mizon mood="listen" size={30} />
+          <Centrix mood="listen" size={30} />
         </Link>
       </header>
 

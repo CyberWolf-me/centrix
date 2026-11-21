@@ -1,7 +1,7 @@
 // The workspace this device opened last, so the way in can offer "Continue". Only the id and the
 // kind are kept, in this browser; nothing about the money itself.
 
-const KEY = 'mizon.last'
+const KEY = 'centrix.last'
 
 export interface LastWorkspace {
   id: string

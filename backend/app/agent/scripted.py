@@ -90,18 +90,18 @@ _TEXT = {
     ),
     "market.rough": (
         (
-            "Bu turdagi biznes uchun o'lchangan ko'rsatkichlar yo'q: Mizon biladigan o'xshash "
+            "Bu turdagi biznes uchun o'lchangan ko'rsatkichlar yo'q: Centrix biladigan o'xshash "
             "bizneslarning taxminiy o'rtachasi — kuniga {low}–{high} mijoz. Aniq xulosa uchun "
             "o'z raqamlaringiz va tumaningizdagi raqobatchilarni tekshiring."
         ),
         (
             "Измеренных показателей для такого бизнеса нет: грубая оценка — среднее по похожим "
-            "видам бизнеса, которые знает Mizon, — {low}–{high} клиентов в день. Для точного "
+            "видам бизнеса, которые знает Centrix, — {low}–{high} клиентов в день. Для точного "
             "вывода проверьте свои цифры и конкурентов в своём районе."
         ),
         (
             "There are no measured figures for this kind of business: a rough average of "
-            "similar businesses Mizon knows is {low}–{high} customers a day. For a firm "
+            "similar businesses Centrix knows is {low}–{high} customers a day. For a firm "
             "conclusion, check your own figures and the competitors in your district."
         ),
     ),

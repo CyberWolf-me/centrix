@@ -1,6 +1,6 @@
-// The statement window: the lines Mizon reads, arriving one by one, each gaining its category
+// The statement window: the lines Centrix reads, arriving one by one, each gaining its category
 // when it is sorted. A payment that repeats every month carries a small repeat mark; a line
-// Mizon is not sure about asks its question right under it.
+// Centrix is not sure about asks its question right under it.
 
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef } from 'react'
@@ -131,7 +131,7 @@ export function StatementWindow({
   const { rows, freshRow, linesRead, linesTotal, sortedShare } = state
   const sorted = Math.round(sortedShare * 100)
 
-  // The list follows the line Mizon is on.
+  // The list follows the line Centrix is on.
   useEffect(() => {
     const box = list.current
     if (!box || freshRow === null) return

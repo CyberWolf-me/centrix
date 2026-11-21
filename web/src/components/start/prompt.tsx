@@ -1,4 +1,4 @@
-// The hero: one prompt-like card ("What are you opening, and where?") with Mizon beside it,
+// The hero: one prompt-like card ("What are you opening, and where?") with Centrix beside it,
 // reacting to what the visitor does. "Start research" carries the answers to /start.
 
 import { useQuery } from '@tanstack/react-query'
@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, CentrixSays, type CentrixMood } from '@/components/brand/centrix'
 import { CommandSearch } from '@/components/watermelon/command-search'
 import { FluidTabs } from '@/components/watermelon/fluid-tabs'
 import { api, pick } from '@/lib/api'
@@ -43,7 +43,7 @@ export function Hero() {
   const [query, setQuery] = useState('')
   const [place, setPlace] = useState<PlaceHit | null>(null)
   const [hoverGo, setHoverGo] = useState(false)
-  // Said instead of typed: the intake opens with everything Mizon heard filled in.
+  // Said instead of typed: the intake opens with everything Centrix heard filled in.
   const voiceInput = useVoiceInput((fill) => navigate('/start', { state: { voice: fill } }))
 
   const typeList = useMemo(() => byName(types.data?.types ?? [], lang), [types.data, lang])
@@ -54,10 +54,10 @@ export function Hero() {
   const typeName = chosen ? tidy(pick(chosen.names, lang)) : custom ? other.trim() : ''
   const placeName = place ? shortName(place.names, lang) : ''
 
-  // What Mizon says and how it looks, from the most recent thing that happened.
+  // What Centrix says and how it looks, from the most recent thing that happened.
   const typePulse = usePulse(type, 1800)
   const placePulse = usePulse(place?.district ?? '', 1800)
-  let mood: MizonMood = 'idle'
+  let mood: CentrixMood = 'idle'
   let line = t('start.say.hello')
   if (voiceInput.line && voiceInput.mood) {
     mood = voiceInput.mood
@@ -111,9 +111,9 @@ export function Hero() {
         </h1>
         <p className="mt-5 max-w-[58ch] text-[1.05rem] leading-relaxed text-quiet sm:text-[1.12rem]">{t('start.lead')}</p>
 
-        {/* Mizon on narrow screens: beside its words, above the card. */}
+        {/* Centrix on narrow screens: beside its words, above the card. */}
         <div className="mt-6 flex items-end gap-2 lg:hidden">
-          <Mizon mood={mood} size={84} look="up" className="-mb-2 shrink-0" />
+          <Centrix mood={mood} size={84} look="up" className="-mb-2 shrink-0" />
           <Bubble line={line} className="mb-6" tail="left" />
         </div>
 
@@ -275,12 +275,12 @@ export function Hero() {
         )}
       </div>
 
-      {/* Mizon beside the card on wide screens. */}
+      {/* Centrix beside the card on wide screens. */}
       <div className="relative hidden lg:block" aria-hidden="true">
         <div className="sticky top-24 flex flex-col items-center pt-40">
           <div className="pointer-events-none absolute top-44 size-72 rounded-full bg-[radial-gradient(circle,rgb(79_143_255/0.2),transparent_65%)]" />
           <Bubble line={line} tail="bottom" className="relative mb-3 -ml-10 w-[16.5rem]" />
-          <Mizon mood={mood} size={248} look="follow" className="relative" />
+          <Centrix mood={mood} size={248} look="follow" className="relative" />
         </div>
       </div>
     </section>
@@ -298,9 +298,9 @@ function Bubble({ line, tail, className }: { line: string; tail: 'left' | 'botto
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.2 }}
         >
-          <MizonSays tail={tail} className="text-[0.95rem]">
+          <CentrixSays tail={tail} className="text-[0.95rem]">
             <span aria-live="polite">{line}</span>
-          </MizonSays>
+          </CentrixSays>
         </motion.div>
       </AnimatePresence>
     </div>

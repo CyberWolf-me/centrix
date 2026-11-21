@@ -1,5 +1,5 @@
-// The money review (/w/:id/run): Mizon's desk. Six windows on the dot field (the statement, a
-// browser, the offers, tax and figures, the proposals, the practice bank) and Mizon with its
+// The money review (/w/:id/run): Centrix's desk. Six windows on the dot field (the statement, a
+// browser, the offers, tax and figures, the proposals, the practice bank) and Centrix with its
 // three cursors moving between them, all driven by the run's events. The player
 // (components/canvas/model.ts) only sets the pace. When the run ends the proposals stay on the
 // desk: the visitor holds to approve one and watches the practice bank carry it out.
@@ -12,7 +12,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Building2, Clock, FileText, Globe, History, Landmark, Lightbulb, ListChecks, type LucideIcon, Rows3, RotateCcw, Scale, SkipForward, Volume2, VolumeX } from 'lucide-react'
 import { AgentCursor } from '@/components/brand/cursor'
 import { Logo, Mark } from '@/components/brand/logo'
-import { Mizon, type MizonMood, MizonSays } from '@/components/brand/mizon'
+import { Centrix, type CentrixMood, CentrixSays } from '@/components/brand/centrix'
 import { BankWindow } from '@/components/canvas/bank'
 import { FiguresWindow } from '@/components/canvas/figures'
 import { type Beat, beatsOf, EMPTY, type Feed, FLY_FROM, FLY_LANDS, PAGE_OPENS, reduce, reviewAt, type Step, STEP_ORDER, usePlayer, type WindowId, windowOf } from '@/components/canvas/model'
@@ -69,10 +69,10 @@ function LangSwitch() {
   )
 }
 
-/** Mizon with its mouth moving while the voice plays. Kept small: the level changes often. */
-function VoicedMizon(props: Omit<React.ComponentProps<typeof Mizon>, 'voice'>) {
+/** Centrix with its mouth moving while the voice plays. Kept small: the level changes often. */
+function VoicedCentrix(props: Omit<React.ComponentProps<typeof Centrix>, 'voice'>) {
   const level = useVoiceLevel()
-  return <Mizon {...props} voice={level > 0 ? level : undefined} />
+  return <Centrix {...props} voice={level > 0 ? level : undefined} />
 }
 
 interface Point {
@@ -87,7 +87,7 @@ interface Box extends Point {
 const TABS: WindowId[] = ['statement', 'browser', 'offers', 'figures', 'proposals', 'bank']
 /** On a phone the windows are tabs along the bottom edge, like any app's. */
 const TAB_ICONS: Record<WindowId, LucideIcon> = { statement: FileText, browser: Globe, offers: Landmark, figures: Scale, proposals: Lightbulb, bank: Building2 }
-/** What the cursors and Mizon aim at: a name, where to find it, and nothing else. */
+/** What the cursors and Centrix aim at: a name, where to find it, and nothing else. */
 const ANCHORS: [name: string, selector: string][] = [
   ['row', '[data-anchor="statement-row"]'],
   ['search', '[data-anchor="browser-search"]'],
@@ -102,7 +102,7 @@ const ANCHORS: [name: string, selector: string][] = [
   ['receipt', '[data-window="bank"] [data-anchor="bank-receipt"]'],
 ]
 
-const MOOD: Record<Beat['type'], MizonMood> = {
+const MOOD: Record<Beat['type'], CentrixMood> = {
   scan: 'read',
   classify: 'think',
   recurring: 'happy',
@@ -160,7 +160,7 @@ export default function Canvas() {
   const beats = useMemo(() => beatsOf(feed), [feed])
   const openAtEnd = !local && target === null && known !== null && known.status !== 'running'
   const voice = useVoice()
-  // While Mizon says a beat's line, that beat stays on screen (a little longer at most).
+  // While Centrix says a beat's line, that beat stays on screen (a little longer at most).
   const [said, setSaid] = useState<{ text: string; key: string | null }>({ text: '', key: null })
   const player = usePlayer(beats, feed.status, openAtEnd, voice.on && voice.speaking ? said.key : null, speed)
 
@@ -248,7 +248,7 @@ export default function Canvas() {
 
   // ---------------------------------------------------------------- what is on screen
 
-  // The work goes on side by side; `beat` is the one Mizon talks about, and each lane (the
+  // The work goes on side by side; `beat` is the one Centrix talks about, and each lane (the
   // statement, the web, the figures, the taxes, the proposals) has its own newest beat.
   const beat: Beat | null = player.lead
   const type = beat?.type
@@ -358,7 +358,7 @@ export default function Canvas() {
   }, [local, fixture.categories, workspace.data?.categories])
   const category = (key: string) => names.get(key) ?? (i18n.exists(`money.cat.${key}`) ? t(`money.cat.${key}`) : key)
 
-  // ---------------------------------------------------------------- what Mizon says, and how it looks
+  // ---------------------------------------------------------------- what Centrix says, and how it looks
 
   const flashed = flash ? (actions.find((a) => a.id === flash.id) ?? null) : null
   const talking = !ended || acting || flashed !== null
@@ -401,7 +401,7 @@ export default function Canvas() {
         return act.kind === 'note' && !fits(act.text, lang) ? t('money.say.note.plain') : fix(act.text)
     }
   })()
-  const mood: MizonMood = running
+  const mood: CentrixMood = running
     ? 'write'
     : flash
       ? flash.status === 'done'
@@ -420,7 +420,7 @@ export default function Canvas() {
   const loading = !local && workspace.isPending
   const failedLoad = !local && workspace.isError && live.runId === null
   const idle = !local && workspace.isSuccess && known === null && target === null && live.runId === null
-  // Mizon says what its bubble shows; a finished run opens on its end without a greeting.
+  // Centrix says what its bubble shows; a finished run opens on its end without a greeting.
   const silent = loading || idle || failedLoad || !talking || (openAtEnd && beats.length === 0) || player.opening
   const moodNow = useRef(mood)
   moodNow.current = mood
@@ -519,14 +519,14 @@ export default function Canvas() {
       at('browser', 0.6, 0.2),
   )
   const taxBusy = !acting && (lanes.tax?.busy ?? false)
-  // Its resting place stays clear of Mizon's bubble, which opens over the top of this window during research.
+  // Its resting place stays clear of Centrix's bubble, which opens over the top of this window during research.
   const tax: Point | null = fit(
     (taxBusy && (inside('tax', 'figures', 0.9, 0.88) ?? at('figures', 0.75, 0.4))) ||
       at('figures', 0.6, !acting && !ended && (active === 'browser' || active === 'offers') ? 0.6 : 0.035),
   )
 
-  // Mizon stands beside the window it works in, over a part of the desk that is quiet just then.
-  const mizonAt: (Point & { flip?: boolean }) | null = (() => {
+  // Centrix stands beside the window it works in, over a part of the desk that is quiet just then.
+  const centrixAt: (Point & { flip?: boolean }) | null = (() => {
     const { statement, browser, offers, figures, proposals: desk, bank } = spots
     if (!statement || !browser || !offers || !figures || !desk) return null
     // In the bank: under its corner, so the steps and the receipt stay in full view.
@@ -635,7 +635,7 @@ export default function Canvas() {
     <div className="flex min-h-dvh flex-col bg-frost text-ink lg:h-dvh lg:overflow-hidden">
       <h1 className="sr-only">{t('money.heading')}</h1>
       <header className="relative z-30 flex h-14 shrink-0 items-center gap-2 border-b border-line bg-white/90 px-3 backdrop-blur sm:gap-3 sm:px-5 xl:gap-5">
-        <Link to="/" className="shrink-0 rounded-lg" aria-label="Mizon">
+        <Link to="/" className="shrink-0 rounded-lg" aria-label="Centrix">
           <Logo className="hidden sm:inline-flex" />
           <Mark className="sm:hidden" />
         </Link>
@@ -767,14 +767,14 @@ export default function Canvas() {
             </div>
           )}
 
-          {/* Mizon and what it says. */}
-          {!idle && !loading && talking && mizonAt && (
+          {/* Centrix and what it says. */}
+          {!idle && !loading && talking && centrixAt && (
             <div
               className="pointer-events-none absolute top-0 left-0 z-20 transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{ transform: `translate(${mizonAt.x}px, ${mizonAt.y}px)` }}
+              style={{ transform: `translate(${centrixAt.x}px, ${centrixAt.y}px)` }}
             >
-              <div className={cn('flex items-end gap-2', mizonAt.flip && '-translate-x-full flex-row-reverse')}>
-                <VoicedMizon mood={mood} size={76} label="Mizon" />
+              <div className={cn('flex items-end gap-2', centrixAt.flip && '-translate-x-full flex-row-reverse')}>
+                <VoicedCentrix mood={mood} size={76} label="Centrix" />
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={say}
@@ -784,9 +784,9 @@ export default function Canvas() {
                     transition={{ duration: 0.22 }}
                     className="mb-9 w-max max-w-[19rem]"
                   >
-                    <MizonSays tail={mizonAt.flip ? 'right' : 'left'} className="text-[0.84rem] ring-1 ring-line/70">
+                    <CentrixSays tail={centrixAt.flip ? 'right' : 'left'} className="text-[0.84rem] ring-1 ring-line/70">
                       {say}
-                    </MizonSays>
+                    </CentrixSays>
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -803,10 +803,10 @@ export default function Canvas() {
           )}
           {!idle && !loading && talking && (
             <div className="flex items-center gap-2">
-              <VoicedMizon mood={mood} size={52} label="Mizon" className="shrink-0" />
-              <MizonSays tail="left" className="min-w-0 text-[0.85rem]">
+              <VoicedCentrix mood={mood} size={52} label="Centrix" className="shrink-0" />
+              <CentrixSays tail="left" className="min-w-0 text-[0.85rem]">
                 {say}
-              </MizonSays>
+              </CentrixSays>
             </div>
           )}
           {endCard}
@@ -834,7 +834,7 @@ export default function Canvas() {
                     >
                       <span className={cn('relative grid h-7 w-11 place-items-center rounded-full transition-colors', on && 'bg-brand-wash')}>
                         <Icon className="size-[1.25rem]" strokeWidth={on ? 2 : 1.75} aria-hidden="true" />
-                        {/* Where Mizon is working now, when another window is in sight. */}
+                        {/* Where Centrix is working now, when another window is in sight. */}
                         {active === w && !on && <span className="absolute top-0 right-1 size-2 rounded-full bg-violet ring-2 ring-white" />}
                         {w === 'proposals' && proposals.length > 0 && (
                           <span className="figure absolute -top-1 -right-0.5 grid min-w-[1.05rem] place-items-center rounded-full bg-brand px-1 text-[0.64rem] leading-[1.05rem] font-semibold text-on-brand">
@@ -863,7 +863,7 @@ export default function Canvas() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="w-full max-w-[32rem] rounded-[22px] border border-line bg-white p-7 text-center shadow-panel"
           >
-            <Mizon mood={idle ? 'idle' : 'sleep'} size={92} label="Mizon" className="mx-auto" />
+            <Centrix mood={idle ? 'idle' : 'sleep'} size={92} label="Centrix" className="mx-auto" />
             {idle ? (
               <>
                 <h2 className="mt-4 text-[1.5rem] font-semibold">{t('money.idle.title')}</h2>
@@ -937,7 +937,7 @@ function EndCard({
   monthly: number
   yearly: number
   lang: Lang
-  /** Mizon is speaking elsewhere on the desk: no second Mizon here. */
+  /** Centrix is speaking elsewhere on the desk: no second Centrix here. */
   quiet: boolean
   onRetry?: () => void
 }) {
@@ -953,7 +953,7 @@ function EndCard({
       className="shrink-0 rounded-[16px] border border-line bg-white p-4 shadow-window"
     >
       <div className="flex items-center gap-3">
-        {!quiet && <Mizon mood={done ? 'celebrate' : 'sleep'} size={52} label="Mizon" className="shrink-0" />}
+        {!quiet && <Centrix mood={done ? 'celebrate' : 'sleep'} size={52} label="Centrix" className="shrink-0" />}
         <h2 className="font-heading text-[1.02rem] leading-snug font-semibold text-ink">{t(done ? 'money.end.title' : 'money.end.stopped')}</h2>
       </div>
       {done && (

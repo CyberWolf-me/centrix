@@ -41,7 +41,7 @@ export interface HexMapProps {
   /** Picking: a click on the map or dragging the pin calls it. The parent saves and passes the new point back. */
   onMove?: (point: LatLon) => void
   /**
-   * Spots Mizon suggests, drawn as numbered violet pins (1, 2, 3...) with a white ring, apart
+   * Spots Centrix suggests, drawn as numbered violet pins (1, 2, 3...) with a white ring, apart
    * from the owner's ink pin. Without a `point` the camera fits them all (across the whole city
    * if need be). A spot's district, when given, is read out with its pin.
    */

@@ -2,7 +2,7 @@
 
 Classified by one (fake) model call into names, an activity and map categories; created as
 business_type "custom" with its profile; the owner's figures are used as given, figures left
-to Mizon fall back to a rough profile our own code computes; the map, the suggestions, the
+to Centrix fall back to a rough profile our own code computes; the map, the suggestions, the
 plan, the example runner and research all work with it.
 """
 
@@ -251,7 +251,7 @@ def test_a_custom_business_uses_the_owners_figures(client):
     assert view["results"]["benchmark"]["rough"] is True
 
 
-def test_figures_left_to_mizon_are_the_rough_profile_and_say_so(client):
+def test_figures_left_to_centrix_are_the_rough_profile_and_say_so(client):
     view = create(client, find_out=["avg_check", "customers_per_day", "startup_cost"])
     rough = rough_figures("services")
     same = [t for t in load_benchmarks().types.values() if t.activity == "services"]
@@ -422,7 +422,7 @@ def test_the_example_runner_writes_a_checked_plan_for_a_custom_kind(client, lang
 # ---------------------------------------------------------------- research
 
 
-def test_research_sets_only_figures_left_to_mizon_from_a_recorded_fact(client):
+def test_research_sets_only_figures_left_to_centrix_from_a_recorded_fact(client):
     business_id = create(client, find_out=["avg_check", "startup_cost"], lang="en")["business"][
         "id"
     ]

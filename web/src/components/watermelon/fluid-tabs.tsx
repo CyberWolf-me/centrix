@@ -1,4 +1,4 @@
-// Watermelon UI "fluid-tabs" (MIT), restyled to Mizon's tokens and made controlled:
+// Watermelon UI "fluid-tabs" (MIT), restyled to Centrix's tokens and made controlled:
 // a spring-animated floating pill with a short blur as the label settles.
 
 import { LayoutGroup, motion } from 'motion/react'

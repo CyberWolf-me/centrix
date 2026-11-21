@@ -1,4 +1,4 @@
-// The map on the location page, now the hexagon map of components/map (Mizon v2). Kept as an
+// The map on the location page, now the hexagon map of components/map (Centrix v2). Kept as an
 // adapter with the earlier props so the page keeps working; pass `site` for the hexagons, the
 // anchors and the walking rings. New code should use `HexMap` from '@/components/map' directly.
 

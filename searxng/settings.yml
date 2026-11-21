@@ -1,4 +1,4 @@
-# A minimal SearXNG for Mizon's web research: docker compose --profile search up
+# A minimal SearXNG for Centrix's web research: docker compose --profile search up
 # Only reachable by the backend on the compose network (and on 127.0.0.1:8888 for local runs).
 # The secret comes from SEARXNG_SECRET in compose.yaml.
 use_default_settings:

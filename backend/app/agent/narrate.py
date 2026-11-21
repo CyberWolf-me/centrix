@@ -1,7 +1,7 @@
 """What the research screen is told about each step, with the real content of the step.
 
 Every runner reports its work through `RunLog.activity`: one line of text for the log, and
-since Mizon v2 a structured payload so the screen can show the actual thing: the query and
+since Centrix v2 a structured payload so the screen can show the actual thing: the query and
 the results of a search, the address, title and a passage of a page read, the figure taken
 from it, the calculator used and its headline figure, the section being written.
 

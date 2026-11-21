@@ -284,9 +284,9 @@ const market: Record<string, [string, string, string]> = {
   'market.sources.owner': ['O‘zingiz aytdingiz', 'Со слов владельца', 'From you'],
   'market.sources.research': ['Izlanishdan:', 'Из исследования:', 'From research:'],
   'market.sources.rough': [
-    'Taxminiy: Mizon biladigan o‘xshash bizneslarning o‘rtachasi',
-    'Грубая оценка: среднее по похожим видам бизнеса, которые знает Mizon',
-    'Rough estimate: average of similar businesses Mizon knows',
+    'Taxminiy: Centrix biladigan o‘xshash bizneslarning o‘rtachasi',
+    'Грубая оценка: среднее по похожим видам бизнеса, которые знает Centrix',
+    'Rough estimate: average of similar businesses Centrix knows',
   ],
   'market.sources.roughNote': [
     'Taxminiy raqamlar aynan shu biznes haqida emas. O‘z raqamlaringizni kiritsangiz, hamma hisob-kitob yangilanadi.',

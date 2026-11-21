@@ -1,4 +1,4 @@
-// The one basemap every map uses (Mizon v2): frost land, white roads, soft sky water and quiet
+// The one basemap every map uses (Centrix v2): frost land, white roads, soft sky water and quiet
 // labels in the page's language (Latin where the map has no name in it). No shop icons (the only
 // dots are the owner's competitors and the anchors we draw ourselves) and no green parks (green
 // means money in this product). Everything is served by our own server from geo/: tiles, label

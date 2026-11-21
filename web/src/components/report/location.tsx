@@ -194,7 +194,7 @@ export function LocationSection({ view, number: n }: { view: BusinessView; numbe
   const fix = lang === 'uz' ? tidy : same
   const data = market.data
 
-  // No exact spot (none saved, or the district's middle the intake used without a pin): Mizon
+  // No exact spot (none saved, or the district's middle the intake used without a pin): Centrix
   // suggests three spots in the district, and "Set as my spot" saves one as the business's point.
   const places = useQuery({ queryKey: ['places'], queryFn: api.places, staleTime: Infinity })
   const mapMeta = useQuery({ queryKey: ['map-meta'], queryFn: startApi.mapMeta, staleTime: Infinity })

@@ -1,6 +1,6 @@
 // Sources & method: where every figure in the report comes from. The plan's checked facts,
 // grouped by the site they were read on, the district statistics with their links, and the three
-// steps Mizon takes (read, calculate, check). Nothing here is new data: it is what the plan
+// steps Centrix takes (read, calculate, check). Nothing here is new data: it is what the plan
 // and the market section already hold, gathered in one place.
 
 import { BookOpen, Calculator, Globe, ShieldCheck } from 'lucide-react'

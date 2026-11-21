@@ -1,5 +1,5 @@
 // The workspace's sidebar: the logo, whose money this is, the views as a list with thin icons,
-// the review to watch again, and at the foot the language and Mizon's voice. On a phone the
+// the review to watch again, and at the foot the language and Centrix's voice. On a phone the
 // views a thumb needs first are tabs along the bottom edge, and the full list is a drawer.
 
 import {
@@ -25,7 +25,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
 import { Wordmark } from '@/components/app/brand'
 import { Mark } from '@/components/brand/logo'
-import { Mizon } from '@/components/brand/mizon'
+import { Centrix } from '@/components/brand/centrix'
 import { LanguageSwitch } from '@/components/start/language'
 import { Sheet, SheetClose, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
@@ -117,7 +117,7 @@ function Owner({ workspace }: { workspace: WorkspaceData | undefined }) {
   return (
     <div className="flex items-center gap-3 rounded-[14px] border border-line bg-white p-2 pr-3 shadow-[0_1px_2px_rgb(13_27_42/0.04)]">
       <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-brand-wash" aria-hidden="true">
-        <Mizon mood="idle" size={34} look="right" />
+        <Centrix mood="idle" size={34} look="right" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[0.9rem] leading-tight font-semibold text-ink">{name || '…'}</span>
@@ -229,7 +229,7 @@ export function WorkspaceMobileBar(props: { id: string; workspace: WorkspaceData
   return (
     <>
       <header className="sticky top-0 z-40 flex h-13 items-center gap-2.5 border-b border-line bg-white/90 px-4 backdrop-blur-md lg:hidden">
-        <Link to="/" aria-label="Mizon" className="shrink-0">
+        <Link to="/" aria-label="Centrix" className="shrink-0">
           <Mark className="size-7" />
         </Link>
         <p className="min-w-0 flex-1 truncate text-[1rem] font-semibold text-ink">{t(`ws.view.${props.current}`)}</p>

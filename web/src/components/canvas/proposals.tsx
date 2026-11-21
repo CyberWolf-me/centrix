@@ -1,4 +1,4 @@
-// The proposals window: the cards land one by one as Mizon makes them. One card is open at a
+// The proposals window: the cards land one by one as Centrix makes them. One card is open at a
 // time (the one that just landed, or the one the visitor picked); the others keep their heading
 // and impact, so the whole list stays in view.
 

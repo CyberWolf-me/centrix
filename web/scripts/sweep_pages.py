@@ -43,7 +43,7 @@ with sync_playwright() as p:
         for width in (1440, 390):
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.add_init_script(
-                f"localStorage.setItem('lang', '{lang}'); localStorage.setItem('mizon.voice', 'off')"
+                f"localStorage.setItem('lang', '{lang}'); localStorage.setItem('centrix.voice', 'off')"
             )
             page.on("pageerror", lambda e: problems.append(f"page error: {str(e)[:160]}"))
             # The landing, each tab, each way a business works, and the step after.

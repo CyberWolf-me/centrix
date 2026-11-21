@@ -28,7 +28,7 @@ _FONTS = _HERE / "fonts"
 # Raw HTML in the text is escaped, so narrative text can never inject markup.
 _markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
 
-# Brand colours, the same as the web app's tokens (Mizon v2).
+# Brand colours, the same as the web app's tokens (Centrix v2).
 INK = "#0d1b2a"
 QUIET = "#5a6878"
 LINE = "#dde3ea"

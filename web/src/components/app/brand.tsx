@@ -10,7 +10,7 @@ export function Wordmark({ tone = 'light', className }: { tone?: 'light' | 'dark
     <Link
       to="/"
       translate="no"
-      aria-label="Mizon"
+      aria-label="Centrix"
       className={cn('group inline-flex rounded-full transition-transform active:scale-[0.97]', className)}
     >
       <Logo tone={tone} />

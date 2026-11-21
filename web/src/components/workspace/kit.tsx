@@ -239,7 +239,7 @@ export function Trend({ now, before, label, tone = 'light' }: { now: number; bef
   )
 }
 
-// ---------------------------------------------------------------- Mizon's suggestions as cards
+// ---------------------------------------------------------------- Centrix's suggestions as cards
 
 const ACTION_LOOK: Record<ActionType, { Icon: LucideIcon; from: string; to: string }> = {
   open_deposit: { Icon: PiggyBank, from: '#1463ff', to: '#4f8fff' },

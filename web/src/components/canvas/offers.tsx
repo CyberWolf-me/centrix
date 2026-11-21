@@ -1,4 +1,4 @@
-// The offers window: what the banks' pages say, side by side. Each row is a rate Mizon read on
+// The offers window: what the banks' pages say, side by side. Each row is a rate Centrix read on
 // a page (it flies in from the browser) or took from the products file, with the page and the
 // day it was read. Under the banks: other places for money (a government bill, gold, shares, a
 // share in businesses, crypto), each as its own page describes it.

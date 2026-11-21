@@ -64,7 +64,7 @@ export interface Answers {
   extras: Extras | null
   /** type 'custom': the kind the owner named ("Something else"). */
   custom?: CustomKind | null
-  /** Custom kinds: the figures the owner left to Mizon ("I don't know"). */
+  /** Custom kinds: the figures the owner left to Centrix ("I don't know"). */
   findOut?: FigureName[]
 }
 
@@ -93,7 +93,7 @@ export function toDraft(answers: Answers, lang: Lang, regions: Region[], types: 
   const typeName = typeNameOf(answers, types, lang)
   const place = pick(district?.names ?? region?.names, lang)
   const { check, customers, own, loan, cost, rent, extras, custom } = answers
-  // A figure left to Mizon is not sent: the server starts from its rough profile.
+  // A figure left to Centrix is not sent: the server starts from its rough profile.
   const findOut = custom ? (answers.findOut ?? []) : []
   const days =
     customers > 0 && !findOut.includes('customers_per_day')

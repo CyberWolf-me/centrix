@@ -3,8 +3,8 @@
 Landing -> "See an example" -> the research screen to the end -> "Open the report" -> the report's
 overview -> the sidebar to Money -> change the rent (profit must move by exactly the rent change)
 -> each view's own address (/market, /money, /taxes, /loan, /plan, /ask, /sources) shows that
-view alone, at the top -> ask Mizon from the docked bar (it opens /ask) -> the PDF -> the landing
-and the report at phone width: the drawer, no sideways scroll, the Ask Mizon bar. Button and
+view alone, at the top -> ask Centrix from the docked bar (it opens /ask) -> the PDF -> the landing
+and the report at phone width: the drawer, no sideways scroll, the Ask Centrix bar. Button and
 field names are read from the locale files, so the walk follows the copy. Saves a screenshot of
 each step to web/.shots/walk-<lang>-*.png and reports console errors.
 
@@ -80,7 +80,7 @@ def watch(page) -> None:
     page.on("pageerror", lambda e: errors.append(f"{page.url}: {e}"))
     page.add_init_script(f"localStorage.setItem('lang', '{lang}')")
     # The walk never spends speech credits.
-    page.add_init_script("localStorage.setItem('mizon.voice', 'off')")
+    page.add_init_script("localStorage.setItem('centrix.voice', 'off')")
 
 
 mixed: set[str] = set()
@@ -208,7 +208,7 @@ with sync_playwright() as p:
             errors.append(f"/{name} shows {views}, not only #{view}")
         shot(f"6-{name}")
 
-    # Ask Mizon from the docked bar: the conversation opens at /ask with the question in it.
+    # Ask Centrix from the docked bar: the conversation opens at /ask with the question in it.
     page.goto(f"{base}/b/{business}", wait_until="load")
     page.wait_for_timeout(2500)
     ask = page.locator("input[placeholder]").last
@@ -217,7 +217,7 @@ with sync_playwright() as p:
     try:
         page.wait_for_url(re.compile(r".*/b/[^/]+/ask$"), timeout=10_000)
     except Exception:  # noqa: BLE001 - reported below
-        errors.append(f"the Ask Mizon bar did not open the conversation ({page.url})")
+        errors.append(f"the Ask Centrix bar did not open the conversation ({page.url})")
     page.wait_for_timeout(2500)
     if not page.get_by_placeholder(CHAT_PLACEHOLDER).first.is_visible():
         errors.append("the conversation's input is not on screen")
@@ -242,7 +242,7 @@ with sync_playwright() as p:
     try:
         expect(phone.locator("input[placeholder]").last).to_be_visible(timeout=15_000)
     except AssertionError:
-        errors.append("the Ask Mizon bar is not on screen on the phone")
+        errors.append("the Ask Centrix bar is not on screen on the phone")
     phone.get_by_role("button", name=OPEN_MENU).click()
     phone.wait_for_timeout(800)
     phone.screenshot(path=str(shots / f"walk-{lang}-8-phone-drawer.png"))

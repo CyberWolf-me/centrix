@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { Figure } from '@/components/app/figure'
 import { ctaQuiet, Notice, PageError, SourceLink } from '@/components/app/parts'
-import { Mizon, MizonSays } from '@/components/brand/mizon'
+import { Centrix, CentrixSays } from '@/components/brand/centrix'
 import { Mark } from '@/components/brand/logo'
 import { Blocks, Callout } from '@/components/plan/blocks'
 import { BalanceChart, ProfitChart } from '@/components/plan/charts'
@@ -53,7 +53,7 @@ export async function downloadPdf(id: string, lang: Lang): Promise<void> {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `mizon-plan-${lang}.pdf`
+  link.download = `centrix-plan-${lang}.pdf`
   document.body.appendChild(link)
   link.click()
   link.remove()
@@ -103,7 +103,7 @@ function Cover({ plan, view, fix, small = false }: { plan: PlanData; view: Busin
       <div className={cn(gutter, 'relative', small ? 'pb-10 pt-6' : 'pb-12 pt-7 sm:pb-16 sm:pt-10')}>
         <p className="flex items-center gap-2">
           <Mark className="size-7" />
-          <span className="font-heading text-[1.2rem] font-semibold lowercase leading-none tracking-[-0.05em] text-ink">mizon</span>
+          <span className="font-heading text-[1.2rem] font-semibold lowercase leading-none tracking-[-0.05em] text-ink">centrix</span>
         </p>
         <div className={cn('max-w-[30rem]', small ? 'mt-14' : 'mt-24 sm:mt-32')}>
           <p className="text-[0.95rem] font-semibold text-brand-ink">{fix(plan.title)}</p>
@@ -381,11 +381,11 @@ export function PlanSection({ view, number: n }: { view: BusinessView; number: n
         {!running && !written && (
           <div className="flex flex-col gap-5 rounded-[20px] border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="flex items-start gap-3 sm:gap-4">
-              <Mizon mood="write" size={60} className="shrink-0" />
-              <MizonSays tail="left" className="min-w-0 bg-cloud shadow-none">
+              <Centrix mood="write" size={60} className="shrink-0" />
+              <CentrixSays tail="left" className="min-w-0 bg-cloud shadow-none">
                 <p className="font-heading text-[1.02rem] font-semibold text-ink">{t('plan.write.title')}</p>
                 <p className="mt-1 max-w-[52ch] text-[0.95rem] leading-relaxed text-quiet">{t('plan.write.text')}</p>
-              </MizonSays>
+              </CentrixSays>
             </div>
             <button
               type="button"

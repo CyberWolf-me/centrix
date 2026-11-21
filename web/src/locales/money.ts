@@ -1,7 +1,7 @@
 // The money review (the canvas at /w/:id/run), the proposal card and the practice bank.
-// Mizon speaks in the first person: facts, not verdicts. Each entry is [Uzbek, Russian, English].
+// Centrix speaks in the first person: facts, not verdicts. Each entry is [Uzbek, Russian, English].
 const money: Record<string, [string, string, string]> = {
-  'money.heading': ['Mizon pulingizni ko‘rib chiqyapti', 'Mizon изучает ваши деньги', 'Mizon is looking at your money'],
+  'money.heading': ['Centrix pulingizni ko‘rib chiqyapti', 'Centrix изучает ваши деньги', 'Centrix is looking at your money'],
   'money.disclaimer': [
     'Ma’lumotlaringiz va ochiq manbalarga asoslangan baho, moliyaviy maslahat emas.',
     'Оценка по вашим данным и открытым источникам, не финансовая рекомендация.',
@@ -51,10 +51,10 @@ const money: Record<string, [string, string, string]> = {
   'money.win.figures': ['Soliq va raqamlar', 'Налоги и цифры', 'Tax & figures'],
   'money.win.proposals': ['Takliflar', 'Предложения', 'Proposals'],
   'money.win.bank': ['Mashq banki', 'Учебный банк', 'Practice bank'],
-  'money.cursor.analyst': ['Mizon · Tahlilchi', 'Mizon · Аналитик', 'Mizon · Analyst'],
-  'money.cursor.scout': ['Mizon · Izlovchi', 'Mizon · Разведчик', 'Mizon · Scout'],
-  'money.cursor.tax': ['Mizon · Soliq', 'Mizon · Налоги', 'Mizon · Tax'],
-  'money.cursor.writer': ['Mizon · Yozuvchi', 'Mizon · Автор', 'Mizon · Writer'],
+  'money.cursor.analyst': ['Centrix · Tahlilchi', 'Centrix · Аналитик', 'Centrix · Analyst'],
+  'money.cursor.scout': ['Centrix · Izlovchi', 'Centrix · Разведчик', 'Centrix · Scout'],
+  'money.cursor.tax': ['Centrix · Soliq', 'Centrix · Налоги', 'Centrix · Tax'],
+  'money.cursor.writer': ['Centrix · Yozuvchi', 'Centrix · Автор', 'Centrix · Writer'],
 
   // The statement.
   'money.statement.empty': [
@@ -149,9 +149,9 @@ const money: Record<string, [string, string, string]> = {
   'money.figures.score': ['Taxminiy ball', 'Оценочный балл', 'Estimated score'],
   'money.figures.score.of': ['/ 100', 'из 100', 'of 100'],
   'money.figures.score.note': [
-    'Mizon’ning o‘z bahosi, kredit byurosi balli emas.',
-    'Собственная оценка Mizon, не балл кредитного бюро.',
-    'Mizon’s own estimate, not the credit bureau’s score.',
+    'Centrix’ning o‘z bahosi, kredit byurosi balli emas.',
+    'Собственная оценка Centrix, не балл кредитного бюро.',
+    'Centrix’s own estimate, not the credit bureau’s score.',
   ],
   'money.figures.taxes': ['Soliq', 'Налоги', 'Tax'],
   'money.figures.numbers': ['Raqamlar', 'Цифры', 'Figures'],
@@ -241,7 +241,7 @@ const money: Record<string, [string, string, string]> = {
   ],
   'money.bank.close': ['Brauzerga qaytish', 'Вернуться к браузеру', 'Back to the browser'],
 
-  // What Mizon says.
+  // What Centrix says.
   'money.say.start': ['Qani, pulingizni birga ko‘rib chiqamiz.', 'Давайте посмотрим на ваши деньги.', 'Let’s look at your money.'],
   'money.say.scanDone': ['Ko‘chirmangizni o‘qib chiqdim: {total} qator.', 'Я прочитал вашу выписку: {total} строк.', 'I’ve read your statement: {total} lines.'],
   'money.say.scan.voice': ['Ko‘chirmangizni o‘qiyapman…', 'Читаю вашу выписку…', 'I’m reading your statement…'],

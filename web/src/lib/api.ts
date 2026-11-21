@@ -22,7 +22,7 @@ export interface BusinessType {
   startup_cost: { low: number; high: number; source: string } | null
 }
 
-/** The figures an owner may leave to Mizon ("I don't know") for a kind they named. */
+/** The figures an owner may leave to Centrix ("I don't know") for a kind they named. */
 export type FigureName = 'avg_check' | 'customers_per_day' | 'startup_cost'
 
 /** Where one figure comes from: the owner, research (a recorded fact) or the rough profile. */
@@ -59,7 +59,7 @@ export interface Classified {
   /** It is one of our types: its key. */
   same?: string | null
   profile?: CustomKind
-  /** Mizon's line about it, in each language. */
+  /** Centrix's line about it, in each language. */
   say: Record<Lang, string>
 }
 
@@ -237,7 +237,7 @@ export interface Results {
   benchmark: {
     confidence: string
     source: string
-    /** A kind the owner named: the rough average of similar types Mizon knows. */
+    /** A kind the owner named: the rough average of similar types Centrix knows. */
     rough?: boolean
     customers_per_day: [number, number, number]
     avg_check: [number, number, number]
@@ -292,7 +292,7 @@ export interface BusinessDraft {
   overrides?: { assumptions?: Record<string, unknown> }
   /** business_type 'custom': the kind the owner named. */
   custom?: CustomKind
-  /** Figures the owner left to Mizon ("I don't know"). */
+  /** Figures the owner left to Centrix ("I don't know"). */
   find_out?: FigureName[]
 }
 
@@ -569,7 +569,7 @@ export const api = {
   latestRun: (id: string) => call<{ run: Run | null }>(`/businesses/${id}/runs/latest?kind=plan`),
   chat: (id: string) =>
     call<{ available: boolean; messages: ChatMessage[] }>(`/businesses/${id}/chat`),
-  /** `lang` is the interface language, so Mizon answers in it. */
+  /** `lang` is the interface language, so Centrix answers in it. */
   sendChat: (id: string, text: string, lang: Lang) =>
     call<Run>(`/businesses/${id}/chat`, json('POST', { text, lang })),
   pdfUrl: (id: string, lang: Lang) => `/api/businesses/${id}/plan.pdf?lang=${lang}`,
@@ -604,7 +604,7 @@ export interface SpotAnchor {
   distance_m: number
 }
 
-/** A spot Mizon suggests: the site analysis's own figures at that point (500 m around it). */
+/** A spot Centrix suggests: the site analysis's own figures at that point (500 m around it). */
 export interface SuggestedSpot extends LatLon {
   radius_m: number
   /** People living within radius_m (an estimate, rounded like the site analysis). */
@@ -658,7 +658,7 @@ export interface VoiceFill {
   }>
   /** The words each field was taken from. */
   heard: Record<string, string>
-  /** Mizon's confirmation, in the screen's language. */
+  /** Centrix's confirmation, in the screen's language. */
   say: string
 }
 
@@ -708,7 +708,7 @@ export interface AroundDetail {
   walk?: Site['walk']
 }
 
-/** The newest chat run, so the chat knows whether Mizon is still answering after a reload. */
+/** The newest chat run, so the chat knows whether Centrix is still answering after a reload. */
 export const chatApi = {
   latestRun: (id: string) => call<{ run: Run | null }>(`/businesses/${id}/runs/latest?kind=chat`),
 }

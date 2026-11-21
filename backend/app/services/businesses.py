@@ -44,7 +44,7 @@ class BusinessCreate(BaseModel):
     overrides: dict = {}
     # business_type "custom": the kind the owner named, as POST /meta/classify-business gave it.
     custom: CustomType | None = None
-    # Custom kinds only: the figures the owner left to Mizon ("I don't know"). Until research
+    # Custom kinds only: the figures the owner left to Centrix ("I don't know"). Until research
     # finds them they are the rough profile, labelled as such; overrides for them are ignored.
     find_out: list[FigureName] = []
 
@@ -83,7 +83,7 @@ def _store(db: Session, business: Business, inputs: Inputs, version: int, source
 
 def _custom(payload: BusinessCreate) -> CustomType | None:
     """The custom kind with where each of its figures comes from: the owner, or the rough
-    profile for the ones left to Mizon."""
+    profile for the ones left to Centrix."""
     if payload.business_type != CUSTOM:
         return None
     if payload.custom is None:
@@ -96,9 +96,9 @@ def _custom(payload: BusinessCreate) -> CustomType | None:
 
 
 def _left_out(overrides: dict, profile: TypeProfile) -> dict:
-    """The owner's overrides without the figures left to Mizon, and the rough start-up cost
+    """The owner's overrides without the figures left to Centrix, and the rough start-up cost
     in place of the cost (the defaults would take it from the owner's money otherwise)."""
-    left = profile.custom.left_to_mizon() if profile.custom else []
+    left = profile.custom.left_to_centrix() if profile.custom else []
     if not left:
         return overrides
     assumptions = dict(overrides.get("assumptions") or {})
@@ -174,7 +174,7 @@ def latest_run(db: Session, business_id: str) -> ModelRun | None:
     ).first()
 
 
-# Where each figure an owner may leave to Mizon lives in the assumptions.
+# Where each figure an owner may leave to Centrix lives in the assumptions.
 FIGURE_FIELDS = {
     "avg_check": "avg_check",
     "customers_per_day": "customers_per_day",

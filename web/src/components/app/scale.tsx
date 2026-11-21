@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Mizon, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, type CentrixMood } from '@/components/brand/centrix'
 import { count } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useGlide } from './figure'
@@ -8,7 +8,7 @@ import { useGlide } from './figure'
 /*
   The one picture the whole product hangs on: a line of customers per day.
   Left of the first mark the business loses money, between the marks it earns but
-  cannot repay the loan, right of them it is safe. Mizon stands on the owner's expected
+  cannot repay the loan, right of them it is safe. Centrix stands on the owner's expected
   day and can be walked along the line; the two hollow dots are the bad and the good day.
 */
 
@@ -21,7 +21,7 @@ interface ScaleProps {
   expected: number
   good: number
   tone?: 'light' | 'dark'
-  /** When given, Mizon can be dragged or moved with the arrow keys. */
+  /** When given, Centrix can be dragged or moved with the arrow keys. */
   onExpected?: (value: number) => void
   className?: string
 }
@@ -46,7 +46,7 @@ const anchored = (share: number) => ({
 })
 
 const EASE = 'ease-[cubic-bezier(.2,.8,.2,1)]'
-// Mizon sits on the middle of the line.
+// Centrix sits on the middle of the line.
 const BODY = 46
 
 export function Scale({
@@ -65,7 +65,7 @@ export function Scale({
 
   const hasLoanMark = breakEven !== null && breakEvenWithLoan !== null && breakEvenWithLoan > breakEven + 0.05
   const furthest = Math.max(good, expected, breakEvenWithLoan ?? 0, breakEven ?? 0)
-  // While Mizon is being dragged the line must not rescale under the finger.
+  // While Centrix is being dragged the line must not rescale under the finger.
   const max = dragMax ?? ceiling(furthest)
   const share = (value: number) => Math.min(1, Math.max(0, value / max))
 
@@ -106,7 +106,7 @@ export function Scale({
   }
 
   const zone = zoneOf(expected, breakEven, breakEvenWithLoan)
-  const mood: MizonMood = dragging ? 'count' : zone === 'loss' ? 'think' : 'happy'
+  const mood: CentrixMood = dragging ? 'count' : zone === 'loss' ? 'think' : 'happy'
 
   const quiet = dark ? 'text-white/60' : 'text-quiet'
   const strong = dark ? 'text-white' : 'text-ink'
@@ -115,7 +115,7 @@ export function Scale({
 
   return (
     <div className={cn('@container select-none', className)}>
-      {/* The owner's three days, above the line, high enough that Mizon never covers them. */}
+      {/* The owner's three days, above the line, high enough that Centrix never covers them. */}
       <div className="relative h-[6rem]">
         <div className={cn('absolute bottom-12 whitespace-nowrap', move, still)} style={anchored(share(expected))}>
           <span className={cn('figure text-[2rem] font-semibold leading-none', strong)}>{count(expected)}</span>
@@ -206,7 +206,7 @@ export function Scale({
               dragging && 'scale-110',
             )}
           >
-            <Mizon mood={mood} size={BODY - 10} look={dragging ? 'down' : 'center'} />
+            <Centrix mood={mood} size={BODY - 10} look={dragging ? 'down' : 'center'} />
           </span>
         </button>
       </div>

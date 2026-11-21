@@ -61,7 +61,7 @@ def test_an_approved_deposit_moves_exactly_the_amount(w):
 
     assert balances(w.db, w.business.id) == {"card": CARD - 4_000_000, "Flexible": 4_000_000}
     assert (entry.status, entry.decided_by, proposal.status) == ("done", "user", "done")
-    assert re.fullmatch(r"MZ-\d{4}-\d{6}", entry.receipt["reference"])
+    assert re.fullmatch(r"CX-\d{4}-\d{6}", entry.receipt["reference"])
     assert entry.receipt["reference"].endswith(f"{entry.id:06d}")
     lines = receipt_lines(entry)
     assert lines["Where"] == "Practice bank"

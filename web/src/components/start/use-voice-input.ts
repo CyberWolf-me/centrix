@@ -1,9 +1,9 @@
-// Telling Mizon by voice: records the owner, sends the audio to be heard and read
+// Telling Centrix by voice: records the owner, sends the audio to be heard and read
 // (POST /api/voice/intake) and hands back the filled-in fields. The mic pill is voice-input.tsx.
 
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { MizonMood } from '@/components/brand/mizon'
+import type { CentrixMood } from '@/components/brand/centrix'
 import { voiceIntake, type VoiceFill } from '@/lib/api'
 import { useLang } from '@/lib/i18n'
 import { speak, useRecorder } from '@/lib/voice'
@@ -15,9 +15,9 @@ export interface VoiceInput {
   phase: VoicePhase
   level: number
   toggle: () => void
-  /** What Mizon says about the recording now, and how it looks; null when there is nothing. */
+  /** What Centrix says about the recording now, and how it looks; null when there is nothing. */
   line: string | null
-  mood: MizonMood | null
+  mood: CentrixMood | null
 }
 
 /** Records, hears and reads. `onFill` gets a result with at least one field. */
@@ -25,7 +25,7 @@ export function useVoiceInput(onFill: (fill: VoiceFill) => void): VoiceInput {
   const { t } = useTranslation()
   const lang = useLang()
   const [thinking, setThinking] = useState(false)
-  // Mizon's answer when nothing usable was heard, or when hearing failed.
+  // Centrix's answer when nothing usable was heard, or when hearing failed.
   const [missed, setMissed] = useState<string | null>(null)
   const recorder = useRecorder((audio) => {
     setThinking(true)
@@ -45,7 +45,7 @@ export function useVoiceInput(onFill: (fill: VoiceFill) => void): VoiceInput {
 
   const phase: VoicePhase = thinking ? 'thinking' : recorder.status === 'idle' ? 'idle' : 'listening'
   let line: string | null = null
-  let mood: MizonMood | null = null
+  let mood: CentrixMood | null = null
   if (phase === 'listening') {
     line = t('start.voice.listening')
     mood = 'listen'

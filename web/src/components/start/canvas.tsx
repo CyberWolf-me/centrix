@@ -1,12 +1,12 @@
 // A looping mini canvas of the agent at work: windows on a dot field (map, a browser on
-// stat.uz, the sums, the plan), three named cursors moving between them, and Mizon changing
+// stat.uz, the sums, the plan), three named cursors moving between them, and Centrix changing
 // mood with each step. Built from our own parts; figures come from the worked example.
 
 import { Check, FileText, Globe, Lock, Map as MapIcon, Sigma } from 'lucide-react'
 import { motion } from 'motion/react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, CentrixSays, type CentrixMood } from '@/components/brand/centrix'
 import { AgentCursor, type CursorRole } from '@/components/brand/cursor'
 import { compact } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
@@ -15,7 +15,7 @@ import { useSamplePreview } from './hooks'
 
 type Phase = 0 | 1 | 2 | 3 | 4
 const STEP_MS = 3200
-const PHASES: { mood: MizonMood; log: string }[] = [
+const PHASES: { mood: CentrixMood; log: string }[] = [
   { mood: 'search', log: 'start.log.map' },
   { mood: 'read', log: 'start.log.read' },
   { mood: 'count', log: 'start.log.count' },
@@ -31,7 +31,7 @@ interface Layout {
   web: Box
   calc: Box
   plan: Box
-  mizon: { x: number; y: number; size: number; bubble: boolean }
+  centrix: { x: number; y: number; size: number; bubble: boolean }
   /** Where each cursor is in each phase. */
   cursors: Record<Exclude<CursorRole, 'tax'>, [number, number][]>
 }
@@ -43,7 +43,7 @@ const WIDE: Layout = {
   web: { x: 504, y: 32, w: 360, h: 236 },
   calc: { x: 896, y: 32, w: 192, h: 262 },
   plan: { x: 504, y: 300, w: 300, h: 230 },
-  mizon: { x: 860, y: 372, size: 150, bubble: true },
+  centrix: { x: 860, y: 372, size: 150, bubble: true },
   cursors: {
     scout: [
       [250, 190],
@@ -76,7 +76,7 @@ const NARROW: Layout = {
   web: { x: 12, y: 236, w: 200, h: 150 },
   calc: { x: 224, y: 236, w: 124, h: 150 },
   plan: { x: 12, y: 398, w: 200, h: 150 },
-  mizon: { x: 222, y: 404, size: 128, bubble: false },
+  centrix: { x: 222, y: 404, size: 128, bubble: false },
   cursors: {
     scout: [
       [190, 120],
@@ -486,13 +486,13 @@ export function AgentCanvas() {
               <PlanBody on={phase === 3} done={phase > 3} />
             </Win>
 
-            <div className="absolute" style={{ left: layout.mizon.x, top: layout.mizon.y }}>
-              {layout.mizon.bubble && (
-                <MizonSays tail="bottom" className="absolute bottom-[calc(100%-0.25rem)] left-2 w-60 text-[13px]">
+            <div className="absolute" style={{ left: layout.centrix.x, top: layout.centrix.y }}>
+              {layout.centrix.bubble && (
+                <CentrixSays tail="bottom" className="absolute bottom-[calc(100%-0.25rem)] left-2 w-60 text-[13px]">
                   {t(log)}
-                </MizonSays>
+                </CentrixSays>
               )}
-              <Mizon mood={mood} size={layout.mizon.size} />
+              <Centrix mood={mood} size={layout.centrix.size} />
             </div>
 
             <AgentCursor role="scout" label={t('money.cursor.scout')} x={layout.cursors.scout[phase][0]} y={layout.cursors.scout[phase][1]} />

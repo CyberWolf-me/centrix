@@ -1,10 +1,10 @@
-# Run Mizon locally or on a server:  docker compose up --build
+# Run Centrix locally or on a server:  docker compose up --build
 # Settings (AI key and so on) are read from backend/.env when that file exists.
 #
 # Optional key-free web search for the AI's research:  docker compose --profile search up --build
 # then set in backend/.env:  APP_SEARCH_PROVIDER=searxng  and  APP_SEARXNG_URL=http://searxng:8080
 services:
-  mizon:
+  centrix:
     build: .
     ports:
       - "8000:8000"
@@ -12,7 +12,7 @@ services:
       - path: backend/.env
         required: false
     volumes:
-      - mizon-data:/app/data
+      - centrix-data:/app/data
     restart: unless-stopped
 
   searxng:
@@ -29,4 +29,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  mizon-data:
+  centrix-data:

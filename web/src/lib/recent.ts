@@ -4,7 +4,7 @@
 
 import { useSyncExternalStore } from 'react'
 
-const KEY = 'mizon.businesses'
+const KEY = 'centrix.businesses'
 const MAX = 12
 const listeners = new Set<() => void>()
 let cache: string[] | null = null

@@ -3,11 +3,11 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Mizon, MizonSays } from '@/components/brand/mizon'
+import { Centrix, CentrixSays } from '@/components/brand/centrix'
 import { Logo } from '@/components/brand/logo'
 import { LanguageSwitch } from './language'
 
-/** A last call with Mizon dozing on it (hover wakes it), then one line of fine print. */
+/** A last call with Centrix dozing on it (hover wakes it), then one line of fine print. */
 export function Footer() {
   const { t } = useTranslation()
   const [awake, setAwake] = useState(false)
@@ -47,13 +47,13 @@ export function Footer() {
                   exit={{ opacity: 0, y: 6, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <MizonSays tail="right" className="text-[0.92rem]">
+                  <CentrixSays tail="right" className="text-[0.92rem]">
                     {t('start.footer.awake')}
-                  </MizonSays>
+                  </CentrixSays>
                 </motion.div>
               )}
             </AnimatePresence>
-            <Mizon mood={awake ? 'happy' : 'sleep'} size={170} look={awake ? 'left' : 'center'} />
+            <Centrix mood={awake ? 'happy' : 'sleep'} size={170} look={awake ? 'left' : 'center'} />
           </div>
         </div>
       </div>

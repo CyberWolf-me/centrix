@@ -1,17 +1,17 @@
 import { useId } from 'react'
 import { cn } from '@/lib/utils'
 
-// Mizon's outline (two soft peaks over a rounded body), in the character's own units.
+// Centrix's outline (two soft peaks over a rounded body), in the character's own units.
 const SHAPE =
   'M32 96 C32 74 33 62 37 52 C39 40 47 31 56 32 C64 33 69 41 72 49 C77 51.5 83 51.5 88 49 C91 41 96 33 104 32 C113 31 121 40 123 52 C127 62 128 74 128 96 C128 124 112 137 80 137 C48 137 32 124 32 96 Z'
 
 /**
- * The mark: Mizon's head, the two peaks of its "M" and its eyes. Reads at 16 px and holds up on ink.
+ * The mark: Centrix's head, the two peaks of its "M" and its eyes. Reads at 16 px and holds up on ink.
  */
 export function Mark({ className, tone = 'light' }: { className?: string; tone?: 'light' | 'dark' }) {
   // Each mark has its own gradient: a shared id would point at a copy that may be hidden
   // (the desktop sidebar on a phone), and the mark would lose its fill.
-  const fill = `mizon-mark-fill-${useId().replace(/:/g, '')}`
+  const fill = `centrix-mark-fill-${useId().replace(/:/g, '')}`
   // On ink the blue is lifted a step so the mark does not sink into the surface.
   const [top, middle, bottom] = tone === 'dark' ? ['#8bb8ff', '#3f84ff', '#2468f5'] : ['#4f8fff', '#1463ff', '#0b52e0']
   return (
@@ -46,7 +46,7 @@ export function Logo({ className, tone = 'light' }: { className?: string; tone?:
           tone === 'dark' ? 'text-white' : 'text-ink',
         )}
       >
-        mizon
+        centrix
       </span>
     </span>
   )

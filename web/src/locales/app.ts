@@ -1,12 +1,12 @@
-// The report frame and the chat with Mizon. Each entry is [Uzbek, Russian, English].
+// The report frame and the chat with Centrix. Each entry is [Uzbek, Russian, English].
 const app: Record<string, [string, string, string]> = {
   'app.why': ['Nega?', 'Почему?', 'Why?'],
   'app.nav.label': ['Hisobot bo‘limlari', 'Разделы отчёта', 'Report sections'],
-  'app.advisor': ['Mizondan so‘rash', 'Спросить Mizon', 'Ask Mizon'],
+  'app.advisor': ['Centrixdan so‘rash', 'Спросить Centrix', 'Ask Centrix'],
   'app.advisor.note': [
-    '«Agar … bo‘lsa-chi?» Mizon qayta hisoblab beradi.',
-    '«А что, если…?» Mizon пересчитает.',
-    '“What if…?” Mizon redoes the sums.',
+    '«Agar … bo‘lsa-chi?» Centrix qayta hisoblab beradi.',
+    '«А что, если…?» Centrix пересчитает.',
+    '“What if…?” Centrix redoes the sums.',
   ],
   'app.new': ['Yangi hisob-kitob', 'Новый расчёт', 'New calculation'],
   'app.delete': ['Ma’lumotlarimni o‘chirish', 'Удалить мои данные', 'Delete my data'],
@@ -16,15 +16,15 @@ const app: Record<string, [string, string, string]> = {
     'Delete this business’s data?',
   ],
   'app.delete.text': [
-    'Kiritgan raqamlaringiz, hisob-kitoblar, biznes-reja va Mizon bilan suhbat butunlay o‘chiriladi. Buni ortga qaytarib bo‘lmaydi.',
-    'Введённые цифры, расчёты, бизнес-план и переписка с Mizon будут удалены навсегда. Это нельзя отменить.',
-    'Your figures, the calculations, the business plan and your chat with Mizon will be deleted for good. This can’t be undone.',
+    'Kiritgan raqamlaringiz, hisob-kitoblar, biznes-reja va Centrix bilan suhbat butunlay o‘chiriladi. Buni ortga qaytarib bo‘lmaydi.',
+    'Введённые цифры, расчёты, бизнес-план и переписка с Centrix будут удалены навсегда. Это нельзя отменить.',
+    'Your figures, the calculations, the business plan and your chat with Centrix will be deleted for good. This can’t be undone.',
   ],
   'app.delete.confirm': ['Ha, o‘chirish', 'Да, удалить', 'Yes, delete'],
   'app.delete.cancel': ['Bekor qilish', 'Отмена', 'Cancel'],
   'app.delete.failed': ['O‘chirib bo‘lmadi. Qayta urining.', 'Не удалось удалить. Повторите.', 'Couldn’t delete. Please try again.'],
 
-  'chat.title': ['Mizon', 'Mizon', 'Mizon'],
+  'chat.title': ['Centrix', 'Centrix', 'Centrix'],
   'chat.subtitle': ['Raqamlaringiz ustida ishlaydi', 'Работает с вашими цифрами', 'Works on your figures'],
   'chat.lead': [
     '«Agar … bo‘lsa-chi?» deb so‘rang. Men raqamlarni o‘ylab topmayman: kalkulyatorni qayta ishga tushiraman.',
@@ -32,9 +32,9 @@ const app: Record<string, [string, string, string]> = {
     'Ask me “what if…?”. I don’t make figures up: I run the calculator again.',
   ],
   'chat.hello': [
-    'Salom, men Mizon. Biznesingiz haqida istalgan savolni bering: masalan, ijara qimmatroq bo‘lsa, nima o‘zgarishini hisoblab beraman.',
-    'Привет, я Mizon. Задайте любой вопрос о бизнесе: например, посчитаю, что изменится, если аренда станет дороже.',
-    'Hi, I’m Mizon. Ask me anything about your business: for instance, I can work out what changes if the rent goes up.',
+    'Salom, men Centrix. Biznesingiz haqida istalgan savolni bering: masalan, ijara qimmatroq bo‘lsa, nima o‘zgarishini hisoblab beraman.',
+    'Привет, я Centrix. Задайте любой вопрос о бизнесе: например, посчитаю, что изменится, если аренда станет дороже.',
+    'Hi, I’m Centrix. Ask me anything about your business: for instance, I can work out what changes if the rent goes up.',
   ],
   'chat.placeholder': ['Savolingizni yozing…', 'Напишите вопрос…', 'Type your question…'],
   'chat.send': ['Yuborish', 'Отправить', 'Send'],
@@ -42,10 +42,10 @@ const app: Record<string, [string, string, string]> = {
   'chat.thinking': ['O‘ylayapman…', 'Думаю…', 'Thinking…'],
   'chat.counting': ['Hisoblayapman…', 'Считаю…', 'Doing the sums…'],
   'chat.patience': ['Bu yarim daqiqacha vaqt oladi.', 'Это займёт около полминуты.', 'This takes about half a minute.'],
-  'chat.activity': ['Mizon hozir nima qilyapti', 'Что Mizon делает сейчас', 'What Mizon is doing now'],
+  'chat.activity': ['Centrix hozir nima qilyapti', 'Что Centrix делает сейчас', 'What Centrix is doing now'],
   'chat.changed': ['Raqamlar yangilandi', 'Цифры обновились', 'The figures were updated'],
   'chat.changed.open': ['Hisobotda ko‘rish', 'Посмотреть в отчёте', 'See them in the report'],
-  'chat.unavailable.title': ['Mizon hozir oflayn', 'Mizon сейчас не на связи', 'Mizon is offline right now'],
+  'chat.unavailable.title': ['Centrix hozir oflayn', 'Centrix сейчас не на связи', 'Centrix is offline right now'],
   'chat.unavailable': [
     'Suhbat hozir ishlamayapti. Taxminlarni «Pul» bo‘limida o‘zingiz o‘zgartiring: barcha raqamlar shu zahoti qayta hisoblanadi.',
     'Чат сейчас недоступен. Меняйте допущения в разделе «Деньги» сами: все цифры пересчитаются сразу.',
@@ -60,9 +60,9 @@ const app: Record<string, [string, string, string]> = {
   'chat.unverifiedNumber': ['tasdiqlanmagan son', 'неподтверждённое число', 'unconfirmed number'],
   'chat.failed': ['Xabar yuborilmadi. Qayta urining.', 'Сообщение не отправлено. Повторите.', 'Message not sent. Please try again.'],
   'chat.busy': [
-    'Mizon hali oldingi savolga javob beryapti.',
-    'Mizon ещё отвечает на прошлый вопрос.',
-    'Mizon is still answering your last question.',
+    'Centrix hali oldingi savolga javob beryapti.',
+    'Centrix ещё отвечает на прошлый вопрос.',
+    'Centrix is still answering your last question.',
   ],
   'chat.runFailed': [
     'Bu safar javob bera olmadim. Savolni boshqacha yozib ko‘ring.',

@@ -1,4 +1,4 @@
-"""The languages Mizon speaks: Uzbek (Latin) first, then Russian and English."""
+"""The languages Centrix speaks: Uzbek (Latin) first, then Russian and English."""
 
 from __future__ import annotations
 

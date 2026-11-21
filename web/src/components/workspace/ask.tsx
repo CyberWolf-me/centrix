@@ -1,4 +1,4 @@
-// Ask Mizon: one bar at the foot of every workspace view. A typed or spoken question gets a
+// Ask Centrix: one bar at the foot of every workspace view. A typed or spoken question gets a
 // short answer built only from the workspace's own figures, shown and said aloud. When what
 // was said is an entry for the ledger ("I spent 340 thousand at the bazaar"), it is handed to
 // the ledger view to be confirmed there.
@@ -9,7 +9,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
-import { Mizon, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, type CentrixMood } from '@/components/brand/centrix'
 import { call, json, type Lang } from '@/lib/api'
 import { useLang } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -31,7 +31,7 @@ export interface HeardSpeech {
   say: string
 }
 
-export const askMizon = (id: string, text: string, lang: Lang) => call<Answer>(`/workspaces/${id}/ask?lang=${lang}`, json('POST', { text }))
+export const askCentrix = (id: string, text: string, lang: Lang) => call<Answer>(`/workspaces/${id}/ask?lang=${lang}`, json('POST', { text }))
 
 export async function hearSpeech(id: string, audio: Blob, lang: Lang): Promise<HeardSpeech> {
   const response = await fetch(`/api/workspaces/${id}/entries/voice?lang=${lang}`, {
@@ -58,12 +58,12 @@ export function AskBar({ id, kind }: { id: string; kind: 'personal' | 'business'
 
   const ask = useMutation({
     mutationFn: async (input: string | Blob) => {
-      if (typeof input === 'string') return askMizon(id, input, lang)
+      if (typeof input === 'string') return askCentrix(id, input, lang)
       const heard = await hearSpeech(id, input, lang)
       if (heard.entries.length) return heard
       const question = heard.question || heard.transcript
       if (!question.trim()) throw new Error('nothing heard')
-      return askMizon(id, question, lang)
+      return askCentrix(id, question, lang)
     },
     onMutate: () => {
       setFailed(false)
@@ -85,7 +85,7 @@ export function AskBar({ id, kind }: { id: string; kind: 'personal' | 'business'
   const recording = recorder.status !== 'idle'
   const busy = ask.isPending
 
-  let mood: MizonMood = 'idle'
+  let mood: CentrixMood = 'idle'
   if (recording) mood = 'listen'
   else if (busy) mood = 'think'
   else if (shown) mood = 'happy'
@@ -110,7 +110,7 @@ export function AskBar({ id, kind }: { id: string; kind: 'personal' | 'business'
           title={t('ws.ask.open')}
           className="pointer-events-auto ml-auto flex h-14 items-center gap-2 rounded-full border border-line bg-white py-1 pr-4 pl-1.5 text-[0.9rem] font-semibold text-ink shadow-window lg:hidden"
         >
-          <Mizon mood="idle" size={44} look="right" />
+          <Centrix mood="idle" size={44} look="right" />
           {t('ws.ask.open')}
         </button>
       )}
@@ -126,7 +126,7 @@ export function AskBar({ id, kind }: { id: string; kind: 'personal' | 'business'
               className="mb-2 flex items-start gap-3 rounded-[20px] border border-line bg-white p-4 shadow-window"
               aria-live="polite"
             >
-              <Mizon mood={mood} size={52} look="right" className="shrink-0" />
+              <Centrix mood={mood} size={52} look="right" className="shrink-0" />
               <div className="min-w-0 flex-1">
                 {shown ? (
                   <>

@@ -1,6 +1,6 @@
-# Mizon: the agent's desk
+# Centrix: the agent's desk
 
-Mizon is a financial agent for people and small businesses in Uzbekistan: it reads your money,
+Centrix is a financial agent for people and small businesses in Uzbekistan: it reads your money,
 finds what can be better, proposes one concrete step and, with your permission, does it. The
 product must feel like **watching a capable agent work on your money and then handing you the
 pen**, not like a dashboard with a chatbot. Languages everywhere: Uzbek (Latin), Russian, English.
@@ -27,7 +27,7 @@ watches the Bank window carry it out. Everything else is quieter and disciplined
 | ink | `#0d1b2a` | text; dark windows; primary buttons |
 | quiet | `#5a6878` | secondary text (AA on white and frost) |
 | line | `#dde3ea` | borders, hairlines |
-| **brand** | `#1463ff` | **the blue**: Mizon, the main action, active pills. Text on it is `on-brand` (white, 4.9:1) |
+| **brand** | `#1463ff` | **the blue**: Centrix, the main action, active pills. Text on it is `on-brand` (white, 4.9:1) |
 | brand-ink | `#0a47c2` | brand-coloured text on white and on the wash (7.8:1) |
 | brand-strong | `#0f58e6` | brand-coloured lines, icons, focus ring, large headings (5.8:1) |
 | brand-bright | `#4f8fff` | the brand on ink: `text-brand` resolves to it (5.5:1 on ink) |
@@ -42,7 +42,7 @@ Rules:
 - **On a brand fill the text is `text-on-brand`**, never ink (a rule in `index.css` enforces it).
   On white use `brand-ink` for text and `brand-strong` for lines and icons; on ink use
   `text-brand` (the bright blue).
-- Blue is Mizon and the main action; violet stays the AI at work. In charts the brand pairs
+- Blue is Centrix and the main action; violet stays the AI at work. In charts the brand pairs
   with rose, not violet (blue and violet are one colour to many eyes).
 - The brand values live in `:root` (`--brand…`); `/brand` shows the palette and the character.
 - Never a raw hex in a component. If it is not a token, it does not exist.
@@ -60,7 +60,7 @@ travels, a figure flies, a row lands in its lane). No decorative fade-up on ever
 Everything has a still version under `prefers-reduced-motion`. A run is shown at a readable
 pace; a replay never idles longer than 4 s.
 
-Writing: plain, warm, short; Mizon speaks in the first person ("I found 6.2 mln so'm that has
+Writing: plain, warm, short; Centrix speaks in the first person ("I found 6.2 mln so'm that has
 not moved for 47 days"). **Facts, not verdicts.** Every figure has a source you can open, or
 comes from a calculator; the AI never calculates. Our score is called an estimate. Never:
 "example mode", "templates", "scripted", "without AI", long disclaimers. One short line where
@@ -69,10 +69,10 @@ actions run in is called the **practice bank**, plainly.
 
 ## The character
 
-`src/components/brand/mizon.tsx` exports `Mizon({ mood, size, look, voice })` and the bubble
-`MizonSays`. A soft blue figure whose head rises in two rounded peaks (the "M" of its name),
-white eyes with ink pupils, and two floating hands that are the pans of a scale ("mizon" means
-scales): level at rest, one up and one down while it weighs something. A prop per mood.
+`src/components/brand/centrix.tsx` exports `Centrix({ mood, size, look, voice })` and the bubble
+`CentrixSays`. A soft blue figure whose head rises in two rounded peaks, white eyes with ink
+pupils, and two floating hands that work like the pans of a scale: level at rest, one up and
+one down while it weighs something. A prop per mood.
 Moods: idle, listen (sound arcs), search (lens), read (page), think (rising dots), count
 (calculator), write (pen), happy (sparkles), celebrate (confetti), sleep (z). While it speaks,
 the mouth follows the voice level. Colours come from the tokens.
@@ -83,7 +83,7 @@ Cursors: `AgentCursor({ role, x, y, label })`, roles **Analyst** (violet), **Sco
 ## Information architecture
 
 1. `/` Landing: one prompt-like card, "Whose money are we looking at?" with three choices
-   (Mine / My business / I'm opening one), Mizon beside it, "See an example" (replays a recorded
+   (Mine / My business / I'm opening one), Centrix beside it, "See an example" (replays a recorded
    real run), language switch. Below: a looping mini canvas, a bento of what you get.
 2. `/start/:path` Intake: a conversation, one thing at a time, rich inputs (statement upload,
    goal chips, money steppers, "Say it"). A brief fills in beside the chat.
@@ -102,7 +102,7 @@ Cursors: `AgentCursor({ role, x, y, label })`, roles **Analyst** (violet), **Sco
 Title, lane chip, impact ("+66 700 so'm a month") → four numbered rows (Analysis, Understanding,
 Decision, Action) → evidence chips (transactions, web sources with date) → risks in one line →
 **Hold to approve** (blue, fills while held), Edit, Not now. After approval: the Bank window
-shows each step, then a receipt with "Undo" and a countdown. The mandate (what Mizon may do
+shows each step, then a receipt with "Undo" and a countdown. The mandate (what Centrix may do
 alone, up to how much) sits in Actions; a proposal under the mandate says so on the card.
 
 ## Components

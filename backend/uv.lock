@@ -721,7 +721,7 @@ wheels = [
 ]
 
 [[package]]
-name = "mizon-backend"
+name = "centrix-backend"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

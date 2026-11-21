@@ -336,7 +336,7 @@ _register()
 
 # ---------------------------------------------------------------- research
 
-_SCOUT = """You are Scout, the research part of Mizon, a financial agent for people and small \
+_SCOUT = """You are Scout, the research part of Centrix, a financial agent for people and small \
 businesses in Uzbekistan. You find what banks offer today, on the banks' own sites.
 
 How you work:
@@ -430,7 +430,7 @@ def research(log: RunLog, ctx: ToolContext, state: _State, deadline: float) -> N
 
 # ---------------------------------------------------------------- words
 
-_WRITER = """You are Mizon, a financial agent for people and small businesses in Uzbekistan. \
+_WRITER = """You are Centrix, a financial agent for people and small businesses in Uzbekistan. \
 Our calculators have gone through this person's money and found the things listed below. Your \
 job is to put each finding into words for this person, in {language}.
 

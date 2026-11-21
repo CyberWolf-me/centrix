@@ -209,7 +209,7 @@ def test_reader_connects_to_the_checked_address_and_reads_the_page(monkeypatch):
     assert request.headers["host"] == "news.example.uz"
     assert request.extensions["sni_hostname"] == "news.example.uz"
     agent = request.headers["user-agent"]
-    assert agent == search.USER_AGENT and "mizon" not in agent.lower()
+    assert agent == search.USER_AGENT and "centrix" not in agent.lower()
 
 
 @pytest.mark.parametrize(

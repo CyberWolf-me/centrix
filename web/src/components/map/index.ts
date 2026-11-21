@@ -1,4 +1,4 @@
-// The map of Mizon v2 (hexagon style): hexagons of residents, walking rings, competitors as red
+// The map of Centrix v2 (hexagon style): hexagons of residents, walking rings, competitors as red
 // shapes per category, anchors as ink letter badges, the owner's spot as an ink pin with a
 // pulsing brand ring. MapLibre loads lazily: importing this file costs nothing until a map shows.
 //
@@ -15,7 +15,7 @@
 //     cooperative                      // Ctrl+scroll / two fingers (default true)
 //     controls                         // zoom buttons (default true)
 //     onMove={(p) => save(p)}          // picking: click or drag the pin; parent passes the new point back
-//     suggestions={spots}              // Mizon's suggested spots: numbered violet pins (LatLon[])
+//     suggestions={spots}              // Centrix's suggested spots: numbered violet pins (LatLon[])
 //     onSuggestion={(i) => pick(i)}    // a suggested pin was tapped
 //     activeSuggestion={0}             // lift one (a card under the mouse)
 //     highlight={{ kind: 'competitor', index: 0 }}  // pulsing violet spotlight (or 'anchor' | 'complement' | {kind:'point',lat,lon})

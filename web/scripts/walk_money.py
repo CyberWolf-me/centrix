@@ -5,7 +5,7 @@ hold to approve the first waiting proposal (the practice bank must change by exa
 receipt says; a deposit lowers the card by exactly its amount) -> Undo (the action is undone
 and the bank is back as it was) -> "Open my workspace" -> each view by its own address (its heading shows, nothing
 scrolls sideways, no raw placeholder or locale key is on screen, no words of another language)
--> ask Mizon a question ->
+-> ask Centrix a question ->
 the ledger: an expense typed in words is read, confirmed and written down. Button and field
 names are read from the locale files, so the walk follows the copy. Saves a screenshot of each
 step to web/.shots/money-<persona>-<lang>-<width>-*.png and reports every problem it met.
@@ -15,8 +15,8 @@ Usage (from backend/):
         [--persona sardor|shirin|aziza] [--width 1440|390] [--live] [--voice]
 
 --live asks for a fresh review instead of the recorded one (slower; needs the keys).
---voice turns Mizon's voice on with the speech answered by the walk itself (a moment of
-silence, so no speech credit is spent): every line Mizon would say is checked to be in the
+--voice turns Centrix's voice on with the speech answered by the walk itself (a moment of
+silence, so no speech credit is spent): every line Centrix would say is checked to be in the
 screen's language.
 Exit code 0 when there were no problems.
 """
@@ -155,7 +155,7 @@ def silence() -> bytes:
 
 
 def voice_on(page) -> None:
-    """Mizon's voice, answered here: the line it would say is kept and checked, nothing is
+    """Centrix's voice, answered here: the line it would say is kept and checked, nothing is
     sent to the speech service."""
     quiet = silence()
 
@@ -215,7 +215,7 @@ with sync_playwright() as p:
     page.on("response", lambda r: problem(f"{r.status} from {r.url.replace(base, '')[:120]}") if r.status >= 500 else None)
     page.add_init_script(f"localStorage.setItem('lang', '{lang}')")
     # The walk never spends speech credits: the voice stays off, or is answered by the walk.
-    page.add_init_script(f"localStorage.setItem('mizon.voice', '{'on' if voiced else 'off'}')")
+    page.add_init_script(f"localStorage.setItem('centrix.voice', '{'on' if voiced else 'off'}')")
     if voiced:
         voice_on(page)
 
@@ -315,7 +315,7 @@ with sync_playwright() as p:
         look(page, view)
         shot(page, f"5-{view}")
 
-    # 6. A question for Mizon.
+    # 6. A question for Centrix.
     page.goto(f"{base}/w/{wid}", wait_until="domcontentloaded")
     # On a phone the bar is one button above the tabs until it is asked for.
     opener = page.get_by_role("button", name=ASK_OPEN, exact=True)
@@ -357,7 +357,7 @@ with sync_playwright() as p:
     browser.close()
 
 if voiced:
-    print(f"  Mizon said {len(spoken)} lines", flush=True)
+    print(f"  Centrix said {len(spoken)} lines", flush=True)
     (shots / f"money-{persona}-{lang}-{width}-said.txt").write_text("\n".join(f"[{l}] {t}" for t, l in spoken), encoding="utf-8")
 print(f"{persona} / {lang} / {width}: {len(problems)} problems", flush=True)
 sys.exit(1 if problems else 0)

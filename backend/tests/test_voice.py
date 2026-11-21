@@ -1,4 +1,4 @@
-"""Mizon's voice: VoiceLab behind a cache, against a fake VoiceLab (no network, no real key)."""
+"""Centrix's voice: VoiceLab behind a cache, against a fake VoiceLab (no network, no real key)."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
-// The research screen (Mizon v2): Mizon's canvas. Five windows (the map, a browser, the console,
-// the findings board and the plan) and Mizon with its three cursors moving between them, all
+// The research screen (Centrix v2): Centrix's canvas. Five windows (the map, a browser, the console,
+// the findings board and the plan) and Centrix with its three cursors moving between them, all
 // driven by the real run's events. The player (components/run/model.ts) only sets the pace:
 // each step stays long enough to read, a backlog plays faster, and when the run is quiet (the
-// model is thinking) Mizon says what it is thinking over, from what is already on screen, in a
+// model is thinking) Centrix says what it is thinking over, from what is already on screen, in a
 // line that changes every few seconds; it never shows a step that did not happen. Aloud it
 // says only clean sentences in the screen's language. A finished run opens on its end.
 
@@ -12,7 +12,7 @@ import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } fro
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Clock, FileCheck2, Globe, History, RotateCcw, Volume2, VolumeX } from 'lucide-react'
-import { Mizon, type MizonMood, MizonSays } from '@/components/brand/mizon'
+import { Centrix, type CentrixMood, CentrixSays } from '@/components/brand/centrix'
 import { AgentCursor } from '@/components/brand/cursor'
 import { Logo, Mark } from '@/components/brand/logo'
 import { BrowserWindow } from '@/components/run/browser'
@@ -42,7 +42,7 @@ import i18n from 'i18next'
 
 const RADIUS = 500
 const MAX_COUNTED = 14
-/** While Mizon thinks, its line changes this often, in ms. */
+/** While Centrix thinks, its line changes this often, in ms. */
 const WAIT_TURN = 6000
 
 function useWide(): boolean {
@@ -87,10 +87,10 @@ interface Point {
   y: number
 }
 
-/** Mizon with its LED mouth moving while the voice plays. Kept small: the level changes often. */
-function VoicedMizon(props: Omit<React.ComponentProps<typeof Mizon>, 'voice'>) {
+/** Centrix with its LED mouth moving while the voice plays. Kept small: the level changes often. */
+function VoicedCentrix(props: Omit<React.ComponentProps<typeof Centrix>, 'voice'>) {
   const level = useVoiceLevel()
-  return <Mizon {...props} voice={level > 0 ? level : undefined} />
+  return <Centrix {...props} voice={level > 0 ? level : undefined} />
 }
 
 export default function Run() {
@@ -133,11 +133,11 @@ export default function Run() {
   const competitors = Math.min(site.data?.competitors?.items.length ?? 0, MAX_COUNTED)
   const openAtEnd = target === null && known !== null && known.status !== 'running'
   const voice = useVoice()
-  // While Mizon says a line, its beat stays on screen (a little longer at most).
+  // While Centrix says a line, its beat stays on screen (a little longer at most).
   const player = usePlayer(beats, run.status, competitors, openAtEnd, voice.on && voice.speaking)
   const replay = run.replay || Boolean(known?.replay && known.id === followed)
   // The run's own lines are in the language it was started in. On a screen in another
-  // language Mizon uses its own words for them instead, and never reads them aloud.
+  // language Centrix uses its own words for them instead, and never reads them aloud.
   const runLang: Lang = run.lang ?? (known && known.id === followed ? known.language : lang)
   const foreign = run.runId !== null && runLang !== lang
 
@@ -200,9 +200,9 @@ export default function Run() {
   const checked = [...savedNow.values()].reduce((sum, n) => sum + n, 0)
   const stepAt = beat?.step ?? (player.ended ? 'check' : null)
 
-  // What Mizon says, and how it looks.
+  // What Centrix says, and how it looks.
   const businessName = view.data ? fix(pick(view.data.business.place, lang)).split(',')[0] : ''
-  // While the model thinks, Mizon says what it is thinking over (from what is on screen), and
+  // While the model thinks, Centrix says what it is thinking over (from what is on screen), and
   // the line changes every few seconds: never one "still thinking" on repeat.
   const waitLines = ((): string[] => {
     const counts = { sources: number(sources), figures: number(board.length), done: number(savedNow.size), total: number(rows.length) }
@@ -225,7 +225,7 @@ export default function Run() {
       case 'calc':
         return foreign ? t(`run.say.${beat.type}.any`) : fix(act!.text)
       case 'search':
-        // A query in another alphabet stays in the browser window; Mizon says it plainly.
+        // A query in another alphabet stays in the browser window; Centrix says it plainly.
         return otherScript(act!.query ?? act!.text, lang) ? t('run.voice.search') : t('run.say.search', { q: act!.query ?? act!.text })
       case 'results':
         return act!.results?.length ? t('run.say.results', { n: act!.results.length }) : t('run.say.noresults')
@@ -252,7 +252,7 @@ export default function Run() {
       }
     }
   })()
-  const mood: MizonMood = player.ended
+  const mood: CentrixMood = player.ended
     ? run.status === 'done'
       ? 'celebrate'
       : 'sleep'
@@ -340,11 +340,11 @@ export default function Run() {
   const writer: Point | null = fit(
     ((type === 'write' || type === 'saved') && (spots['plan-writing'] ?? home('plan', 0.5, 0.4))) || home('plan', 0.6, 0.12),
   )
-  const mizonAt: Point | null = (() => {
+  const centrixAt: Point | null = (() => {
     const w = active ?? 'browser'
     const r = spots[w]
     if (!r || !r.w || !r.h) return null
-    // Beside the window Mizon works in, on the side that has room.
+    // Beside the window Centrix works in, on the side that has room.
     // Low in the window so it never covers a header; the bubble opens to the right.
     const right = w === 'map' || w === 'console'
     return { x: right ? r.x + r.w - 40 : r.x + 28, y: r.y + r.h - 64 }
@@ -367,11 +367,11 @@ export default function Run() {
   const idle = !loading && known === null && target === null
   const finale = player.ended
 
-  // Mizon says what its bubble shows. A line that comes while another plays waits, and a
+  // Centrix says what its bubble shows. A line that comes while another plays waits, and a
   // newer one replaces it (lib/voice.ts), so the voice never runs far behind the screen.
   // A finished run opens on its end: no greeting while its events are still arriving.
   const silent = loading || idle || (openAtEnd && beats.length === 0) || player.opening
-  // Aloud, Mizon says less than its bubble shows, and only clean sentences in the screen's
+  // Aloud, Centrix says less than its bubble shows, and only clean sentences in the screen's
   // language: a search query or a site's address is never read out (a plain line stands in),
   // small steps pass in silence, and a line just said is not said again.
   const spoken = ((): string => {
@@ -392,7 +392,7 @@ export default function Run() {
         return speakable(say, lang) ? say : ''
     }
   })()
-  // The tone follows Mizon's mood; a new line is spoken only when the words change.
+  // The tone follows Centrix's mood; a new line is spoken only when the words change.
   const moodNow = useRef(mood)
   moodNow.current = mood
   const lastSpoken = useRef('')
@@ -453,7 +453,7 @@ export default function Run() {
     <div className="flex min-h-dvh flex-col bg-frost text-ink lg:h-dvh lg:overflow-hidden">
       <h1 className="sr-only">{t('run.heading')}</h1>
       <header className="relative z-30 flex h-14 shrink-0 items-center gap-3 border-b border-line bg-white/90 px-3 backdrop-blur sm:px-5">
-        <Link to="/" className="rounded-lg" aria-label="Mizon">
+        <Link to="/" className="rounded-lg" aria-label="Centrix">
           <Logo className="hidden sm:inline-flex" />
           <Mark className="sm:hidden" />
         </Link>
@@ -566,13 +566,13 @@ export default function Run() {
             </div>
           )}
 
-          {/* Mizon and what it says. */}
-          {!idle && !finale && mizonAt && (
+          {/* Centrix and what it says. */}
+          {!idle && !finale && centrixAt && (
             <div
               className="pointer-events-none absolute top-0 left-0 z-20 flex items-end gap-2 transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{ transform: `translate(${mizonAt.x - 40}px, ${mizonAt.y - 60}px)` }}
+              style={{ transform: `translate(${centrixAt.x - 40}px, ${centrixAt.y - 60}px)` }}
             >
-              <VoicedMizon mood={mood} size={76} label="Mizon" />
+              <VoicedCentrix mood={mood} size={76} label="Centrix" />
               <AnimatePresence mode="wait">
                 <motion.div
                   key={say}
@@ -584,9 +584,9 @@ export default function Run() {
                   data-say={say}
                   data-spoken={spoken}
                 >
-                  <MizonSays tail="left" className="text-[0.84rem]">
+                  <CentrixSays tail="left" className="text-[0.84rem]">
                     {say}
-                  </MizonSays>
+                  </CentrixSays>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -621,10 +621,10 @@ export default function Run() {
           <div className="flex h-[52svh] min-h-[320px] flex-col">{windows[phoneWindow]('h-full', true)}</div>
           {!idle && !finale && (
             <div className="flex items-start gap-2" data-say={say} data-spoken={spoken}>
-              <VoicedMizon mood={mood} size={52} label="Mizon" className="shrink-0" />
-              <MizonSays tail="left" className="text-[0.85rem]">
+              <VoicedCentrix mood={mood} size={52} label="Centrix" className="shrink-0" />
+              <CentrixSays tail="left" className="text-[0.85rem]">
                 {say}
-              </MizonSays>
+              </CentrixSays>
             </div>
           )}
           {replay && (
@@ -645,7 +645,7 @@ export default function Run() {
       {/* Idle: nothing has run yet. */}
       {idle && (
         <Overlay>
-          <Mizon mood="idle" size={96} label="Mizon" className="mx-auto" />
+          <Centrix mood="idle" size={96} label="Centrix" className="mx-auto" />
           <h2 className="mt-4 text-center text-[1.6rem] font-semibold">{t('run.idle.title')}</h2>
           <p className="mt-2 text-center text-quiet">{t('run.idle.lead')}</p>
           <div className="mt-6 flex justify-center">
@@ -680,7 +680,7 @@ export default function Run() {
             />
           ) : (
             <>
-              <Mizon mood="sleep" size={84} label="Mizon" className="mx-auto" />
+              <Centrix mood="sleep" size={84} label="Centrix" className="mx-auto" />
               <h2 className="mt-4 text-center text-[1.5rem] font-semibold">{t('run.failed.title')}</h2>
               <p className="mt-2 text-center text-quiet">{t('run.failed.lead')}</p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -753,7 +753,7 @@ function Finale({
   return (
     <>
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
-        <Mizon mood="celebrate" size={84} label="Mizon" className="shrink-0" />
+        <Centrix mood="celebrate" size={84} label="Centrix" className="shrink-0" />
         <div>
           <h2 className="text-[1.7rem] leading-tight font-semibold">{t('run.done.title')}</h2>
           <p className="mt-1 text-[0.9rem] text-quiet">{t('run.done.lead', { sources: number(sources), figures: number(checked) })}</p>

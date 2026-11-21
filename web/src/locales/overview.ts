@@ -29,7 +29,7 @@ const overview: Record<string, [string, string, string]> = {
     'With today’s price and costs, you make a loss however many customers come.',
   ],
 
-  'overview.tip.label': ['Mizonning eslatmasi', 'Заметка Mizon', 'Mizon’s note'],
+  'overview.tip.label': ['Centrixning eslatmasi', 'Заметка Centrix', 'Centrix’s note'],
   'overview.tip.watch': ['E’tibor bering', 'Обратите внимание', 'Watch out'],
   'overview.tip.good': ['Yaxshi xabar', 'Хорошая новость', 'Good news'],
   'overview.tip.more': ['Yana nimaga qarash kerak', 'Ещё стоит учесть', 'Also worth a look'],
@@ -41,9 +41,9 @@ const overview: Record<string, [string, string, string]> = {
 
   'overview.scale.title': ['Kuniga nechta mijoz kerak?', 'Сколько клиентов в день нужно?', 'How many customers a day do you need?'],
   'overview.scale.hint': [
-    'Mizonni chiziq bo‘ylab suring yoki strelka tugmalarini bosing: hamma raqamlar qayta hisoblanadi.',
-    'Передвиньте Mizon вдоль линии или нажимайте стрелки: все цифры пересчитаются.',
-    'Drag Mizon along the line or press the arrow keys: every figure is worked out again.',
+    'Centrixni chiziq bo‘ylab suring yoki strelka tugmalarini bosing: hamma raqamlar qayta hisoblanadi.',
+    'Передвиньте Centrix вдоль линии или нажимайте стрелки: все цифры пересчитаются.',
+    'Drag Centrix along the line or press the arrow keys: every figure is worked out again.',
   ],
   'overview.scale.why': [
     'Zararsizlik nuqtasi: oylik doimiy xarajatlar (ish haqi, ijara, boshqa) har bir mijozdan qoladigan pulga bo‘linadi. Bir mijozdan qoladigan pul = o‘rtacha chek, minus mahsulot tannarxi, minus soliq. Ikkinchi belgi shu hisobga kredit to‘lovini ham qo‘shadi.',
@@ -233,9 +233,9 @@ const overview: Record<string, [string, string, string]> = {
   'report.pdf.done': ['PDF yuklab olindi', 'PDF скачан', 'PDF downloaded'],
   'report.pdf.failed': ['PDF chiqmadi, qayta urining', 'PDF не вышел, повторите', 'PDF failed, try again'],
   'report.ask.placeholder': [
-    'Mizondan so‘rang: ijara 15 mln bo‘lsa-chi?',
-    'Спросите Mizon: а если аренда 15 млн?',
-    'Ask Mizon: what if the rent is 15 mln?',
+    'Centrixdan so‘rang: ijara 15 mln bo‘lsa-chi?',
+    'Спросите Centrix: а если аренда 15 млн?',
+    'Ask Centrix: what if the rent is 15 mln?',
   ],
   'report.ask.tools': ['Tezkor amallar', 'Быстрые действия', 'Quick actions'],
   'report.ask.top': ['Yuqoriga', 'Наверх', 'Top'],
@@ -249,7 +249,7 @@ const overview: Record<string, [string, string, string]> = {
   'report.nav.overview': ['Umumiy ko‘rinish', 'Обзор', 'Overview'],
   'report.nav.group': ['Hisobot', 'Отчёт', 'Report'],
   'report.nav.tools': ['Vositalar', 'Инструменты', 'Tools'],
-  'report.nav.ask': ['Mizondan so‘rash', 'Спросить Mizon', 'Ask Mizon'],
+  'report.nav.ask': ['Centrixdan so‘rash', 'Спросить Centrix', 'Ask Centrix'],
   'report.nav.run': ['Tadqiqotni ko‘rish', 'Смотреть исследование', 'Watch the research'],
   'report.nav.pdf': ['PDF yuklab olish', 'Скачать PDF', 'Download PDF'],
   'report.nav.pdfBusy': ['PDF tayyorlanmoqda…', 'Готовим PDF…', 'Preparing the PDF…'],
@@ -271,7 +271,7 @@ const overview: Record<string, [string, string, string]> = {
   'report.sources.checked': ['tekshirilgan raqam', 'проверенных цифр', 'figures checked'],
   'report.sources.sites': ['manba', 'источников', 'sources'],
   'report.sources.official': ['rasmiy ko‘rsatkich', 'официальных показателей', 'official indicators'],
-  'report.sources.method': ['Mizon qanday hisoblaydi', 'Как считает Mizon', 'How Mizon works it out'],
+  'report.sources.method': ['Centrix qanday hisoblaydi', 'Как считает Centrix', 'How Centrix works it out'],
   'report.sources.step1.title': ['O‘qiydi', 'Читает', 'Reads'],
   'report.sources.step1.text': [
     'Tuman statistikasi, xaritadagi joylar, soliq va kredit stavkalari: ochiq manbalardan.',
@@ -293,9 +293,9 @@ const overview: Record<string, [string, string, string]> = {
   'report.sources.facts': ['Rejadagi raqamlar', 'Цифры из плана', 'Figures in the plan'],
   'report.sources.stats': ['Tuman statistikasi', 'Статистика района', 'District statistics'],
   'report.sources.none': [
-    'Mizon rejani yozgach, manbalar shu yerda paydo bo‘ladi.',
-    'Источники появятся здесь, когда Mizon напишет план.',
-    'The sources appear here once Mizon has written the plan.',
+    'Centrix rejani yozgach, manbalar shu yerda paydo bo‘ladi.',
+    'Источники появятся здесь, когда Centrix напишет план.',
+    'The sources appear here once Centrix has written the plan.',
   ],
   'report.sources.open': ['Rejani ochish', 'Открыть план', 'Open the plan'],
 }

@@ -1,5 +1,5 @@
 // The way in: Personal or Business. A person gives their monthly salary; a business says how it
-// works (self-employed, sole trader, LLC) or that it does not exist yet, and then Mizon offers to
+// works (self-employed, sole trader, LLC) or that it does not exist yet, and then Centrix offers to
 // help open one. Then the data: a sample, a statement, or nothing yet. With data the review runs
 // first; with none the app opens on its main screen. The last workspace is remembered here.
 
@@ -9,7 +9,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { Logo } from '@/components/brand/logo'
-import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, CentrixSays, type CentrixMood } from '@/components/brand/centrix'
 import { type Biz, MoneyBento, MoneyCanvas, MoneyFooter, MoneyHero, SectionHead } from '@/components/start/money-landing'
 import { LanguageSwitch } from '@/components/start/language'
 import { useLang } from '@/lib/i18n'
@@ -104,7 +104,7 @@ export default function Home() {
   const persona = who === 'personal' ? 'sardor' : regime === 'self_employed' ? 'aziza' : 'shirin'
   const back: Partial<Record<Step, Step>> = { open: 'who', data: 'who' }
 
-  let mood: MizonMood = 'idle'
+  let mood: CentrixMood = 'idle'
   let line = t(`home.say.${step}`)
   if (busy) {
     mood = 'read'
@@ -274,7 +274,7 @@ export default function Home() {
         </a>
         <header className="sticky top-0 z-40 bg-frost/70 backdrop-blur-md">
           <div className={cn('mx-auto flex items-center justify-between gap-4 px-4 py-3.5 sm:px-8', step === 'who' ? 'max-w-[76rem]' : 'max-w-[64rem]')}>
-            <Link to="/" aria-label="Mizon" className="rounded-full">
+            <Link to="/" aria-label="Centrix" className="rounded-full">
               <Logo />
             </Link>
             <LanguageSwitch size="sm" />
@@ -346,10 +346,10 @@ export default function Home() {
         >
           <div className="min-w-0">
             <div className="flex items-end gap-2 lg:hidden">
-              <Mizon mood={mood} size={72} look="up" className="-mb-1 shrink-0" />
-              <MizonSays tail="left" className="mb-5 text-[0.92rem]">
+              <Centrix mood={mood} size={72} look="up" className="-mb-1 shrink-0" />
+              <CentrixSays tail="left" className="mb-5 text-[0.92rem]">
                 <span aria-live="polite">{line}</span>
-              </MizonSays>
+              </CentrixSays>
             </div>
 
             <div className="mt-2 flex items-center gap-3 lg:mt-0">
@@ -391,12 +391,12 @@ export default function Home() {
                 transition={{ duration: 0.2 }}
                 className="mb-3 max-w-[16rem]"
               >
-                <MizonSays tail="bottom" className="text-[0.96rem]">
+                <CentrixSays tail="bottom" className="text-[0.96rem]">
                   <span aria-live="polite">{line}</span>
-                </MizonSays>
+                </CentrixSays>
               </motion.div>
             </AnimatePresence>
-            <Mizon mood={mood} size={210} look="follow" />
+            <Centrix mood={mood} size={210} look="follow" />
           </div>
         </main>
 

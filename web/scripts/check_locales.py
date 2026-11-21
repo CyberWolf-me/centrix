@@ -24,7 +24,7 @@ LETTERS = re.compile(r"[A-Za-zЀ-ӿ]{3,}")
 with sync_playwright() as p:
     browser = p.chromium.launch()
     page = browser.new_page()
-    page.add_init_script("localStorage.setItem('mizon.voice', 'off')")
+    page.add_init_script("localStorage.setItem('centrix.voice', 'off')")
     page.goto(base + "/", wait_until="domcontentloaded")
     page.wait_for_timeout(1500)
     data = page.evaluate(

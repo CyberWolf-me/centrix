@@ -1,5 +1,5 @@
 [project]
-name = "mizon-backend"
+name = "centrix-backend"
 version = "0.1.0"
 description = "AI financial advisor for small businesses in Uzbekistan: backend"
 requires-python = ">=3.12"

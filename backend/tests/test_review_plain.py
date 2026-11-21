@@ -127,7 +127,7 @@ def test_the_proposals_carry_the_calculators_figures(sardor):
     assert found["tuition_refund"].impact_yearly == 1_176_000
 
     loan = found["goal_loan"]
-    assert loan.tier == "never"  # the default mandate: Mizon may not start loans
+    assert loan.tier == "never"  # the default mandate: Centrix may not start loans
     # Capped by total debt against income: 8 x 14 500 000 less what is already owed.
     assert loan.action["params"]["amount"] == 116_000_000 - 24_880_000
 

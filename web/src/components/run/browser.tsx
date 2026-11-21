@@ -1,12 +1,12 @@
-// The browser window: what Mizon is looking at right now. Every address, title, query, result
+// The browser window: what Centrix is looking at right now. Every address, title, query, result
 // and passage here is what the run really sent or read (the server's events); nothing is made up.
-// The figure Mizon takes is highlighted where the page writes it.
+// The figure Centrix takes is highlighted where the page writes it.
 
 import { motion, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, Globe, Lock, RotateCw, Search, ShieldCheck, TriangleAlert } from 'lucide-react'
-import { Mizon } from '@/components/brand/mizon'
+import { Centrix } from '@/components/brand/centrix'
 import type { StatFigure } from '@/lib/events'
 import { brandLogo, brandOf } from '@/lib/brands'
 import { number } from '@/lib/format'
@@ -130,7 +130,7 @@ export function BrowserWindow({
     body = (
       <div className="grid h-full place-items-center">
         <div className="flex flex-col items-center gap-3 text-quiet">
-          <Mizon mood="idle" size={64} />
+          <Centrix mood="idle" size={64} />
           <p className="text-[0.85rem]">{t('run.browser.ready')}</p>
         </div>
       </div>
@@ -348,7 +348,7 @@ export function BrowserWindow({
       className={className}
       bodyClassName="flex flex-col"
     >
-      <Bar url={url || 'mizon://new-tab'} secure={!search && url.length > 0} search={search} loading={loading || (waiting && type === 'open')} />
+      <Bar url={url || 'centrix://new-tab'} secure={!search && url.length > 0} search={search} loading={loading || (waiting && type === 'open')} />
       <div className="relative min-h-0 flex-1 bg-white">{body}</div>
     </Window>
   )

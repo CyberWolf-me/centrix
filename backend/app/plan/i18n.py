@@ -208,9 +208,9 @@ STRINGS: dict[str, tuple[str, str, str]] = {
         "from research: {source}",
     ),
     "market.from_rough": (
-        "taxminiy: Mizon biladigan o'xshash bizneslarning o'rtachasi",
-        "грубая оценка: среднее по похожим видам бизнеса, которые знает Mizon",
-        "rough: average of similar businesses Mizon knows",
+        "taxminiy: Centrix biladigan o'xshash bizneslarning o'rtachasi",
+        "грубая оценка: среднее по похожим видам бизнеса, которые знает Centrix",
+        "rough: average of similar businesses Centrix knows",
     ),
     "market.rough_note": (
         (
@@ -726,15 +726,15 @@ STRINGS: dict[str, tuple[str, str, str]] = {
     ),
     "app.benchmarks_custom": (
         (
-            "tadbirkor raqamlari, izlanish manbalari yoki taxminiy: Mizon biladigan o'xshash "
+            "tadbirkor raqamlari, izlanish manbalari yoki taxminiy: Centrix biladigan o'xshash "
             "bizneslarning o'rtachasi"
         ),
         (
             "цифры владельца, источники исследования или грубая оценка: среднее по похожим видам "
-            "бизнеса, которые знает Mizon"
+            "бизнеса, которые знает Centrix"
         ),
         (
-            "the owner's figures, research sources, or rough: average of similar businesses Mizon "
+            "the owner's figures, research sources, or rough: average of similar businesses Centrix "
             "knows"
         ),
     ),
@@ -763,14 +763,14 @@ STRINGS: dict[str, tuple[str, str, str]] = {
         "The text below was written before the figures changed and needs updating.",
     ),
     "doc.text_writing": (
-        "Mizon bu reja matnini hali yozmoqda: bir daqiqadan so'ng qayta yuklab oling.",
-        "Mizon ещё пишет текст этого плана: скачайте его снова через минуту.",
-        "Mizon is still writing the text of this plan: download it again in a minute.",
+        "Centrix bu reja matnini hali yozmoqda: bir daqiqadan so'ng qayta yuklab oling.",
+        "Centrix ещё пишет текст этого плана: скачайте его снова через минуту.",
+        "Centrix is still writing the text of this plan: download it again in a minute.",
     ),
     "doc.text_other_lang": (
-        "Mizon bu reja matnini {where} yozgan. Matni bilan yuklab olish uchun hisobotni {where} oching.",
-        "Mizon написал текст этого плана {where}. Чтобы скачать его с текстом, откройте отчёт {where}.",
-        "Mizon wrote the text of this plan {where}. To download it with the text, open the report {where}.",
+        "Centrix bu reja matnini {where} yozgan. Matni bilan yuklab olish uchun hisobotni {where} oching.",
+        "Centrix написал текст этого плана {where}. Чтобы скачать его с текстом, откройте отчёт {where}.",
+        "Centrix wrote the text of this plan {where}. To download it with the text, open the report {where}.",
     ),
     "doc.in_uz": ("o'zbek tilida", "на узбекском", "in Uzbek"),
     "doc.in_ru": ("rus tilida", "на русском", "in Russian"),
@@ -778,9 +778,9 @@ STRINGS: dict[str, tuple[str, str, str]] = {
     # Words of the printed document's frame (cover, contents, callouts, charts).
     "doc.contents": ("Mundarija", "Содержание", "Contents"),
     "doc.prepared": (
-        "Mizon yordamida tayyorlangan",
-        "Подготовлено в Mizon",
-        "Prepared with Mizon",
+        "Centrix yordamida tayyorlangan",
+        "Подготовлено в Centrix",
+        "Prepared with Centrix",
     ),
     "doc.place": ("Joylashuv", "Местоположение", "Location"),
     "doc.date": ("Sana", "Дата", "Date"),

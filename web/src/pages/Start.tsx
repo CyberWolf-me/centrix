@@ -32,7 +32,7 @@ export default function Start() {
         </a>
         <header className="sticky top-0 z-40 border-b border-transparent bg-frost/70 backdrop-blur-md">
           <div className="mx-auto flex max-w-[76rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
-            <Link to="/" aria-label="Mizon" className="rounded-full">
+            <Link to="/" aria-label="Centrix" className="rounded-full">
               <Logo />
             </Link>
             <LanguageSwitch size="sm" />

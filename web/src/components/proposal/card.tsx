@@ -1,7 +1,7 @@
-// The proposal card: one thing Mizon suggests, written as the chain the product is built on
+// The proposal card: one thing Centrix suggests, written as the chain the product is built on
 // (Analysis, Understanding, Decision, Action). The chain is four small tabs with one sentence
 // on screen at a time (the decision by default), what it rests on sits under Analysis, the one
-// risk worth knowing under Decision, and below is the gesture that lets Mizon do it. After approval the same card shows the steps
+// risk worth knowing under Decision, and below is the gesture that lets Centrix do it. After approval the same card shows the steps
 // in the practice bank, then the receipt with a way back.
 //
 // It works on its own: give it `workspaceId` and it calls the server itself, or pass

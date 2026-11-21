@@ -1,5 +1,5 @@
 // The personal main screen, like a pocket money app: a dark card with what is left of the
-// salary this month and a ruler of how much of it is spent, four action tiles, Mizon's
+// salary this month and a ruler of how much of it is spent, four action tiles, Centrix's
 // suggestions as cards, spending by day, where it went, and the latest entries. "Add" takes an
 // expense or an income by hand (or by voice on the ledger); a statement can be imported.
 

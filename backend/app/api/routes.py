@@ -298,7 +298,7 @@ class ClassifyIn(BaseModel):
 async def classify_business(body: ClassifyIn) -> dict:
     """A kind of business the owner named ("private clinic"): names, activity, the map
     categories of its competitors and of places that bring customers, notes to check, and
-    Mizon's line about it. `ok` is false, with a friendly `say`, for a harmful or illegal
+    Centrix's line about it. `ok` is false, with a friendly `say`, for a harmful or illegal
     business or text that names none. One model call; answers are cached. No figures."""
     try:
         return await run_in_threadpool(classify.classify_business, body.text, normal(body.lang))

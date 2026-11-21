@@ -5,7 +5,7 @@
 import { LoaderCircle, Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cta } from '@/components/app/parts'
-import { Mizon, MizonSays } from '@/components/brand/mizon'
+import { Centrix, CentrixSays } from '@/components/brand/centrix'
 import { rate } from '@/components/taxes/dates'
 import type { BusinessView, Needed } from '@/lib/api'
 import { usePatchInputs } from '@/lib/business'
@@ -36,8 +36,8 @@ export function GapLoan({ view, needed, checked }: { view: BusinessView; needed:
         />
         <div className="relative max-w-[44rem] p-7 sm:p-10">
           <div className="flex items-start gap-3 sm:gap-4">
-            <Mizon mood="count" size={64} look="right" className="shrink-0" />
-            <MizonSays tail="left" className="min-w-0">
+            <Centrix mood="count" size={64} look="right" className="shrink-0" />
+            <CentrixSays tail="left" className="min-w-0">
               <h2 className="num text-[clamp(1.2rem,2vw,1.5rem)] font-semibold leading-snug text-ink">
                 {t('loanpage.gap.title', {
                   cost: compact(needed.startup_total, lang),
@@ -46,7 +46,7 @@ export function GapLoan({ view, needed, checked }: { view: BusinessView; needed:
                 })}
               </h2>
               <p className="mt-1.5 text-[0.98rem] leading-relaxed text-quiet">{t('loanpage.gap.text')}</p>
-            </MizonSays>
+            </CentrixSays>
           </div>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
             <button
@@ -100,13 +100,13 @@ export function EnoughMoney({ needed }: { needed: Needed }) {
   const lang = useLang()
   return (
     <section className="flex items-start gap-3 rounded-[20px] border border-line bg-white p-6 sm:gap-4 sm:p-8">
-      <Mizon mood="happy" size={56} look="right" className="shrink-0" />
-      <MizonSays tail="left" className="min-w-0">
+      <Centrix mood="happy" size={56} look="right" className="shrink-0" />
+      <CentrixSays tail="left" className="min-w-0">
         <h2 className="text-[clamp(1.1rem,1.8vw,1.35rem)] font-semibold leading-snug text-ink">{t('loanpage.enough.title')}</h2>
         <p className="num mt-1.5 text-[0.98rem] leading-relaxed text-quiet">
           {t('loanpage.enough.text', { cost: compact(needed.startup_total, lang), own: compact(needed.own_funds, lang) })}
         </p>
-      </MizonSays>
+      </CentrixSays>
     </section>
   )
 }

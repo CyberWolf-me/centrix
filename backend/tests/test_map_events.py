@@ -1,4 +1,4 @@
-"""Mizon v2: what the map draws (hexagons, anchors, shapes) and what the run screen is told."""
+"""Centrix v2: what the map draws (hexagons, anchors, shapes) and what the run screen is told."""
 
 from __future__ import annotations
 

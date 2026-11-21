@@ -1,4 +1,4 @@
-// The mic pill for telling Mizon by voice, on the landing card and in the intake. The hook
+// The mic pill for telling Centrix by voice, on the landing card and in the intake. The hook
 // behind it is use-voice-input.ts; without a voice on the server or a microphone API in the
 // browser it is not `supported` and no pill is shown.
 
@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 import type { VoiceInput } from './use-voice-input'
 
 /** The mic pill: press to talk, press again to stop. A pulsing ring and a live level bar while
- * it listens; violet while Mizon reads what was said. */
+ * it listens; violet while Centrix reads what was said. */
 export function MicPill({ input, compact, className }: { input: VoiceInput; compact?: boolean; className?: string }) {
   // compact: the words only from sm up (the landing's narrow row keeps room for Start).
   const { t } = useTranslation()

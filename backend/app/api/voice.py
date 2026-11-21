@@ -1,4 +1,4 @@
-"""Mizon's voice over HTTP: whether it is on, one spoken line as a WAV file, and the start
+"""Centrix's voice over HTTP: whether it is on, one spoken line as a WAV file, and the start
 form filled in from what the owner said."""
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ Mood = Literal[
 class Line(BaseModel):
     text: str = ""
     lang: Literal["uz", "ru", "en"] = "uz"
-    # Mizon's mood on screen: it sets the tone (app/voice.py MOOD_STYLE).
+    # Centrix's mood on screen: it sets the tone (app/voice.py MOOD_STYLE).
     mood: Mood = "listen"
 
 
@@ -49,7 +49,7 @@ def _allow() -> bool:
 
 @router.get("/meta/voice")
 def voice_meta() -> dict:
-    """Whether Mizon can speak, and in which of our languages. Off without a key."""
+    """Whether Centrix can speak, and in which of our languages. Off without a key."""
     languages = voice.languages() if voice.available() else []
     return {"available": bool(languages), "languages": languages}
 
@@ -101,7 +101,7 @@ async def voice_intake(
 ) -> JSONResponse:
     """The owner's recording (the request body, e.g. audio/webm) as start-form fields.
 
-    `lang` is the screen's language (Mizon answers in it); `stt` the language to hear, or
+    `lang` is the screen's language (Centrix answers in it); `stt` the language to hear, or
     auto. Answers {transcript, language, fields, heard, say}; 422 with a `say` when nothing
     usable was heard.
     """

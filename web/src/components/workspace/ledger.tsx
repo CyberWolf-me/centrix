@@ -1,4 +1,4 @@
-// The ledger by voice: say or type a cash expense, a sale or a debt; Mizon shows what it
+// The ledger by voice: say or type a cash expense, a sale or a debt; Centrix shows what it
 // understood with the words it heard; nothing is saved until the owner confirms.
 
 import { useMutation } from '@tanstack/react-query'
@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, CentrixSays, type CentrixMood } from '@/components/brand/centrix'
 import { call, json, type Lang } from '@/lib/api'
 import { MerchantLogo } from '@/components/brand/merchant'
 import { money } from '@/lib/format'
@@ -15,14 +15,14 @@ import { useLang } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { speak, useRecorder } from '@/lib/voice'
 import { categoryName, shortDate, useRefreshWorkspace, useWorkspaceData, type WorkspaceData } from '@/lib/workspace'
-import { askMizon, type Answer } from './ask'
+import { askCentrix, type Answer } from './ask'
 import { ObligationRow } from './loans'
 import { Card, Empty, ViewHead } from './parts'
 import { Transactions } from './spending'
 
 type EntryKind = 'income' | 'expense' | 'lent' | 'borrowed' | 'owed_to_me' | 'i_owe'
 
-/** One thing Mizon understood, before the owner confirms it. */
+/** One thing Centrix understood, before the owner confirms it. */
 interface HeardEntry {
   kind: EntryKind
   amount: number
@@ -117,7 +117,7 @@ export default function Ledger() {
     setAnswer(null)
     if (out.say && out.entries.length) speak(out.say, lang, 'happy')
     if (out.question)
-      void askMizon(id, out.question, lang)
+      void askCentrix(id, out.question, lang)
         .then((reply) => {
           setAnswer(reply)
           if (!out.entries.length) speak(reply.answer, lang, 'happy')
@@ -147,7 +147,7 @@ export default function Ledger() {
   const recording = recorder.status !== 'idle'
   const busy = read.isPending || save.isPending
 
-  let mood: MizonMood = 'idle'
+  let mood: CentrixMood = 'idle'
   let line = heard?.say ?? ''
   if (recording) {
     mood = 'listen'
@@ -175,12 +175,12 @@ export default function Ledger() {
         <div className="space-y-4">
           <section className="rounded-[22px] border border-line bg-white p-2 shadow-window">
             <div className="flex items-end gap-3 px-3 pt-3 sm:px-4">
-              <Mizon mood={mood} size={76} look="right" className="-mb-1 shrink-0" />
+              <Centrix mood={mood} size={76} look="right" className="-mb-1 shrink-0" />
               <div className="mb-4 min-h-[3.2rem] min-w-0 flex-1" aria-live="polite">
                 {line && (
-                  <MizonSays tail="left" className="w-fit max-w-full text-[0.95rem]">
+                  <CentrixSays tail="left" className="w-fit max-w-full text-[0.95rem]">
                     {line}
-                  </MizonSays>
+                  </CentrixSays>
                 )}
               </div>
             </div>

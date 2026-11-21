@@ -102,7 +102,7 @@ export function ConsoleWindow({
   steps: { id: string; label: string }[]
   step: string | null
   waiting: boolean
-  /** ms Mizon has been thinking with nothing new to show. */
+  /** ms Centrix has been thinking with nothing new to show. */
   waited?: number
   /** The plan's section titles in the screen's language, by section id. */
   titles?: Record<string, string>

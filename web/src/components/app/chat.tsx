@@ -18,7 +18,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Fragment, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Mizon, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, type CentrixMood } from '@/components/brand/centrix'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { api, ApiError, chatApi, type ChatMessage } from '@/lib/api'
 import { useBusinessEvents } from '@/lib/events'
@@ -104,7 +104,7 @@ function Reply({ text, numbers, label }: { text: string; numbers: string[]; labe
 }
 
 // Which answers changed the figures; kept for the visit, so a reload still shows the chip.
-const changedKey = (id: string) => `mizon.chat.changed.${id}`
+const changedKey = (id: string) => `centrix.chat.changed.${id}`
 function readChanged(id: string): number[] {
   try {
     const raw = JSON.parse(sessionStorage.getItem(changedKey(id)) ?? '[]')
@@ -126,10 +126,10 @@ function keepTogether(text: string): string {
   return text.replace(/(\d) (?=\d{3}(?!\d))/g, (_, digit: string) => digit + String.fromCharCode(160))
 }
 
-function Avatar({ mood = 'idle', hidden = false }: { mood?: MizonMood; hidden?: boolean }) {
+function Avatar({ mood = 'idle', hidden = false }: { mood?: CentrixMood; hidden?: boolean }) {
   return (
     <span className={cn('mt-0.5 grid size-9 shrink-0 place-items-center', hidden && 'invisible')} aria-hidden="true">
-      <Mizon mood={mood} size={32} look="right" />
+      <Centrix mood={mood} size={32} look="right" />
     </span>
   )
 }
@@ -137,7 +137,7 @@ function Avatar({ mood = 'idle', hidden = false }: { mood?: MizonMood; hidden?: 
 // The answer being read aloud (one at a time across the chat).
 let listening: number | null = null
 
-/** Reads a Mizon answer aloud: the text without markdown, the first sentences of a long one. */
+/** Reads a Centrix answer aloud: the text without markdown, the first sentences of a long one. */
 function Listen({ id, text }: { id: number; text: string }) {
   const { t } = useTranslation()
   const lang = useLang()
@@ -174,7 +174,7 @@ function Bubble({ children, className }: { children: ReactNode; className?: stri
   )
 }
 
-/** Mizon in a side panel. Its what-if answers rerun the calculators and change every figure in the report. */
+/** Centrix in a side panel. Its what-if answers rerun the calculators and change every figure in the report. */
 export function ChatSheet({
   businessId,
   open,
@@ -185,7 +185,7 @@ export function ChatSheet({
   businessId: string
   open: boolean
   onOpenChange: (open: boolean) => void
-  /** A question typed in the Ask Mizon bar: sent as soon as the chat is ready. */
+  /** A question typed in the Ask Centrix bar: sent as soon as the chat is ready. */
   initial?: string | null
   onInitialUsed?: () => void
 }) {
@@ -212,7 +212,7 @@ export function ChatSheet({
   )
 }
 
-/** Mizon as a view of the report: the same conversation, filling the content area. */
+/** Centrix as a view of the report: the same conversation, filling the content area. */
 export function ChatPanel({
   businessId,
   initial = null,
@@ -283,7 +283,7 @@ function Conversation({
     enabled: active,
   })
 
-  // Mizon's live work for the current answer.
+  // Centrix's live work for the current answer.
   useBusinessEvents(businessId, (event) => {
     if (event.type === 'run.started' && event.data.kind === 'chat') {
       setRunId(event.data.run_id)
@@ -335,7 +335,7 @@ function Conversation({
   const stillRunning = latest.data?.run?.status === 'running'
   const waiting = send.isPending || runId !== null || (stillRunning && messages.at(-1)?.role === 'user')
   const counting = lines.some((line) => line.kind === 'calc')
-  const mood: MizonMood = !available ? 'sleep' : waiting ? (counting ? 'count' : 'think') : cheer ? 'happy' : 'idle'
+  const mood: CentrixMood = !available ? 'sleep' : waiting ? (counting ? 'count' : 'think') : cheer ? 'happy' : 'idle'
 
   // Follow the conversation; a new answer is shown from its first line, not its last.
   const list = useRef<HTMLOListElement>(null)
@@ -380,7 +380,7 @@ function Conversation({
     <>
         <header className={cn('flex items-center gap-3 border-b border-line bg-white px-4 py-3', page ? 'sm:px-6' : 'sm:px-5')}>
           <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-wash">
-            <Mizon mood={mood} size={44} look="down" />
+            <Centrix mood={mood} size={44} look="down" />
           </span>
           <div className="min-w-0 flex-1">
             {page ? (
@@ -411,7 +411,7 @@ function Conversation({
           <div className={measure}>
           {ready && !available ? (
             <div className="flex flex-col items-center px-2 pt-6 text-center">
-              <Mizon mood="sleep" size={120} />
+              <Centrix mood="sleep" size={120} />
               <p className="mt-4 font-heading text-[1.15rem] font-semibold text-ink">{t('chat.unavailable.title')}</p>
               <p className="mt-2 max-w-[34ch] text-[0.92rem] leading-relaxed text-quiet">{t('chat.unavailable')}</p>
               <Link
@@ -504,7 +504,7 @@ function Conversation({
               {waiting && (
                 <li className="flex gap-2.5 pr-4" role="status">
                   <span className="grid size-9 shrink-0 place-items-center" aria-hidden="true">
-                    <Mizon mood={counting ? 'count' : 'think'} size={32} look="up" />
+                    <Centrix mood={counting ? 'count' : 'think'} size={32} look="up" />
                   </span>
                   <Bubble className="min-w-0 flex-1">
                     <p className="font-medium">

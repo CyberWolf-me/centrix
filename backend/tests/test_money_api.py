@@ -265,7 +265,7 @@ def test_approving_a_deposit_moves_the_money_and_undo_brings_it_back(client, sar
         proposal_id,
     )
     assert action["decided_by"] == "user" and action["can_undo"] is True
-    assert action["receipt"]["reference"].startswith("MZ-")
+    assert action["receipt"]["reference"].startswith("CX-")
     assert response.json()["proposal"]["status"] == "done"
     assert balances(client, sardor) == {"card": CARD - 4_000_000, "deposit": 4_000_000}
 

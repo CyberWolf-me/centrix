@@ -7,7 +7,7 @@ const map: Record<string, [string, string, string]> = {
   ],
   'map.suggest.pin': ['Taklif qilingan joy {n}', 'Предложенное место {n}', 'Suggested spot {n}'],
   'map.suggest.pinIn': ['Taklif qilingan joy {n}, {place}', 'Предложенное место {n}, {place}', 'Suggested spot {n}, {place}'],
-  'map.legend.suggested': ['Mizon taklif qilgan joylar', 'Места, которые предлагает Mizon', 'Spots Mizon suggests'],
+  'map.legend.suggested': ['Centrix taklif qilgan joylar', 'Места, которые предлагает Centrix', 'Spots Centrix suggests'],
   'map.legend.title': ['Xaritada', 'На карте', 'On the map'],
   'map.legend.spot': ['Sizning joyingiz', 'Ваше место', 'Your spot'],
   'map.legend.radius': ['{n} m doira', 'Круг {n} м', '{n} m circle'],

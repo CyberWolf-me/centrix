@@ -17,7 +17,7 @@ import { Card, Empty, ProposalRow, ShareBar, ViewHead } from './parts'
 
 const SWATCHES = ['bg-ink', 'bg-violet', 'bg-teal', 'bg-brand', 'bg-rose', 'bg-gold', 'bg-quiet']
 const PAGE = 10
-// What Mizon suggests about spending: subscriptions to drop, a cashback card.
+// What Centrix suggests about spending: subscriptions to drop, a cashback card.
 const RELATED: ActionType[] = ['cancel_subscription', 'order_card']
 
 function TxnRow({ txn, workspace }: { txn: Txn; workspace: WorkspaceData }) {

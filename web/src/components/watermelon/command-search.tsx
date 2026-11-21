@@ -1,4 +1,4 @@
-// Watermelon UI "command-search" (MIT), reshaped into a combobox on Mizon's tokens: a text
+// Watermelon UI "command-search" (MIT), reshaped into a combobox on Centrix's tokens: a text
 // field whose results drop down in sections, with keyboard navigation and a gliding highlight.
 
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'

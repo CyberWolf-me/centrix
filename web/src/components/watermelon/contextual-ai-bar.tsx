@@ -1,6 +1,6 @@
 // Contextual AI Bar, after Watermelon UI (MIT, registry.watermelon.sh/r/contextual-ai-bar),
-// reworked as the "Ask Mizon" bar docked at the foot of the report: one side holds a few quick
-// actions, the other a question for Mizon, and the bar morphs between them.
+// reworked as the "Ask Centrix" bar docked at the foot of the report: one side holds a few quick
+// actions, the other a question for Centrix, and the bar morphs between them.
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowUp, LayoutGrid } from 'lucide-react'
@@ -32,7 +32,7 @@ export function ContextualAIBar({
 }: {
   asking: boolean
   onAskingChange: (asking: boolean) => void
-  /** Mizon, small: the button that turns the bar into a question. */
+  /** Centrix, small: the button that turns the bar into a question. */
   avatar: ReactNode
   tools: BarTool[]
   value: string

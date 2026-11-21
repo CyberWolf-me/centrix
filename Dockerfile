@@ -1,4 +1,4 @@
-# Mizon in one image: the API, the calculators, PDF printing and the built web app.
+# Centrix in one image: the API, the calculators, PDF printing and the built web app.
 #   docker compose up --build      then open http://localhost:8000
 
 # 1. Build the web app.

@@ -1,4 +1,4 @@
-// The hexagon map (hexagon style, Mizon palette). Loaded on its own: MapLibre is large, so import
+// The hexagon map (hexagon style, Centrix palette). Loaded on its own: MapLibre is large, so import
 // `HexMap` from '@/components/map' (a lazy wrapper), not this file. See index.ts for the props.
 //
 // Layers, bottom to top: the calm basemap, residents per hexagon (sequential brand), the walking
@@ -485,7 +485,7 @@ export default function HexMap(props: HexMapProps) {
     pin.current = created
   }, [ready, lat, lon, layerKey, interactive, t])
 
-  // Mizon's suggested spots: numbered violet pins. A tap hands the index to the parent.
+  // Centrix's suggested spots: numbered violet pins. A tap hands the index to the parent.
   const suggestions = props.suggestions
   const suggestKey = (suggestions ?? []).map((s) => `${s.lat},${s.lon}`).join(';')
   useEffect(() => {

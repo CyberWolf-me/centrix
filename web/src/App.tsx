@@ -23,7 +23,7 @@ export default function App() {
         <Route path="/brand" element={<Brand />} />
         <Route path="/start" element={<Intake />} />
         <Route path="/b/:id/run" element={<Run />} />
-        {/* The money review: Mizon reads a statement, researches, counts and proposes. */}
+        {/* The money review: Centrix reads a statement, researches, counts and proposes. */}
         <Route path="/w/:id/run" element={<Canvas />} />
         {/* The workspace after a review: /w/:id, /spending, /savings, /loans, /taxes, /ledger, /cashflow, /actions. */}
         <Route path="/w/:id" element={<Workspace />}>

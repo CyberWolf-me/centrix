@@ -1,4 +1,4 @@
-"""The mandate: what Mizon may do alone, what it asks about, what it may never do."""
+"""The mandate: what Centrix may do alone, what it asks about, what it may never do."""
 
 import money_support as support
 import pytest

@@ -107,10 +107,10 @@ def _custom_view(ctx: ToolContext) -> dict | None:
         "activity": kind.activity,
         "competitor_categories": kind.competitors,
         "figure_sources": {name: kind.source_of(name) for name in FIGURES},
-        "left_to_you": kind.left_to_mizon(),
+        "left_to_you": kind.left_to_centrix(),
         "notes_to_check": [n.get(ctx.lang) or n["uz"] for n in kind.notes],
-        "note": "Mizon has no typical figures for this kind of business. A figure whose "
-        "source is 'rough' is the average of similar business types Mizon knows, not about "
+        "note": "Centrix has no typical figures for this kind of business. A figure whose "
+        "source is 'rough' is the average of similar business types Centrix knows, not about "
         "this business: research it and set it with set_figure_from_fact, or say in the text "
         "that it is a rough estimate. Never change a figure whose source is 'owner'. The notes "
         "to check are not verified: present them as things to check.",
@@ -152,7 +152,7 @@ def get_benchmarks(ctx: ToolContext, args: dict) -> dict:
         return {"available": False}
     if bench.get("rough"):
         note = (
-            "Rough: the average of business types Mizon knows with the same activity, not "
+            "Rough: the average of business types Centrix knows with the same activity, not "
             "figures about this business. Do not present them as typical for it."
         )
     else:
@@ -317,7 +317,7 @@ def _figure_patch(figure: str, value: float) -> dict:
 
 def set_figure_from_fact(ctx: ToolContext, args: dict) -> dict:
     """Put a researched figure into the calculations: only for a kind the owner named, only a
-    figure the owner left to Mizon, only from a fact recorded from a page, only plausible."""
+    figure the owner left to Centrix, only from a fact recorded from a page, only plausible."""
     if not ctx.business.custom_type:
         return {"set": False, "error": "Only for a business type the owner named."}
     kind = CustomType.model_validate(ctx.business.custom_type)
@@ -606,14 +606,14 @@ def custom_brief(ctx: ToolContext, web: bool) -> str:
         return ""
     left = custom["left_to_you"]
     text = (
-        f"\n\nThis business is a kind Mizon has no typical figures for: {custom['name']} "
+        f"\n\nThis business is a kind Centrix has no typical figures for: {custom['name']} "
         f"(the owner's words: {custom['owner_words']!r}). In get_plan, `custom_business` says "
         "where each figure comes from. "
     )
     if left and web:
         text += (
             f"The owner left these figures to you: {', '.join(left)}. Until you find them they "
-            "are a rough average of similar businesses Mizon knows, not about this business. "
+            "are a rough average of similar businesses Centrix knows, not about this business. "
             "Research them for this kind of business in Tashkent or Uzbekistan: the typical "
             "average bill (what one customer pays per visit or purchase), customers a day, the "
             "cost to start (equipment, fit-out, licences), and the monthly rent of suitable "
@@ -626,13 +626,13 @@ def custom_brief(ctx: ToolContext, web: bool) -> str:
         )
     elif left:
         text += (
-            f"The owner left these figures to Mizon: {', '.join(left)}. They are a rough "
-            "average of similar businesses Mizon knows: say so in the market section, and that "
+            f"The owner left these figures to Centrix: {', '.join(left)}. They are a rough "
+            "average of similar businesses Centrix knows: say so in the market section, and that "
             "the owner should replace them with real figures. "
         )
     if custom["notes_to_check"]:
         text += (
-            "Things the owner should check (from Mizon's description of this kind of "
+            "Things the owner should check (from Centrix's description of this kind of "
             "business, not verified): " + " ".join(custom["notes_to_check"]) + " Mention the "
             "ones that matter in `business` or `risks`, as things to check."
         )

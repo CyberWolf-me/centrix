@@ -1,5 +1,5 @@
 // The landing page, the intake conversation and the brand sheet. Each entry is
-// [Uzbek, Russian, English]. Mizon speaks in the first person, warmly and briefly, and calls
+// [Uzbek, Russian, English]. Centrix speaks in the first person, warmly and briefly, and calls
 // the reader "siz" / "вы".
 const start: Record<string, [string, string, string]> = {
   // ---------------------------------------------------------------- landing: hero
@@ -9,7 +9,7 @@ const start: Record<string, [string, string, string]> = {
     'AI analyst for small business',
   ],
   'start.title.a': ['Ochishdan oldin', 'Перед открытием', 'Before you open,'],
-  'start.title.b': ['Mizon bilan maslahatlashing', 'посоветуйтесь с Mizon', 'ask Mizon'],
+  'start.title.b': ['Centrix bilan maslahatlashing', 'посоветуйтесь с Centrix', 'ask Centrix'],
   'start.lead': [
     'Nima va qayerda ochishingizni ayting. Joy, bozor, soliq va kreditni tekshirib, bankka tayyor reja yozaman.',
     'Скажите, что и где открываете. Проверю место, рынок, налоги и кредит и напишу план для банка.',
@@ -44,11 +44,11 @@ const start: Record<string, [string, string, string]> = {
     'No match. You’ll pick it on the map next.',
   ],
 
-  // What Mizon says beside the prompt.
+  // What Centrix says beside the prompt.
   'start.say.hello': [
-    'Salom, men Mizon! Biznes turini tanlang va qayerda ekanini yozing.',
-    'Привет, я Mizon! Выберите вид бизнеса и напишите, где он будет.',
-    'Hi, I’m Mizon! Pick a kind of business and tell me where.',
+    'Salom, men Centrix! Biznes turini tanlang va qayerda ekanini yozing.',
+    'Привет, я Centrix! Выберите вид бизнеса и напишите, где он будет.',
+    'Hi, I’m Centrix! Pick a kind of business and tell me where.',
   ],
   'start.say.type': [
     '{type} — yaxshi tanlov! Qayerda bo‘ladi?',
@@ -77,9 +77,9 @@ const start: Record<string, [string, string, string]> = {
     'While you watch, I check the spot, read the sources, do the sums and write the plan. Every figure shows where it came from.',
   ],
   'start.canvas.label': [
-    'Mizon ishlayotgani: xarita, brauzer, kalkulyator va reja',
-    'Mizon за работой: карта, браузер, калькулятор и план',
-    'Mizon at work: map, browser, calculator and plan',
+    'Centrix ishlayotgani: xarita, brauzer, kalkulyator va reja',
+    'Centrix за работой: карта, браузер, калькулятор и план',
+    'Centrix at work: map, browser, calculator and plan',
   ],
   'start.canvas.map': ['Xarita · Chilonzor', 'Карта · Чиланзар', 'Map · Chilanzar'],
   'start.canvas.calc': ['Hisob', 'Расчёт', 'Sums'],
@@ -174,7 +174,7 @@ const start: Record<string, [string, string, string]> = {
     'Для владельцев малого бизнеса в Узбекистане.',
     'For small business owners in Uzbekistan.',
   ],
-  'start.footer.wake': ['Mizon’ni uyg‘otish', 'Разбудить Mizon', 'Wake Mizon up'],
+  'start.footer.wake': ['Centrix’ni uyg‘otish', 'Разбудить Centrix', 'Wake Centrix up'],
   'start.footer.awake': ['Uyg‘ondim! Boshlaymizmi?', 'Я тут! Начнём?', 'I’m up! Shall we start?'],
 
   // ---------------------------------------------------------------- intake
@@ -193,9 +193,9 @@ const start: Record<string, [string, string, string]> = {
   'intake.step.go': ['Boshlash', 'Старт', 'Start'],
 
   'intake.q.type': [
-    'Salom, men Mizon! Nima ochmoqchisiz?',
-    'Привет, я Mizon! Что вы открываете?',
-    'Hi, I’m Mizon! What are you opening?',
+    'Salom, men Centrix! Nima ochmoqchisiz?',
+    'Привет, я Centrix! Что вы открываете?',
+    'Hi, I’m Centrix! What are you opening?',
   ],
   'intake.q.typeHint': [
     'Eng yaqinini tanlang: odatiy raqamlarni o‘zim qo‘yaman.',
@@ -342,7 +342,7 @@ const start: Record<string, [string, string, string]> = {
   ],
 
   // ---------------------------------------------------------------- suggested spots (intake and report)
-  'spots.label': ['Mizon taklif qilgan joylar', 'Места, которые предлагает Mizon', 'Spots Mizon suggests'],
+  'spots.label': ['Centrix taklif qilgan joylar', 'Места, которые предлагает Centrix', 'Spots Centrix suggests'],
   'spots.n': ['{n}-joy', 'Место {n}', 'Spot {n}'],
   'spots.within': [
     'Har bir joydan {radius} m ichida. Raqobatchilar va odam olib keladigan joylar ochiq xaritalar bo‘yicha sanalgan.',
@@ -416,13 +416,13 @@ const start: Record<string, [string, string, string]> = {
 
   // ---------------------------------------------------------------- brand sheet
   'brand.kicker': ['Brend', 'Бренд', 'Brand'],
-  'brand.title': ['Mizon, agent', 'Mizon, агент', 'Mizon, the agent'],
+  'brand.title': ['Centrix, agent', 'Centrix, агент', 'Centrix, the agent'],
   'brand.lead': [
-    'Boshi ikki yumshoq cho‘qqili ko‘k qahramon: nomidagi “M”. Mizon — tarozi, shuning uchun ikki qo‘li tarozi pallalari. Ko‘zlari va og‘zi nima qilayotganini ko‘rsatadi.',
-    'Синий герой с двумя мягкими вершинами на голове: это «M» его имени. Mizon значит «весы», поэтому две его руки — чаши весов. Глаза и рот показывают, чем он занят.',
-    'A blue figure whose head rises in two soft peaks, the “M” of its name. Mizon means scales, so its two hands are the pans. Its eyes and mouth show what it’s doing.',
+    'Boshi ikki yumshoq cho‘qqili ko‘k qahramon. Ikki qo‘li tarozi pallalaridek ishlaydi: nimanidir o‘lchaganda biri ko‘tariladi, biri tushadi. Ko‘zlari va og‘zi nima qilayotganini ko‘rsatadi.',
+    'Синий герой с двумя мягкими вершинами на голове. Две его руки работают как чаши весов: когда он что-то взвешивает, одна поднимается, другая опускается. Глаза и рот показывают, чем он занят.',
+    'A blue figure whose head rises in two soft peaks. Its two hands work like the pans of a scale: one goes up and one down while it weighs something. Its eyes and mouth show what it’s doing.',
   ],
-  'brand.hello': ['Salom! Men Mizon.', 'Привет! Я Mizon.', 'Hi! I’m Mizon.'],
+  'brand.hello': ['Salom! Men Centrix.', 'Привет! Я Centrix.', 'Hi! I’m Centrix.'],
   'brand.moods': ['Kayfiyatlar', 'Настроения', 'Moods'],
   'brand.mood.idle': ['kutmoqda', 'ждёт', 'waiting'],
   'brand.mood.listen': ['tinglamoqda', 'слушает', 'listening'],
@@ -449,7 +449,7 @@ const start: Record<string, [string, string, string]> = {
     'Просто, тепло и коротко. Цифры стоят ровным столбцом.',
     'Plain, warm and short. Figures line up in columns.',
   ],
-  'brand.swatch.brand': ['brend, Mizon, asosiy tugma', 'бренд, Mizon, главная кнопка', 'brand, Mizon, main action'],
+  'brand.swatch.brand': ['brend, Centrix, asosiy tugma', 'бренд, Centrix, главная кнопка', 'brand, Centrix, main action'],
   'brand.swatch.violet': ['AI ishlayapti', 'AI за работой', 'the AI at work'],
   'brand.swatch.bright': ['brend to‘q fonda', 'бренд на тёмном', 'the brand on ink'],
   'brand.swatch.teal': ['Scout kursori', 'курсор Scout', 'the Scout cursor'],
@@ -460,9 +460,9 @@ const start: Record<string, [string, string, string]> = {
   'brand.swatch.loss': ['faqat zarar', 'только убыток', 'loss only'],
   'brand.swatch.gold': ['ogohlantirish, belgi bilan', 'внимание, со значком', 'caution, with an icon'],
 
-  // ---------------------------------------------------------------- telling Mizon by voice
+  // ---------------------------------------------------------------- telling Centrix by voice
   'start.voice.mic': ['Ovoz bilan', 'Голосом', 'Say it'],
-  'start.voice.label': ['Mizon’ga ovoz bilan aytib berish', 'Рассказать Mizon голосом', 'Tell Mizon by voice'],
+  'start.voice.label': ['Centrix’ga ovoz bilan aytib berish', 'Рассказать Centrix голосом', 'Tell Centrix by voice'],
   'start.voice.stop': ['Tayyor', 'Готово', 'Done'],
   'start.voice.busy': ['Yozyapman…', 'Записываю…', 'Writing…'],
   'start.voice.listening': [
@@ -506,7 +506,7 @@ const start: Record<string, [string, string, string]> = {
     'например, частная клиника, ателье, свадебный зал',
     'e.g. private clinic, tailoring, wedding hall',
   ],
-  'intake.custom.submit': ['Mizon’ga aytish', 'Сказать Mizon', 'Tell Mizon'],
+  'intake.custom.submit': ['Centrix’ga aytish', 'Сказать Centrix', 'Tell Centrix'],
   'intake.custom.reading': ['O‘ylayapman…', 'Думаю…', 'Thinking…'],
   'intake.custom.thinking': [
     'Bu qanday biznes ekanini va atrofda kimlar raqobatchi bo‘lishini o‘ylayapman…',
@@ -520,9 +520,9 @@ const start: Record<string, [string, string, string]> = {
   ],
   'intake.custom.goodToKnow': ['Bilish foydali (tekshirib ko‘ring)', 'Полезно знать (проверьте)', 'Good to know (please check)'],
   'intake.custom.dontKnow': [
-    'Bilmayman: Mizon topsin',
-    'Не знаю: пусть Mizon узнает',
-    'I don’t know: let Mizon find out',
+    'Bilmayman: Centrix topsin',
+    'Не знаю: пусть Centrix узнает',
+    'I don’t know: let Centrix find out',
   ],
   'intake.custom.findOut': ['Buni men izlab topaman', 'Это я найду сам', 'I’ll research this one'],
   'intake.custom.enter': ['O‘zim kiritaman', 'Введу сам', 'I’ll enter it'],
@@ -551,12 +551,12 @@ const start: Record<string, [string, string, string]> = {
     'Найду оставленные мне цифры с источниками, потом посчитаю прибыль.',
     'I’ll research the figures you left to me, with sources, and then work out the profit.',
   ],
-  'intake.a.findCost': ['narxini Mizon topadi', 'стоимость найдёт Mizon', 'cost: Mizon finds out'],
-  'intake.a.findCheck': ['chekni Mizon topadi', 'чек найдёт Mizon', 'bill: Mizon finds out'],
-  'intake.a.findCustomers': ['mijozlarni Mizon topadi', 'клиентов найдёт Mizon', 'customers: Mizon finds out'],
+  'intake.a.findCost': ['narxini Centrix topadi', 'стоимость найдёт Centrix', 'cost: Centrix finds out'],
+  'intake.a.findCheck': ['chekni Centrix topadi', 'чек найдёт Centrix', 'bill: Centrix finds out'],
+  'intake.a.findCustomers': ['mijozlarni Centrix topadi', 'клиентов найдёт Centrix', 'customers: Centrix finds out'],
   'intake.a.check': ['{check} so‘mlik chek', 'чек {check} сум', '{check} UZS bill'],
   'intake.a.customers': ['kuniga {customers} mijoz', '{customers} клиентов в день', '{customers} customers a day'],
-  'intake.brief.findOut': ['Mizon izlab topadi', 'найдёт Mizon', 'Mizon finds out'],
+  'intake.brief.findOut': ['Centrix izlab topadi', 'найдёт Centrix', 'Centrix finds out'],
   'intake.brief.afterResearch': [
     'Foyda va soliqni siz qoldirgan raqamlarni topgach hisoblayman.',
     'Прибыль и налоги посчитаю, когда найду оставленные мне цифры.',

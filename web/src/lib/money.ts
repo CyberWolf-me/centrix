@@ -1,5 +1,5 @@
 // The money engine's shapes and calls (docs/SPEC-money.md): a workspace, its ledger, the offers
-// found for it, the proposals Mizon makes and the actions it runs in the practice bank.
+// found for it, the proposals Centrix makes and the actions it runs in the practice bank.
 // Amounts are whole so'm; dates are ISO `YYYY-MM-DD`.
 
 import { ApiError, call, json, type Lang } from './api'

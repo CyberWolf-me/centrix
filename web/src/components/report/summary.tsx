@@ -1,11 +1,11 @@
-// The top of the report: who and where, Mizon's one note, and a bento of the answers
+// The top of the report: who and where, Centrix's one note, and a bento of the answers
 // (profit, break-even, tax, loan, competitors, the plan). Every figure is the calculators'.
 
 import { CircleCheck, TrendingDown, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Figure } from '@/components/app/figure'
-import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, CentrixSays, type CentrixMood } from '@/components/brand/centrix'
 import { TypeIcon } from '@/components/start/type-icon'
 import { rate } from '@/components/taxes/dates'
 import { TickMeter } from '@/components/watermelon/credit-usage-card'
@@ -30,7 +30,7 @@ const ORDER: ScenarioName[] = ['bad', 'expected', 'good']
 export function ReportHead({ view, typeName, place, tip }: { view: BusinessView; typeName: string; place: string; tip: Tip }) {
   const { t } = useTranslation()
   const watch = tip.tone === 'watch'
-  const mood: MizonMood = watch ? 'think' : 'happy'
+  const mood: CentrixMood = watch ? 'think' : 'happy'
   const go = useGoTo()
   return (
     <header className="grid items-end gap-x-10 gap-y-7 pb-8 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:pb-10">
@@ -52,8 +52,8 @@ export function ReportHead({ view, typeName, place, tip }: { view: BusinessView;
       </div>
 
       <section aria-label={t('overview.tip.label')} className="flex items-end gap-3">
-        <Mizon mood={mood} size={76} look="right" className="shrink-0" label="Mizon" />
-        <MizonSays tail="left" className="min-w-0 flex-1">
+        <Centrix mood={mood} size={76} look="right" className="shrink-0" label="Centrix" />
+        <CentrixSays tail="left" className="min-w-0 flex-1">
           <p aria-live="polite" className="text-[0.95rem] leading-relaxed text-ink">
             <span
               className={cn(
@@ -75,7 +75,7 @@ export function ReportHead({ view, typeName, place, tip }: { view: BusinessView;
               {t('report.tip.more', { n: tip.rest.length })}
             </button>
           )}
-        </MizonSays>
+        </CentrixSays>
       </section>
     </header>
   )

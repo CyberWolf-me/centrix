@@ -2,13 +2,13 @@ import { LoaderCircle, Plus } from 'lucide-react'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { cta, Notice } from '@/components/app/parts'
-import { Mizon, MizonSays } from '@/components/brand/mizon'
+import { Centrix, CentrixSays } from '@/components/brand/centrix'
 import type { BusinessView } from '@/lib/api'
 import { usePatchInputs } from '@/lib/business'
 import { money, number, parseNumber } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 
-/** No loan in the plan yet: Mizon says what the page would show, and the owner can add one here. */
+/** No loan in the plan yet: Centrix says what the page would show, and the owner can add one here. */
 export function EmptyLoan({ view }: { view: BusinessView }) {
   const { t } = useTranslation()
   const lang = useLang()
@@ -35,13 +35,13 @@ export function EmptyLoan({ view }: { view: BusinessView }) {
       <div className="relative grid gap-8 p-7 sm:p-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
         <div className="max-w-[40rem]">
           <div className="flex items-start gap-3 sm:gap-4">
-            <Mizon mood="idle" size={64} look="right" className="shrink-0" />
-            <MizonSays tail="left" className="min-w-0">
+            <Centrix mood="idle" size={64} look="right" className="shrink-0" />
+            <CentrixSays tail="left" className="min-w-0">
               <h2 className="text-[clamp(1.2rem,2vw,1.5rem)] font-semibold leading-snug text-ink">
                 {t('loanpage.empty.title')}
               </h2>
               <p className="mt-1.5 text-[0.98rem] leading-relaxed text-quiet">{t('loanpage.empty.text')}</p>
-            </MizonSays>
+            </CentrixSays>
           </div>
 
           {gap > 0 && (

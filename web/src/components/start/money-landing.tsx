@@ -1,5 +1,5 @@
-// Mizon's landing, in the same language as the opening assistant's page: a hero with one
-// prompt-like card (who it is for, the salary or the kind of business), Mizon beside it; a looping
+// Centrix's landing, in the same language as the opening assistant's page: a hero with one
+// prompt-like card (who it is for, the salary or the kind of business), Centrix beside it; a looping
 // canvas of the review at work; a bento of what you get; a dark last call; the fine print.
 
 import {
@@ -29,7 +29,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AgentCursor, type CursorRole } from '@/components/brand/cursor'
 import { Logo } from '@/components/brand/logo'
-import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
+import { Centrix, CentrixSays, type CentrixMood } from '@/components/brand/centrix'
 import { MerchantLogo } from '@/components/brand/merchant'
 import { FluidTabs } from '@/components/watermelon/fluid-tabs'
 import { compact, compactParts, money, number } from '@/lib/format'
@@ -59,9 +59,9 @@ function Bubble({ line, tail, className }: { line: string; tail: 'left' | 'botto
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.2 }}
         >
-          <MizonSays tail={tail} className="text-[0.95rem]">
+          <CentrixSays tail={tail} className="text-[0.95rem]">
             <span aria-live="polite">{line}</span>
-          </MizonSays>
+          </CentrixSays>
         </motion.div>
       </AnimatePresence>
     </div>
@@ -81,7 +81,7 @@ export function MoneyHero(props: {
   onExample: () => void
   exampleBusy: boolean
   failed: boolean
-  mood: MizonMood
+  mood: CentrixMood
   line: string
 }) {
   const { t } = useTranslation()
@@ -110,7 +110,7 @@ export function MoneyHero(props: {
         <p className="mt-5 max-w-[58ch] text-[1.05rem] leading-relaxed text-quiet sm:text-[1.12rem]">{t('home.l.lead')}</p>
 
         <div className="mt-6 flex items-end gap-2 lg:hidden">
-          <Mizon mood={props.mood} size={84} look="up" className="-mb-2 shrink-0" />
+          <Centrix mood={props.mood} size={84} look="up" className="-mb-2 shrink-0" />
           <Bubble line={props.line} className="mb-6" tail="left" />
         </div>
 
@@ -237,7 +237,7 @@ export function MoneyHero(props: {
         <div className="sticky top-24 flex flex-col items-center pt-40">
           <div className="pointer-events-none absolute top-44 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand-bright)_22%,transparent),transparent_65%)]" />
           <Bubble line={props.line} tail="bottom" className="relative mb-3 -ml-10 w-[16.5rem]" />
-          <Mizon mood={props.mood} size={248} look="follow" className="relative" />
+          <Centrix mood={props.mood} size={248} look="follow" className="relative" />
         </div>
       </div>
     </section>
@@ -258,7 +258,7 @@ export function SectionHead({ kicker, title, lead }: { kicker: string; title: st
 
 type Phase = 0 | 1 | 2 | 3 | 4
 const STEP_MS = 3200
-const PHASES: { mood: MizonMood; log: string }[] = [
+const PHASES: { mood: CentrixMood; log: string }[] = [
   { mood: 'read', log: 'home.l.log.read' },
   { mood: 'search', log: 'home.l.log.banks' },
   { mood: 'count', log: 'home.l.log.count' },
@@ -274,7 +274,7 @@ interface Layout {
   web: Box
   calc: Box
   card: Box
-  mizon: { x: number; y: number; size: number; bubble: boolean }
+  centrix: { x: number; y: number; size: number; bubble: boolean }
   cursors: Record<Exclude<CursorRole, 'writer'>, [number, number][]>
 }
 
@@ -285,7 +285,7 @@ const WIDE: Layout = {
   web: { x: 504, y: 32, w: 360, h: 236 },
   calc: { x: 896, y: 32, w: 192, h: 262 },
   card: { x: 504, y: 300, w: 300, h: 230 },
-  mizon: { x: 860, y: 372, size: 150, bubble: true },
+  centrix: { x: 860, y: 372, size: 150, bubble: true },
   cursors: {
     analyst: [
       [300, 210],
@@ -318,7 +318,7 @@ const NARROW: Layout = {
   web: { x: 12, y: 236, w: 200, h: 150 },
   calc: { x: 224, y: 236, w: 124, h: 150 },
   card: { x: 12, y: 398, w: 200, h: 150 },
-  mizon: { x: 222, y: 404, size: 128, bubble: false },
+  centrix: { x: 222, y: 404, size: 128, bubble: false },
   cursors: {
     analyst: [
       [200, 120],
@@ -608,13 +608,13 @@ export function MoneyCanvas() {
             <Win box={layout.card} title={t('home.l.win.suggestion')} icon={<Sparkles className="size-3.5" />} live={phase === 3} done={phase > 3}>
               <CardBody on={phase === 3} done={phase > 3} />
             </Win>
-            <div className="absolute" style={{ left: layout.mizon.x, top: layout.mizon.y }}>
-              {layout.mizon.bubble && (
-                <MizonSays tail="bottom" className="absolute bottom-[calc(100%-0.25rem)] left-2 w-60 text-[13px]">
+            <div className="absolute" style={{ left: layout.centrix.x, top: layout.centrix.y }}>
+              {layout.centrix.bubble && (
+                <CentrixSays tail="bottom" className="absolute bottom-[calc(100%-0.25rem)] left-2 w-60 text-[13px]">
                   {t(log)}
-                </MizonSays>
+                </CentrixSays>
               )}
-              <Mizon mood={mood} size={layout.mizon.size} />
+              <Centrix mood={mood} size={layout.centrix.size} />
             </div>
             <AgentCursor role="analyst" label={t('money.cursor.analyst')} x={layout.cursors.analyst[phase][0]} y={layout.cursors.analyst[phase][1]} />
             <AgentCursor role="scout" label={t('money.cursor.scout')} x={layout.cursors.scout[phase][0]} y={layout.cursors.scout[phase][1]} />
@@ -890,13 +890,13 @@ export function MoneyFooter({ onGo }: { onGo: () => void }) {
                   exit={{ opacity: 0, y: 6, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <MizonSays tail="right" className="text-[0.92rem]">
+                  <CentrixSays tail="right" className="text-[0.92rem]">
                     {t('start.footer.awake')}
-                  </MizonSays>
+                  </CentrixSays>
                 </motion.div>
               )}
             </AnimatePresence>
-            <Mizon mood={awake ? 'happy' : 'sleep'} size={170} look={awake ? 'left' : 'center'} />
+            <Centrix mood={awake ? 'happy' : 'sleep'} size={170} look={awake ? 'left' : 'center'} />
           </div>
         </div>
       </div>

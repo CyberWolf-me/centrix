@@ -18,7 +18,7 @@ import { ICONS, SectionHead, Window } from './kit'
 
 const SCENARIOS: ScenarioName[] = ['bad', 'expected', 'good']
 
-/* ------------------------------------------------------------------ Mizon's note */
+/* ------------------------------------------------------------------ Centrix's note */
 
 export interface Tip {
   tone: 'watch' | 'good'
@@ -27,7 +27,7 @@ export interface Tip {
 }
 
 /**
- * The one thing Mizon says first: the most important warning the calculators raised, or, when
+ * The one thing Centrix says first: the most important warning the calculators raised, or, when
  * there is none, how far the expected day is above break-even. The wording is the server's (risk.*).
  */
 export function useTip(view: BusinessView, customers: number): Tip {
@@ -388,7 +388,7 @@ export function MoneySection({ view, number: n }: { view: BusinessView; number: 
   const a = view.inputs.assumptions
   const expected = scenario(view, 'expected')
 
-  // Mizon moves at once; the server is asked only when the hand rests.
+  // Centrix moves at once; the server is asked only when the hand rests.
   const [dragged, setDragged] = useState<number | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])

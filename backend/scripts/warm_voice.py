@@ -1,11 +1,11 @@
-"""Speak every line Mizon says on the research screen of "See an example", ahead of time.
+"""Speak every line Centrix says on the research screen of "See an example", ahead of time.
 
     uv run python scripts/warm_voice.py            # all three languages
     uv run python scripts/warm_voice.py en         # one language
     uv run python scripts/warm_voice.py --dry-run  # print the lines, call nothing
     uv run python scripts/warm_voice.py --voices   # list the account's voices per language
 
-The research screen (web/src/pages/Run.tsx, `spoken`) says Mizon's lines aloud, and the
+The research screen (web/src/pages/Run.tsx, `spoken`) says Centrix's lines aloud, and the
 server caches each spoken line by its exact text (app/voice.py). So the lines
 are worked out here exactly as the screen builds them:
 
@@ -13,10 +13,10 @@ are worked out here exactly as the screen builds them:
    process, on an in-memory database, through the same pipeline as on the server (the same
    events, the same saved sections and number checks), with no pauses;
 2. its events become beats as in web/src/components/run/model.ts (`beatsOf`, `beatType`);
-3. each beat becomes the line Mizon says aloud as in Run.tsx's `spoken` (less than the
+3. each beat becomes the line Centrix says aloud as in Run.tsx's `spoken` (less than the
    bubble shows: no search query or web address is ever read out), with the words read from
    web/src/locales/run.ts, plus the fixed lines (start, thinking, final checks, done), each
-   with Mizon's mood for that beat (Run.tsx's `mood`), which sets the tone.
+   with Centrix's mood for that beat (Run.tsx's `mood`), which sets the tone.
 
 Then each line goes through `voice.speak`, which generates it once (VoiceLab) and keeps the
 WAV under data/voice. If Run.tsx's `spoken` changes, change `say_lines` below with it.
@@ -123,7 +123,7 @@ MOOD_OF = {
 
 _CYRILLIC = re.compile(r"[\u0400-\u04FF]")
 _ADDRESS = re.compile(r"[a-z0-9-]+\.[a-z]{2,}", re.IGNORECASE)
-# The lines Mizon says while the model thinks that carry no figure (run.wait.*).
+# The lines Centrix says while the model thinks that carry no figure (run.wait.*).
 WAIT_KEYS = (
     "page.1",
     "page.2",
@@ -146,7 +146,7 @@ def say_lines(
 ) -> list[tuple[str, str]]:
     """Every (line, mood) Run.tsx's `spoken` and `mood` can give for this run, without repeats.
 
-    Aloud Mizon says less than its bubble shows: a search and a page read get a plain line (no
+    Aloud Centrix says less than its bubble shows: a search and a page read get a plain line (no
     query, no address), search results, a page being opened and a saved section pass in
     silence, and a line that would not read well in this language is left out."""
     w = words(lang)
@@ -253,13 +253,13 @@ def main(argv: list[str]) -> int:
             print("No VOICELAB_API_KEY in backend/.env: add it to list the voices.")
             return 0
         for lang in LANGS:
-            print(f"{lang}: Mizon uses {voice.voice_for(lang)}")
+            print(f"{lang}: Centrix uses {voice.voice_for(lang)}")
             for v in voice.voices(lang):
                 print(f"  {v['id']}  {v.get('name', '')}  {v.get('gender') or ''}")
         return 0
     dry = "--dry-run" in argv
     if not dry and not voice.available():
-        print("No VOICELAB_API_KEY in backend/.env: Mizon's voice is off, nothing to warm.")
+        print("No VOICELAB_API_KEY in backend/.env: Centrix's voice is off, nothing to warm.")
         return 0
     langs = [a for a in argv if a in LANGS] or list(LANGS)
     recording._pause = lambda seconds: None

@@ -1,6 +1,6 @@
 """The mandate of a workspace: one rule per kind of action.
 
-`auto`: Mizon may do it without asking, up to `limit` so'm (above the limit it asks);
+`auto`: Centrix may do it without asking, up to `limit` so'm (above the limit it asks);
 `ask`: it always asks; `never`: it may not do it at all, even when the user presses approve.
 The defaults (docs/SPEC-money.md, section 6) are written the first time a workspace's mandate
 is read. Nothing here commits: the caller's transaction does.

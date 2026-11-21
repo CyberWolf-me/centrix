@@ -1,1 +1,1 @@
-"""Proposals: what Mizon suggests doing, as the user sees it and decides on it."""
+"""Proposals: what Centrix suggests doing, as the user sees it and decides on it."""

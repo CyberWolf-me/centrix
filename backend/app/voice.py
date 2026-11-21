@@ -1,6 +1,6 @@
-"""Mizon's voice: VoiceLab text to speech (docs.voicelab.uz), cached on disk.
+"""Centrix's voice: VoiceLab text to speech (docs.voicelab.uz), cached on disk.
 
-`speak(text, lang, mood)` returns a WAV file (mono, 24 kHz, 16-bit) of Mizon saying `text`
+`speak(text, lang, mood)` returns a WAV file (mono, 24 kHz, 16-bit) of Centrix saying `text`
 in the tone of its mood. A line is generated once: the file is kept under `voice_cache_dir`,
 named by a hash of the language, voice, model, speed and the exact text sent (with its tag),
 and every later request for the same line is that file.
@@ -47,14 +47,14 @@ log = logging.getLogger(__name__)
 # Our language codes and VoiceLab's. They are the same (ISO 639-1) in VoiceLab's catalog
 # (GET /v1/tts/languages); the map is here so a different spelling is one line to change.
 LANG_CODES = {"uz": "uz", "ru": "ru", "en": "en"}
-# The voice Mizon uses per language when VOICELAB_VOICE_<LANG> is not set (chosen by ear
+# The voice Centrix uses per language when VOICELAB_VOICE_<LANG> is not set (chosen by ear
 # from the account's catalog). An id that is gone falls back to the first listed voice.
 DEFAULT_VOICES: dict[str, str] = {
     "uz": "voice_fa56cecf-9b0b-45ba-9ec3-494efb5b301f",  # Javohir, bright presenter
     "ru": "voice_e8c31d6c-06c9-40d5-9a9c-5ce6962b2be0",  # Maksim, reflective narrator
     "en": "voice_ba626fc6-18c5-408f-8376-d49b95047bd7",  # Theo, upbeat explainer
 }
-# Mizon's moods (web/src/components/brand/mizon.tsx) as a voice: the speech tags said at the
+# Centrix's moods (web/src/components/brand/centrix.tsx) as a voice: the speech tags said at the
 # start of the line (Lison v2), and the speed. "idle" is the greeting at the start of a run;
 # "listen" reads a chat answer.
 MOOD_STYLE: dict[str, tuple[tuple[str, ...], float]] = {
@@ -263,7 +263,7 @@ def voices(lang: str) -> list[dict]:
 
 
 def voice_for(lang: str) -> str:
-    """The voice id Mizon speaks `lang` with."""
+    """The voice id Centrix speaks `lang` with."""
     settings = get_settings()
     chosen = getattr(settings, f"voicelab_voice_{lang}", None) or DEFAULT_VOICES.get(lang)
     if chosen:
@@ -388,7 +388,7 @@ def _save(path: Path, audio: bytes) -> None:
 
 
 def speak(text: str, lang: str, mood: str = "listen") -> Path:
-    """The WAV file of Mizon saying `text` in `lang` in the tone of `mood`, made once."""
+    """The WAV file of Centrix saying `text` in `lang` in the tone of `mood`, made once."""
     settings = get_settings()
     text = normal_text(text, lang)
     if not text or len(text) > MAX_TEXT:

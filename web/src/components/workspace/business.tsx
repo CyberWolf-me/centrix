@@ -1,5 +1,5 @@
 // A business's main screen, a bento of cards: the month in four figures, money in and out by
-// month, the voice accountant, the tax due, Mizon's suggestions, who owes and the health score.
+// month, the voice accountant, the tax due, Centrix's suggestions, who owes and the health score.
 
 import { ArrowDownLeft, ArrowRight, ArrowUpRight, CircleAlert, Landmark, Percent, Wallet } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'

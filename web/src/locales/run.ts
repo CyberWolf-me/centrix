@@ -1,19 +1,19 @@
-// The research screen (Mizon v2): Mizon's canvas with the map, the browser, the console, the
-// findings and the plan. Mizon speaks in the first person, warmly and briefly.
+// The research screen (Centrix v2): Centrix's canvas with the map, the browser, the console, the
+// findings and the plan. Centrix speaks in the first person, warmly and briefly.
 // Each entry is [Uzbek, Russian, English].
 const run: Record<string, [string, string, string]> = {
-  'run.heading': ['Mizon biznesingizni o‘rganyapti', 'Mizon изучает ваш бизнес', 'Mizon is researching your business'],
+  'run.heading': ['Centrix biznesingizni o‘rganyapti', 'Centrix изучает ваш бизнес', 'Centrix is researching your business'],
   'run.language': ['Til', 'Язык', 'Language'],
   'run.live': ['Jonli', 'В эфире', 'Live'],
   'run.otherLang': ['Ish tili: {language}', 'Язык запуска: {language}', 'Run language: {language}'],
   'run.replay': ['Haqiqiy ishning yozuvi', 'Запись реального запуска', 'Replay of a real run'],
   'run.replay.title': [
-    'Mizon’ning haqiqiy ishi yozib olingan: o‘sha qadamlar, manbalar va vaqt.',
-    'Запись настоящей работы Mizon: те же шаги, источники и время.',
-    'A recording of a real Mizon run: the same steps, sources and timing.',
+    'Centrix’ning haqiqiy ishi yozib olingan: o‘sha qadamlar, manbalar va vaqt.',
+    'Запись настоящей работы Centrix: те же шаги, источники и время.',
+    'A recording of a real Centrix run: the same steps, sources and timing.',
   ],
   'run.skip': ['Hisobotga o‘tish', 'Перейти к отчёту', 'Skip to the report'],
-  'run.voice': ['Mizon ovozi', 'Голос Mizon', 'Mizon’s voice'],
+  'run.voice': ['Centrix ovozi', 'Голос Centrix', 'Centrix’s voice'],
   'run.voice.mute': ['Ovozni o‘chirish', 'Выключить голос', 'Turn the voice off'],
   'run.voice.unmute': ['Ovozni yoqish', 'Включить голос', 'Turn the voice on'],
   'run.stat.elapsed': ['Vaqt', 'Время', 'Time'],
@@ -35,7 +35,7 @@ const run: Record<string, [string, string, string]> = {
   'run.win.console': ['Jurnal', 'Журнал', 'Console'],
   'run.win.findings': ['Topilmalar', 'Находки', 'Findings'],
   'run.win.plan': ['Biznes-reja', 'Бизнес-план', 'Business plan'],
-  'run.follow': ['← Mizon bilan birga kuzatish', '← Следить за Mizon', '← Follow Mizon'],
+  'run.follow': ['← Centrix bilan birga kuzatish', '← Следить за Centrix', '← Follow Centrix'],
 
   'run.map.idle': ['Joyingiz', 'Ваше место', 'Your spot'],
   'run.map.counting': ['Raqobatchilarni sanayapman · {n}/{total}', 'Считаю конкурентов · {n}/{total}', 'Counting competitors · {n}/{total}'],
@@ -43,7 +43,7 @@ const run: Record<string, [string, string, string]> = {
   'run.map.none': ['Xaritada joy belgilanmagan', 'Место на карте не отмечено', 'No spot marked on the map'],
 
   'run.browser.newtab': ['Yangi oyna', 'Новая вкладка', 'New tab'],
-  'run.browser.ready': ['Mizon ishga tayyor', 'Mizon готов к работе', 'Mizon is ready'],
+  'run.browser.ready': ['Centrix ishga tayyor', 'Centrix готов к работе', 'Centrix is ready'],
   'run.browser.searching': ['Qidiryapman…', 'Ищу…', 'Searching…'],
   'run.browser.results': ['{n} ta natija', 'Результатов: {n}', '{n} results'],
   'run.browser.noresults': ['Hech narsa topilmadi', 'Ничего не нашлось', 'Nothing found'],
@@ -104,7 +104,7 @@ const run: Record<string, [string, string, string]> = {
   'run.plan.checked': ['{n} ta raqam tekshirildi', 'проверено цифр: {n}', '{n} figures checked'],
   'run.plan.checkedNone': ['tekshirildi', 'проверено', 'checked'],
 
-  // What Mizon says (and speaks, in the tone of its mood) on the research screen. Short, so
+  // What Centrix says (and speaks, in the tone of its mood) on the research screen. Short, so
   // each takes 2-4 s to say; the bubble shows exactly the spoken words. Figures come only
   // through the parameters. backend/scripts/warm_voice.py reads these to pre-record the example.
   'run.say.start': [
@@ -142,7 +142,7 @@ const run: Record<string, [string, string, string]> = {
     '«{title}» готов, проверено цифр: {n}.',
     '“{title}” done, {n} figures checked.',
   ],
-  // The run's own lines, in Mizon's words, when the screen is in another language than the run.
+  // The run's own lines, in Centrix's words, when the screen is in another language than the run.
   'run.say.site.any': ['Joyingiz atrofini xaritada ko‘ryapman.', 'Смотрю на карте, что вокруг вашего места.', 'I’m looking at the map around your spot.'],
   'run.say.note.any': ['Keyingi qadamni rejalashtiryapman.', 'Планирую следующий шаг.', 'Planning the next step.'],
   'run.say.calc.any': ['Hisob-kitoblarga qarayapman.', 'Сверяюсь с расчётами.', 'Checking the calculations.'],

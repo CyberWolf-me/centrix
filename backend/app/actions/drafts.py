@@ -205,9 +205,9 @@ class PrepareDeclaration(Action):
             [
                 pick(
                     lang,
-                    "Mizon tayyorladi. Soliq idorasiga yuborilmagan: uni o'zingiz topshirasiz.",
-                    "Подготовил Mizon. В налоговую не отправлено: вы подаёте сами.",
-                    "Prepared by Mizon. Not sent to the tax office: you file it yourself.",
+                    "Centrix tayyorladi. Soliq idorasiga yuborilmagan: uni o'zingiz topshirasiz.",
+                    "Подготовил Centrix. В налоговую не отправлено: вы подаёте сами.",
+                    "Prepared by Centrix. Not sent to the tax office: you file it yourself.",
                 )
             ]
         )

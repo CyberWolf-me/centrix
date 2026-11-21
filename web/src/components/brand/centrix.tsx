@@ -1,14 +1,14 @@
-// Mizon, the agent: a soft blue figure whose head rises in two rounded peaks, the "M" of its
-// name. "Mizon" means scales, so its two small floating hands are the pans: level at rest, one up
+// Centrix, the agent: a soft blue figure whose head rises in two rounded peaks, the "M" of its
+// name. "Centrix" means scales, so its two small floating hands are the pans: level at rest, one up
 // and one down while it weighs something. The hands hold what it is working with; the eyes, the
 // mouth and the peaks change with the mood.
 // Everything is one SVG, coloured from the tokens (--brand...), so a recolour is a token change.
-// Motion is CSS (the `mizon` block in index.css) and stops when the visitor prefers reduced motion.
+// Motion is CSS (the `centrix` block in index.css) and stops when the visitor prefers reduced motion.
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-export type MizonMood =
+export type CentrixMood =
   | 'idle'
   | 'listen'
   | 'search'
@@ -20,7 +20,7 @@ export type MizonMood =
   | 'celebrate'
   | 'sleep'
 
-export type MizonLook = 'left' | 'right' | 'up' | 'down' | 'center' | 'follow' | { x: number; y: number }
+export type CentrixLook = 'left' | 'right' | 'up' | 'down' | 'center' | 'follow' | { x: number; y: number }
 
 type Point = [number, number]
 
@@ -36,7 +36,7 @@ const BODY = 'M32 96 C32 76 33 64 37 56 C46 51 64 52.5 80 52.5 C96 52.5 114 51 1
 const PEAK = 'M34 68 C34 48 42 32 55 32 C67 32 73 46 76 66 Z'
 
 // Where the two hands rest per mood: [left, right], in SVG units.
-const HANDS: Record<MizonMood, [Point, Point]> = {
+const HANDS: Record<CentrixMood, [Point, Point]> = {
   idle: [[26, 104], [134, 104]],
   listen: [[30, 78], [134, 106]],
   search: [[28, 106], [126, 84]],
@@ -49,7 +49,7 @@ const HANDS: Record<MizonMood, [Point, Point]> = {
   sleep: [[34, 118], [126, 118]],
 }
 
-function lookOffset(look: MizonLook | undefined): Point {
+function lookOffset(look: CentrixLook | undefined): Point {
   if (!look || look === 'center' || look === 'follow') return [0, 0]
   if (look === 'left') return [-1, 0]
   if (look === 'right') return [1, 0]
@@ -84,7 +84,7 @@ function useFollow(enabled: boolean, ref: React.RefObject<SVGSVGElement | null>)
   return at
 }
 
-function Eye({ x, mood, look }: { x: number; mood: MizonMood; look: Point }) {
+function Eye({ x, mood, look }: { x: number; mood: CentrixMood; look: Point }) {
   if (mood === 'happy' || mood === 'celebrate') {
     return <path d={`M${x - 9} 90 Q${x} 75 ${x + 9} 90`} fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" />
   }
@@ -93,10 +93,10 @@ function Eye({ x, mood, look }: { x: number; mood: MizonMood; look: Point }) {
   }
   const tall = mood === 'listen' ? 13 : mood === 'read' || mood === 'write' || mood === 'count' ? 10 : 11.5
   return (
-    <g className="mizon-eye">
+    <g className="centrix-eye">
       <ellipse cx={x} cy="86" rx="10" ry={tall} fill="#fff" />
-      {/* The pupil turns towards what Mizon looks at. */}
-      <g className="mizon-move" style={{ transform: `translate(${look[0] * 3.4}px, ${look[1] * 3.6}px)` }}>
+      {/* The pupil turns towards what Centrix looks at. */}
+      <g className="centrix-move" style={{ transform: `translate(${look[0] * 3.4}px, ${look[1] * 3.6}px)` }}>
         <circle cx={x} cy="87" r="5.8" fill={INK} />
         <circle cx={x - 2} cy="84.6" r="2" fill="#fff" />
       </g>
@@ -104,7 +104,7 @@ function Eye({ x, mood, look }: { x: number; mood: MizonMood; look: Point }) {
   )
 }
 
-function Mouth({ mood, voice }: { mood: MizonMood; voice?: number }) {
+function Mouth({ mood, voice }: { mood: CentrixMood; voice?: number }) {
   if (voice !== undefined && voice > 0) {
     return <ellipse cx="80" cy="106" rx="6.5" ry={2 + Math.min(1, voice) * 6} fill={FACE} />
   }
@@ -118,8 +118,8 @@ function Mouth({ mood, voice }: { mood: MizonMood; voice?: number }) {
 
 function Hand({ at, side, className }: { at: Point; side: 'l' | 'r'; className?: string }) {
   return (
-    <g className="mizon-move" style={{ transform: `translate(${at[0]}px, ${at[1]}px)` }}>
-      <g className={cn(side === 'l' ? 'mizon-hand-l' : 'mizon-hand-r', className)}>
+    <g className="centrix-move" style={{ transform: `translate(${at[0]}px, ${at[1]}px)` }}>
+      <g className={cn(side === 'l' ? 'centrix-hand-l' : 'centrix-hand-r', className)}>
         <circle r="9.5" fill={BRAND_BRIGHT} stroke={BRAND_STRONG} strokeOpacity="0.6" strokeWidth="1.5" />
         <circle cx="-2.5" cy="-3" r="3" fill="#fff" opacity="0.55" />
       </g>
@@ -127,11 +127,11 @@ function Hand({ at, side, className }: { at: Point; side: 'l' | 'r'; className?:
   )
 }
 
-/** What Mizon holds or shows for a mood. Drawn over the body, under the hands. */
-function Prop({ mood }: { mood: MizonMood }) {
+/** What Centrix holds or shows for a mood. Drawn over the body, under the hands. */
+function Prop({ mood }: { mood: CentrixMood }) {
   if (mood === 'search') {
     return (
-      <g className="mizon-lens">
+      <g className="centrix-lens">
         <line x1="136" y1="78" x2="147" y2="92" stroke={INK} strokeWidth="5" strokeLinecap="round" />
         <circle cx="126" cy="64" r="15" fill="#fff" fillOpacity="0.55" stroke={INK} strokeWidth="4.5" />
         <path d="M117 60 Q121 53 128 53" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
@@ -142,7 +142,7 @@ function Prop({ mood }: { mood: MizonMood }) {
     return (
       <g>
         <rect x="54" y="112" width="52" height="40" rx="6" fill="#fff" stroke="var(--color-line)" strokeWidth="1.5" />
-        <rect className="mizon-readline" x="60" y="119" width="40" height="6" rx="3" fill="var(--color-violet)" opacity="0.28" />
+        <rect className="centrix-readline" x="60" y="119" width="40" height="6" rx="3" fill="var(--color-violet)" opacity="0.28" />
         {[122, 130, 138, 146].map((y, i) => (
           <line key={y} x1="61" x2={i === 3 ? 84 : 99} y1={y} y2={y} stroke={INK} strokeOpacity="0.5" strokeWidth="2.4" strokeLinecap="round" />
         ))}
@@ -152,9 +152,9 @@ function Prop({ mood }: { mood: MizonMood }) {
   if (mood === 'think') {
     return (
       <g fill="var(--color-violet)">
-        <circle className="mizon-ping" cx="122" cy="44" r="4" />
-        <circle className="mizon-ping" cx="133" cy="31" r="5.5" style={{ animationDelay: '0.25s' }} />
-        <circle className="mizon-ping" cx="146" cy="15" r="7" style={{ animationDelay: '0.5s' }} />
+        <circle className="centrix-ping" cx="122" cy="44" r="4" />
+        <circle className="centrix-ping" cx="133" cy="31" r="5.5" style={{ animationDelay: '0.25s' }} />
+        <circle className="centrix-ping" cx="146" cy="15" r="7" style={{ animationDelay: '0.5s' }} />
       </g>
     )
   }
@@ -166,7 +166,7 @@ function Prop({ mood }: { mood: MizonMood }) {
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <rect
             key={i}
-            className={i === 1 || i === 3 ? 'mizon-key' : undefined}
+            className={i === 1 || i === 3 ? 'centrix-key' : undefined}
             style={i === 3 ? { animationDelay: '0.5s' } : undefined}
             x={62 + (i % 3) * 13}
             y={131 + Math.floor(i / 3) * 10}
@@ -185,7 +185,7 @@ function Prop({ mood }: { mood: MizonMood }) {
       <g>
         <rect x="60" y="118" width="46" height="34" rx="6" fill="#fff" stroke="var(--color-line)" strokeWidth="1.5" />
         <path
-          className="mizon-scribble"
+          className="centrix-scribble"
           d="M66 130 q5 -7 10 0 t10 0 t10 0 M66 142 q5 -7 10 0 t10 0"
           fill="none"
           stroke="var(--color-violet)"
@@ -193,7 +193,7 @@ function Prop({ mood }: { mood: MizonMood }) {
           strokeLinecap="round"
           pathLength="100"
         />
-        <g className="mizon-pen">
+        <g className="centrix-pen">
           <path d="M102 132 L124 108 L130 114 L108 138 Z" fill={INK} />
           <path d="M102 132 L108 138 L100 141 Z" fill="var(--color-gold)" />
         </g>
@@ -203,16 +203,16 @@ function Prop({ mood }: { mood: MizonMood }) {
   if (mood === 'listen') {
     return (
       <g fill="none" stroke="var(--color-violet)" strokeWidth="3.5" strokeLinecap="round">
-        <path className="mizon-ping" d="M22 66 Q16 78 22 90" />
-        <path className="mizon-ping" d="M13 58 Q3 78 13 98" style={{ animationDelay: '0.3s' }} />
+        <path className="centrix-ping" d="M22 66 Q16 78 22 90" />
+        <path className="centrix-ping" d="M13 58 Q3 78 13 98" style={{ animationDelay: '0.3s' }} />
       </g>
     )
   }
   if (mood === 'happy') {
     return (
       <g fill="var(--color-gold)">
-        <path className="mizon-pop" d="M136 44 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" />
-        <path className="mizon-pop" d="M24 50 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" style={{ animationDelay: '0.15s' }} />
+        <path className="centrix-pop" d="M136 44 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" />
+        <path className="centrix-pop" d="M24 50 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" style={{ animationDelay: '0.15s' }} />
       </g>
     )
   }
@@ -230,9 +230,9 @@ function Prop({ mood }: { mood: MizonMood }) {
       <g>
         {bits.map(([x, y, fill, delay], i) =>
           i % 2 ? (
-            <circle key={i} className="mizon-confetti" cx={x} cy={y} r="3.4" fill={fill} style={{ animationDelay: `${delay}s` }} />
+            <circle key={i} className="centrix-confetti" cx={x} cy={y} r="3.4" fill={fill} style={{ animationDelay: `${delay}s` }} />
           ) : (
-            <rect key={i} className="mizon-confetti" x={x - 3} y={y - 3} width="6.5" height="6.5" rx="1.5" fill={fill} style={{ animationDelay: `${delay}s` }} />
+            <rect key={i} className="centrix-confetti" x={x - 3} y={y - 3} width="6.5" height="6.5" rx="1.5" fill={fill} style={{ animationDelay: `${delay}s` }} />
           ),
         )}
       </g>
@@ -241,8 +241,8 @@ function Prop({ mood }: { mood: MizonMood }) {
   if (mood === 'sleep') {
     return (
       <g fill="var(--color-quiet)" fontFamily="var(--font-display)" fontWeight="700">
-        <text className="mizon-z" x="118" y="46" fontSize="15">z</text>
-        <text className="mizon-z mizon-z2" x="131" y="29" fontSize="20">z</text>
+        <text className="centrix-z" x="118" y="46" fontSize="15">z</text>
+        <text className="centrix-z centrix-z2" x="131" y="29" fontSize="20">z</text>
       </g>
     )
   }
@@ -250,10 +250,10 @@ function Prop({ mood }: { mood: MizonMood }) {
 }
 
 /**
- * Mizon, the agent. `look="follow"` follows the pointer. The drawing is square; `size` is its
+ * Centrix, the agent. `look="follow"` follows the pointer. The drawing is square; `size` is its
  * width in pixels (a className with a width wins).
  */
-export function Mizon({
+export function Centrix({
   mood = 'idle',
   size = 96,
   look,
@@ -261,12 +261,12 @@ export function Mizon({
   label,
   voice,
 }: {
-  mood?: MizonMood
+  mood?: CentrixMood
   size?: number
-  look?: MizonLook
+  look?: CentrixLook
   className?: string
   label?: string
-  /** While Mizon speaks: the voice level, 0..1. Above 0 the mouth opens with it. */
+  /** While Centrix speaks: the voice level, 0..1. Above 0 the mouth opens with it. */
   voice?: number
 }) {
   const raw = useId()
@@ -292,7 +292,7 @@ export function Mizon({
       aria-label={label}
       aria-hidden={label ? undefined : true}
       data-mood={mood}
-      className={cn('mizon shrink-0 overflow-visible select-none', className)}
+      className={cn('centrix shrink-0 overflow-visible select-none', className)}
     >
       <defs>
         {/* One gradient in drawing units, so the peaks and the body read as one shape. */}
@@ -307,24 +307,24 @@ export function Mizon({
         </radialGradient>
       </defs>
 
-      <ellipse className="mizon-shadow" cx="80" cy="150" rx="30" ry="4.5" fill="#0d1b2a" opacity="0.14" />
+      <ellipse className="centrix-shadow" cx="80" cy="150" rx="30" ry="4.5" fill="#0d1b2a" opacity="0.14" />
 
-      <g className={hop ? 'mizon-hop' : mood === 'sleep' ? 'mizon-slow' : 'mizon-float'}>
+      <g className={hop ? 'centrix-hop' : mood === 'sleep' ? 'centrix-slow' : 'centrix-float'}>
         {/* The two peaks, behind the body so they can tilt. */}
-        <g className="mizon-peak" style={{ transform: `rotate(${tilt[0]}deg)` }}>
+        <g className="centrix-peak" style={{ transform: `rotate(${tilt[0]}deg)` }}>
           <path d={PEAK} fill={`url(#${ids.body})`} />
           <path d={PEAK} fill={`url(#${ids.light})`} />
         </g>
         <g transform="translate(160 0) scale(-1 1)">
-          <path className="mizon-peak" d={PEAK} fill={`url(#${ids.body})`} style={{ transform: `rotate(${-tilt[1]}deg)` }} />
+          <path className="centrix-peak" d={PEAK} fill={`url(#${ids.body})`} style={{ transform: `rotate(${-tilt[1]}deg)` }} />
         </g>
 
         {/* The body, lit softly from the upper left. */}
         <path d={BODY} fill={`url(#${ids.body})`} />
         <path d={BODY} fill={`url(#${ids.light})`} />
 
-        {/* The face leans a little towards what Mizon looks at; the pupils go further. */}
-        <g className="mizon-move" style={{ transform: `translate(${dx * 2}px, ${dy * 1.6}px)` }}>
+        {/* The face leans a little towards what Centrix looks at; the pupils go further. */}
+        <g className="centrix-move" style={{ transform: `translate(${dx * 2}px, ${dy * 1.6}px)` }}>
           <ellipse cx="47" cy="103" rx="7" ry="5" fill="#ff9ec4" opacity="0.7" />
           <ellipse cx="113" cy="103" rx="7" ry="5" fill="#ff9ec4" opacity="0.7" />
           <Eye x={62} mood={mood} look={gaze} />
@@ -333,15 +333,15 @@ export function Mizon({
         </g>
 
         <Prop mood={mood} />
-        <Hand at={left} side="l" className={mood === 'celebrate' ? 'mizon-wave-l' : mood === 'count' ? 'mizon-tap' : undefined} />
-        <Hand at={right} side="r" className={mood === 'celebrate' ? 'mizon-wave-r' : mood === 'count' ? 'mizon-tap' : undefined} />
+        <Hand at={left} side="l" className={mood === 'celebrate' ? 'centrix-wave-l' : mood === 'count' ? 'centrix-tap' : undefined} />
+        <Hand at={right} side="r" className={mood === 'celebrate' ? 'centrix-wave-r' : mood === 'count' ? 'centrix-tap' : undefined} />
       </g>
     </svg>
   )
 }
 
-/** Mizon's speech bubble. `tail` points at Mizon. */
-export function MizonSays({
+/** Centrix's speech bubble. `tail` points at Centrix. */
+export function CentrixSays({
   children,
   tail = 'left',
   tone = 'light',

@@ -1,4 +1,4 @@
-// The review canvas's model. The server's events are the facts (what Mizon did to the statement,
+// The review canvas's model. The server's events are the facts (what Centrix did to the statement,
 // what it read, counted and proposed, in order). The reducer keeps them; the player decides when
 // the viewer sees each step, lane by lane, so work that does not wait for other work is seen
 // side by side; `reviewAt` says what is on screen then. Nothing here invents a step.
@@ -276,10 +276,10 @@ function waitsFor(lane: Lane, other: Beat, otherLane: Lane): boolean {
   }
 }
 
-/** Results Mizon says aloud: one at a time, so each gets its sentence. */
+/** Results Centrix says aloud: one at a time, so each gets its sentence. */
 const SPOKEN = new Set<BeatType>(['calc', 'tax', 'propose', 'ask', 'recurring'])
 
-/** Which beat Mizon talks about when several are at work: a result, then the research, then the sorting. */
+/** Which beat Centrix talks about when several are at work: a result, then the research, then the sorting. */
 function weight(type: BeatType): number {
   if (type === 'propose') return 5
   if (SPOKEN.has(type)) return 4
@@ -313,7 +313,7 @@ export interface Player {
   latest: Set<string>
   /** The newest beat of each lane. */
   lanes: Partial<Record<Lane, LaneNow>>
-  /** The beat Mizon talks about, and ms since it appeared. */
+  /** The beat Centrix talks about, and ms since it appeared. */
   lead: Beat | null
   inBeat: number
   /** ms since the first beat appeared (frozen at the end). */
@@ -327,7 +327,7 @@ export interface Player {
   restart: () => void
 }
 
-/** The longest a beat waits for Mizon to finish saying its line, in ms. */
+/** The longest a beat waits for Centrix to finish saying its line, in ms. */
 export const HOLD_MAX = 7000
 
 const NO_SLOTS: Map<string, Slot> = new Map()
@@ -377,7 +377,7 @@ function schedule(beats: Beat[], lanes: Lane[], slots: Map<string, Slot>, t: num
   return out
 }
 
-/** `saying`: the beat whose line Mizon is saying aloud just now, if any; it stays on screen meanwhile. */
+/** `saying`: the beat whose line Centrix is saying aloud just now, if any; it stays on screen meanwhile. */
 export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: boolean, saying: string | null = null, speed = 1): Player {
   const [slots, setSlots] = useState<Map<string, Slot>>(NO_SLOTS)
   const [first, setFirst] = useState<number | null>(null)
@@ -403,7 +403,7 @@ export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: bool
   }, [openAtEnd, beats, opening])
 
   const t = stopped ?? now
-  // The beat on screen in each lane, and the one Mizon talks about.
+  // The beat on screen in each lane, and the one Centrix talks about.
   const ages = new Map<string, number>()
   const current: Partial<Record<Lane, LaneNow & { end: number }>> = {}
   let lastEnd = 0
@@ -417,7 +417,7 @@ export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: bool
     if (beat.type === 'note' && slot.dur === 0) return
     current[lanes[index]] = { beat, age: Math.max(0, t - slot.start), busy: t < slot.start + slot.dur, end: slot.start + slot.dur }
   })
-  // While Mizon says a beat's line, that beat stays (a little longer at most), unless much is
+  // While Centrix says a beat's line, that beat stays (a little longer at most), unless much is
   // waiting behind it.
   const held = saying !== null && beats.length - started <= 6 ? saying : null
   const atWork = (item: LaneNow & { end: number }) => t < item.end + (item.beat.key === held ? HOLD_MAX : 0)

@@ -104,7 +104,7 @@ def test_the_conversation_is_kept_across_both_switches(chain):
     assert [m["role"] for m in sent[4][2:]] == ["assistant", "tool", "assistant", "tool"]
     assert sent[4][3]["tool_call_id"] == "c1" and sent[4][5]["tool_call_id"] == "c2"
     assert sent[4][2]["content"] == "Raqamlarni o'qiyapman."
-    # It never goes back up, and Mizon says each switch once.
+    # It never goes back up, and Centrix says each switch once.
     assert run.detail.startswith("runner=compat model=aisha-muon")
     assert "models=deepseek-chat>aisha-halo>aisha-muon" in run.detail
     said = notes(chain.cafe)

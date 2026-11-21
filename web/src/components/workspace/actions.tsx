@@ -1,5 +1,5 @@
 // With your permission: the proposals waiting for an answer, the ones already decided, the log
-// of what was carried out in the practice bank, and what Mizon may do alone.
+// of what was carried out in the practice bank, and what Centrix may do alone.
 
 import { useMutation } from '@tanstack/react-query'
 import { Check, ChevronDown, ShieldCheck, SlidersHorizontal } from 'lucide-react'

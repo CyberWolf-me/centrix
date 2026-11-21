@@ -1,10 +1,10 @@
 // The first view. A person sees the month against the salary; a business sees its dashboard,
-// or, before any money is in, Mizon asking to start.
+// or, before any money is in, Centrix asking to start.
 
 import { ArrowRight, LayoutDashboard } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Mizon, MizonSays } from '@/components/brand/mizon'
+import { Centrix, CentrixSays } from '@/components/brand/centrix'
 import { profileName, useWorkspaceData } from '@/lib/workspace'
 import BusinessHome from './business'
 import Month from './month'
@@ -23,14 +23,14 @@ export default function Overview() {
     <>
       <ViewHead icon={<LayoutDashboard strokeWidth={1.75} />} kicker={t('ws.over.kicker')} title={name ? t('ws.over.title', { name }) : t('ws.over.title.plain')} lead={t('ws.over.lead')} />
       <div className="flex flex-wrap items-end gap-4">
-        <Mizon mood="idle" size={110} look="right" />
-        <MizonSays tail="left" className="mb-8 max-w-[26rem]">
+        <Centrix mood="idle" size={110} look="right" />
+        <CentrixSays tail="left" className="mb-8 max-w-[26rem]">
           {t('ws.over.empty')}
           <Link to={`/w/${id}/run`} className="mt-3 flex w-fit items-center gap-2 rounded-full bg-brand px-4 py-2 text-[0.92rem] font-semibold text-on-brand hover:bg-brand-hover">
             {t('ws.over.start')}
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-        </MizonSays>
+        </CentrixSays>
       </div>
     </>
   )

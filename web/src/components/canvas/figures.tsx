@@ -1,5 +1,5 @@
 // The "Tax & figures" window: what the calculators returned and what the tax rules say about
-// this statement. Mizon never counts on its own, so every figure here names its calculator and
+// this statement. Centrix never counts on its own, so every figure here names its calculator and
 // every tax line names its rule, with the page it comes from.
 
 import { motion, useReducedMotion } from 'motion/react'

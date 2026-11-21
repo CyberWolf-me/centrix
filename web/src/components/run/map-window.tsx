@@ -1,4 +1,4 @@
-// The map window: the hexagon map around the owner's spot. While Mizon counts the competitors
+// The map window: the hexagon map around the owner's spot. While Centrix counts the competitors
 // they appear one by one, nearest first, and the spotlight sits on the one being counted.
 
 import { useTranslation } from 'react-i18next'
@@ -20,7 +20,7 @@ export function MapWindow({
 }: {
   lang: Lang
   site: Site | undefined
-  /** Mizon is counting the competitors now. */
+  /** Centrix is counting the competitors now. */
   counting: boolean
   /** Competitors shown so far (all when not counting). */
   reveal: number

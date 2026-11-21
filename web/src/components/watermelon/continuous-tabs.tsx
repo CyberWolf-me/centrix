@@ -1,4 +1,4 @@
-// Watermelon UI "continuous-tabs" (MIT), restyled to Mizon's tokens and made controlled:
+// Watermelon UI "continuous-tabs" (MIT), restyled to Centrix's tokens and made controlled:
 // button-like tabs with a sliding ink pill.
 
 import { LayoutGroup, motion } from 'motion/react'

@@ -32,7 +32,7 @@ from app.lang import normal
 
 API_BASE = "https://siat.stat.uz/api/sdmx"
 PAGE_BASE = "https://siat.stat.uz/reports-filed"
-USER_AGENT = "mizon/0.1"
+USER_AGENT = "centrix/0.1"
 TIMEOUT_S = 10.0
 CACHE_TTL_S = 7 * 24 * 3600
 CACHE_DIR = DATA_DIR / "siat"

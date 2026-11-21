@@ -1,10 +1,10 @@
-// The "Ask Mizon" bar docked at the foot of each report view. A question opens the conversation with it;
+// The "Ask Centrix" bar docked at the foot of each report view. A question opens the conversation with it;
 // the other side holds the few things people reach for: the PDF, the assumptions, the top.
 
 import { ArrowUpToLine, Download, SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Mizon } from '@/components/brand/mizon'
+import { Centrix } from '@/components/brand/centrix'
 import { ContextualAIBar } from '@/components/watermelon/contextual-ai-bar'
 import { api } from '@/lib/api'
 import { useLang } from '@/lib/i18n'
@@ -22,11 +22,11 @@ export function AskBar({ businessId, onAsk }: { businessId: string; onAsk: (ques
         className="pointer-events-auto max-w-[36rem]"
         asking={asking}
         onAskingChange={(next) => {
-          // Mizon, tapped again, opens the conversation itself.
+          // Centrix, tapped again, opens the conversation itself.
           if (next && asking) onAsk(text.trim() || null)
           setAsking(next)
         }}
-        avatar={<Mizon mood="listen" size={26} />}
+        avatar={<Centrix mood="listen" size={26} />}
         value={text}
         onValueChange={setText}
         onSubmit={(question) => {

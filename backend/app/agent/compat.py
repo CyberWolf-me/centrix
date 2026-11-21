@@ -61,7 +61,7 @@ PLANNER_TOOLS = tuple(
 )
 # With web research: the web tools and a strict record_fact, but nothing that changes the
 # owner's inputs, so text on a web page can never steer them (prompt injection). The one
-# exception, set_figure_from_fact, sets only a figure the owner left to Mizon for a kind they
+# exception, set_figure_from_fact, sets only a figure the owner left to Centrix for a kind they
 # named, only from a fact recorded from a page read in this run, and only a plausible one.
 RESEARCH_PLANNER_TOOLS = tuple(
     name for name in TOOLS if name not in ("update_assumptions", "set_figure_from_fact")
@@ -780,7 +780,7 @@ def run_plan(log: RunLog, ctx: ToolContext) -> None:
         ctx.research = Research.for_run(trusted_sites(), lang, settings.run_deadline_seconds)
     names = planner_tools(web)
     if web and ctx.business.custom_type:
-        # A kind the owner named: research may set the figures they left to Mizon.
+        # A kind the owner named: research may set the figures they left to Centrix.
         names = (*names, "set_figure_from_fact")
     log.step("read")
     # The same opening as the example runner: what the map shows around the owner's spot.

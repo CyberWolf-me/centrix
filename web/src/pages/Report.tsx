@@ -1,7 +1,7 @@
 // The report after the research, one view at a time beside the sidebar: the overview (a bento of
 // the answers), then Location & market, Money, Taxes, Loan, the Business plan, a conversation with
-// Mizon and the sources. The address follows: /b/:id, /market, /money, /taxes, /loan, /plan,
-// /ask, /sources. The "Ask Mizon" bar at the foot of every view takes a question to /ask.
+// Centrix and the sources. The address follows: /b/:id, /market, /money, /taxes, /loan, /plan,
+// /ask, /sources. The "Ask Centrix" bar at the foot of every view takes a question to /ask.
 
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useRef, type ReactNode } from 'react'
@@ -51,7 +51,7 @@ export default function Report() {
   const place = tidy(pick(view.business.place, lang))
   const tip = useTip(view, view.inputs.assumptions.customers_per_day.expected)
 
-  // A question from the Ask Mizon bar arrives with the move to /ask, and is sent once.
+  // A question from the Ask Centrix bar arrives with the move to /ask, and is sent once.
   const question = (location.state as { question?: string | null } | null)?.question ?? null
 
   // Each view starts at its top.
@@ -66,7 +66,7 @@ export default function Report() {
 
   useEffect(() => {
     const name = t(viewTitleKey(current))
-    document.title = typeName ? `${name} · ${typeName} · Mizon` : `${name} · Mizon`
+    document.title = typeName ? `${name} · ${typeName} · Centrix` : `${name} · Centrix`
   }, [current, typeName, t])
 
   let body: ReactNode

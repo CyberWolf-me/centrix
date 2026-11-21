@@ -1,4 +1,4 @@
-# Mizon
+# Centrix
 
 An AI agent for financial health. It reads your money, explains what it found, proposes
 concrete steps and, with your permission, carries them out.
@@ -9,7 +9,7 @@ and English.
 Built for FinTech Hackathon 2026 (Inha University in Tashkent, United Ventures, National Bank
 of Uzbekistan). The three tracks of the task are one product here:
 
-| Who | What Mizon does |
+| Who | What Centrix does |
 |---|---|
 | **A person** | Reads a card statement, sorts every payment, finds repeating payments and duplicate subscriptions, idle money and a deposit for it, the debt load against the Central Bank's limits, tax to declare or to get back, and a loan sized to a goal. |
 | **A running business / self-employed** | Keeps the books by voice, forecasts cash for 30 days and warns about a gap, counts the tax on receipts and sets it aside from each one, compares tax regimes, prepares the data for the report, drafts a reminder to a late payer. |
@@ -25,15 +25,15 @@ puts each rule next to the figure it gives.
 **A proposal** is a card with the four steps of the task, the transactions and web pages behind
 it, a risk and a confidence note, and its effect in so'm a month.
 
-**Permission.** You hold the button to approve. A mandate says, per kind of action, what Mizon
+**Permission.** You hold the button to approve. A mandate says, per kind of action, what Centrix
 may do alone (up to an amount), what it must ask about, and what it must never do (a loan
-application is `never` by default: Mizon only drafts it).
+application is `never` by default: Centrix only drafts it).
 
 **Action.** An approved step runs in a practice bank inside the app, in front of you, leaves a
 receipt and can be undone for 15 minutes. No real money moves.
 
 **Voice.** Say "I spent 250 thousand at the bazaar" or "I lent Bobur 500 thousand until the
-first of December": Mizon shows what it heard as entries to confirm. Ask a question by voice or
+first of December": Centrix shows what it heard as entries to confirm. Ask a question by voice or
 text and it answers aloud.
 
 ## Why the numbers can be trusted
@@ -47,7 +47,7 @@ text and it answers aloud.
   file of the banks' pages and says so.
 - **Tax rules carry their source and a `verified` flag.** An unverified rate is shown with a
   warning, never silently.
-- **The score is an estimate**, labelled as Mizon's own, not the credit bureau's.
+- **The score is an estimate**, labelled as Centrix's own, not the credit bureau's.
 - The first review of a sample persona replays a recording of a real review (the research and
   the wording), marked on screen as a recording; the figures are counted and checked again each
   time. "Run it live" makes a fresh one. An uploaded statement is always reviewed live.
@@ -59,7 +59,7 @@ Needs Python 3.12 with [uv](https://docs.astral.sh/uv/) and Node 20+ with pnpm.
 ```bash
 # API
 cd backend
-cp .env.example .env        # fill in the keys you have; without any, Mizon runs without the AI
+cp .env.example .env        # fill in the keys you have; without any, Centrix runs without the AI
 uv sync
 uv run uvicorn app.main:app --port 8000
 
@@ -118,5 +118,5 @@ cd web && pnpm exec tsc -b && pnpm lint
 - The bank is a practice bank: actions are real inside the app only. Connecting a real bank's
   API is the next step, and the mandate, the approval record, the receipt and the undo are
   built for it.
-- Mizon prepares tax data and declarations; you file them yourself.
+- Centrix prepares tax data and declarations; you file them yourself.
 - Figures are estimates from your own data and public sources, not financial advice.

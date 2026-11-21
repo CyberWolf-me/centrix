@@ -77,7 +77,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: problem(f"page error: {str(e)[:200]}"))
     page.on("console", lambda m: problem(f"console: {m.text[:200]}") if m.type == "error" else None)
     page.add_init_script(
-        "if (!localStorage.getItem('lang')) localStorage.setItem('lang', 'en'); localStorage.setItem('mizon.voice', 'off')"
+        "if (!localStorage.getItem('lang')) localStorage.setItem('lang', 'en'); localStorage.setItem('centrix.voice', 'off')"
     )
 
     # A sample workspace with a finished review in English.
