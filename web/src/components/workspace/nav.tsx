@@ -241,13 +241,26 @@ export function WorkspaceMobileBar(props: { id: string; workspace: WorkspaceData
         >
           <CirclePlay className="size-5" strokeWidth={1.75} aria-hidden="true" />
         </Link>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded={open}
+          aria-label={t('ws.tab.more')}
+          title={t('ws.tab.more')}
+          className={cn(
+            'grid size-10 place-items-center rounded-full transition-colors hover:bg-frost hover:text-ink',
+            elsewhere ? 'bg-brand-wash text-brand-ink' : 'text-quiet',
+          )}
+        >
+          <Menu className="size-5" strokeWidth={elsewhere ? 2 : 1.75} aria-hidden="true" />
+        </button>
       </header>
 
       <nav
         aria-label={t('ws.nav.main')}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       >
-        <ul className="mx-auto grid max-w-[32rem] grid-cols-6">
+        <ul className="mx-auto grid max-w-[32rem] grid-cols-5">
           {tabs.map((view, index) => {
             const Icon = VIEW_ICONS[view]
             const active = props.current === view
@@ -266,7 +279,7 @@ export function WorkspaceMobileBar(props: { id: string; workspace: WorkspaceData
                       </span>
                     )}
                   </span>
-                  <span className={cn('max-w-full truncate text-[0.64rem] leading-[1.25] tracking-[-0.01em]', active ? 'font-semibold' : 'font-medium')}>{t(`ws.tab.${view}`)}</span>
+                  <span className={cn('max-w-full truncate text-[0.68rem] leading-[1.25] tracking-[-0.01em]', active ? 'font-semibold' : 'font-medium')}>{t(`ws.tab.${view}`)}</span>
                 </Link>
               </li>
             )
@@ -279,7 +292,7 @@ export function WorkspaceMobileBar(props: { id: string; workspace: WorkspaceData
                 <Link
                   to={business ? viewPath(props.id, 'ledger') : `${viewPath(props.id, 'overview')}?add=1`}
                   aria-label={t(business ? 'ws.tab.speak' : 'ws.tab.add')}
-                  className="absolute -top-5 grid size-[3.6rem] place-items-center rounded-full bg-brand text-on-brand shadow-[0_12px_26px_-8px_rgb(20_99_255/0.7)] ring-4 ring-white transition-transform active:scale-95"
+                  className="absolute -top-5 grid size-[3.6rem] place-items-center rounded-full bg-brand text-on-brand shadow-[0_12px_26px_-8px_color-mix(in_srgb,var(--brand)_70%,transparent)] ring-4 ring-white transition-transform active:scale-95"
                 >
                   {business ? <Mic className="size-6" aria-hidden="true" /> : <Plus className="size-7" aria-hidden="true" />}
                 </Link>
@@ -287,19 +300,6 @@ export function WorkspaceMobileBar(props: { id: string; workspace: WorkspaceData
               tab,
             ]
           })}
-          <li>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-expanded={open}
-              className={cn('flex h-[3.75rem] w-full flex-col items-center justify-center gap-0.5 px-1', elsewhere ? 'text-brand-ink' : 'text-quiet')}
-            >
-              <span className={cn('grid h-7 w-12 place-items-center rounded-full', elsewhere && 'bg-brand-wash')}>
-                <Menu className="size-[1.3rem]" strokeWidth={elsewhere ? 2 : 1.75} aria-hidden="true" />
-              </span>
-              <span className={cn('text-[0.68rem] leading-[1.25]', elsewhere ? 'font-semibold' : 'font-medium')}>{t('ws.tab.more')}</span>
-            </button>
-          </li>
         </ul>
       </nav>
 

@@ -94,7 +94,7 @@ export function AskBar({ id, kind }: { id: string; kind: 'personal' | 'business'
 
   const active = opened || recording || busy || shown !== null || failed
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-30 px-3 pb-3 sm:px-6 sm:pb-5 lg:bottom-0 lg:left-66">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-30 px-3 pb-8 sm:px-6 sm:pb-8 lg:bottom-0 lg:left-66 lg:pb-5">
       {/* A tap anywhere else puts the bar away again (phones only). */}
       {opened && !recording && !busy && (
         <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => setOpened(false)} className="pointer-events-auto fixed inset-0 -z-10 cursor-default lg:hidden" />
