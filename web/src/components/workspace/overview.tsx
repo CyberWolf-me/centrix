@@ -12,6 +12,7 @@ import type { BankAccount, HealthScore } from '@/lib/money'
 import { cn } from '@/lib/utils'
 import { profileName, useWorkspaceData, waiting } from '@/lib/workspace'
 import { viewPath } from './nav'
+import Month from './month'
 import { Card, Empty, ProposalRow, Stat, ViewHead } from './parts'
 
 /** The score as a ring that fills, with what it is made of beside it. */
@@ -101,6 +102,15 @@ export default function Overview() {
   const { summary, idle, debt, health } = workspace
   const open = waiting(workspace.proposals)
   const accounts = workspace.accounts.filter((account) => account.status !== 'closed')
+
+  // A person's main screen is the month against the salary.
+  if (workspace.kind !== 'business')
+    return (
+      <>
+        <ViewHead icon={<LayoutDashboard strokeWidth={1.75} />} kicker={t('ws.over.kicker')} title={name ? t('ws.over.title', { name }) : t('ws.over.title.plain')} />
+        <Month />
+      </>
+    )
 
   return (
     <>

@@ -77,6 +77,7 @@ def test_samples_are_listed_for_download():
     listed = personas.samples("en")
     assert [(s["persona"], s["format"]) for s in listed] == [
         ("sardor", "csv"), ("sardor", "xlsx"), ("shirin", "csv"), ("shirin", "xlsx"),
+        ("aziza", "csv"), ("aziza", "xlsx"),
     ]  # fmt: skip
     assert listed[0]["filename"] == "sardor-statement.csv"
     assert listed[0]["title"] == "Personal card statement"
@@ -237,7 +238,7 @@ def test_sardor_key_figures(session):
     assert out["health"]["points"] == sum(p["points"] for p in out["health"]["parts"]) == 80
     assert all(p["label"] for p in out["health"]["parts"])
 
-    assert len(out["categories"]) == 22 and out["categories"][0] == {
+    assert len(out["categories"]) == 24 and out["categories"][0] == {
         "id": "salary", "name": "Ish haqi", "icon": "banknote",
     }  # fmt: skip
     json.dumps(out)  # the whole view is plain data
@@ -289,7 +290,7 @@ def test_shirin_overview(session):
     out = view.overview(session, business, "ru")
     assert OVERVIEW_KEYS | {"cashflow"} <= set(out)
     assert out["as_of"] == "2026-11-20"
-    assert len(out["categories"]) == 29
+    assert len(out["categories"]) == 31
     assert out["summary"]["needs_review"] == 0
 
     assert {(s["counterparty"], s["amount"], s["times"]) for s in out["recurring"]} >= {

@@ -10,6 +10,8 @@ export type Lane = 'personal' | 'business'
 
 export interface PersonalProfile {
   name: string
+  /** The monthly salary the person stated at the start. */
+  salary?: number
   salary_day?: number
   goal?: { kind: string; amount: number; months: number } | null
   cushion_months?: number
@@ -190,6 +192,27 @@ export interface SpendingSummary {
   outflow_monthly: number
   savings_rate: number
   top_merchants: { counterparty: string; total: number }[]
+  /** `stated`: the income is the salary the person gave; `statement`: what came in. */
+  income_source?: 'stated' | 'statement'
+  rows?: number
+}
+
+/** This month against the salary (a personal workspace). */
+export interface MonthView {
+  month: string
+  day: string
+  days: number
+  days_left: number
+  income: number
+  income_source: 'stated' | 'statement'
+  earned: number
+  spent: number
+  left: number
+  per_day: number
+  /** Where spending would be by today if spread evenly. */
+  pace: number
+  by_category: { category: string; name: string; icon: string; total: number; share: number }[]
+  count: number
 }
 
 export interface Recurring extends RecurringSeries {
@@ -270,6 +293,7 @@ export interface Workspace {
   health: HealthScore | null
   tax: TaxDuty[] | null
   cashflow?: Cashflow | null
+  month?: MonthView | null
   obligations: Obligation[]
   offers: Offer[]
   proposals: Proposal[]
@@ -327,7 +351,7 @@ function query(params: Record<string, string | number | undefined>): string {
 
 export const moneyApi = {
   createWorkspace: (
-    body: { kind: WorkspaceKind; language: Lang; persona?: 'sardor' | 'shirin'; profile?: PersonalProfile | BusinessProfile },
+    body: { kind: WorkspaceKind; language: Lang; persona?: 'sardor' | 'shirin' | 'aziza'; profile?: PersonalProfile | BusinessProfile },
     lang: Lang,
   ) => call<{ id: number }>(`/workspaces?lang=${lang}`, json('POST', body)),
   /** A CSV, XLSX or PDF statement. */

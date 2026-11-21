@@ -6,6 +6,8 @@ Rounding and averaging, in full:
   half-finished month does not pull them down. With no full month, the rows are scaled from the
   days they cover to a 30-day month.
 - Averages are whole so'm, half up. `share` and `savings_rate` are fractions with 3 decimals.
+- A refund and one's own top-up are money in but not income: neither counts as income, and
+  a refund takes its amount off the spending.
 """
 
 from __future__ import annotations
@@ -17,6 +19,12 @@ from app.money.calc.base import Tx, month_end, month_key, rows, whole
 from app.money.rules import plain
 
 EDGE_DAYS = 2
+NOT_INCOME = ("refund", "own_transfer")
+
+
+def earned(t: Tx) -> bool:
+    """Money in that is income (not a refund, not one's own top-up)."""
+    return t.direction == "in" and t.category not in NOT_INCOME
 
 
 def _window(first: date, last: date, months: int) -> list[date]:
@@ -55,8 +63,12 @@ def summary(txns, months: int = 3) -> dict:
         month_rows.append(
             {
                 "month": month_key(start),
-                "income": sum(t.amount for t in inside if t.direction == "in"),
-                "outflow": sum(t.amount for t in inside if t.direction == "out"),
+                "income": sum(t.amount for t in inside if earned(t)),
+                "outflow": max(
+                    0,
+                    sum(t.amount for t in inside if t.direction == "out")
+                    - sum(t.amount for t in inside if t.category == "refund"),
+                ),
                 "full": first <= start + timedelta(days=EDGE_DAYS)
                 and last >= end - timedelta(days=EDGE_DAYS),
             }
@@ -72,9 +84,11 @@ def summary(txns, months: int = 3) -> dict:
             return whole(sum(t.amount for t in items if month_key(t.date) in full) / len(full))
         return whole(sum(t.amount for t in items) * 30 / covered_days)
 
-    incoming = [t for t in used if t.direction == "in"]
+    incoming = [t for t in used if earned(t)]
     outgoing = [t for t in used if t.direction == "out"]
-    income_monthly, outflow_monthly = monthly(incoming), monthly(outgoing)
+    refunds = [t for t in used if t.direction == "in" and t.category == "refund"]
+    income_monthly = monthly(incoming)
+    outflow_monthly = max(0, monthly(outgoing) - monthly(refunds))
 
     def by_category(items: list[Tx]) -> list[dict]:
         groups: dict[str, list[Tx]] = defaultdict(list)

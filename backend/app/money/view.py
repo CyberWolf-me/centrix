@@ -12,6 +12,7 @@ balance of the window, which is the balance after a whole month of it.
 
 from __future__ import annotations
 
+import calendar
 from datetime import date, timedelta
 
 from sqlalchemy import select
@@ -352,6 +353,62 @@ def _cashback(db: Session, business: Business, rows: list[Txn], names, lang: str
     return found
 
 
+def stated_salary(profile: dict) -> int:
+    """The monthly salary the person gave when they started (0 when they gave none)."""
+    value = profile.get("salary")
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return 0
+    return max(0, int(value))
+
+
+def _month(rows: list[Txn], salary: int, income_monthly: int, day: date, names, lang: str) -> dict:
+    """This month against the salary: spent so far, what is left, and per day until the month ends.
+
+    The month is the one of `day` (the last day with rows, or today). Spending is money out less
+    refunds; income is the stated salary, or what the statement shows when none was stated."""
+    start = day.replace(day=1)
+    last = calendar.monthrange(day.year, day.month)[1]
+    inside = [t for t in rows if start <= t.date <= day]
+    out = [t for t in inside if t.direction == "out"]
+    refunds = sum(t.amount for t in inside if t.direction == "in" and t.category == "refund")
+    spent = max(0, sum(t.amount for t in out) - refunds)
+    earned = sum(t.amount for t in inside if spending.earned(t))
+    income = salary or income_monthly
+    groups: dict[str, int] = {}
+    for t in out:
+        groups[t.category] = groups.get(t.category, 0) + t.amount
+    table = []
+    for category, total in sorted(groups.items(), key=lambda item: (-item[1], item[0])):
+        rule = names.get(category) or names["other"]
+        table.append(
+            {
+                "category": category,
+                "name": pick(lang, *rule.name),
+                "icon": rule.icon,
+                "total": total,
+                "share": round(total / spent, 3) if spent else 0.0,
+            }
+        )
+    days_left = last - day.day + 1
+    left = income - spent
+    return {
+        "month": start.isoformat()[:7],
+        "day": day.isoformat(),
+        "days": last,
+        "days_left": days_left,
+        "income": income,
+        "income_source": "stated" if salary else "statement",
+        "earned": earned,
+        "spent": spent,
+        "left": left,
+        "per_day": max(0, left) // days_left if days_left else 0,
+        # Where spending should be by today if it were spread evenly over the month.
+        "pace": income * day.day // last,
+        "by_category": table,
+        "count": len(out),
+    }
+
+
 def overview(db: Session, business: Business, lang: str) -> dict:
     """`{profile, months, summary, recurring, overlaps, idle, debt, score, health, tax,
     cashflow (business only), obligations}` plus `as_of` and `categories`."""
@@ -372,6 +429,16 @@ def overview(db: Session, business: Business, lang: str) -> dict:
     named(totals["by_category"])
     named(totals["income_by_category"])
     months = totals.pop("months")
+    # A person's income is the salary they stated, when they did: a statement mixes it with
+    # transfers between their own cards, which are not income.
+    salary = stated_salary(profile) if kind == "personal" else 0
+    totals["income_source"] = "stated" if salary else "statement"
+    if salary:
+        totals["income_monthly"] = salary
+        totals["savings_rate"] = round((salary - totals["outflow_monthly"]) / salary, 3)
+        for row in months:
+            row["income"] = salary
+            row["net"] = salary - row["outflow"]
     business_out = [t for t in rows if t.direction == "out" and t.lane == "business"]
     totals["outflow_business_monthly"] = spending.summary(
         [t for t in rows if t.direction == "in"] + business_out
@@ -443,6 +510,8 @@ def overview(db: Session, business: Business, lang: str) -> dict:
     income_other = sum(i["amount"] for i in incoming if i["category"] != "salary")
     if kind == "business" or not incoming:
         income_confirmed, income_other = 0, totals["income_monthly"]
+    if salary:
+        income_confirmed, income_other = salary, 0
     load = debt.load(income_confirmed, income_other, payments)
     confirmed = income_confirmed > 0
     load.update(
@@ -501,6 +570,9 @@ def overview(db: Session, business: Business, lang: str) -> dict:
     }
     if kind == "personal":
         out["cashback"] = _cashback(db, business, rows, names, lang)
+        out["month"] = _month(
+            rows, salary, totals["income_monthly"], as_of or date.today(), names, lang
+        )
     if not rows:
         out["tax"] = {"kind": kind, "findings": []}
     elif kind == "business":

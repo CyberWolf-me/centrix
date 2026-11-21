@@ -1,6 +1,6 @@
 """Walk through the personal or the business path in a real browser, the way the demo goes.
 
-Landing -> the path's tab -> "Start the review" (the sample) -> the agent's desk to the end ->
+Landing -> Personal (salary) or Business (how it works) -> the sample -> "Start the review" -> the agent's desk to the end ->
 hold to approve the first waiting proposal (the practice bank must change by exactly what the
 receipt says; a deposit lowers the card by exactly its amount) -> Undo (the action is undone
 and the bank is back as it was) -> "Open my workspace" -> each view by its own address (its heading shows, nothing
@@ -11,7 +11,7 @@ step to web/.shots/money-<persona>-<lang>-<width>-*.png and reports every proble
 
 Usage (from backend/):
     uv run python ../web/scripts/walk_money.py [base-url] [--lang uz|ru|en]
-        [--persona sardor|shirin] [--width 1440|390] [--live]
+        [--persona sardor|shirin|aziza] [--width 1440|390] [--live]
 
 --live asks for a fresh review instead of the recorded one (slower; needs the keys).
 Exit code 0 when there were no problems.
@@ -33,9 +33,9 @@ lang = arg("--lang", "uz")
 persona = arg("--persona", "sardor")
 width = int(arg("--width", "1440"))
 live = "--live" in sys.argv
-if lang not in ("uz", "ru", "en") or persona not in ("sardor", "shirin"):
-    sys.exit("usage: --lang uz|ru|en --persona sardor|shirin")
-business = persona == "shirin"
+if lang not in ("uz", "ru", "en") or persona not in ("sardor", "shirin", "aziza"):
+    sys.exit("usage: --lang uz|ru|en --persona sardor|shirin|aziza")
+business = persona in ("shirin", "aziza")
 height = 900 if width >= 700 else 844
 web = Path(__file__).resolve().parent.parent
 shots = web / ".shots"
@@ -73,7 +73,9 @@ def label(key: str) -> str:
     sys.exit(f"no locale key {key}")
 
 
-TAB = label("home.tab.business" if business else "home.tab.personal")
+WHO = label("home.who.business" if business else "home.who.personal")
+REGIME = label("home.regime.self_employed" if persona == "aziza" else "home.regime.yatt")
+NEXT = label("home.next")
 GO = label("home.go.review")
 START = label("money.idle.start")
 OPEN = label("money.end.open")
@@ -159,7 +161,12 @@ with sync_playwright() as p:
     # 1. The landing: the path's tab, the sample, start.
     print(f"{persona} / {lang} / {width} px", flush=True)
     page.goto(base + "/", wait_until="networkidle")
-    page.get_by_role("tab", name=TAB, exact=True).click()
+    page.get_by_role("button", name=WHO).first.click()
+    if business:  # how the business works picks the sample: self-employed is Aziza
+        page.get_by_role("button", name=REGIME).first.click()
+    else:  # a person gives the salary; the sample keeps its own
+        page.locator("input[inputmode=numeric]").fill("14500000")
+        page.get_by_role("button", name=NEXT, exact=True).click()
     look(page, "landing")
     shot(page, "1-landing")
     page.get_by_role("button", name=GO).click()

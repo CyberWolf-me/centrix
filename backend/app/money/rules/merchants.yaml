@@ -13,6 +13,7 @@ merchants:
   # taxi, fuel, public transport
   - {id: yandex_go, name: Yandex Go, category: transport, patterns: [yandex go, yandexgo, yandex taxi, яндекс go, яндекс такси]}
   - {id: mytaxi, name: MyTaxi, category: transport, patterns: [mytaxi, my taxi]}
+  - {id: taxi, name: Taksi, category: transport, patterns: [taxi, такси, wb taxi, scooter, самокат, транспорт]}
   - {id: fuel, name: Yoqilg'i, category: transport, patterns: [uzbekneftegaz, ung petro, benzin, бензин, metan, метан, zapravka, заправка, azs, азс, ayoqsh, agtksh]}
   - {id: atto, name: ATTO, category: transport, patterns: [atto, metro, метро, avtobus]}
   # food delivery
@@ -20,12 +21,12 @@ merchants:
   - {id: express24, name: Express24, category: delivery, patterns: [express24, express 24]}
   - {id: uzum_tezkor, name: Uzum Tezkor, category: delivery, patterns: [uzum tezkor]}
   # cafes
-  - {id: cafe, name: Kafe, category: cafes, patterns: [evos, oqtepa lavash, max way, maxway, kfc, les ailes, feed up, bellissimo, safia, coffee, kofe, kafe, cafe, кафе, restoran, ресторан, choyxona, чайхана, lavash, burger, pizza]}
+  - {id: cafe, name: Kafe, category: cafes, patterns: [evos, oqtepa lavash, max way, maxway, kfc, les ailes, feed up, bellissimo, safia, oqtepa lavasha, общепит, coffee, kofe, kafe, cafe, кафе, restoran, ресторан, choyxona, чайхана, lavash, burger, pizza]}
   # marketplaces and instalment plans
   - {id: uzum_market, name: Uzum Market, category: other, patterns: [uzum market, uzum, wildberries, ozon, asaxiy, zoodmall]}
   - {id: uzum_nasiya, name: Uzum Nasiya, category: instalments, patterns: [uzum nasiya, узум насия]}
   - {id: alif_nasiya, name: Alif Nasiya, category: instalments, patterns: [alif nasiya, alif, алиф насия]}
-  - {id: instalment, name: Muddatli to'lov, category: instalments, patterns: [nasiya, насия, muddatli to lov, рассрочка, rassrochka, iman pay]}
+  - {id: instalment, name: Muddatli to'lov, category: instalments, patterns: [nasiya, насия, muddatli to lov, рассрочка, rassrochka, iman pay, bnpl, tbc bnpl]}
   # mobile and internet
   - {id: beeline, name: Beeline, category: mobile_internet, patterns: [beeline, билайн]}
   - {id: ucell, name: Ucell, category: mobile_internet, patterns: [ucell]}
@@ -38,7 +39,7 @@ merchants:
   # subscriptions
   - {id: netflix, name: Netflix, category: subscriptions, patterns: [netflix]}
   - {id: spotify, name: Spotify, category: subscriptions, patterns: [spotify]}
-  - {id: yandex_plus, name: Yandex Plus, category: subscriptions, patterns: [yandex plus, яндекс плюс, yandex plyus]}
+  - {id: yandex_plus, name: Yandex Plus, category: subscriptions, patterns: [yandex plus, yandexplus, яндекс плюс, yandex plyus]}
   - {id: itv, name: iTV, category: subscriptions, patterns: [itv]}
   - {id: telegram_premium, name: Telegram Premium, category: subscriptions, patterns: [telegram premium, telegram]}
   - {id: youtube_premium, name: YouTube Premium, category: subscriptions, patterns: [youtube premium, youtube, google one]}

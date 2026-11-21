@@ -54,7 +54,8 @@ def test_figures_carry_their_source_and_refuse_unverified_ones():
 def test_category_list_is_the_fixed_one():
     personal = rules.load_categories().ids("personal")
     assert personal == [
-        "salary", "rent_income", "other_income", "transfer_in", "groceries", "cafes", "delivery",
+        "salary", "rent_income", "other_income", "transfer_in", "refund", "own_transfer", "groceries",
+        "cafes", "delivery",
         "transport", "subscriptions", "mobile_internet", "utilities", "housing", "health",
         "education", "clothes", "entertainment", "family", "instalments", "loans", "cash_out",
         "fees", "other",
@@ -195,6 +196,53 @@ def test_a_table_the_way_a_pdf_gives_it():
     ]
     (row,) = rows_from_table(table)
     assert (row.counterparty, row.amount, row.direction) == ("Аренда за ноябрь", 6_000_000, "out")
+
+
+def test_a_payment_app_export_with_kirim_chiqim_newest_first():
+    # The layout of a payments app's history export (made-up rows): unsigned sums, the direction
+    # in its own column, the shop in a supplier column, the bank's category, a payment status.
+    header = ["To'lov sanasi", "To'lov vaqti", "Tranzaksiya turi", "Yetkazib beruvchi nomi",
+              "To'lov miqdori", "Kategoriya", "Qabul qiluvchi / jo'natuvchi", "To'lovga izoh",
+              "To'lov holati"]  # fmt: skip
+    table = [
+        header,
+        ["21-11-2026", "10:05:08", "Chiqim", "CITY TAXI OPLATA", 14878, "такси", "",
+         "Покупка/Платёж", "To'langan"],
+        ["20-11-2026", "18:53:19", "Kirim", "Перевод на карту", 1_000_000, "перевод", "Anvar T.",
+         "Зачисление перевода", "To'langan"],
+        ["20-11-2026", "15:01:07", "Chiqim", "BURGER HOUSE", 8000, "общепит", "", "",
+         "Bekor qilingan"],
+        ["19-11-2026", "14:16:30", "Kirim", "CITY TAXI OPLATA", 16878, "такси", "",
+         "Возврат покупки", "To'langan"],
+    ]  # fmt: skip
+    refund, transfer, ride = rows_from_table(table)  # oldest first; the cancelled one left out
+    assert (ride.date, ride.amount, ride.direction) == (date(2026, 11, 21), 14_878, "out")
+    assert (ride.counterparty, ride.note) == ("CITY TAXI OPLATA", "Покупка/Платёж · такси")
+    assert (transfer.counterparty, transfer.direction, transfer.channel) == (
+        "Anvar T.",
+        "in",
+        "transfer",
+    )
+    assert (refund.direction, refund.amount) == ("in", 16_878)
+    assert classify([ride])[0].category == "transport"
+
+
+def test_columns_are_recognised_by_their_contents_when_the_names_are_unknown():
+    table = [
+        ["Hisobot", None, None, None],
+        ["Kun", "Vaqt", "Yo'l", "Nima", "Qancha"],
+        ["01.11.2026", "09:15", "Kirim", "Ish haqi, oktyabr", "9 000 000"],
+        ["02.11.2026", "13:40", "Chiqim", "Korzinka", "245 000"],
+        ["03.11.2026", "19:02", "Chiqim", "Evos", "68 000"],
+    ]
+    salary, shop, cafe = rows_from_table(table)
+    assert (salary.amount, salary.direction, salary.counterparty) == (
+        9_000_000,
+        "in",
+        "Ish haqi, oktyabr",
+    )
+    assert (shop.amount, shop.direction, shop.counterparty) == (245_000, "out", "Korzinka")
+    assert cafe.date == date(2026, 11, 3)
 
 
 def test_files_that_are_not_statements_say_what_to_do():

@@ -39,7 +39,11 @@ Db = Annotated[Session, Depends(get_db)]
 
 MAX_STATEMENT = 10 * 1024 * 1024
 # The demo personas: the kind of workspace each one is, and its `business_type`.
-PERSONAS = {"sardor": ("personal", "personal"), "shirin": ("business", "confectionery")}
+PERSONAS = {
+    "sardor": ("personal", "personal"),
+    "shirin": ("business", "confectionery"),
+    "aziza": ("business", "tutoring"),
+}
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 
@@ -69,7 +73,7 @@ class WorkspaceIn(BaseModel):
     # Not needed with a persona: the persona says what kind of workspace it is.
     kind: Literal["personal", "business"] | None = None
     language: Lang = "uz"
-    persona: Literal["sardor", "shirin"] | None = None
+    persona: Literal["sardor", "shirin", "aziza"] | None = None
     # See docs/SPEC-money.md, section 1; stored as the first input version.
     profile: dict | None = None
 
@@ -96,6 +100,33 @@ def create_workspace(body: WorkspaceIn, db: Db) -> dict:
     mandate.rules(db, business.id)  # the defaults, written once
     db.commit()
     return {"id": business.id}
+
+
+class ProfileIn(BaseModel):
+    """What the person may change about themselves; fields left out stay as they are."""
+
+    salary: int | None = Field(default=None, ge=0, le=10_000_000_000)
+    name: str | None = Field(default=None, max_length=80)
+
+
+@router.patch("/workspaces/{workspace_id}/profile")
+def update_profile(workspace_id: str, body: ProfileIn, db: Db) -> dict:
+    """Merge the changes into the profile as a new input version: `{profile}`."""
+    business = db.get(Business, workspace_id)
+    if business is None or business.kind not in ("personal", "business"):
+        raise HTTPException(404, "no such workspace")
+    latest = db.scalars(
+        select(InputSet)
+        .where(InputSet.business_id == business.id)
+        .order_by(InputSet.version.desc())
+        .limit(1)
+    ).first()
+    data = dict(latest.data) if latest else {}
+    data.update(body.model_dump(exclude_none=True))
+    version = (latest.version if latest else 0) + 1
+    db.add(InputSet(business_id=business.id, version=version, source="owner", data=data))
+    db.commit()
+    return {"profile": data}
 
 
 def offer_view(offer: Offer) -> dict:

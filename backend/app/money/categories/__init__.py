@@ -41,7 +41,15 @@ def _words(*phrases: str) -> re.Pattern:
 _SALARY = _words(
     "ish haqi", "oylik", "maosh", "avans", "зарплата", "заработная плата", "аванс", "salary"
 )
-_RENT = _words("ijara", "ijaraga", "аренда", "аренду", "аренды", "rent", "kvartira uchun")
+_RENT = _words(
+    "ijara", "ijaraga", "ijarasi", "аренда", "аренду", "аренды", "rent", "kvartira uchun"
+)
+_REFUND = _words("возврат", "возврат покупки", "qaytarish", "qaytarildi", "qaytarilgan",
+                 "refund", "refunded", "vozvrat")  # fmt: skip
+# One's own money put on the card: a cash-in machine, a top-up from one's own account.
+_TOPUP = _words("пополнение", "пополнение счёта", "пополнение счета", "cash in", "cashin",
+                "o z kartamdan", "o z hisobimdan", "to ldirish", "hisobni to ldirish",
+                "между своими", "own account", "top up", "topup")  # fmt: skip
 _COMPANY = _words("mchj", "aj", "xk", "ooo", "ооо", "мчж", "ао", "llc", "ltd", "чп", "yatt")
 _FAMILY = _words(
     "onam", "otam", "dadam", "oyim", "ayam", "akam", "ukam", "opam", "singlim", "buvim", "oila",
@@ -65,6 +73,7 @@ _SUPPLIES = _words(
     "xomashyo", "mahsulot", "mahsulotlar", "tovar", "un", "shakar", "qaymoq", "sut", "tuxum",
     "yog", "qadoq", "quti", "qutilar", "yetkazib berish", "сырье", "сырьё", "товар", "товары",
     "поставка", "мука", "сахар", "сливки", "упаковка", "коробки", "supplies", "flour",
+    "darslik", "darsliklar", "kitob", "kitoblar", "учебник", "учебники", "книги", "textbooks",
 )  # fmt: skip
 
 
@@ -88,6 +97,11 @@ def _guess(t: Tx, kind: str, regular: set[str]) -> tuple[str, float, str] | None
     """(category, confidence, reason) from the words of the row, or None."""
     party = f" {plain(t.counterparty)} "
     text = f" {plain(t.counterparty)} {plain(t.note)} "
+    if t.direction == "in":  # money back and one's own money are not income, in any workspace
+        if _REFUND.search(text):
+            return "refund", 0.9, "a purchase given back"
+        if _TOPUP.search(text):
+            return "own_transfer", 0.85, "own money put on the card"
     if kind == "business":
         if t.direction == "in":
             if _SALES.search(text):

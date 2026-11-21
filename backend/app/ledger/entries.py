@@ -276,7 +276,7 @@ def _txn(business: Business, entry: dict, amount: int, channel: str) -> Txn:
         counterparty=entry.get("counterparty") or "",
         note=entry.get("what") or "",
         channel=channel,
-        source="voice",
+        source=entry.get("source") or "voice",
         account="cash" if channel == "cash" else "card",
         category=entry.get("category") or "other",
         lane="business" if business.kind == "business" else "personal",
@@ -339,6 +339,7 @@ def confirm(
             else "other",
             "channel": raw.get("channel") if raw.get("channel") in CHANNELS else None,
             "date": (_day(raw.get("date"), today, future=False) or today).isoformat(),
+            "source": "manual" if raw.get("source") == "manual" else "voice",
         }
         if entry["kind"] in DEBTS:
             due = _day(raw.get("due"), today, future=True)

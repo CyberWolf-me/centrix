@@ -1,4 +1,5 @@
-"""The two sample workspaces: a salaried person (sardor) and a small confectionery (shirin).
+"""The three sample workspaces: a salaried person (sardor), a small confectionery run by a
+sole trader with staff (shirin) and a self-employed English tutor (aziza).
 
 Their statements are frozen in this folder (built once by `scripts/make_personas.py`) and are
 never rebuilt at run time. Loading one into a workspace goes through the same doors as a real
@@ -23,7 +24,7 @@ from app.money.models import BankAccount, Obligation
 
 FOLDER = Path(__file__).parent
 SAMPLES = FOLDER / "samples"
-PERSONAS = ("sardor", "shirin")
+PERSONAS = ("sardor", "shirin", "aziza")
 
 _BANK = ("Amaliyot banki", "Учебный банк", "Practice bank")
 _CARD = ("Asosiy karta", "Основная карта", "Main card")
@@ -33,6 +34,11 @@ _TITLES = {
         "Biznes hisobi ko'chirmasi",
         "Выписка по счёту бизнеса",
         "Business account statement",
+    ),
+    "aziza": (
+        "O'zini o'zi band qilgan: karta ko'chirmasi",
+        "Самозанятая: выписка по карте",
+        "Self-employed: card statement",
     ),
 }
 

@@ -1,9 +1,12 @@
 """Reading a bank statement file (CSV, XLSX, PDF) into plain rows.
 
-Banks export differently, so nothing is assumed about the layout: the header row is found by its
-column names (uz, ru, en), lines above and below the table are skipped, and numbers and dates are
-read tolerantly ("1 250 000,00", "-49 000", "49000.00 UZS"; 20.11.2026, 2026-11-20).
-Amounts become whole so'm (tiyin are rounded, half up).
+Banks and payment apps export differently, so nothing is assumed about the layout: the header
+row is found by its column names (uz, ru, en), lines above and below the table are skipped, and
+numbers and dates are read tolerantly ("1 250 000,00", "-49 000", "49000.00 UZS"; 20.11.2026,
+2026-11-20). When the names are not known, the columns are recognised by what they hold: the
+column of dates, the column of sums, a column of Kirim/Chiqim (or приход/расход, in/out).
+Amounts become whole so'm (tiyin are rounded, half up). Failed or cancelled payments are left out,
+and a newest-first export is turned to oldest-first.
 """
 
 from __future__ import annotations
@@ -41,8 +44,15 @@ _COLUMNS = {
         "дата проводки", "date", "transaction date", "posting date",
     ),
     "amount": (
-        "summa", "summasi", "miqdor", "сумма", "сумма операции", "сумма в валюте счета",
-        "amount", "sum",
+        "summa", "summasi", "miqdor", "miqdori", "to lov miqdori", "to lov summasi",
+        "operatsiya summasi", "tranzaksiya summasi", "сумма", "сумма операции",
+        "сумма в валюте счета", "сумма платежа", "сумма транзакции", "amount", "sum",
+        "transaction amount", "payment amount",
+    ),
+    "direction": (
+        "tranzaksiya turi", "kirim chiqim", "kirim yoki chiqim", "yo nalish", "тип транзакции",
+        "приход расход", "направление", "direction", "debit credit", "credit debit", "dr cr",
+        "in out",
     ),
     "credit": (
         "kirim", "kirim summasi", "tushum", "приход", "поступление", "зачисление", "кредит",
@@ -55,12 +65,24 @@ _COLUMNS = {
     "note": (
         "izoh", "tavsif", "operatsiya tavsifi", "to lov maqsadi", "maqsad", "назначение",
         "назначение платежа", "описание", "детали", "комментарий", "description", "details",
-        "note", "purpose", "memo",
+        "note", "purpose", "memo", "to lov tafsilotlari", "tafsilotlar", "to lovga izoh",
+        "izohlar", "детали платежа", "комментарий к платежу",
     ),
     "counterparty": (
         "kontragent", "qabul qiluvchi", "oluvchi", "jo natuvchi", "qabul qiluvchi jo natuvchi",
-        "savdo nuqtasi", "контрагент", "получатель", "отправитель", "получатель отправитель",
-        "торговая точка", "мерчант", "counterparty", "merchant", "payee", "name",
+        "контрагент", "получатель", "отправитель", "получатель отправитель", "counterparty",
+        "payee", "name",
+    ),
+    # Where a card payment went; the counterparty when no person is named.
+    "merchant": (
+        "savdo nuqtasi", "yetkazib beruvchi", "yetkazib beruvchi nomi", "do kon", "торговая точка",
+        "мерчант", "поставщик", "наименование поставщика", "merchant", "merchant name", "shop",
+    ),
+    # The bank's own category ("такси", "общепит"): a hint for sorting, kept in the note.
+    "category": ("kategoriya", "toifa", "категория", "category"),
+    "status": (
+        "holati", "holat", "to lov holati", "operatsiya holati", "статус", "статус операции",
+        "статус платежа", "status",
     ),
     "balance": (
         "qoldiq", "qoldiq summasi", "balans", "остаток", "баланс", "остаток после операции",
@@ -74,6 +96,13 @@ _CHANNELS = (
     ("cash", ("naqd", "налич", "cash", "bankomat", "банкомат", "atm")),
     ("transfer", ("o tkazma", "perevod", "перевод", "transfer", "p2p")),
 )
+
+# What a direction cell or a status cell says, in plain form.
+_IN = ("kirim", "tushum", "приход", "поступление", "зачисление", "пополнение", "credit", "income",
+       "in", "cr")  # fmt: skip
+_OUT = ("chiqim", "xarajat", "расход", "списание", "debit", "expense", "out", "dr")
+_FAILED = ("bekor", "rad etilgan", "xato", "muvaffaqiyatsiz", "отмен", "отклон", "ошибк",
+           "неуспеш", "failed", "declined", "cancel", "rejected", "error")  # fmt: skip
 
 _CURRENCY = re.compile(r"(uzs|so['ʻ’`]?m|сум|sum|сўм)\.?", re.IGNORECASE)
 _DATE_DMY = re.compile(r"^(\d{1,2})[./-](\d{1,2})[./-](\d{2}|\d{4})\b")
@@ -130,16 +159,92 @@ def _text(value) -> str:
     return " ".join(str(value).split()) if value is not None else ""
 
 
-def _header(cells: list) -> dict[str, int] | None:
-    """Column positions if this row is the table's header (a date column and a money column)."""
-    found: dict[str, int] = {}
+def _direction(value) -> str | None:
+    """in / out from a direction cell (Kirim, Chiqim, приход, +, -), or None."""
+    raw = _text(value)
+    if raw in ("+", "-", "−"):
+        return "in" if raw == "+" else "out"
+    words = plain(raw)
+    if not words:
+        return None
+    first = words.split()[0]
+    if first in _IN or any(words.startswith(w) for w in _IN if len(w) > 3):
+        return "in"
+    if first in _OUT or any(words.startswith(w) for w in _OUT if len(w) > 3):
+        return "out"
+    return None
+
+
+def _failed(value) -> bool:
+    words = plain(_text(value))
+    return any(word in words for word in _FAILED)
+
+
+def _header(cells: list) -> dict[str, list[int]] | None:
+    """Column positions if this row is the table's header (a date column and a money column).
+
+    A key may have several columns (two note columns, say); a row takes the first one filled."""
+    found: dict[str, list[int]] = {}
     for index, cell in enumerate(cells):
         name = plain(_text(cell))
         key = _BY_NAME.get(name) or _BY_NAME.get(name.split(" uzs")[0].strip())
-        if key and key not in found:
-            found[key] = index
+        if key:
+            found.setdefault(key, []).append(index)
     money = "amount" in found or "credit" in found or "debit" in found
     return found if "date" in found and money else None
+
+
+# ---------------------------------------------------------------- columns known by their contents
+
+_TIME = re.compile(r"^\d{1,2}:\d{2}(:\d{2})?$")
+_MONEY = re.compile(r"^[-+−–(]?\s*\d[\d\s\u00a0\u202f.,]*\)?-?$")
+
+
+def _is_money(value) -> bool:
+    if isinstance(value, bool) or value is None:
+        return False
+    if isinstance(value, int | float | Decimal):
+        return True
+    text = _CURRENCY.sub("", _text(value)).strip()
+    return bool(text) and not _TIME.match(text) and bool(_MONEY.match(text))
+
+
+def _wordy(value) -> bool:
+    text = _text(value)
+    return bool(re.search(r"[A-Za-zА-Яа-яЁё]{3}", text)) and "*" not in text
+
+
+def _guess_columns(table: list[list]) -> tuple[int, dict[str, list[int]]] | None:
+    """(the first data row, the columns) for a table whose header names are not known:
+    a date column, a sum column, and a direction column and text columns if there are any."""
+    start = next(
+        (i for i, cells in enumerate(table) if any(parse_date(c) for c in (cells or []))), None
+    )
+    if start is None:
+        return None
+    sample = [list(cells) for cells in table[start : start + 80] if cells]
+    width = max(len(cells) for cells in sample)
+
+    def share(test, index: int) -> float:
+        cells = [c[index] if index < len(c) else None for c in sample]
+        return sum(1 for c in cells if _text(c) and test(c)) / len(sample)
+
+    dates = [i for i in range(width) if share(parse_date, i) >= 0.6]
+    money = [i for i in range(width) if i not in dates and share(_is_money, i) >= 0.6]
+    if not dates or not money:
+        return None
+    columns: dict[str, list[int]] = {"date": [dates[0]], "amount": [money[0]]}
+    directions = [i for i in range(width) if share(_direction, i) >= 0.6]
+    if directions:
+        columns["direction"] = [directions[0]]
+    taken = set(dates) | set(money) | set(directions)
+    texts = [i for i in range(width) if i not in taken and share(_wordy, i) >= 0.3]
+    texts.sort(key=lambda i: -len({_text(c[i]) for c in sample if i < len(c)}))
+    if texts:
+        columns["counterparty"] = [texts[0]]
+    if len(texts) > 1:
+        columns["note"] = [texts[1]]
+    return start, columns
 
 
 def _channel(text: str) -> str:
@@ -150,50 +255,72 @@ def _channel(text: str) -> str:
     return "card"
 
 
-def rows_from_table(table: list[list]) -> list[ParsedRow]:
-    """The statement rows of a table of cells. Raises StatementUnreadable without a header."""
-    columns = None
-    rows: list[ParsedRow] = []
-    for cells in table:
-        cells = list(cells or [])
-        if columns is None:
-            columns = _header(cells)
-            continue
+def _row(cells: list, columns: dict[str, list[int]]) -> ParsedRow | None:
+    def cell(key: str):
+        for index in columns.get(key, ()):
+            if index < len(cells) and _text(cells[index]):
+                return cells[index]
+        return None
 
-        found = {key: cells[index] for key, index in columns.items() if index < len(cells)}
-        cell = found.get
-        day = parse_date(cell("date"))
-        if day is None:
-            continue  # a blank line, a subtotal, the footer
-        credit, debit = parse_amount(cell("credit")), parse_amount(cell("debit"))
-        signed = parse_amount(cell("amount"))
-        if credit:
-            amount, direction = abs(credit), "in"
-        elif debit:
-            amount, direction = abs(debit), "out"
-        elif signed:
-            amount, direction = abs(signed), "in" if signed > 0 else "out"
-        else:
-            continue
-        note, party = _text(cell("note")), _text(cell("counterparty"))
-        kind = _text(cell("channel"))
-        rows.append(
-            ParsedRow(
-                date=day,
-                amount=amount,
-                direction=direction,
-                counterparty=party or note,
-                note=note if party else "",
-                balance_after=parse_amount(cell("balance")),
-                channel=_channel(kind or note),
-                raw={"cells": [_text(c) for c in cells]},
-            )
-        )
+    def every(key: str) -> list[str]:
+        seen: list[str] = []
+        for index in columns.get(key, ()):
+            text = _text(cells[index]) if index < len(cells) else ""
+            if text and text not in seen:
+                seen.append(text)
+        return seen
+
+    day = parse_date(cell("date"))
+    if day is None or _failed(cell("status")):
+        return None  # a blank line, a subtotal, the footer, a payment that did not go through
+    credit, debit = parse_amount(cell("credit")), parse_amount(cell("debit"))
+    signed = parse_amount(cell("amount"))
+    said = _direction(cell("direction")) or _direction(cell("channel"))
+    if credit:
+        amount, direction = abs(credit), "in"
+    elif debit:
+        amount, direction = abs(debit), "out"
+    elif signed:
+        amount, direction = abs(signed), said or ("in" if signed > 0 else "out")
+    else:
+        return None
+    notes = every("note")
+    note = " · ".join(notes + [c for c in every("category") if c not in notes])
+    party = _text(cell("counterparty")) or _text(cell("merchant"))
+    kind = "" if _direction(cell("channel")) else _text(cell("channel"))
+    return ParsedRow(
+        date=day,
+        amount=amount,
+        direction=direction,
+        counterparty=party or note,
+        note=note if party else "",
+        balance_after=parse_amount(cell("balance")),
+        channel=_channel(kind or note),
+        raw={"cells": [_text(c) for c in cells]},
+    )
+
+
+def rows_from_table(table: list[list]) -> list[ParsedRow]:
+    """The statement rows of a table of cells, oldest first.
+
+    Raises StatementUnreadable when neither the header names nor the contents show a date
+    column and a sum column."""
+    table = [list(cells or []) for cells in table]
+    start, columns = 0, None
+    for index, cells in enumerate(table):
+        if found := _header(cells):
+            start, columns = index + 1, found
+            break
+    if columns is None and (guessed := _guess_columns(table)):
+        start, columns = guessed
     if columns is None:
         raise StatementUnreadable(
             "No table with a date column and an amount column was found. "
             "Export the statement from the bank's app as CSV or Excel and upload that file."
         )
+    rows = [row for cells in table[start:] if (row := _row(cells, columns))]
+    if len(rows) > 1 and rows[0].date > rows[-1].date:
+        rows.reverse()  # the app exported newest first
     return rows
 
 
@@ -221,7 +348,7 @@ def _xlsx_table(content: bytes) -> list[list]:
     table: list[list] = []
     for sheet in book.worksheets:
         table = [list(row) for row in sheet.iter_rows(values_only=True)]
-        if any(_header(row) for row in table):
+        if any(_header(row) for row in table) or _guess_columns(table):
             break
     book.close()
     return table

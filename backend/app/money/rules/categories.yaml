@@ -7,6 +7,9 @@ categories:
   - {id: rent_income, name: [Ijara daromadi, Доход от аренды, Rent received], icon: key-round, tax_class: rent}
   - {id: other_income, name: [Boshqa daromad, Прочий доход, Other income], icon: coins, tax_class: none, cost: true}
   - {id: transfer_in, name: [Kelgan o'tkazma, Входящий перевод, Transfer in], icon: arrow-down-left, tax_class: transfer, cost: true}
+  # Money in that is not income: a shop giving money back, and one's own top-up of the card.
+  - {id: refund, name: [Qaytarilgan pul, Возврат покупки, Refund], icon: undo-2, tax_class: none}
+  - {id: own_transfer, name: [O'z pulim (to'ldirish), Своё пополнение, Own top-up], icon: arrow-left-right, tax_class: transfer}
   - {id: groceries, name: [Oziq-ovqat, Продукты, Groceries], icon: shopping-basket, tax_class: none}
   - {id: cafes, name: [Kafe va restoranlar, Кафе и рестораны, Cafés and restaurants], icon: coffee, tax_class: none}
   - {id: delivery, name: [Yetkazib berish, Доставка еды, Food delivery], icon: bike, tax_class: none}

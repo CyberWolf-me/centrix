@@ -4,7 +4,7 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Languages } from 'lucide-react'
-import { lazy, Suspense, type ComponentType } from 'react'
+import { lazy, Suspense, useEffect, type ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, Outlet, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Notice, PageError, PageLoading } from '@/components/app/parts'
@@ -13,6 +13,7 @@ import { AskBar } from '@/components/workspace/ask'
 import { WorkspaceMobileBar, WorkspaceSidebar } from '@/components/workspace/nav'
 import { ApiError } from '@/lib/api'
 import { useLang } from '@/lib/i18n'
+import { rememberWorkspace } from '@/lib/last'
 import { moneyApi } from '@/lib/money'
 import { useLiveWorkspace, useWorkspace, useWorkspaceData, useWorkspaceId, viewsOf, type WorkspaceView } from '@/lib/workspace'
 
@@ -82,6 +83,11 @@ export default function Workspace() {
   const workspace = query.data
   const missing = query.error instanceof ApiError && query.error.status === 404
   const current = currentView(section)
+  const kind = workspace?.kind === 'business' ? 'business' : workspace ? 'personal' : null
+  // The way in offers to continue here next time.
+  useEffect(() => {
+    if (kind) rememberWorkspace({ id, kind })
+  }, [id, kind])
 
   return (
     <TooltipProvider>

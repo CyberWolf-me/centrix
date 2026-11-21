@@ -1,7 +1,7 @@
-"""Builds the two sample workspaces (docs/SPEC-money.md, section 8) and their sample statements.
+"""Builds the three sample workspaces (docs/SPEC-money.md, section 8) and their sample statements.
 
 Run ONCE, by hand: `uv run python scripts/make_personas.py`. The result is frozen in
-`app/money/personas/` (sardor.json, shirin.json, samples/*.csv, samples/*.xlsx) and is never
+`app/money/personas/` (sardor, shirin, aziza: .json, samples/*.csv, samples/*.xlsx) and is never
 rebuilt at run time. A fixed seed makes the output the same on every run.
 
 The rows carry no category: the app sorts them with its own classifier when a persona is loaded.
@@ -279,9 +279,104 @@ def build_shirin() -> dict:
     }
 
 
+# ---------------------------------------------------------------- aziza
+
+AZIZA_OPENING = 3_500_000
+STUDENTS = (  # parent who pays, monthly fee, day of the month it usually comes
+    ("Dilshod Rahimov", 800_000, 2),
+    ("Nodira Saidova", 800_000, 3),
+    ("Jasur Toshmatov", 700_000, 1),
+    ("Gulnora Ismoilova", 900_000, 5),
+    ("Bekzod Aliyev", 700_000, 4),
+    ("Kamola Usmonova", 800_000, 6),
+    ("Shoxrux Nazarov", 600_000, 2),
+    ("Madina Qodirova", 600_000, 7),
+)
+LATE = "Kamola Usmonova"  # has not paid for November yet
+
+
+def build_aziza() -> dict:
+    """A self-employed English tutor: fees from her students' parents and a learning centre
+    come to the same card she lives on."""
+    rng = random.Random(SEED + 2)
+    rows: list[dict] = []
+    for year, month, last in MONTHS:
+        for parent, fee, day in STUDENTS:
+            if month == 11 and parent == LATE:
+                continue
+            when = date(year, month, min(last, day + rng.randint(0, 2)))
+            rows.append(_row(when, fee, "in", parent,
+                             f"Ingliz tili darslari uchun to'lov, {MONTH_UZ[month]}",
+                             "transfer", order=1))  # fmt: skip
+        if last >= 28:
+            rows.append(_row(date(year, month, 28), rng.randrange(22, 27) * 100_000, "in",
+                             "IELTS Pro o'quv markazi MChJ",
+                             f"Dars soatlari uchun to'lov, shartnoma 12, {MONTH_UZ[month]}",
+                             "transfer", order=1))  # fmt: skip
+        # Work: the desk at the coworking, ads for new students, textbooks.
+        rows.append(_row(date(year, month, 2), 900_000, "out", "Coworking Hub Yunusobod",
+                         f"Ish joyi ijarasi, {MONTH_UZ[month]}", "transfer"))  # fmt: skip
+        rows.append(_row(date(year, month, 10), 300_000, "out", "Instagram Ads",
+                         "Reklama: yangi o'quvchilar"))  # fmt: skip
+        rows.append(_row(date(year, month, 8), 70_000, "out", "Beeline", "Mobil aloqa"))
+        rows.append(_row(date(year, month, 9), 149_000, "out", "Uzonline", "Uy interneti"))
+        rows.append(_row(date(year, month, 12), rng.randrange(170, 200) * 1000, "out",
+                         "Hududiy elektr tarmoqlari", "Elektr energiya"))  # fmt: skip
+        rows.append(_row(date(year, month, 6), 1_000_000, "out", "Onam", "Onamga yordam",
+                         "transfer"))  # fmt: skip
+        # Life: shops, rides, cafés, cash.
+        for when in _days(rng, year, month, last, _scaled(6, last)):
+            shop = rng.choice(("Korzinka Yunusobod", "Havas", "Makro"))
+            rows.append(_row(when, rng.randrange(180, 420) * 1000, "out", shop, "Xarid"))
+        for when in _days(rng, year, month, last, _scaled(9, last)):
+            rows.append(_row(when, rng.randrange(14, 42) * 1000, "out", "Yandex Go", "Taksi"))
+        for when in _days(rng, year, month, last, _scaled(4, last)):
+            cafe = rng.choice(("Safia", "Evos", "Coffee Bean Tashkent"))
+            rows.append(_row(when, rng.randrange(45, 140) * 1000, "out", cafe, "Xarid"))
+        for when in _days(rng, year, month, last, _scaled(2, last)):
+            rows.append(_row(when, rng.randrange(2, 5) * 100_000, "out", "Oxymed dorixona",
+                             "Xarid"))  # fmt: skip
+        rows.append(_row(date(year, month, min(last, 15)), 500_000, "out", "Bankomat",
+                         "Naqd pul yechish", "cash"))  # fmt: skip
+    rows.append(_row(date(2026, 9, 4), 460_000, "out", "Kitob olami",
+                     "Darsliklar: Cambridge English"))  # fmt: skip
+    rows.append(_row(date(2026, 10, 21), 380_000, "out", "Kitob olami",
+                     "Darsliklar: IELTS tayyorgarlik"))  # fmt: skip
+
+    txns = _finish(rows, AZIZA_OPENING, rng)
+    closing = [t["balance_after"] for t in txns if t["balance_after"] is not None][-1]
+    return {
+        "id": "aziza",
+        "kind": "business",
+        "business_type": "tutoring",
+        "language": "uz",
+        "profile": {
+            "name": "Aziza Karimova",
+            "activity": "tutoring",
+            "regime": "self_employed",
+            "staff": 0,
+            "district": "Yunusobod",
+        },
+        "period": {"from": START.isoformat(), "to": END.isoformat()},
+        "card": "8600 4954 **** 6612",
+        "opening_balance": AZIZA_OPENING,
+        "closing_balance": closing,
+        "obligations": [
+            {
+                "kind": "receivable",
+                "counterparty": LATE,
+                "amount": 800_000,
+                "due": "2026-11-10",
+                "note": "Noyabr oyidagi darslar uchun, to'lanmagan",
+            },
+        ],
+        "transactions": txns,
+    }
+
+
 # ---------------------------------------------------------------- files
 
-BUILDERS = {"sardor": build_sardor, "shirin": build_shirin}
+BUILDERS = {"sardor": build_sardor, "shirin": build_shirin, "aziza": build_aziza}
 
 
 def json_bytes(persona: dict) -> bytes:
@@ -373,7 +468,8 @@ def shirin_table(persona: dict, typed: bool = False) -> list[list]:
     return table
 
 
-TABLES = {"sardor": sardor_table, "shirin": shirin_table}
+# Aziza banks like Sardor: a personal card statement from the bank's app.
+TABLES = {"sardor": sardor_table, "shirin": shirin_table, "aziza": sardor_table}
 
 
 def csv_bytes(persona: dict) -> bytes:
@@ -388,7 +484,7 @@ def xlsx_bytes(persona: dict) -> bytes:
 
     book = Workbook()
     sheet = book.active
-    sheet.title = "Ko'chirma" if persona["id"] == "sardor" else "Выписка"
+    sheet.title = "Выписка" if persona["id"] == "shirin" else "Ko'chirma"
     for line in TABLES[persona["id"]](persona, typed=True):
         sheet.append(line)
     for column, width in zip("ABCDEFGH", (14, 8, 16, 34, 38, 16, 16, 16), strict=True):

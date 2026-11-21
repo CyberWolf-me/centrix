@@ -1,0 +1,1071 @@
+{
+ "id": "aziza",
+ "kind": "business",
+ "business_type": "tutoring",
+ "language": "uz",
+ "profile": {
+  "name": "Aziza Karimova",
+  "activity": "tutoring",
+  "regime": "self_employed",
+  "staff": 0,
+  "district": "Yunusobod"
+ },
+ "period": {
+  "from": "2026-09-01",
+  "to": "2026-11-20"
+ },
+ "card": "8600 4954 **** 6612",
+ "opening_balance": 3500000,
+ "closing_balance": 7052000,
+ "obligations": [
+  {
+   "kind": "receivable",
+   "counterparty": "Kamola Usmonova",
+   "amount": 800000,
+   "due": "2026-11-10",
+   "note": "Noyabr oyidagi darslar uchun, to'lanmagan"
+  }
+ ],
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "amount": 700000,
+   "direction": "in",
+   "counterparty": "Jasur Toshmatov",
+   "note": "Ingliz tili darslari uchun to'lov, sentabr",
+   "channel": "transfer",
+   "time": "10:48",
+   "balance_after": 4200000
+  },
+  {
+   "date": "2026-09-01",
+   "amount": 306000,
+   "direction": "out",
+   "counterparty": "Makro",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "16:34",
+   "balance_after": 3894000
+  },
+  {
+   "date": "2026-09-02",
+   "amount": 900000,
+   "direction": "out",
+   "counterparty": "Coworking Hub Yunusobod",
+   "note": "Ish joyi ijarasi, sentabr",
+   "channel": "transfer",
+   "time": "15:44",
+   "balance_after": 2994000
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 800000,
+   "direction": "in",
+   "counterparty": "Dilshod Rahimov",
+   "note": "Ingliz tili darslari uchun to'lov, sentabr",
+   "channel": "transfer",
+   "time": "08:04",
+   "balance_after": 3794000
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 600000,
+   "direction": "in",
+   "counterparty": "Shoxrux Nazarov",
+   "note": "Ingliz tili darslari uchun to'lov, sentabr",
+   "channel": "transfer",
+   "time": "12:08",
+   "balance_after": 4394000
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 300000,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "16:47",
+   "balance_after": 4094000
+  },
+  {
+   "date": "2026-09-04",
+   "amount": 460000,
+   "direction": "out",
+   "counterparty": "Kitob olami",
+   "note": "Darsliklar: Cambridge English",
+   "channel": "card",
+   "time": "20:04",
+   "balance_after": 3634000
+  },
+  {
+   "date": "2026-09-05",
+   "amount": 800000,
+   "direction": "in",
+   "counterparty": "Nodira Saidova",
+   "note": "Ingliz tili darslari uchun to'lov, sentabr",
+   "channel": "transfer",
+   "time": "11:33",
+   "balance_after": 4434000
+  },
+  {
+   "date": "2026-09-05",
+   "amount": 700000,
+   "direction": "in",
+   "counterparty": "Bekzod Aliyev",
+   "note": "Ingliz tili darslari uchun to'lov, sentabr",
+   "channel": "transfer",
+   "time": "14:21",
+   "balance_after": 5134000
+  },
+  {
+   "date": "2026-09-05",
+   "amount": 38000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "20:07",
+   "balance_after": 5096000
+  },
+  {
+   "date": "2026-09-06",
+   "amount": 1000000,
+   "direction": "out",
+   "counterparty": "Onam",
+   "note": "Onamga yordam",
+   "channel": "transfer",
+   "time": "12:48",
+   "balance_after": 4096000
+  },
+  {
+   "date": "2026-09-06",
+   "amount": 341000,
+   "direction": "out",
+   "counterparty": "Korzinka Yunusobod",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "19:32",
+   "balance_after": 3755000
+  },
+  {
+   "date": "2026-09-07",
+   "amount": 900000,
+   "direction": "in",
+   "counterparty": "Gulnora Ismoilova",
+   "note": "Ingliz tili darslari uchun to'lov, sentabr",
+   "channel": "transfer",
+   "time": "13:08",
+   "balance_after": 4655000
+  },
+  {
+   "date": "2026-09-07",
+   "amount": 600000,
+   "direction": "in",
+   "counterparty": "Madina Qodirova",
+   "note": "Ingliz tili darslari uchun to'lov, sentabr",
+   "channel": "transfer",
+   "time": "14:49",
+   "balance_after": 5255000
+  },
+  {
+   "date": "2026-09-08",
+   "amount": 800000,
+   "direction": "in",
+   "counterparty": "Kamola Usmonova",
+   "note": "Ingliz tili darslari uchun to'lov, sentabr",
+   "channel": "transfer",
+   "time": "11:16",
+   "balance_after": 6055000
+  },
+  {
+   "date": "2026-09-08",
+   "amount": 70000,
+   "direction": "out",
+   "counterparty": "Beeline",
+   "note": "Mobil aloqa",
+   "channel": "card",
+   "time": "19:20",
+   "balance_after": 5985000
+  },
+  {
+   "date": "2026-09-09",
+   "amount": 149000,
+   "direction": "out",
+   "counterparty": "Uzonline",
+   "note": "Uy interneti",
+   "channel": "card",
+   "time": "12:27",
+   "balance_after": 5836000
+  },
+  {
+   "date": "2026-09-09",
+   "amount": 108000,
+   "direction": "out",
+   "counterparty": "Safia",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "19:19",
+   "balance_after": 5728000
+  },
+  {
+   "date": "2026-09-10",
+   "amount": 300000,
+   "direction": "out",
+   "counterparty": "Instagram Ads",
+   "note": "Reklama: yangi o'quvchilar",
+   "channel": "card",
+   "time": "09:11",
+   "balance_after": 5428000
+  },
+  {
+   "date": "2026-09-10",
+   "amount": 30000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "19:37",
+   "balance_after": 5398000
+  },
+  {
+   "date": "2026-09-11",
+   "amount": 25000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "19:14",
+   "balance_after": 5373000
+  },
+  {
+   "date": "2026-09-12",
+   "amount": 190000,
+   "direction": "out",
+   "counterparty": "Hududiy elektr tarmoqlari",
+   "note": "Elektr energiya",
+   "channel": "card",
+   "time": "08:29",
+   "balance_after": 5183000
+  },
+  {
+   "date": "2026-09-13",
+   "amount": 256000,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "08:13",
+   "balance_after": 4927000
+  },
+  {
+   "date": "2026-09-13",
+   "amount": 33000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "20:26",
+   "balance_after": 4894000
+  },
+  {
+   "date": "2026-09-14",
+   "amount": 315000,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "13:05",
+   "balance_after": 4579000
+  },
+  {
+   "date": "2026-09-15",
+   "amount": 300000,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "08:26",
+   "balance_after": 4279000
+  },
+  {
+   "date": "2026-09-15",
+   "amount": 500000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "14:56",
+   "balance_after": 3779000
+  },
+  {
+   "date": "2026-09-16",
+   "amount": 357000,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "11:32",
+   "balance_after": 3422000
+  },
+  {
+   "date": "2026-09-16",
+   "amount": 36000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "15:18",
+   "balance_after": 3386000
+  },
+  {
+   "date": "2026-09-17",
+   "amount": 27000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "09:01",
+   "balance_after": 3359000
+  },
+  {
+   "date": "2026-09-18",
+   "amount": 122000,
+   "direction": "out",
+   "counterparty": "Safia",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "11:24",
+   "balance_after": 3237000
+  },
+  {
+   "date": "2026-09-19",
+   "amount": 78000,
+   "direction": "out",
+   "counterparty": "Evos",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "13:03",
+   "balance_after": 3159000
+  },
+  {
+   "date": "2026-09-21",
+   "amount": 52000,
+   "direction": "out",
+   "counterparty": "Coffee Bean Tashkent",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "08:07",
+   "balance_after": 3107000
+  },
+  {
+   "date": "2026-09-26",
+   "amount": 386000,
+   "direction": "out",
+   "counterparty": "Makro",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "13:31",
+   "balance_after": 2721000
+  },
+  {
+   "date": "2026-09-28",
+   "amount": 2200000,
+   "direction": "in",
+   "counterparty": "IELTS Pro o'quv markazi MChJ",
+   "note": "Dars soatlari uchun to'lov, shartnoma 12, sentabr",
+   "channel": "transfer",
+   "time": "10:19",
+   "balance_after": 4921000
+  },
+  {
+   "date": "2026-09-28",
+   "amount": 33000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "18:31",
+   "balance_after": 4888000
+  },
+  {
+   "date": "2026-09-29",
+   "amount": 21000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "16:15",
+   "balance_after": 4867000
+  },
+  {
+   "date": "2026-09-30",
+   "amount": 38000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "11:34",
+   "balance_after": 4829000
+  },
+  {
+   "date": "2026-10-01",
+   "amount": 35000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "08:05",
+   "balance_after": 4794000
+  },
+  {
+   "date": "2026-10-02",
+   "amount": 800000,
+   "direction": "in",
+   "counterparty": "Dilshod Rahimov",
+   "note": "Ingliz tili darslari uchun to'lov, oktabr",
+   "channel": "transfer",
+   "time": "14:26",
+   "balance_after": 5594000
+  },
+  {
+   "date": "2026-10-02",
+   "amount": 900000,
+   "direction": "out",
+   "counterparty": "Coworking Hub Yunusobod",
+   "note": "Ish joyi ijarasi, oktabr",
+   "channel": "transfer",
+   "time": "16:09",
+   "balance_after": 4694000
+  },
+  {
+   "date": "2026-10-03",
+   "amount": 800000,
+   "direction": "in",
+   "counterparty": "Nodira Saidova",
+   "note": "Ingliz tili darslari uchun to'lov, oktabr",
+   "channel": "transfer",
+   "time": "11:53",
+   "balance_after": 5494000
+  },
+  {
+   "date": "2026-10-03",
+   "amount": 700000,
+   "direction": "in",
+   "counterparty": "Jasur Toshmatov",
+   "note": "Ingliz tili darslari uchun to'lov, oktabr",
+   "channel": "transfer",
+   "time": "15:19",
+   "balance_after": 6194000
+  },
+  {
+   "date": "2026-10-03",
+   "amount": 600000,
+   "direction": "in",
+   "counterparty": "Shoxrux Nazarov",
+   "note": "Ingliz tili darslari uchun to'lov, oktabr",
+   "channel": "transfer",
+   "time": "16:42",
+   "balance_after": 6794000
+  },
+  {
+   "date": "2026-10-04",
+   "amount": 81000,
+   "direction": "out",
+   "counterparty": "Evos",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "20:52",
+   "balance_after": 6713000
+  },
+  {
+   "date": "2026-10-05",
+   "amount": 326000,
+   "direction": "out",
+   "counterparty": "Korzinka Yunusobod",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "11:56",
+   "balance_after": 6387000
+  },
+  {
+   "date": "2026-10-05",
+   "amount": 200000,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "17:47",
+   "balance_after": 6187000
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 900000,
+   "direction": "in",
+   "counterparty": "Gulnora Ismoilova",
+   "note": "Ingliz tili darslari uchun to'lov, oktabr",
+   "channel": "transfer",
+   "time": "09:39",
+   "balance_after": 7087000
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 700000,
+   "direction": "in",
+   "counterparty": "Bekzod Aliyev",
+   "note": "Ingliz tili darslari uchun to'lov, oktabr",
+   "channel": "transfer",
+   "time": "12:55",
+   "balance_after": 7787000
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 1000000,
+   "direction": "out",
+   "counterparty": "Onam",
+   "note": "Onamga yordam",
+   "channel": "transfer",
+   "time": "13:26",
+   "balance_after": 6787000
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 104000,
+   "direction": "out",
+   "counterparty": "Safia",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "17:22",
+   "balance_after": 6683000
+  },
+  {
+   "date": "2026-10-06",
+   "amount": 400000,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "20:21",
+   "balance_after": 6283000
+  },
+  {
+   "date": "2026-10-07",
+   "amount": 800000,
+   "direction": "in",
+   "counterparty": "Kamola Usmonova",
+   "note": "Ingliz tili darslari uchun to'lov, oktabr",
+   "channel": "transfer",
+   "time": "09:14",
+   "balance_after": 7083000
+  },
+  {
+   "date": "2026-10-07",
+   "amount": 600000,
+   "direction": "in",
+   "counterparty": "Madina Qodirova",
+   "note": "Ingliz tili darslari uchun to'lov, oktabr",
+   "channel": "transfer",
+   "time": "14:22",
+   "balance_after": 7683000
+  },
+  {
+   "date": "2026-10-07",
+   "amount": 262000,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "16:32",
+   "balance_after": 7421000
+  },
+  {
+   "date": "2026-10-07",
+   "amount": 19000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "18:26",
+   "balance_after": 7402000
+  },
+  {
+   "date": "2026-10-08",
+   "amount": 70000,
+   "direction": "out",
+   "counterparty": "Beeline",
+   "note": "Mobil aloqa",
+   "channel": "card",
+   "time": "08:46",
+   "balance_after": 7332000
+  },
+  {
+   "date": "2026-10-09",
+   "amount": 149000,
+   "direction": "out",
+   "counterparty": "Uzonline",
+   "note": "Uy interneti",
+   "channel": "card",
+   "time": "16:08",
+   "balance_after": 7183000
+  },
+  {
+   "date": "2026-10-10",
+   "amount": 300000,
+   "direction": "out",
+   "counterparty": "Instagram Ads",
+   "note": "Reklama: yangi o'quvchilar",
+   "channel": "card",
+   "time": "11:53",
+   "balance_after": 6883000
+  },
+  {
+   "date": "2026-10-12",
+   "amount": 188000,
+   "direction": "out",
+   "counterparty": "Hududiy elektr tarmoqlari",
+   "note": "Elektr energiya",
+   "channel": "card",
+   "time": "12:02",
+   "balance_after": 6695000
+  },
+  {
+   "date": "2026-10-12",
+   "amount": 18000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "19:17",
+   "balance_after": 6677000
+  },
+  {
+   "date": "2026-10-13",
+   "amount": 22000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "12:46",
+   "balance_after": 6655000
+  },
+  {
+   "date": "2026-10-13",
+   "amount": 75000,
+   "direction": "out",
+   "counterparty": "Coffee Bean Tashkent",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "16:28",
+   "balance_after": 6580000
+  },
+  {
+   "date": "2026-10-14",
+   "amount": 214000,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "11:18",
+   "balance_after": 6366000
+  },
+  {
+   "date": "2026-10-14",
+   "amount": 27000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "12:21",
+   "balance_after": 6339000
+  },
+  {
+   "date": "2026-10-14",
+   "amount": 17000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "20:49",
+   "balance_after": 6322000
+  },
+  {
+   "date": "2026-10-15",
+   "amount": 297000,
+   "direction": "out",
+   "counterparty": "Makro",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "10:53",
+   "balance_after": 6025000
+  },
+  {
+   "date": "2026-10-15",
+   "amount": 500000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "16:15",
+   "balance_after": 5525000
+  },
+  {
+   "date": "2026-10-19",
+   "amount": 324000,
+   "direction": "out",
+   "counterparty": "Makro",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "09:50",
+   "balance_after": 5201000
+  },
+  {
+   "date": "2026-10-21",
+   "amount": 380000,
+   "direction": "out",
+   "counterparty": "Kitob olami",
+   "note": "Darsliklar: IELTS tayyorgarlik",
+   "channel": "card",
+   "time": "08:42",
+   "balance_after": 4821000
+  },
+  {
+   "date": "2026-10-24",
+   "amount": 362000,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "20:45",
+   "balance_after": 4459000
+  },
+  {
+   "date": "2026-10-26",
+   "amount": 23000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "11:37",
+   "balance_after": 4436000
+  },
+  {
+   "date": "2026-10-28",
+   "amount": 2600000,
+   "direction": "in",
+   "counterparty": "IELTS Pro o'quv markazi MChJ",
+   "note": "Dars soatlari uchun to'lov, shartnoma 12, oktabr",
+   "channel": "transfer",
+   "time": "13:58",
+   "balance_after": 7036000
+  },
+  {
+   "date": "2026-10-28",
+   "amount": 38000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "19:55",
+   "balance_after": 6998000
+  },
+  {
+   "date": "2026-10-30",
+   "amount": 34000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "09:42",
+   "balance_after": 6964000
+  },
+  {
+   "date": "2026-10-31",
+   "amount": 96000,
+   "direction": "out",
+   "counterparty": "Safia",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "12:48",
+   "balance_after": 6868000
+  },
+  {
+   "date": "2026-11-02",
+   "amount": 700000,
+   "direction": "in",
+   "counterparty": "Jasur Toshmatov",
+   "note": "Ingliz tili darslari uchun to'lov, noyabr",
+   "channel": "transfer",
+   "time": "13:44",
+   "balance_after": 7568000
+  },
+  {
+   "date": "2026-11-02",
+   "amount": 900000,
+   "direction": "out",
+   "counterparty": "Coworking Hub Yunusobod",
+   "note": "Ish joyi ijarasi, noyabr",
+   "channel": "transfer",
+   "time": "17:13",
+   "balance_after": 6668000
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 800000,
+   "direction": "in",
+   "counterparty": "Dilshod Rahimov",
+   "note": "Ingliz tili darslari uchun to'lov, noyabr",
+   "channel": "transfer",
+   "time": "10:42",
+   "balance_after": 7468000
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 210000,
+   "direction": "out",
+   "counterparty": "Korzinka Yunusobod",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "16:10",
+   "balance_after": 7258000
+  },
+  {
+   "date": "2026-11-03",
+   "amount": 128000,
+   "direction": "out",
+   "counterparty": "Evos",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "19:06",
+   "balance_after": 7130000
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 700000,
+   "direction": "in",
+   "counterparty": "Bekzod Aliyev",
+   "note": "Ingliz tili darslari uchun to'lov, noyabr",
+   "channel": "transfer",
+   "time": "10:34",
+   "balance_after": 7830000
+  },
+  {
+   "date": "2026-11-04",
+   "amount": 600000,
+   "direction": "in",
+   "counterparty": "Shoxrux Nazarov",
+   "note": "Ingliz tili darslari uchun to'lov, noyabr",
+   "channel": "transfer",
+   "time": "20:08",
+   "balance_after": 8430000
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 800000,
+   "direction": "in",
+   "counterparty": "Nodira Saidova",
+   "note": "Ingliz tili darslari uchun to'lov, noyabr",
+   "channel": "transfer",
+   "time": "14:07",
+   "balance_after": 9230000
+  },
+  {
+   "date": "2026-11-05",
+   "amount": 900000,
+   "direction": "in",
+   "counterparty": "Gulnora Ismoilova",
+   "note": "Ingliz tili darslari uchun to'lov, noyabr",
+   "channel": "transfer",
+   "time": "17:11",
+   "balance_after": 10130000
+  },
+  {
+   "date": "2026-11-06",
+   "amount": 1000000,
+   "direction": "out",
+   "counterparty": "Onam",
+   "note": "Onamga yordam",
+   "channel": "transfer",
+   "time": "13:18",
+   "balance_after": 9130000
+  },
+  {
+   "date": "2026-11-06",
+   "amount": 36000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "17:55",
+   "balance_after": 9094000
+  },
+  {
+   "date": "2026-11-07",
+   "amount": 34000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "13:28",
+   "balance_after": 9060000
+  },
+  {
+   "date": "2026-11-08",
+   "amount": 70000,
+   "direction": "out",
+   "counterparty": "Beeline",
+   "note": "Mobil aloqa",
+   "channel": "card",
+   "time": "13:15",
+   "balance_after": 8990000
+  },
+  {
+   "date": "2026-11-08",
+   "amount": 242000,
+   "direction": "out",
+   "counterparty": "Havas",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "18:48",
+   "balance_after": 8748000
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 600000,
+   "direction": "in",
+   "counterparty": "Madina Qodirova",
+   "note": "Ingliz tili darslari uchun to'lov, noyabr",
+   "channel": "transfer",
+   "time": "10:17",
+   "balance_after": 9348000
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 149000,
+   "direction": "out",
+   "counterparty": "Uzonline",
+   "note": "Uy interneti",
+   "channel": "card",
+   "time": "16:28",
+   "balance_after": 9199000
+  },
+  {
+   "date": "2026-11-09",
+   "amount": 377000,
+   "direction": "out",
+   "counterparty": "Korzinka Yunusobod",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "17:36",
+   "balance_after": 8822000
+  },
+  {
+   "date": "2026-11-10",
+   "amount": 300000,
+   "direction": "out",
+   "counterparty": "Instagram Ads",
+   "note": "Reklama: yangi o'quvchilar",
+   "channel": "card",
+   "time": "11:11",
+   "balance_after": 8522000
+  },
+  {
+   "date": "2026-11-10",
+   "amount": 298000,
+   "direction": "out",
+   "counterparty": "Makro",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "15:30",
+   "balance_after": 8224000
+  },
+  {
+   "date": "2026-11-11",
+   "amount": 136000,
+   "direction": "out",
+   "counterparty": "Evos",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "08:11",
+   "balance_after": 8088000
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 183000,
+   "direction": "out",
+   "counterparty": "Hududiy elektr tarmoqlari",
+   "note": "Elektr energiya",
+   "channel": "card",
+   "time": "10:53",
+   "balance_after": 7905000
+  },
+  {
+   "date": "2026-11-12",
+   "amount": 15000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "18:08",
+   "balance_after": 7890000
+  },
+  {
+   "date": "2026-11-14",
+   "amount": 21000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "20:08",
+   "balance_after": 7869000
+  },
+  {
+   "date": "2026-11-15",
+   "amount": 500000,
+   "direction": "out",
+   "counterparty": "Bankomat",
+   "note": "Naqd pul yechish",
+   "channel": "cash",
+   "time": "11:49",
+   "balance_after": 7369000
+  },
+  {
+   "date": "2026-11-16",
+   "amount": 200000,
+   "direction": "out",
+   "counterparty": "Oxymed dorixona",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "19:46",
+   "balance_after": 7169000
+  },
+  {
+   "date": "2026-11-19",
+   "amount": 29000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "11:59",
+   "balance_after": 7140000
+  },
+  {
+   "date": "2026-11-20",
+   "amount": 41000,
+   "direction": "out",
+   "counterparty": "Yandex Go",
+   "note": "Taksi",
+   "channel": "card",
+   "time": "12:32",
+   "balance_after": 7099000
+  },
+  {
+   "date": "2026-11-20",
+   "amount": 47000,
+   "direction": "out",
+   "counterparty": "Evos",
+   "note": "Xarid",
+   "channel": "card",
+   "time": "15:08",
+   "balance_after": 7052000
+  }
+ ]
+}
