@@ -161,12 +161,12 @@ with sync_playwright() as p:
     # 1. The landing: the path's tab, the sample, start.
     print(f"{persona} / {lang} / {width} px", flush=True)
     page.goto(base + "/", wait_until="networkidle")
-    page.get_by_role("button", name=WHO).first.click()
+    page.get_by_role("tab", name=WHO).first.click()
     if business:  # how the business works picks the sample: self-employed is Aziza
-        page.get_by_role("button", name=REGIME).first.click()
+        page.get_by_role("button", name=REGIME, exact=True).first.click()
     else:  # a person gives the salary; the sample keeps its own
         page.locator("input[inputmode=numeric]").fill("14500000")
-        page.get_by_role("button", name=NEXT, exact=True).click()
+    page.get_by_role("button", name=NEXT, exact=True).click()
     look(page, "landing")
     shot(page, "1-landing")
     page.get_by_role("button", name=GO).click()

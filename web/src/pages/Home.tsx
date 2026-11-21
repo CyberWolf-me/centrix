@@ -3,32 +3,24 @@
 // help open one. Then the data: a sample, a statement, or nothing yet. With data the review runs
 // first; with none the app opens on its main screen. The last workspace is remembered here.
 
-import { ArrowLeft, ArrowRight, Briefcase, Calculator, Check, FileUp, Mic, PenLine, Rocket, Sparkles, Store, UserRound, Wallet } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, FileUp, PenLine, Rocket, Wallet } from 'lucide-react'
 import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { Logo } from '@/components/brand/logo'
 import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
-import { Landing, type Track } from '@/components/start/landing'
-import { Orb } from '@/components/workspace/kit'
+import { type Biz, MoneyBento, MoneyCanvas, MoneyFooter, MoneyHero, SectionHead } from '@/components/start/money-landing'
 import { LanguageSwitch } from '@/components/start/language'
-import { number } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 import { forgetWorkspace, lastWorkspace, rememberWorkspace } from '@/lib/last'
 import { cn } from '@/lib/utils'
 
 type Who = 'personal' | 'business'
-type Step = 'who' | 'salary' | 'biz' | 'open' | 'data'
+type Step = 'who' | 'open' | 'data'
 type Source = 'sample' | 'upload' | 'empty'
 type Regime = 'self_employed' | 'yatt' | 'llc'
 
-const REGIMES: { id: Regime; icon: React.ReactNode }[] = [
-  { id: 'self_employed', icon: <Calculator className="size-5" /> },
-  { id: 'yatt', icon: <Mic className="size-5" /> },
-  { id: 'llc', icon: <Store className="size-5" /> },
-]
-const SALARIES = [4_000_000, 6_000_000, 9_000_000, 14_500_000]
 
 async function post<T>(path: string, body: unknown, form = false): Promise<T> {
   const response = await fetch(`/api${path}`, {
@@ -91,69 +83,6 @@ function Choice({
   )
 }
 
-/** One of the two ways in, as a big card with a small picture of what is behind it. */
-function Way({ kind, title, hint, onClick }: { kind: Who; title: string; hint: string; onClick: () => void }) {
-  const { t } = useTranslation()
-  const personal = kind === 'personal'
-  return (
-    <motion.button
-      type="button"
-      onClick={onClick}
-      whileHover={{ y: -4 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ type: 'spring', stiffness: 380, damping: 26 }}
-      className={cn(
-        'group relative flex min-h-[15.5rem] w-full flex-col overflow-hidden rounded-[1.8rem] p-5 text-left text-white sm:min-h-[19rem] sm:p-6',
-        personal ? 'hero-blue shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--brand-strong)_80%,transparent)]' : 'bg-ink shadow-[0_30px_60px_-30px_rgb(7_17_28/0.8)]',
-      )}
-    >
-      {!personal && (
-        <>
-          <span aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-24 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand-bright)_45%,transparent),transparent_65%)]" />
-          <span aria-hidden="true" className="pointer-events-none absolute -top-12 -left-12 size-52 rounded-full bg-[radial-gradient(circle,rgb(167_139_250/0.32),transparent_65%)]" />
-        </>
-      )}
-      {personal && <span aria-hidden="true" className="pointer-events-none absolute -top-16 -right-12 size-56 rounded-full border border-white/15" />}
-
-      <span className="relative flex items-center justify-between">
-        <span className="grid size-11 place-items-center rounded-2xl bg-white/15 backdrop-blur [&_svg]:size-5.5">{personal ? <UserRound /> : <Briefcase />}</span>
-        <span className="grid size-10 place-items-center rounded-full bg-white text-ink transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-          <ArrowRight className="size-4.5" />
-        </span>
-      </span>
-
-      {/* The picture: a person's month, or the voice accountant and the months of a business. */}
-      <span aria-hidden="true" className="relative mt-5 mb-5 flex flex-1 items-center">
-        {personal ? (
-          <span className="w-full max-w-[17rem] rounded-[1.1rem] bg-white/12 p-3.5 ring-1 ring-white/15 backdrop-blur-sm">
-            <span className="block text-[0.68rem] text-white/70">{t('ws.month.left_to_spend')}</span>
-            <span className="figure mt-0.5 block text-[1.5rem] leading-none font-semibold">2 670 000</span>
-            <span className="mt-3 flex h-2 gap-[3px] overflow-hidden rounded-full">
-              {[['#16a34a', 24], ['#f97316', 14], ['#1463ff', 10], ['#7c5cff', 7], ['rgb(255 255 255 / 0.25)', 45]].map(([color, grow]) => (
-                <span key={String(color)} className="h-full rounded-full" style={{ background: String(color), flexGrow: Number(grow) }} />
-              ))}
-            </span>
-          </span>
-        ) : (
-          <span className="flex w-full items-end justify-between gap-4">
-            <span className="flex h-20 items-end gap-1.5">
-              {[38, 55, 44, 70, 62, 88].map((h, i) => (
-                <span key={i} className={cn('w-3.5 rounded-t-[5px] rounded-b-[2px]', i === 5 ? 'bg-brand' : 'bg-white/20')} style={{ height: `${h}%` }} />
-              ))}
-            </span>
-            <Orb size={70} />
-          </span>
-        )}
-      </span>
-
-      <span className="relative">
-        <span className="block text-[1.45rem] leading-tight font-semibold tracking-[-0.02em]">{title}</span>
-        <span className="mt-1 block text-[0.9rem] leading-snug text-white/70">{hint}</span>
-      </span>
-    </motion.button>
-  )
-}
-
 export default function Home() {
   const { t } = useTranslation()
   const lang = useLang()
@@ -162,6 +91,8 @@ export default function Home() {
   const [who, setWho] = useState<Who>('personal')
   const [salary, setSalary] = useState('')
   const [regime, setRegime] = useState<Regime>('yatt')
+  const [biz, setBiz] = useState<Biz | null>(null)
+  const [example, setExample] = useState<'idle' | 'busy' | 'failed'>('idle')
   const [source, setSource] = useState<Source>('sample')
   const [file, setFile] = useState<File | null>(null)
   const [busy, setBusy] = useState(false)
@@ -171,7 +102,7 @@ export default function Home() {
 
   const salaryValue = Number(salary.replace(/\D/g, '')) || 0
   const persona = who === 'personal' ? 'sardor' : regime === 'self_employed' ? 'aziza' : 'shirin'
-  const back: Partial<Record<Step, Step>> = { salary: 'who', biz: 'who', open: 'biz', data: who === 'personal' ? 'salary' : 'biz' }
+  const back: Partial<Record<Step, Step>> = { open: 'who', data: 'who' }
 
   let mood: MizonMood = 'idle'
   let line = t(`home.say.${step}`)
@@ -181,9 +112,9 @@ export default function Home() {
   } else if (step === 'data' && source === 'upload' && file) {
     mood = 'happy'
     line = t('home.say.file', { name: file.name })
-  } else if (step === 'salary' && salaryValue) mood = 'count'
+  } else if (step === 'who' && (who === 'personal' ? salaryValue : biz)) mood = 'count'
   else if (step === 'open') mood = 'search'
-  else if (step === 'biz') mood = 'count'
+  if (step === 'who') line = t(who === 'personal' ? 'home.say.salary' : 'home.say.biz')
 
   const start = async () => {
     if (source === 'upload' && !file) return input.current?.click()
@@ -219,116 +150,27 @@ export default function Home() {
     }
   }
 
-  const pick = (track: Track) => {
-    if (track === 'personal') {
-      setWho('personal')
-      setStep('salary')
-    } else if (track === 'open') {
-      setWho('business')
-      setStep('open')
-    } else {
-      setWho('business')
-      setRegime(track === 'tax' ? 'self_employed' : 'yatt')
-      setStep('data')
+  const next = () => {
+    if (who === 'personal') return setStep('data')
+    if (biz === 'none') return setStep('open')
+    if (biz) setRegime(biz)
+    setStep('data')
+  }
+
+  // "See an example": Sardor's sample, straight to the review.
+  const openExample = async () => {
+    setExample('busy')
+    try {
+      const { id } = await post<{ id: string }>('/workspaces', { kind: 'personal', language: lang, persona: 'sardor', profile: {} })
+      rememberWorkspace({ id, kind: 'personal' })
+      navigate(`/w/${id}/run`)
+    } catch {
+      setExample('failed')
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const stepView = (() => {
     switch (step) {
-      case 'who':
-        return (
-          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-            <Way
-              kind="personal"
-              onClick={() => {
-                setWho('personal')
-                setStep('salary')
-              }}
-              title={t('home.who.personal')}
-              hint={t('home.who.personal.hint')}
-            />
-            <Way
-              kind="business"
-              onClick={() => {
-                setWho('business')
-                setStep('biz')
-              }}
-              title={t('home.who.business')}
-              hint={t('home.who.business.hint')}
-            />
-          </div>
-        )
-      case 'salary':
-        return (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault()
-              if (salaryValue > 0) setStep('data')
-            }}
-          >
-            <label className="block">
-              <span className="text-[0.9rem] font-medium text-quiet">{t('home.salary.label')}</span>
-              <span className="mt-2 flex items-center gap-2 rounded-[1.1rem] border border-line bg-white px-4 focus-within:border-ink/50">
-                <Wallet className="size-5 shrink-0 text-quiet" aria-hidden="true" />
-                <input
-                  autoFocus
-                  inputMode="numeric"
-                  value={salary}
-                  onChange={(event) => {
-                    const digits = event.target.value.replace(/\D/g, '').slice(0, 11)
-                    setSalary(digits ? number(Number(digits)) : '')
-                  }}
-                  placeholder="6 000 000"
-                  className="figure h-15 min-w-0 flex-1 bg-transparent text-[1.6rem] font-semibold text-ink placeholder:text-line focus:outline-none"
-                />
-                <span className="shrink-0 text-[1rem] font-medium text-quiet">{t('home.salary.unit')}</span>
-              </span>
-            </label>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {SALARIES.map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setSalary(number(value))}
-                  className={cn(
-                    'figure rounded-full border px-3.5 py-1.5 text-[0.9rem] font-medium transition-colors',
-                    salaryValue === value ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink hover:border-ink/40',
-                  )}
-                >
-                  {number(value)}
-                </button>
-              ))}
-            </div>
-            <p className="mt-3 text-[0.84rem] text-quiet">{t('home.salary.hint')}</p>
-            <button
-              type="submit"
-              disabled={!salaryValue}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand py-3.5 text-[1rem] font-semibold text-on-brand shadow-cta transition-colors hover:bg-brand-hover disabled:opacity-40 sm:w-auto sm:px-7"
-            >
-              {t('home.next')}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </button>
-          </form>
-        )
-      case 'biz':
-        return (
-          <div className="grid gap-3">
-            {REGIMES.map((item) => (
-              <Choice
-                key={item.id}
-                onClick={() => {
-                  setRegime(item.id)
-                  setStep('data')
-                }}
-                icon={item.icon}
-                title={t(`home.regime.${item.id}`)}
-                hint={t(`home.biz.${item.id}`)}
-              />
-            ))}
-            <Choice onClick={() => setStep('open')} icon={<Rocket />} title={t('home.biz.none')} hint={t('home.biz.none.hint')} tone="violet" />
-          </div>
-        )
       case 'open':
         return (
           <div className="rounded-[1.3rem] border border-line bg-white p-5 sm:p-6">
@@ -426,12 +268,12 @@ export default function Home() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="mesh-soft flex min-h-dvh flex-col overflow-x-clip">
+      <div className="dotgrid flex min-h-dvh flex-col overflow-x-clip bg-frost">
         <a href="#main" className="skip-link">
           {t('common.skip')}
         </a>
-        <header className="sticky top-0 z-40 bg-[#f4f6fb]/70 backdrop-blur-md">
-          <div className="mx-auto flex max-w-[64rem] items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
+        <header className="sticky top-0 z-40 bg-frost/70 backdrop-blur-md">
+          <div className={cn('mx-auto flex items-center justify-between gap-4 px-4 py-3.5 sm:px-8', step === 'who' ? 'max-w-[76rem]' : 'max-w-[64rem]')}>
             <Link to="/" aria-label="Mizon" className="rounded-full">
               <Logo />
             </Link>
@@ -439,65 +281,78 @@ export default function Home() {
           </div>
         </header>
 
+        {step === 'who' ? (
+          <>
+            <main id="main">
+              {last && (
+                <div className="mx-auto max-w-[76rem] px-4 pt-4 sm:px-8">
+                  <div className="flex flex-wrap items-center gap-3 rounded-[1.1rem] border border-line bg-white p-3 pl-4 shadow-card">
+                    <p className="min-w-0 flex-1 text-[0.92rem] text-ink">{t(`home.last.${last.kind}`)}</p>
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/w/${last.id}`)}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.9rem] font-semibold text-white hover:bg-ink-soft"
+                    >
+                      {t('home.last.open')}
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        forgetWorkspace()
+                        setLast(null)
+                      }}
+                      className="rounded-full px-3 py-2 text-[0.86rem] font-medium text-quiet hover:text-ink"
+                    >
+                      {t('home.last.new')}
+                    </button>
+                  </div>
+                </div>
+              )}
+              <MoneyHero
+                who={who}
+                onWho={setWho}
+                salary={salary}
+                onSalary={setSalary}
+                biz={biz}
+                onBiz={setBiz}
+                onNext={next}
+                onExample={() => void openExample()}
+                exampleBusy={example === 'busy'}
+                failed={example === 'failed'}
+                mood={mood}
+                line={line}
+              />
+              <section className="mx-auto max-w-[76rem] px-4 pb-20 sm:px-8">
+                <SectionHead kicker={t('home.l.canvas.kicker')} title={t('home.l.canvas.title')} lead={t('home.l.canvas.lead')} />
+                <div className="mt-8">
+                  <MoneyCanvas />
+                </div>
+              </section>
+              <section className="mx-auto max-w-[76rem] px-4 pb-20 sm:px-8">
+                <SectionHead kicker={t('home.l.bento.kicker')} title={t('home.l.bento.title')} />
+                <div className="mt-8">
+                  <MoneyBento onExample={() => void openExample()} exampleBusy={example === 'busy'} />
+                </div>
+              </section>
+            </main>
+            <MoneyFooter onGo={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
+          </>
+        ) : (
+          <>
         <main
           id="main"
-          className={cn(
-            'mx-auto grid w-full max-w-[64rem] gap-x-10 gap-y-5 px-4 pt-4 sm:px-8 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:pt-12',
-            step === 'who' ? 'pb-6 sm:pb-8' : 'flex-1 pb-14',
-          )}
+          className="mx-auto grid w-full max-w-[64rem] flex-1 gap-x-10 gap-y-5 px-4 pt-4 pb-14 sm:px-8 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:pt-12"
         >
           <div className="min-w-0">
-            {last && step === 'who' && (
-              <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[1.1rem] border border-line bg-white p-3 pl-4 shadow-card">
-                <p className="min-w-0 flex-1 text-[0.92rem] text-ink">{t(`home.last.${last.kind}`)}</p>
-                <button
-                  type="button"
-                  onClick={() => navigate(`/w/${last.id}`)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[0.9rem] font-semibold text-white hover:bg-ink-soft"
-                >
-                  {t('home.last.open')}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    forgetWorkspace()
-                    setLast(null)
-                  }}
-                  className="rounded-full px-3 py-2 text-[0.86rem] font-medium text-quiet hover:text-ink"
-                >
-                  {t('home.last.new')}
-                </button>
-              </div>
-            )}
-
-            {step === 'who' && (
-              <div className="pt-2 sm:pt-4">
-                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 py-1 pr-3 pl-1 text-[0.8rem] font-medium text-ink shadow-card backdrop-blur">
-                  <span className="grid size-6 place-items-center rounded-full bg-brand text-on-brand">
-                    <Sparkles className="size-3.5" aria-hidden="true" />
-                  </span>
-                  {t('home.land.badge')}
-                </span>
-                <h1 className="mt-4 max-w-[36rem] text-[clamp(2.2rem,5.6vw,3.7rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance text-ink">
-                  {t('home.land.title.a')} <span className="text-brand-strong">{t('home.land.title.b')}</span>
-                </h1>
-                <p className="mt-4 max-w-[30rem] text-[1.02rem] leading-relaxed text-quiet sm:text-[1.08rem]">{t('home.land.lead')}</p>
-                <div className="mt-8 flex items-center gap-3">
-                  <Mizon mood={mood} size={44} look="up" className="shrink-0 lg:hidden" />
-                  <h2 className="text-[1.05rem] font-semibold text-ink">{t('home.q.who')}</h2>
-                </div>
-              </div>
-            )}
-
-            <div className={cn('flex items-end gap-2 lg:hidden', step === 'who' && 'hidden')}>
+            <div className="flex items-end gap-2 lg:hidden">
               <Mizon mood={mood} size={72} look="up" className="-mb-1 shrink-0" />
               <MizonSays tail="left" className="mb-5 text-[0.92rem]">
                 <span aria-live="polite">{line}</span>
               </MizonSays>
             </div>
 
-            <div className={cn('mt-2 flex items-center gap-3 lg:mt-0', step === 'who' && 'hidden')}>
+            <div className="mt-2 flex items-center gap-3 lg:mt-0">
               {back[step] && (
                 <button
                   type="button"
@@ -519,7 +374,7 @@ export default function Home() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -8 }}
                 transition={{ duration: 0.18 }}
-                className={step === 'who' ? 'mt-4' : 'mt-5'}
+                className="mt-5"
               >
                 {stepView}
               </motion.div>
@@ -545,11 +400,11 @@ export default function Home() {
           </div>
         </main>
 
-        {step === 'who' && <Landing onPick={pick} />}
-
         <footer className="mx-auto flex w-full max-w-[64rem] flex-wrap items-center justify-between gap-4 px-4 pb-8 sm:px-8">
           <p className="text-[0.84rem] text-quiet">{t('home.foot')}</p>
         </footer>
+          </>
+        )}
       </div>
     </MotionConfig>
   )
