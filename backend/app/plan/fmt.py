@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date, timedelta
 
 from app.lang import normal
@@ -67,3 +68,15 @@ def short_date(iso: str, lang: str | None = "uz") -> str:
         return long_date(iso, "en")
     y, m, d = iso[:10].split("-")
     return f"{d}.{m}.{y}"
+
+
+_GAPS = re.compile(r"[ \t\r\n]+")
+_GROUPS = re.compile(r"(?<=\d) (?=\d{3}(?!\d))")
+_UNITS = re.compile(r"(?<=\d) (?=(?:UZS|so'm|сум)\b)")
+
+
+def tidy(value) -> str:
+    """One line of text someone else wrote (a model, a person), with its figures kept
+    together the way ours are: "2 100 000 UZS" does not break across lines."""
+    text = _GAPS.sub(" ", str(value or "")).strip()
+    return _UNITS.sub(chr(160), _GROUPS.sub(chr(160), text))

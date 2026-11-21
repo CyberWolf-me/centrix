@@ -76,18 +76,22 @@ export function categoryName(workspace: WorkspaceData, id: string): string {
   return workspace.categories?.find((item) => item.id === id)?.name ?? id.replaceAll('_', ' ')
 }
 
-const LOCALE: Record<Lang, string> = { uz: 'uz-Latn-UZ', ru: 'ru-RU', en: 'en-GB' }
 
 /** "5 Dec" in the language on screen; the year only when asked. */
+const MONTHS: Record<Lang, string[]> = {
+  uz: ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'],
+  ru: ['янв.', 'февр.', 'марта', 'апр.', 'мая', 'июня', 'июля', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+}
+
+/** "20-noy", "20 нояб.", "20 Nov"; with `year`, "20-noy 2026". Browsers have no Uzbek month names. */
 export function shortDate(iso: string | null | undefined, lang: Lang, year = false): string {
   if (!iso) return ''
-  const date = new Date(iso.length === 10 ? `${iso}T00:00:00` : iso)
-  if (Number.isNaN(date.getTime())) return iso
-  try {
-    return new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'short', year: year ? 'numeric' : undefined }).format(date)
-  } catch {
-    return iso.slice(0, 10)
-  }
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number)
+  if (!y || !m || !d || m > 12) return iso
+  const month = MONTHS[lang][m - 1]
+  const day = lang === 'uz' ? `${d}-${month}` : `${d} ${month}`
+  return year ? `${day} ${y}` : day
 }
 
 /** Proposals still waiting for an answer, the ones worth most first. */

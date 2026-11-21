@@ -225,6 +225,11 @@ export default function Canvas() {
     if (runningId === null && (type === 'search' || type === 'read' || type === 'offer')) setBankFor(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [beatKey])
+  const closeBank = () => {
+    window.clearTimeout(flashTimer.current)
+    setBankFor(null)
+    setFlash(null)
+  }
   const bankAction = actions.find((a) => a.id === bankFor) ?? null
   const bankOpen = bankAction !== null
   const acting = running !== null
@@ -391,24 +396,25 @@ export default function Canvas() {
   const proposalBox = spots.proposal
   const analyst: Point | null = fit(
     (acting && (inside('step', 'bank', 0.74, 0.75) ?? at('bank', 0.5, 0.55))) ||
-      (flash !== null && bankOpen && (inside('receipt', 'bank', 0.38, spots.receipt ? 20 / Math.max(spots.receipt.h, 1) : 0.15) ?? at('bank', 0.5, 0.6))) ||
+      (flash !== null && bankOpen && (inside('receipt', 'bank', 0.34, spots.receipt ? 54 / Math.max(spots.receipt.h, 1) : 0.4) ?? at('bank', 0.5, 0.6))) ||
       (onStatement && (inside('row', 'statement', 0.56, 0.4) ?? at('statement', 0.6, 0.2))) ||
       (type === 'calc' && (inside('calc', 'figures', 0.88, 0.82) ?? at('figures', 0.3, 0.3))) ||
-      (type === 'propose' && proposalBox && inside('proposal', 'proposals', 0.58, Math.min(0.5, 30 / Math.max(proposalBox.h, 1)))) ||
-      at(proposals.length ? 'proposals' : calcSeen ? 'figures' : 'statement', proposals.length ? 0.6 : 0.42, 0.11),
+      (type === 'propose' && proposalBox && inside('proposal', 'proposals', 0.42, Math.min(0.5, 8 / Math.max(proposalBox.h, 1)))) ||
+      // At rest: on the title bar of the window it last worked in.
+      at(proposals.length ? 'proposals' : calcSeen ? 'figures' : 'statement', proposals.length ? 0.6 : calcSeen ? 0.26 : 0.3, proposals.length ? 0.03 : calcSeen ? 0.035 : 0.02),
   )
   const scoutBusy = !acting && (type === 'search' || type === 'read' || type === 'offer')
   const scout: Point | null = fit(
     (scoutBusy && type === 'search' && at('search', 0.78, 0.62)) ||
       (scoutBusy && type === 'read' && (opened ? at('browser', 0.46, 0.56) : at('url', 0.35, 0.5))) ||
       (scoutBusy && type === 'offer' && (landed ? (at('next', 0.5, -0.1) ?? at('offers', 0.5, 0.4)) : (at('figure', 0.85, 0.85) ?? at('browser', 0.46, 0.5)))) ||
-      at('browser', 0.8, 0.2),
+      at('browser', 0.6, 0.2),
   )
   const taxBusy = !acting && type === 'tax'
   // Its resting place stays clear of Mizon's bubble, which opens over the top of this window during research.
   const tax: Point | null = fit(
     (taxBusy && (inside('tax', 'figures', 0.9, 0.88) ?? at('figures', 0.75, 0.4))) ||
-      at('figures', 0.8, !acting && !ended && (active === 'browser' || active === 'offers') ? 0.6 : 0.11),
+      at('figures', 0.6, !acting && !ended && (active === 'browser' || active === 'offers') ? 0.6 : 0.035),
   )
 
   // Mizon stands beside the window it works in, over a part of the desk that is quiet just then.
@@ -416,7 +422,7 @@ export default function Canvas() {
     const { statement, browser, offers, figures, proposals: desk, bank } = spots
     if (!statement || !browser || !offers || !figures || !desk) return null
     // In the bank: under its corner, so the steps and the receipt stay in full view.
-    if ((acting || flash) && bank) return { x: bank.x + bank.w - 8, y: bank.y + bank.h - 14, flip: true }
+    if ((acting || flash) && bankOpen && bank) return { x: bank.x + bank.w - 8, y: bank.y + bank.h - 14, flip: true }
     const w = active ?? 'statement'
     // Research: over the still empty figures. Counting: over the still empty proposals.
     if (w === 'browser' || w === 'offers') return { x: figures.x + 12, y: figures.y + 48 }
@@ -473,7 +479,7 @@ export default function Canvas() {
       />
     ),
     bank: (cls) => (
-      <BankWindow accounts={accounts} action={bankAction ?? actions[actions.length - 1] ?? null} lang={lang} active={active === 'bank'} onClose={wide ? () => setBankFor(null) : undefined} className={cls} />
+      <BankWindow accounts={accounts} action={bankAction ?? actions[actions.length - 1] ?? null} lang={lang} active={active === 'bank'} onClose={wide ? closeBank : undefined} className={cls} />
     ),
   }
 

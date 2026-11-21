@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
 import { Notice, PageError, PageLoading } from '@/components/app/parts'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { AskBar } from '@/components/workspace/ask'
 import { WorkspaceMobileBar, WorkspaceSidebar } from '@/components/workspace/nav'
 import { ApiError } from '@/lib/api'
 import { useLiveWorkspace, useWorkspace, useWorkspaceData, useWorkspaceId, viewsOf, type WorkspaceView } from '@/lib/workspace'
@@ -58,7 +59,7 @@ export default function Workspace() {
 
         <div className="relative min-w-0 flex-1">
           <div aria-hidden="true" className="dotgrid pointer-events-none absolute inset-x-0 top-0 h-[30rem] [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
-          <main id="main" className="@container relative mx-auto w-full max-w-[76rem] px-4 pt-6 pb-28 sm:px-8 sm:pt-8 lg:px-10 lg:pt-10">
+          <main id="main" className="@container relative mx-auto w-full max-w-[76rem] px-4 pt-6 pb-40 sm:px-8 sm:pt-8 lg:px-10 lg:pt-10">
             {workspace ? (
               <Suspense fallback={<PageLoading />}>
                 <Outlet context={workspace} />
@@ -76,6 +77,7 @@ export default function Workspace() {
               <PageLoading />
             )}
           </main>
+          {workspace && current !== 'ledger' && <AskBar id={id} kind={workspace.kind === 'business' ? 'business' : 'personal'} />}
         </div>
       </div>
     </TooltipProvider>

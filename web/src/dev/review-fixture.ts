@@ -589,7 +589,7 @@ export function reviewEvents(lang: Lang): ReviewEvent[] {
       `${m(IDLE)} has not moved from your card for 60 days.`,
     ],
     [
-      figure('min_balance', ['60 kundagi eng pasti', 'Минимум за 60 дней', 'Lowest in 60 days'], MIN_BALANCE, 'som'),
+      figure('min_balance', ['60 kunlik minimum', 'Мин. за 60 дней', 'Lowest in 60 days'], MIN_BALANCE, 'som'),
       figure('cushion', ['Kartadagi zaxira', 'Запас на карте', 'Cushion on the card'], CUSHION, 'som'),
       figure('idle', ['Ishlamayotgan pul', 'Деньги без дела', 'Money not working'], IDLE, 'som'),
     ],

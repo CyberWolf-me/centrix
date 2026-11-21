@@ -3,6 +3,7 @@
 POST /api/workspaces/{id}/entries        {"text": "..."}      -> what Mizon understood
 POST /api/workspaces/{id}/entries/voice  (audio body)         -> the same, from a recording
 POST /api/workspaces/{id}/entries/confirm {"entries": [...]}  -> saved rows
+POST /api/workspaces/{id}/ask            {"text": "..."}      -> a checked answer
 
 Nothing is saved until the user confirms. A question in what was said comes back as
 `question`; the screen sends it to the chat.
@@ -21,6 +22,7 @@ from app import voice
 from app.api.voice import MAX_AUDIO, _allow_intake
 from app.db import Business, get_db
 from app.ledger import entries
+from app.money import ask
 
 router = APIRouter(prefix="/api")
 Db = Annotated[Session, Depends(get_db)]
@@ -90,3 +92,16 @@ def confirm_entries(workspace_id: str, body: ConfirmIn, db: Db) -> dict:
     if not saved:
         raise HTTPException(422, "nothing to save")
     return {"saved": saved}
+
+
+class AskIn(BaseModel):
+    text: str = Field(min_length=1, max_length=ask.MAX_TEXT)
+
+
+@router.post("/workspaces/{workspace_id}/ask")
+async def ask_mizon(workspace_id: str, body: AskIn, db: Db, lang: Lang = "uz") -> dict:
+    """A question about the workspace's money: `{answer, source, question}`."""
+    business = _workspace(db, workspace_id)
+    if not _allow_intake():
+        raise HTTPException(429, "too many requests, wait a minute")
+    return await run_in_threadpool(ask.answer, db, business, body.text, lang)

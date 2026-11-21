@@ -149,7 +149,7 @@ const money: Record<string, [string, string, string]> = {
   'money.lane.personal': ['Shaxsiy', 'Личное', 'Personal'],
   'money.lane.business': ['Biznes', 'Бизнес', 'Business'],
   'money.card.evidence': ['Dalillar', 'Основания', 'Evidence'],
-  'money.card.txns': ['{n} ta to‘lov', 'Платежей: {n}', '{n} transactions'],
+  'money.card.txns': ['{n} ta to‘lov', 'Платежей: {n}', 'Transactions: {n}'],
   'money.card.sources': ['{n} ta manba', 'Источников: {n}', '{n} sources'],
   'money.card.risk': ['Xavf', 'Риск', 'Risk'],
   'money.card.confidence': ['Ishonch', 'Уверенность', 'Confidence'],

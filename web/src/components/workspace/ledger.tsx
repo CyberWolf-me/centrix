@@ -5,6 +5,7 @@ import { useMutation } from '@tanstack/react-query'
 import { BookOpenText, Check, Mic, SendHorizontal, Square, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Mizon, MizonSays, type MizonMood } from '@/components/brand/mizon'
 import { call, json, type Lang } from '@/lib/api'
@@ -13,6 +14,7 @@ import { useLang } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { speak, useRecorder } from '@/lib/voice'
 import { categoryName, shortDate, useRefreshWorkspace, useWorkspaceData, type WorkspaceData } from '@/lib/workspace'
+import { askMizon, type Answer } from './ask'
 import { ObligationRow } from './loans'
 import { Card, Empty, ViewHead } from './parts'
 import { Transactions } from './spending'
@@ -101,13 +103,24 @@ export default function Ledger() {
   const id = String(workspace.id)
   const refresh = useRefreshWorkspace(id)
   const [text, setText] = useState('')
-  const [heard, setHeard] = useState<Heard | null>(null)
+  // The Ask bar hands over what it heard when that was an entry, not a question.
+  const handed = (useLocation().state as { heard?: Heard } | null)?.heard ?? null
+  const [heard, setHeard] = useState<Heard | null>(handed)
+  const [answer, setAnswer] = useState<Answer | null>(null)
   const [note, setNote] = useState<'saved' | 'nothing' | 'failed' | null>(null)
 
   const take = (out: Heard) => {
     setHeard(out.entries.length || out.question ? out : null)
     setNote(out.entries.length || out.question ? null : 'nothing')
-    if (out.say) speak(out.say, lang, out.entries.length ? 'happy' : 'think')
+    setAnswer(null)
+    if (out.say && out.entries.length) speak(out.say, lang, 'happy')
+    if (out.question)
+      void askMizon(id, out.question, lang)
+        .then((reply) => {
+          setAnswer(reply)
+          if (!out.entries.length) speak(reply.answer, lang, 'happy')
+        })
+        .catch(() => setAnswer(null))
   }
   const read = useMutation({
     mutationFn: (input: string | Blob) => (typeof input === 'string' ? readText(id, input, lang) : hearVoice(id, input, lang)),
@@ -236,6 +249,11 @@ export default function Ledger() {
               {heard.question && (
                 <p className="mt-2 rounded-[14px] bg-violet-wash px-4 py-3 text-[0.92rem] text-ink">
                   <span className="font-semibold text-violet-ink">{t('ws.ledger.question')}:</span> {heard.question}
+                  {answer && (
+                    <span className="mt-2 block border-t border-violet/15 pt-2 leading-relaxed">
+                      <span className="font-semibold text-violet-ink">{t('ws.ledger.answer')}:</span> {answer.answer}
+                    </span>
+                  )}
                 </p>
               )}
               <div className="mt-3 flex flex-wrap gap-2">

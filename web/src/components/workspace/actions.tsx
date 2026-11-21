@@ -143,8 +143,16 @@ export default function Actions() {
   const location = useLocation()
   const open = waiting(workspace.proposals)
   const decided = workspace.proposals.filter((proposal) => proposal.status !== 'proposed').sort((a, b) => (b.decided_at ?? '').localeCompare(a.decided_at ?? ''))
-  const [shown, setShown] = useState<number | null>(null)
+  const [shown, setShown] = useState<Record<number, boolean>>({})
+  const [now] = useState(() => Date.now())
   const actionOf = (proposalId: number) => workspace.actions.filter((action) => action.proposal_id === proposalId).sort((a, b) => b.id - a.id)[0] ?? null
+  // Done a moment ago and still undoable: these stay open, above everything else.
+  const undoable = (proposalId: number) => {
+    const action = actionOf(proposalId)
+    return !!action && action.status === 'done' && !!action.undo_until && Date.parse(action.undo_until) > now
+  }
+  const justDone = decided.filter((proposal) => undoable(proposal.id))
+  const earlier = decided.filter((proposal) => !undoable(proposal.id))
 
   // A link from another view names the proposal: bring it into sight.
   const target = location.hash.startsWith('#p') ? Number(location.hash.slice(2)) : null
@@ -157,6 +165,26 @@ export default function Actions() {
       <ViewHead icon={<ShieldCheck strokeWidth={1.75} />} kicker={t('ws.view.actions')} title={t('ws.act.title')} lead={t('ws.act.lead')} />
       <div className="grid gap-4 @5xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div className="space-y-6">
+          {justDone.length > 0 && (
+            <section>
+              <h2 className="mb-3 text-[1.08rem] font-semibold text-ink">{t('ws.act.fresh')}</h2>
+              <ul className="space-y-3">
+                {justDone.map((proposal) => (
+                  <li key={proposal.id} id={`p${proposal.id}`} className="scroll-mt-24">
+                    <ProposalCard
+                      proposal={proposal}
+                      lang={lang}
+                      workspaceId={id}
+                      action={actionOf(proposal.id)}
+                      offers={workspace.offers}
+                      open={shown[proposal.id] ?? true}
+                      onToggle={() => setShown((was) => ({ ...was, [proposal.id]: !(was[proposal.id] ?? true) }))}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <section>
             <h2 className="mb-3 text-[1.08rem] font-semibold text-ink">{t('ws.act.waiting')}</h2>
             {open.length ? (
@@ -171,11 +199,11 @@ export default function Actions() {
               <Empty>{t('ws.act.waiting.none')}</Empty>
             )}
           </section>
-          {decided.length > 0 && (
+          {earlier.length > 0 && (
             <section>
               <h2 className="mb-3 text-[1.08rem] font-semibold text-ink">{t('ws.act.decided')}</h2>
               <ul className="space-y-3">
-                {decided.map((proposal) => (
+                {earlier.map((proposal) => (
                   <li key={proposal.id} id={`p${proposal.id}`} className="scroll-mt-24">
                     <ProposalCard
                       proposal={proposal}
@@ -183,8 +211,8 @@ export default function Actions() {
                       workspaceId={id}
                       action={actionOf(proposal.id)}
                       offers={workspace.offers}
-                      open={shown === proposal.id || target === proposal.id}
-                      onToggle={() => setShown(shown === proposal.id ? null : proposal.id)}
+                      open={shown[proposal.id] ?? target === proposal.id}
+                      onToggle={() => setShown((was) => ({ ...was, [proposal.id]: !(was[proposal.id] ?? target === proposal.id) }))}
                     />
                   </li>
                 ))}
