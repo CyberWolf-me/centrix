@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom'
 import { compactParts, money, number } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 import type { Offer, Proposal, ProposalStatus } from '@/lib/money'
+import { productName } from '@/lib/money-text'
 import { cn } from '@/lib/utils'
 import { shortDate } from '@/lib/workspace'
 
@@ -102,7 +103,7 @@ export function ShareBar({ label, amount, share, swatch = 'bg-ink' }: { label: R
 }
 
 const STATUS_TONE: Record<ProposalStatus, string> = {
-  proposed: 'bg-brand text-ink',
+  proposed: 'bg-brand text-on-brand',
   approved: 'bg-violet-wash text-violet-ink',
   executing: 'bg-violet-wash text-violet-ink',
   done: 'bg-profit-wash text-profit',
@@ -159,7 +160,7 @@ export function OfferRow({ offer, best }: { offer: Offer; best?: boolean }) {
       <div className="min-w-0 flex-1">
         <p className="truncate text-[0.96rem] font-semibold text-ink">{offer.bank}</p>
         <p className="truncate text-[0.8rem] text-quiet">
-          {offer.name} · {day}
+          {productName(offer, lang)} · {day}
         </p>
       </div>
       <span title={how} className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2 py-1 text-[0.76rem] font-medium whitespace-nowrap text-quiet ring-1 ring-line">

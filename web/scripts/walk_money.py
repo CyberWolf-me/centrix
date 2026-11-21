@@ -80,6 +80,7 @@ OPEN = label("money.end.open")
 HOLD = label("money.card.hold")
 UNDO = label("money.card.undo")
 ASK = label("ws.ask.placeholder")
+ASK_OPEN = label("ws.ask.open")
 READ = label("ws.ledger.send")
 FIELD = label("ws.ledger.placeholder.business" if business else "ws.ledger.placeholder.personal")
 CONFIRM = label("ws.ledger.confirm")
@@ -152,6 +153,8 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: problem(f"page error: {str(e)[:200]}"))
     page.on("response", lambda r: problem(f"{r.status} from {r.url.replace(base, '')[:120]}") if r.status >= 500 else None)
     page.add_init_script(f"localStorage.setItem('lang', '{lang}')")
+    # The walk never spends speech credits: the voice stays off.
+    page.add_init_script("localStorage.setItem('mizon.voice', 'off')")
 
     # 1. The landing: the path's tab, the sample, start.
     print(f"{persona} / {lang} / {width} px", flush=True)
@@ -240,6 +243,10 @@ with sync_playwright() as p:
 
     # 6. A question for Mizon.
     page.goto(f"{base}/w/{wid}", wait_until="domcontentloaded")
+    # On a phone the bar is one button above the tabs until it is asked for.
+    opener = page.get_by_role("button", name=ASK_OPEN, exact=True)
+    if width < 1024:
+        opener.first.click(timeout=15000)
     box = page.get_by_placeholder(ASK)
     box.wait_for(timeout=30000)
     box.fill(QUESTION)

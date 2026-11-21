@@ -315,47 +315,17 @@ def offers_from_file(
         return known
     as_of = max((p.as_of for p in products if p.as_of), default=date.today())
     sites = sorted({_host(p.url) for p in products if p.url})
-    log.activity(
-        "search",
-        pick(
-            lang,
-            f"Banklar sahifalaridan saqlangan ro'yxatni ochyapman ({fmt.short_date(as_of.isoformat(), lang)} holatiga).",
-            f"Открываю сохранённый список со страниц банков (на {fmt.short_date(as_of.isoformat(), lang)}).",
-            f"Opening my saved list from the banks' pages (as of {fmt.short_date(as_of.isoformat(), lang)}).",
-        ),
-        topic="web",
-        query=pick(
-            lang,
-            "omonat va kredit stavkalari",
-            "ставки по вкладам и кредитам",
-            "deposit and loan rates",
-        ),
-        sites=sites,
-    )
-    _pause(pause)
+    # After a research on the web the list only fills the gaps: its products go straight into
+    # the table, without a second round of opening pages.
+    quiet = any(o.source == "web" for o in known)
+    if not quiet:
+        _open_saved_list(log, lang, as_of, sites)
+        _pause(pause)
     seen_pages: set[str] = set()
     for product in products:
-        offer = Offer(
-            business_id=ctx.business.id,
-            run_id=ctx.run_id,
-            kind=product.kind,
-            bank=product.bank,
-            name=product.name,
-            rate=product.rate,
-            term_months=product.term_months,
-            min_amount=product.min_amount,
-            max_amount=product.max_amount,
-            flexible=product.flexible,
-            capitalised=product.capitalised,
-            url=product.url,
-            as_of=product.as_of or as_of,
-            source="file",
-            note=product.note,
-        )
-        ctx.db.add(offer)
-        ctx.db.flush()
+        offer = _saved_offer(ctx, product, as_of)
         when = fmt.short_date((product.as_of or as_of).isoformat(), lang)
-        if product.url and product.url not in seen_pages:
+        if not quiet and product.url and product.url not in seen_pages:
             seen_pages.add(product.url)
             log.activity(
                 "read",
@@ -392,6 +362,49 @@ def offers_from_file(
     return known_offers(ctx)
 
 
+def _open_saved_list(log: RunLog, lang: str, as_of: date, sites: list[str]) -> None:
+    log.activity(
+        "search",
+        pick(
+            lang,
+            f"Banklar sahifalaridan saqlangan ro'yxatni ochyapman ({fmt.short_date(as_of.isoformat(), lang)} holatiga).",
+            f"Открываю сохранённый список со страниц банков (на {fmt.short_date(as_of.isoformat(), lang)}).",
+            f"Opening my saved list from the banks' pages (as of {fmt.short_date(as_of.isoformat(), lang)}).",
+        ),
+        topic="web",
+        query=pick(
+            lang,
+            "omonat va kredit stavkalari",
+            "ставки по вкладам и кредитам",
+            "deposit and loan rates",
+        ),
+        sites=sites,
+    )
+
+
+def _saved_offer(ctx: ToolContext, product, as_of: date) -> Offer:
+    offer = Offer(
+        business_id=ctx.business.id,
+        run_id=ctx.run_id,
+        kind=product.kind,
+        bank=product.bank,
+        name=product.name,
+        rate=product.rate,
+        term_months=product.term_months,
+        min_amount=product.min_amount,
+        max_amount=product.max_amount,
+        flexible=product.flexible,
+        capitalised=product.capitalised,
+        url=product.url,
+        as_of=product.as_of or as_of,
+        source="file",
+        note=product.note,
+    )
+    ctx.db.add(offer)
+    ctx.db.flush()
+    return offer
+
+
 def ranked_deposits(analysis: Analysis, offers: list[Offer]) -> list[dict]:
     """The deposits the idle money fits, best first. Money kept for a goal must be free by
     its date: then only open-ended deposits and terms that end before it are compared."""
@@ -406,17 +419,11 @@ def ranked_deposits(analysis: Analysis, offers: list[Offer]) -> list[dict]:
 # ---------------------------------------------------------------- count
 
 
-def count(
-    log: RunLog, ctx: ToolContext, analysis: Analysis, offers: list[Offer], pause: float
-) -> None:
-    """Show what the calculators say: idle money, the debt load, the estimate, the taxes."""
+def first_figures(log: RunLog, ctx: ToolContext, analysis: Analysis, pause: float) -> None:
+    """Right after sorting, what the statement alone says: idle money, the debt load, the
+    estimate (for a business: its tax and the cash ahead). None of it needs the research, so
+    the first results are on screen while the banks' pages are still being read."""
     lang = ctx.lang
-    log.step("calc")
-    # The user may have answered a question meanwhile (is this rent?): count from the ledger
-    # as it stands now.
-    ctx.db.expire_all()
-    fresh = analyse(ctx)
-    analysis.overview, analysis.txns = fresh.overview, fresh.txns
     over = analysis.overview
     business = ctx.business.kind == "business"
     if business:
@@ -459,28 +466,6 @@ def count(
             ],
         )
         _pause(pause)
-        ranked = ranked_deposits(analysis, offers)
-        if ranked:
-            log.activity(
-                "calc",
-                pick(
-                    lang,
-                    f"{len(ranked)} ta omonatni shu summa uchun solishtirdim.",
-                    f"Сравнил {len(ranked)} вкладов для этой суммы.",
-                    f"I compared {len(ranked)} deposits for this amount.",
-                ),
-                topic="calc",
-                tool="deposit.rank",
-                figures=[
-                    _figure(
-                        f"{r['bank']} · {fmt.rate(r['rate'] / 100, lang)}",
-                        r["yearly_interest"],
-                        "som",
-                    )
-                    for r in ranked[:4]
-                ],
-            )
-            _pause(pause)
     load = over.get("debt")
     if load and load.get("dsti_all") is not None and (load["payments"] > 0 or not business):
         figures = [
@@ -550,6 +535,45 @@ def count(
             ],
         )
         _pause(pause)
+
+
+def count(
+    log: RunLog, ctx: ToolContext, analysis: Analysis, offers: list[Offer], pause: float
+) -> None:
+    """After the research: the deposits compared for the idle money, and the taxes."""
+    lang = ctx.lang
+    log.step("calc")
+    # The user may have answered a question meanwhile (is this rent?): count from the ledger
+    # as it stands now.
+    ctx.db.expire_all()
+    fresh = analyse(ctx)
+    analysis.overview, analysis.txns = fresh.overview, fresh.txns
+    over = analysis.overview
+    business = ctx.business.kind == "business"
+    idle = over.get("idle")
+    if idle and (idle["idle"] > 0 or not business):
+        ranked = ranked_deposits(analysis, offers)
+        if ranked:
+            log.activity(
+                "calc",
+                pick(
+                    lang,
+                    f"{len(ranked)} ta omonatni shu summa uchun solishtirdim.",
+                    f"Сравнил {len(ranked)} вкладов для этой суммы.",
+                    f"I compared {len(ranked)} deposits for this amount.",
+                ),
+                topic="calc",
+                tool="deposit.rank",
+                figures=[
+                    _figure(
+                        f"{r['bank']} · {fmt.rate(r['rate'] / 100, lang)}",
+                        r["yearly_interest"],
+                        "som",
+                    )
+                    for r in ranked[:4]
+                ],
+            )
+            _pause(pause)
     for finding in analysis.findings:
         rule = finding.get("rule")
         if not isinstance(rule, dict):
@@ -1233,6 +1257,7 @@ def run_review(log: RunLog, ctx: ToolContext) -> None:
     analysis = analyse(ctx)
     scan(log, ctx, analysis, pause)
     sort(log, ctx, analysis, pause)
+    first_figures(log, ctx, analysis, pause)
     offers = offers_from_file(log, ctx, pause)
     count(log, ctx, analysis, offers, pause)
     made = propose(log, ctx, candidates(ctx, analysis, offers), pause)

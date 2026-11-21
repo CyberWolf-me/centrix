@@ -11,7 +11,7 @@ import type { Lang } from '@/lib/api'
 const PORCELAIN = '#eef1f5' // frost
 const LAND = '#e9edf2' // land use areas: a shade under the page
 const PARK = '#e5eaef'
-const WATER = '#d3e4f5' // sky, softened
+const WATER = '#d9e2ec' // quiet grey-blue, so the residents' blue never reads as water
 const WATER_LABEL = '#4a77a8'
 const BUILDING = '#e2e7ed'
 const ROAD = '#ffffff'

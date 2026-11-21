@@ -68,7 +68,7 @@ function SourceTile({
         active ? 'border-ink bg-brand-wash' : 'border-line bg-cloud hover:border-ink/30',
       )}
     >
-      <span className={cn('grid size-9 shrink-0 place-items-center rounded-full', active ? 'bg-brand text-ink' : 'bg-white text-quiet')}>{icon}</span>
+      <span className={cn('grid size-9 shrink-0 place-items-center rounded-full', active ? 'bg-brand text-on-brand' : 'bg-white text-quiet')}>{icon}</span>
       <span className="min-w-0 flex-1">
         <button type="button" aria-pressed={active} onClick={onClick} className="block text-left after:absolute after:inset-0 after:rounded-[1.1rem]">
           <span className="block text-[0.98rem] font-semibold text-ink">{title}</span>
@@ -318,7 +318,7 @@ export default function Home() {
                     disabled={busy}
                     onPointerEnter={() => setHoverGo(true)}
                     onPointerLeave={() => setHoverGo(false)}
-                    className="inline-flex items-center gap-2 rounded-full bg-brand py-2.5 pr-2.5 pl-5 text-[1rem] font-semibold text-ink shadow-cta transition-colors hover:bg-brand-hover disabled:opacity-60"
+                    className="inline-flex w-full items-center justify-between gap-2 rounded-full bg-brand py-3 pr-2.5 pl-5 text-[1rem] sm:w-auto sm:justify-start sm:py-2.5 font-semibold text-on-brand shadow-cta transition-colors hover:bg-brand-hover disabled:opacity-60"
                   >
                     {t(path === 'opening' ? 'home.go.opening' : 'home.go.review')}
                     <span className="grid size-7 place-items-center rounded-full bg-ink text-white">
@@ -360,7 +360,7 @@ export default function Home() {
                   <span
                     className={cn(
                       'figure grid size-8 shrink-0 place-items-center rounded-full text-[0.95rem] font-semibold',
-                      n === 4 ? 'bg-brand text-ink' : 'bg-violet-wash text-violet-ink',
+                      n === 4 ? 'bg-brand text-on-brand' : 'bg-violet-wash text-violet-ink',
                     )}
                   >
                     {n}

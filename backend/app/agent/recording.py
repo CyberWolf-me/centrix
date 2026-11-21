@@ -36,7 +36,7 @@ from app.services import businesses, plans
 log_ = logging.getLogger(__name__)
 
 RECORDINGS_DIR = Path(__file__).resolve().parent / "recordings"
-GAP_CAP_SECONDS = 4.0  # a replay never sits idle longer than this
+GAP_CAP_SECONDS = 2.5  # a replay never sits idle longer than this
 REPLAY_PREFIX = "replay="
 # Events of a run the recording keeps (what the runner said); the rest is re-created by tools.
 SAID = ("run.step", "run.activity")

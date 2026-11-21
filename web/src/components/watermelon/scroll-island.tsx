@@ -182,7 +182,7 @@ export function ScrollIsland({
                             aria-hidden="true"
                             className={cn(
                               'grid size-7 shrink-0 place-items-center rounded-lg [&_svg]:size-4',
-                              here ? 'bg-brand text-ink' : 'bg-white/8 text-white/70',
+                              here ? 'bg-brand text-on-brand' : 'bg-white/8 text-white/70',
                             )}
                           >
                             {item.icon}

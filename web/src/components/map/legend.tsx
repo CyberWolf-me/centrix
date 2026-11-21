@@ -3,7 +3,7 @@
 import { useTranslation } from 'react-i18next'
 import { number } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { AnchorBadge, BRAND_INK, HEX_RAMP, ShapeIcon, SKY, VIOLET } from './shapes'
+import { AnchorBadge, BRAND_INK, HEX_RAMP, ShapeIcon, TEAL, VIOLET } from './shapes'
 import { ALL_LAYERS, type MapLayer, type MapSite } from './types'
 
 export function HexMapLegend({
@@ -67,7 +67,7 @@ export function HexMapLegend({
           ))}
         {on('complements') && (site.complements?.nearest.length ?? 0) > 0 && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2 rounded-full border border-white" style={{ background: SKY }} />
+            <span className="size-2 rounded-full border border-white" style={{ background: TEAL }} />
             {t('map.legend.complements')}
           </span>
         )}

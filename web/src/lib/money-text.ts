@@ -17,6 +17,17 @@ export function fullDate(iso: string): string {
   return day && month && year ? `${day}.${month}.${year}` : iso
 }
 
+/** Whether a text can sit in a sentence in `lang` without reading as another language:
+ * Cyrillic belongs to Russian only (Latin brand names are at home everywhere). */
+export function fits(text: string, lang: Lang): boolean {
+  return lang === 'ru' || !/[\u0400-\u04ff]/.test(text)
+}
+
+/** A product's own name where it fits the language, else what it is ("Deposit", "Loan"). */
+export function productName(offer: { name: string; kind: string }, lang: Lang): string {
+  return offer.name && fits(offer.name, lang) ? offer.name : i18n.t(`money.kind.${offer.kind}`, { defaultValue: '' })
+}
+
 /** A rate as a page would write it: 20%, 20,5%. */
 export function rate(value: number): string {
   return `${number(value, Number.isInteger(value) ? 0 : 1)}%`

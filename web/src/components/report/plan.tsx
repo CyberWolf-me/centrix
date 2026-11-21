@@ -95,8 +95,8 @@ function Cover({ plan, view, fix, small = false }: { plan: PlanData; view: Busin
       />
       <svg viewBox="0 0 120 120" aria-hidden="true" className="pointer-events-none absolute -right-[12%] top-6 w-[58%] max-w-[24rem] sm:-right-[6%] sm:w-[42%]">
         <circle cx="60" cy="60" r="46" fill="none" stroke="#0d1b2a" strokeWidth="1.2" />
-        <circle cx="60" cy="60" r="30" fill="none" stroke="#c2f03a" strokeWidth="1.2" strokeDasharray="2 4" />
-        <circle cx="60" cy="60" r="12" fill="#c2f03a" />
+        <circle cx="60" cy="60" r="30" fill="none" stroke="#1463ff" strokeWidth="1.2" strokeDasharray="2 4" />
+        <circle cx="60" cy="60" r="12" fill="#1463ff" />
         <circle cx="60" cy="60" r="4" fill="#0d1b2a" />
       </svg>
 

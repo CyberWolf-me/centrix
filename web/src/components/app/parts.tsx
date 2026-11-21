@@ -153,7 +153,7 @@ export const cta =
 
 /** The brand action (apply, start): brand with ink text. */
 export const ctaBrand =
-  'inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-brand px-6 font-heading text-[0.92rem] font-semibold text-ink shadow-cta transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-brand-hover active:translate-y-0 disabled:pointer-events-none disabled:opacity-60'
+  'inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-brand px-6 font-heading text-[0.92rem] font-semibold text-on-brand shadow-cta transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-brand-hover active:translate-y-0 disabled:pointer-events-none disabled:opacity-60'
 
 /** A quieter companion to `cta`: an outlined pill. */
 export const ctaQuiet =

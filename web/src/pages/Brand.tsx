@@ -8,21 +8,16 @@ import { LanguageSwitch } from '@/components/start/language'
 const MOODS: MizonMood[] = ['idle', 'listen', 'search', 'read', 'think', 'count', 'write', 'happy', 'celebrate', 'sleep']
 
 const SWATCHES: [string, string, string][] = [
-  ['brand', '#c2f03a', 'brand.swatch.brand'],
+  ['brand', '#1463ff', 'brand.swatch.brand'],
+  ['brand-bright', '#4f8fff', 'brand.swatch.bright'],
   ['violet', '#7c5cff', 'brand.swatch.violet'],
+  ['teal', '#0e9f9a', 'brand.swatch.teal'],
   ['sky', '#2e90fa', 'brand.swatch.sky'],
   ['ink', '#0d1b2a', 'brand.swatch.ink'],
   ['frost', '#eef1f5', 'brand.swatch.frost'],
   ['profit', '#12a150', 'brand.swatch.profit'],
   ['loss', '#e5484d', 'brand.swatch.loss'],
   ['gold', '#e2b203', 'brand.swatch.gold'],
-]
-
-// Three brand colours to choose from, each applied to one panel through the brand variables.
-const OPTIONS: { id: string; on: string; vars: Record<string, string> }[] = [
-  { id: 'lime', on: '#0d1b2a', vars: { '--brand': '#c2f03a', '--brand-hover': '#b3e325', '--brand-ink': '#4a6400', '--brand-strong': '#5f8200', '--brand-wash': '#f5fbdd', '--brand-deep': '#2c3d00' } },
-  { id: 'emerald', on: '#0d1b2a', vars: { '--brand': '#2bd9a3', '--brand-hover': '#1fc892', '--brand-ink': '#0a6a4d', '--brand-strong': '#0b7f5c', '--brand-wash': '#e3faf2', '--brand-deep': '#053d2c' } },
-  { id: 'cobalt', on: '#ffffff', vars: { '--brand': '#3d6bff', '--brand-hover': '#2f5cf0', '--brand-ink': '#2347d6', '--brand-strong': '#2f5cf0', '--brand-wash': '#e9eeff', '--brand-deep': '#142a80' } },
 ]
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -56,27 +51,6 @@ export default function Brand() {
             <Mizon mood="idle" look="follow" size={220} label="Mizon" />
           </div>
         </div>
-
-        <Section title={t('brand.options')}>
-          <ul className="grid gap-3 md:grid-cols-3">
-            {OPTIONS.map((option) => (
-              <li
-                key={option.id}
-                style={option.vars as React.CSSProperties}
-                className="flex flex-col items-center gap-3 rounded-[1.25rem] border border-line bg-white px-4 pt-5 pb-4 shadow-card"
-              >
-                <Mizon mood="happy" size={128} />
-                <span className="rounded-full px-5 py-2.5 text-[0.95rem] font-semibold" style={{ background: 'var(--brand)', color: option.on }}>
-                  {t('brand.option.cta')}
-                </span>
-                <span className="num rounded-full bg-brand-wash px-3 py-1 text-[0.85rem] font-semibold text-brand-ink">{t('brand.option.pill')}</span>
-                <p className="text-[0.9rem] font-medium text-ink">
-                  {t(`brand.option.${option.id}`)} <span className="mono text-quiet">{option.vars['--brand']}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </Section>
 
         <Section title={t('brand.moods')}>
           <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -161,12 +135,12 @@ export default function Brand() {
             </div>
             <div className="rounded-[1.25rem] bg-ink p-5">
               <p className="mono text-[0.75rem] text-white/60">JetBrains Mono</p>
-              <p className="mono mt-2 text-[0.9rem] leading-relaxed text-[#dcf78f]">GET stat.uz/en/statistics</p>
+              <p className="mono mt-2 text-[0.9rem] leading-relaxed text-brand-bright">GET stat.uz/en/statistics</p>
               <p className="mono text-[0.9rem] leading-relaxed text-white/80">200 · 0.42 s · 12 rows</p>
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button type="button" className="h-12 rounded-full bg-brand px-6 font-semibold text-ink shadow-cta hover:bg-brand-hover">
+            <button type="button" className="h-12 rounded-full bg-brand px-6 font-semibold text-on-brand shadow-cta hover:bg-brand-hover">
               {t('start.go')}
             </button>
             <button type="button" className="h-12 rounded-full bg-ink px-6 font-semibold text-white hover:bg-ink-soft">

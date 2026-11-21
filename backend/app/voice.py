@@ -96,8 +96,11 @@ def reset() -> None:
 
 
 def available() -> bool:
-    """Whether a voice is configured at all (a key, or the development tone)."""
+    """Whether a voice is configured at all (a key, or the development tone), and not
+    switched off (APP_VOICE_OFF: no speech and no dictation, so no VoiceLab credit is spent)."""
     settings = get_settings()
+    if settings.voice_off:
+        return False
     return bool(settings.voicelab_fake or settings.voicelab_api_key)
 
 

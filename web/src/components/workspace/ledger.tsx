@@ -227,7 +227,7 @@ export default function Ledger() {
                 disabled={!text.trim() || busy}
                 aria-label={t('ws.ledger.send')}
                 title={t('ws.ledger.send')}
-                className="grid size-12 shrink-0 place-items-center rounded-full bg-brand text-ink transition-colors hover:bg-brand-hover disabled:opacity-40"
+                className="grid size-12 shrink-0 place-items-center rounded-full bg-brand text-on-brand transition-colors hover:bg-brand-hover disabled:opacity-40"
               >
                 <SendHorizontal className="size-5" aria-hidden="true" />
               </button>
@@ -262,7 +262,7 @@ export default function Ledger() {
                     type="button"
                     onClick={() => save.mutate(heard.entries)}
                     disabled={busy}
-                    className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-[0.96rem] font-semibold text-ink shadow-cta transition-colors hover:bg-brand-hover disabled:opacity-60"
+                    className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-[0.96rem] font-semibold text-on-brand shadow-cta transition-colors hover:bg-brand-hover disabled:opacity-60"
                   >
                     <Check className="size-4" aria-hidden="true" />
                     {t('ws.ledger.confirm')}

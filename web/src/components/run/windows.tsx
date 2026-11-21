@@ -87,6 +87,8 @@ export function ConsoleWindow({
   steps,
   step,
   waiting,
+  waited = 0,
+  titles = {},
   finished,
   active,
   className,
@@ -98,6 +100,10 @@ export function ConsoleWindow({
   steps: { id: string; label: string }[]
   step: string | null
   waiting: boolean
+  /** ms Mizon has been thinking with nothing new to show. */
+  waited?: number
+  /** The plan's section titles in the screen's language, by section id. */
+  titles?: Record<string, string>
   finished: boolean
   active: boolean
   className?: string
@@ -147,9 +153,11 @@ export function ConsoleWindow({
           const index = visible.length - lines.length + i
           const kind = beat.type === 'saved' ? 'saved' : (beat.act?.kind ?? 'note')
           const text =
-            beat.type === 'saved'
-              ? `✓ ${beat.saved!.section} · ${t('run.plan.checked', { n: number(beat.saved!.checked) })}`
-              : beat.act!.text
+            beat.type === 'saved' ? (
+              `✓ ${titles[beat.saved!.section] ?? beat.saved!.section} · ${t('run.plan.checked', { n: number(beat.saved!.checked) })}`
+            ) : (
+              <ConsoleText beat={beat} />
+            )
           const last = index === visible.length - 1
           return (
             <div key={beat.key} className={cn('flex gap-2', !last && 'opacity-70')}>
@@ -165,11 +173,29 @@ export function ConsoleWindow({
         {waiting && (
           <div className="mt-0.5 flex items-center gap-2 text-white/45">
             <Loader2 className="size-3 animate-spin" aria-hidden="true" />
-            {t('run.console.waiting')}
+            {t('run.console.thinking', { n: number(Math.floor(waited / 1000)) })}
           </div>
         )}
       </div>
     </Window>
+  )
+}
+
+/** A console line. A search query and a page's title are somebody else's words, often in
+ * another language than the screen: they are set apart as quotes. */
+function ConsoleText({ beat }: { beat: Beat }) {
+  const act = beat.act!
+  const quote = beat.type === 'search' ? act.query : beat.type === 'page' ? act.title : undefined
+  if (!quote) return <>{act.text}</>
+  const at = act.text.indexOf(': ')
+  const lead = at > -1 && at < 40 ? act.text.slice(0, at + 2) : ''
+  const where = beat.type === 'search' ? (act.sites ?? []).join(', ') : (act.domain ?? host(act.url))
+  return (
+    <>
+      {lead}
+      <span className="text-white/60 italic">«{quote}»</span>
+      {where && <span className="text-white/45"> · {where}</span>}
+    </>
   )
 }
 

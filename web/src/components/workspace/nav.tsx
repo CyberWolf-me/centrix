@@ -1,6 +1,6 @@
 // The workspace's sidebar: the logo, whose money this is, the views as a list with thin icons,
 // the review to watch again, and at the foot the language and Mizon's voice. On a phone the
-// same list slides out from a slim top bar.
+// views a thumb needs first are tabs along the bottom edge, and the full list is a drawer.
 
 import {
   ArrowLeftRight,
@@ -166,7 +166,7 @@ function NavBody({
                   onNavigate={onNavigate}
                   trailing={
                     view === 'actions' && open > 0 ? (
-                      <span className="figure grid min-w-5 place-items-center rounded-full bg-brand px-1.5 text-[0.72rem] font-semibold text-ink">{open}</span>
+                      <span className="figure grid min-w-5 place-items-center rounded-full bg-brand px-1.5 text-[0.72rem] font-semibold text-on-brand">{open}</span>
                     ) : undefined
                   }
                 />
@@ -207,7 +207,14 @@ export function WorkspaceSidebar(props: { id: string; workspace: WorkspaceData |
   )
 }
 
-/** The phone's slim top bar: the menu, the mark and the view on screen; the drawer it opens. */
+/** The four views a thumb reaches first on a phone; the rest sit behind "More". */
+const PHONE_TABS: Record<'personal' | 'business', readonly WorkspaceView[]> = {
+  personal: ['overview', 'spending', 'savings', 'actions'],
+  business: ['overview', 'cashflow', 'ledger', 'actions'],
+}
+
+/** The phone: a slim top bar naming the view, and the views as tabs along the bottom edge
+ * (the rest, the tools and the language behind "More", in a drawer). */
 export function WorkspaceMobileBar(props: { id: string; workspace: WorkspaceData | undefined; current: WorkspaceView }) {
   const { t } = useTranslation()
   const location = useLocation()
@@ -215,24 +222,69 @@ export function WorkspaceMobileBar(props: { id: string; workspace: WorkspaceData
   const [openOn, setOpenOn] = useState<string | null>(null)
   const open = openOn === location.key
   const setOpen = (next: boolean) => setOpenOn(next ? location.key : null)
+  const tabs = PHONE_TABS[props.workspace?.kind === 'business' ? 'business' : 'personal']
+  const waitingNow = props.workspace ? waiting(props.workspace.proposals).length : 0
+  const elsewhere = !tabs.includes(props.current)
   return (
     <>
-      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-line bg-white/90 px-2 backdrop-blur-md lg:hidden">
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label={t('ws.nav.menu')}
-          aria-expanded={open}
-          className="grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-frost"
-        >
-          <Menu className="size-5" strokeWidth={1.75} aria-hidden="true" />
-        </button>
+      <header className="sticky top-0 z-40 flex h-13 items-center gap-2.5 border-b border-line bg-white/90 px-4 backdrop-blur-md lg:hidden">
         <Link to="/" aria-label="Mizon" className="shrink-0">
           <Mark className="size-7" />
         </Link>
-        <span aria-hidden="true" className="mx-1 h-5 w-px bg-line" />
-        <p className="min-w-0 flex-1 truncate text-[0.95rem] font-semibold text-ink">{t(`ws.view.${props.current}`)}</p>
+        <p className="min-w-0 flex-1 truncate text-[1rem] font-semibold text-ink">{t(`ws.view.${props.current}`)}</p>
+        <Link
+          to={`/w/${props.id}/run`}
+          aria-label={t('ws.nav.run')}
+          title={t('ws.nav.run')}
+          className="grid size-10 place-items-center rounded-full text-quiet transition-colors hover:bg-frost hover:text-ink"
+        >
+          <CirclePlay className="size-5" strokeWidth={1.75} aria-hidden="true" />
+        </Link>
       </header>
+
+      <nav
+        aria-label={t('ws.nav.main')}
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+      >
+        <ul className="mx-auto grid max-w-[32rem] grid-cols-5">
+          {tabs.map((view) => {
+            const Icon = VIEW_ICONS[view]
+            const active = props.current === view
+            return (
+              <li key={view}>
+                <Link
+                  to={viewPath(props.id, view)}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn('relative flex h-[3.75rem] flex-col items-center justify-center gap-0.5 px-1', active ? 'text-brand-ink' : 'text-quiet')}
+                >
+                  <span className={cn('relative grid h-7 w-12 place-items-center rounded-full transition-colors', active && 'bg-brand-wash')}>
+                    <Icon className="size-[1.3rem]" strokeWidth={active ? 2 : 1.75} aria-hidden="true" />
+                    {view === 'actions' && waitingNow > 0 && (
+                      <span className="figure absolute -top-1 right-0 grid min-w-[1.1rem] place-items-center rounded-full bg-brand px-1 text-[0.66rem] leading-[1.1rem] font-semibold text-on-brand">
+                        {waitingNow}
+                      </span>
+                    )}
+                  </span>
+                  <span className={cn('max-w-full truncate text-[0.68rem] leading-[1.25]', active ? 'font-semibold' : 'font-medium')}>{t(`ws.tab.${view}`)}</span>
+                </Link>
+              </li>
+            )
+          })}
+          <li>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-expanded={open}
+              className={cn('flex h-[3.75rem] w-full flex-col items-center justify-center gap-0.5 px-1', elsewhere ? 'text-brand-ink' : 'text-quiet')}
+            >
+              <span className={cn('grid h-7 w-12 place-items-center rounded-full', elsewhere && 'bg-brand-wash')}>
+                <Menu className="size-[1.3rem]" strokeWidth={elsewhere ? 2 : 1.75} aria-hidden="true" />
+              </span>
+              <span className={cn('text-[0.68rem] leading-[1.25]', elsewhere ? 'font-semibold' : 'font-medium')}>{t('ws.tab.more')}</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
 
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent side="left" showCloseButton={false} className="w-[18rem] max-w-[86vw] gap-0 border-r border-line bg-white p-0 data-[side=left]:w-[18rem]">

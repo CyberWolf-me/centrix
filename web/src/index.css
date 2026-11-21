@@ -9,7 +9,7 @@
 
 /*
   Mizon v2: "the agent's canvas". See web/DESIGN.md.
-  Lime is the brand and Mizon, the agent. Violet marks the AI at work
+  Blue is the brand and Mizon, the agent. Violet marks the AI at work
   (cursors, live states). Ink is text and the dark windows.
   Fixed meanings, never decoration: profit = green, loss = pomegranate, caution = gold (with an icon).
 */
@@ -30,6 +30,11 @@
 
   /* Brand (values in :root, so one place recolours the product) */
   --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);         /* text and icons on a brand fill */
+  --color-brand-bright: var(--brand-bright); /* the brand as text or an icon on ink */
+  /* `text-brand` is brand-coloured text: the bright blue, readable on ink (5.5:1) and as an
+     icon on white (3:1). Fills, borders and rings (`bg-brand`, `border-brand`) keep the brand. */
+  --text-color-brand: var(--brand-bright);
   --color-brand-hover: var(--brand-hover);
   --color-brand-ink: var(--brand-ink);       /* brand-coloured text on white, passes AA */
   --color-brand-strong: var(--brand-strong); /* lines, icons, large headings: 4.5:1 on white */
@@ -41,8 +46,11 @@
   --color-violet: #7c5cff;     /* the AI at work */
   --color-violet-ink: #5b3fe0;
   --color-violet-wash: #efebff;
-  --color-sky: #2e90fa;        /* third agent cursor, links in data */
+  --color-sky: #2e90fa;        /* links in data, notes */
   --color-sky-wash: #e6f2ff;
+  --color-teal: #0e9f9a;       /* the Scout cursor */
+  --color-teal-ink: #0a7a76;
+  --color-teal-wash: #dff5f3;
 
   /* Meanings */
   --color-profit: #12a150;
@@ -124,7 +132,7 @@
   --shadow-panel: 0 40px 80px -32px rgb(7 17 28 / 0.55);
   --shadow-bubble: 0 1px 1px rgb(13 27 42 / 0.04), 0 10px 28px -10px rgb(13 27 42 / 0.22);
   --shadow-card: 0 1px 2px rgb(13 27 42 / 0.04), 0 6px 20px -12px rgb(13 27 42 / 0.14);
-  --shadow-cta: 0 10px 24px -10px rgb(74 100 0 / 0.5);
+  --shadow-cta: 0 10px 24px -10px rgb(20 99 255 / 0.55);
   --shadow-window: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 1px 2px rgb(13 27 42 / 0.06), 0 24px 48px -24px rgb(13 27 42 / 0.28);
 
   --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
@@ -182,12 +190,14 @@
 }
 
 :root {
-  --brand: #c2f03a;        /* fills only: buttons, the character; text on it is ink */
-  --brand-hover: #b3e325;
-  --brand-ink: #4a6400;
-  --brand-strong: #5f8200;
-  --brand-wash: #f5fbdd;
-  --brand-deep: #2c3d00;
+  --brand: #1463ff;        /* fills: buttons, the character; text on it is --on-brand (4.9:1) */
+  --on-brand: #ffffff;
+  --brand-hover: #0b52e0;
+  --brand-ink: #0a47c2;    /* brand-coloured text on white and on the wash */
+  --brand-strong: #0f58e6; /* lines, icons, large headings */
+  --brand-bright: #4f8fff; /* the brand on ink */
+  --brand-wash: #e8f0ff;
+  --brand-deep: #0a2463;
   --background: #eef1f5;
   --foreground: #0d1b2a;
   --card: #ffffff;
@@ -206,8 +216,8 @@
   --border: #dde3ea;
   --input: #c9d2dc;
   --ring: var(--brand-strong);
-  --chart-1: #8fbf12;
-  --chart-2: #7c5cff;
+  --chart-1: #1463ff;
+  --chart-2: #f0477e;
   --chart-3: #12a150;
   --chart-4: #e5484d;
   --chart-5: #5a6878;
@@ -215,7 +225,7 @@
   --sidebar: #07111c;
   --sidebar-foreground: #eef1f5;
   --sidebar-primary: var(--brand);
-  --sidebar-primary-foreground: #0d1b2a;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #1c2b3d;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #1c2b3d;
@@ -250,7 +260,7 @@
   }
   ::selection {
     background: var(--brand);
-    color: #0d1b2a;
+    color: var(--on-brand);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -269,7 +279,7 @@
     background: #fff;
     padding: 0.6rem 1rem;
     font-weight: 600;
-    color: #4a6400;
+    color: var(--brand-ink);
     box-shadow: var(--shadow-lift);
     transition: top 0.15s;
   }
@@ -368,6 +378,15 @@
   }
 }
 
+/* Text on a solid brand fill is always --on-brand. The brand used to be a light colour that
+   took ink text, so `bg-brand text-ink` is an easy habit; this rule (outside the layers, so it
+   wins over the utilities) keeps such a pair readable. Write `text-on-brand` all the same. */
+.bg-brand,
+.bg-brand-hover,
+.bg-brand-strong {
+  color: var(--on-brand);
+}
+
 /* --- mizon --- */
 /* Mizon, the character (components/brand/mizon.tsx). Units are SVG user units. */
 .mizon .mizon-move {
@@ -387,7 +406,7 @@
   transform-origin: center;
   animation: mizon-shadow 3.4s ease-in-out infinite;
 }
-.mizon .mizon-sprout {
+.mizon .mizon-peak {
   transform-box: fill-box;
   transform-origin: 50% 100%;
   transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -564,8 +583,8 @@
   width: 44px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid #c2f03a;
-  background: rgb(194 240 58 / 0.18);
+  border: 2px solid var(--brand);
+  background: rgb(20 99 255 / 0.18);
   animation: hexmap-pulse 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
 }
 .hexmap-pin-pulse-late {

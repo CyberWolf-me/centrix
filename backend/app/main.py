@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import db
+from app.agent import runs
 from app.api.geo import router as geo_router
 from app.api.ledger import router as ledger_router
 from app.api.money import router as money_router
@@ -34,6 +35,9 @@ async def lifespan(app: FastAPI):
     if not db.engine_ready():
         DATA_DIR.mkdir(exist_ok=True)
         db.init_engine(get_settings().database_url)
+        # No run survives a restart: close the ones the last process left unfinished.
+        with db.session() as session:
+            runs.close_interrupted(session)
     # Read the map data in the background, so the first map request does not wait for it; then
     # get the city-wide spot suggestions' candidate points ready (from disk after the first time).
     threading.Thread(target=suggest.warm_in_background, daemon=True).start()

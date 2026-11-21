@@ -330,6 +330,7 @@ def replay(log: RunLog, ctx: ToolContext, name: str, recording: dict, cap: float
     try:
         plain.scan(log, ctx, analysis, pause)
         plain.sort(log, ctx, analysis, pause)
+        plain.first_figures(log, ctx, analysis, pause)
         log.step("research")
         _research(log, ctx, recording, cap)
         offers = plain.offers_from_file(log, ctx, pause)

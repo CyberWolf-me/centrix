@@ -544,6 +544,7 @@ def run_review(log: RunLog, ctx: ToolContext) -> None:
     try:
         plain.scan(log, ctx, analysis, pause)
         plain.sort(log, ctx, analysis, pause)
+        plain.first_figures(log, ctx, analysis, pause)
         if search.enabled():
             research(log, ctx, state, deadline)
         offers = plain.offers_from_file(log, ctx, pause)

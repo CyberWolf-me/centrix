@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 export type CursorRole = 'scout' | 'analyst' | 'tax' | 'writer'
 
 const COLOR: Record<CursorRole, { fill: string; tag: string }> = {
-  scout: { fill: '#2e90fa', tag: '#1f7fe6' },
+  scout: { fill: '#0e9f9a', tag: '#0a8782' },
   analyst: { fill: '#7c5cff', tag: '#6a48f5' },
   tax: { fill: '#f0477e', tag: '#dc2f69' },
   writer: { fill: '#1c2b3d', tag: '#0d1b2a' },

@@ -5,20 +5,21 @@
     uv run python scripts/warm_voice.py --dry-run  # print the lines, call nothing
     uv run python scripts/warm_voice.py --voices   # list the account's voices per language
 
-The research screen (web/src/pages/Run.tsx, `say`) speaks the line it shows in Mizon's
-bubble, and the server caches each spoken line by its exact text (app/voice.py). So the lines
+The research screen (web/src/pages/Run.tsx, `spoken`) says Mizon's lines aloud, and the
+server caches each spoken line by its exact text (app/voice.py). So the lines
 are worked out here exactly as the screen builds them:
 
 1. the recorded run (app/agent/recordings/sample-cafe-<lang>.json) is replayed in this
    process, on an in-memory database, through the same pipeline as on the server (the same
    events, the same saved sections and number checks), with no pauses;
 2. its events become beats as in web/src/components/run/model.ts (`beatsOf`, `beatType`);
-3. each beat becomes Mizon's line as in Run.tsx's `say`, with the words read from
+3. each beat becomes the line Mizon says aloud as in Run.tsx's `spoken` (less than the
+   bubble shows: no search query or web address is ever read out), with the words read from
    web/src/locales/run.ts, plus the fixed lines (start, thinking, final checks, done), each
    with Mizon's mood for that beat (Run.tsx's `mood`), which sets the tone.
 
 Then each line goes through `voice.speak`, which generates it once (VoiceLab) and keeps the
-WAV under data/voice. If Run.tsx's `say` changes, change `say_lines` below with it.
+WAV under data/voice. If Run.tsx's `spoken` changes, change `say_lines` below with it.
 Without VOICELAB_API_KEY in backend/.env this prints a note and does nothing.
 """
 
@@ -120,10 +121,34 @@ MOOD_OF = {
 }
 
 
+_CYRILLIC = re.compile(r"[\u0400-\u04FF]")
+_ADDRESS = re.compile(r"[a-z0-9-]+\.[a-z]{2,}", re.IGNORECASE)
+# The lines Mizon says while the model thinks that carry no figure (run.wait.*).
+WAIT_KEYS = (
+    "page.1",
+    "page.2",
+    "results.1",
+    "results.2",
+    "think.1",
+    "think.3",
+    "draft.1",
+    "draft.3",
+)
+
+
+def speakable(text: str, lang: str) -> bool:
+    """web/src/lib/voice.ts `speakable`: the language's own alphabet, and no web address."""
+    return not (lang != "ru" and _CYRILLIC.search(text)) and not _ADDRESS.search(text)
+
+
 def say_lines(
     lang: str, acts: list[dict], saved: list[dict], titles: dict, place: str
 ) -> list[tuple[str, str]]:
-    """Every (line, mood) Run.tsx's `say` and `mood` can give for this run, without repeats."""
+    """Every (line, mood) Run.tsx's `spoken` and `mood` can give for this run, without repeats.
+
+    Aloud Mizon says less than its bubble shows: a search and a page read get a plain line (no
+    query, no address), search results, a page being opened and a saved section pass in
+    silence, and a line that would not read well in this language is left out."""
     w = words(lang)
     fix = tidy if lang == "uz" else (lambda text: text)
     business_name = fix(place).split(",")[0]
@@ -136,33 +161,36 @@ def say_lines(
         if act.get("kind") == "calc" and act.get("tool") == "market_snapshot":
             continue  # beatsOf leaves it out
         kind = beat_type(act)
-        if kind in ("site", "note", "calc"):
-            line = fix(act.get("text", ""))
-        elif kind == "search":
-            line = fill(w["run.say.search"], q=nn(act.get("query"), act.get("text")))
-        elif kind == "results":
-            n = len(act.get("results") or [])
-            line = fill(w["run.say.results"], n=n) if n else w["run.say.noresults"]
-        elif kind in ("open", "page"):
-            line = fill(w[f"run.say.{kind}"], site=nn(act.get("domain"), host(act.get("url"))))
-        elif kind == "stat":
-            figures = act.get("figures") or [{}]
-            line = fill(w["run.say.stat"], place=fix(nn(figures[0].get("place"), business_name)))
+        if kind in ("results", "open"):
+            continue
+        if kind == "search":
+            line = w["run.voice.search"]
+        elif kind == "page":
+            line = w["run.voice.page"]
         elif kind == "fact":
             label = nn((act.get("fact") or {}).get("label"), act.get("text"))
             line = fill(w["run.say.fact"], label=fix(label))
-        elif kind == "failed":
-            line = w["run.say.failed"]
-        else:  # write
-            title = fix(nn(act.get("title"), nn(act.get("section"), "")))
-            line = fill(w["run.say.write"], title=title) if title else w["run.say.finishing"]
+            if not speakable(line, lang):
+                line = w["run.voice.fact"]
+        else:
+            if kind in ("site", "note", "calc"):
+                line = fix(act.get("text", ""))
+            elif kind == "stat":
+                figures = act.get("figures") or [{}]
+                place_ = fix(nn(figures[0].get("place"), business_name))
+                line = fill(w["run.say.stat"], place=place_)
+            elif kind == "failed":
+                line = w["run.say.failed"]
+            else:  # write: the section's title as the plan gives it in this language
+                title = titles.get(act.get("section")) or fix(
+                    nn(act.get("title"), nn(act.get("section"), ""))
+                )
+                line = fill(w["run.say.write"], title=title) if title else w["run.say.finishing"]
+            if not speakable(line, lang):
+                continue
         lines.append((line, MOOD_OF[kind]))
-    for item in saved:
-        title = titles.get(item["section"], item["section"])
-        n = f"{item['checked']:,}".replace(",", " ")
-        lines.append((fill(w["run.say.saved"], title=title, n=n), "write"))
+    lines += [(w[f"run.wait.{key}"], "think") for key in WAIT_KEYS]
     lines += [
-        (w["run.say.waiting"], "think"),
         (w["run.say.finishing"], "think"),
         (w["run.say.done"], "celebrate"),
         (w["run.say.stopped"], "sleep"),

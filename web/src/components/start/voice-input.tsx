@@ -46,7 +46,7 @@ export function MicPill({ input, compact, className }: { input: VoiceInput; comp
       <span
         className={cn(
           'relative grid size-9 place-items-center rounded-full transition-colors',
-          listening ? 'bg-brand text-ink' : thinking ? 'bg-violet text-white' : 'bg-brand-wash text-brand-ink group-hover:bg-brand group-hover:text-ink',
+          listening ? 'bg-brand text-on-brand' : thinking ? 'bg-violet text-white' : 'bg-brand-wash text-brand-ink group-hover:bg-brand group-hover:text-on-brand',
         )}
       >
         {listening ? (

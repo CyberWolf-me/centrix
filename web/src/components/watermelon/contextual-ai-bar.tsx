@@ -118,7 +118,7 @@ export function ContextualAIBar({
               aria-label={sendLabel}
               className={cn(
                 'grid size-10 shrink-0 place-items-center rounded-full transition-colors',
-                value.trim() ? 'bg-brand text-ink hover:bg-brand-hover' : 'bg-ink text-white hover:bg-ink-soft',
+                value.trim() ? 'bg-brand text-on-brand hover:bg-brand-hover' : 'bg-ink text-white hover:bg-ink-soft',
               )}
             >
               <ArrowUp className="size-4.5" aria-hidden="true" />

@@ -581,7 +581,7 @@ export default function Intake() {
                       active ? 'border-brand bg-brand-wash' : 'border-line bg-white hover:border-ink/25',
                     )}
                   >
-                    <span className={cn('grid size-10 shrink-0 place-items-center rounded-xl', active ? 'bg-brand text-ink' : 'bg-cloud text-ink')}>
+                    <span className={cn('grid size-10 shrink-0 place-items-center rounded-xl', active ? 'bg-brand text-on-brand' : 'bg-cloud text-ink')}>
                       {active ? <Check className="size-5" aria-hidden="true" /> : <TypeIcon type={item.key} className="size-5" />}
                     </span>
                     <span className="text-[0.92rem] leading-snug font-semibold text-ink">{tidy(pick(item.names, lang))}</span>
@@ -603,7 +603,7 @@ export default function Intake() {
                   custom ? 'border-brand bg-brand-wash' : otherOpen ? 'border-ink/40 bg-white' : 'border-dashed border-ink/20 bg-white hover:border-ink/35',
                 )}
               >
-                <span className={cn('grid size-10 shrink-0 place-items-center rounded-xl', custom ? 'bg-brand text-ink' : 'bg-cloud text-ink')}>
+                <span className={cn('grid size-10 shrink-0 place-items-center rounded-xl', custom ? 'bg-brand text-on-brand' : 'bg-cloud text-ink')}>
                   {custom ? <Check className="size-5" aria-hidden="true" /> : <Plus className="size-5" aria-hidden="true" />}
                 </span>
                 <span className="min-w-0 text-[0.92rem] leading-snug font-semibold text-ink">
@@ -891,7 +891,7 @@ export default function Intake() {
         onClick={() => create.mutate()}
         disabled={step < 4 || create.isPending || create.isSuccess}
         className={cn(
-          'group inline-flex h-14 items-center justify-between gap-3 rounded-full bg-brand pr-2 pl-6 text-[1.05rem] font-semibold text-ink shadow-cta transition-[background-color,transform,opacity] hover:bg-brand-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none',
+          'group inline-flex h-14 items-center justify-between gap-3 rounded-full bg-brand pr-2 pl-6 text-[1.05rem] font-semibold text-on-brand shadow-cta transition-[background-color,transform,opacity] hover:bg-brand-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none',
           wide && 'w-full',
           (create.isPending || create.isSuccess) && 'disabled:cursor-progress disabled:opacity-100',
         )}

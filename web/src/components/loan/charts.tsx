@@ -16,9 +16,8 @@ import type { Lang, LoanSchedule, ScheduleRow } from '@/lib/api'
 import { compact, compactParts, money } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 
-// Checked with the dataviz palette validator (light surface): both pass CVD and contrast.
-const LAPIS = '#c2f03a' // brand; with violet it passes the palette validator (CVD, normal vision)
-const INTEREST = '#7c5cff'
+const LAPIS = '#1463ff' // brand
+const INTEREST = '#f0477e' // rose: apart from the blue by hue and lightness, also without red or green vision
 const GRID = '#dde3ea'
 const AXIS = '#5a6878'
 

@@ -325,7 +325,7 @@ export function ProposalCard({
                         <span
                           className={cn(
                             'num grid size-5 place-items-center rounded-full text-[0.68rem] leading-none font-semibold',
-                            active ? (key === 'action' ? 'bg-brand text-ink' : 'bg-ink text-white') : 'bg-white text-quiet ring-1 ring-line',
+                            active ? (key === 'action' ? 'bg-brand text-on-brand' : 'bg-ink text-white') : 'bg-white text-quiet ring-1 ring-line',
                           )}
                         >
                           {index + 1}

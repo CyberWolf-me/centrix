@@ -56,7 +56,7 @@ function Mandate({ workspace }: { workspace: WorkspaceData }) {
         <span className="min-w-0 flex-1">
           <span className="block text-[1.02rem] font-semibold text-ink">{t('ws.mandate')}</span>
           <span className="mt-1 flex flex-wrap gap-1.5 text-[0.76rem] font-medium">
-            <span className="rounded-full bg-brand px-2 py-0.5 text-ink">{t('ws.mandate.auto')} · {count('auto')}</span>
+            <span className="rounded-full bg-brand px-2 py-0.5 text-on-brand">{t('ws.mandate.auto')} · {count('auto')}</span>
             <span className="rounded-full bg-cloud px-2 py-0.5 text-ink ring-1 ring-line">{t('ws.mandate.ask')} · {count('ask')}</span>
             <span className="rounded-full bg-ink px-2 py-0.5 text-white">{t('ws.mandate.never')} · {count('never')}</span>
           </span>
@@ -110,7 +110,7 @@ function Mandate({ workspace }: { workspace: WorkspaceData }) {
                       'rounded-full px-3 py-1 text-[0.8rem] font-medium transition-colors',
                       rule.tier === tier
                         ? tier === 'auto'
-                          ? 'bg-brand text-ink'
+                          ? 'bg-brand text-on-brand'
                           : tier === 'never'
                             ? 'bg-ink text-white'
                             : 'bg-white text-ink shadow-[0_1px_2px_rgb(20_24_51/0.12)]'

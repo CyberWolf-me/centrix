@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 import { afterColon, type Beat, host } from './model'
 import { statText, Window } from './windows'
 
-const TILE = ['#c2f03a', '#7c5cff', '#2e90fa', '#0d1b2a', '#4a6400', '#5b3fe0']
+const TILE = ['#1463ff', '#7c5cff', '#2e90fa', '#0d1b2a', '#0a47c2', '#5b3fe0']
 
 export function Favicon({ domain, size = 16 }: { domain: string; size?: number }) {
   const name = domain.replace(/^www\./, '')

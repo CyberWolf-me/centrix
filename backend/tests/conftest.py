@@ -1,5 +1,6 @@
 """Shared test setup: no test may reach the statistics agency's site."""
 
+import os
 from pathlib import Path
 
 import httpx
@@ -8,6 +9,11 @@ import pytest
 from app.market import siat
 
 FIXTURES = Path(__file__).parent / "fixtures" / "siat"
+
+
+# The tests decide for themselves whether there is a voice: a developer's own switch in
+# `.env` (APP_VOICE_OFF, to save credits) must not reach them.
+os.environ["APP_VOICE_OFF"] = "0"
 
 
 @pytest.fixture(autouse=True)

@@ -33,7 +33,7 @@ function Health({ health }: { health: HealthScore }) {
               cy="60"
               r={radius}
               fill="none"
-              stroke="var(--brand)"
+              stroke="var(--brand-bright)"
               strokeWidth="10"
               strokeLinecap="round"
               strokeDasharray={round}
@@ -59,7 +59,7 @@ function Health({ health }: { health: HealthScore }) {
                   </span>
                 </div>
                 <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-                  <div className="h-full rounded-full bg-brand" style={{ width: `${part.max ? Math.min(100, (part.points / part.max) * 100) : 0}%` }} />
+                  <div className="h-full rounded-full bg-brand-bright" style={{ width: `${part.max ? Math.min(100, (part.points / part.max) * 100) : 0}%` }} />
                 </div>
               </li>
             ))}
@@ -79,7 +79,7 @@ function Account({ account }: { account: BankAccount }) {
   const Icon = ACCOUNT_ICON[account.kind] ?? CreditCard
   return (
     <li className="flex items-center gap-3 rounded-[14px] border border-line bg-cloud px-3.5 py-3">
-      <span className={cn('grid size-9 shrink-0 place-items-center rounded-full', account.kind === 'card' ? 'bg-ink text-brand' : 'bg-brand text-ink')} aria-hidden="true">
+      <span className={cn('grid size-9 shrink-0 place-items-center rounded-full', account.kind === 'card' ? 'bg-ink text-brand' : 'bg-brand text-on-brand')} aria-hidden="true">
         <Icon className="size-4.5" strokeWidth={1.75} />
       </span>
       <span className="min-w-0 flex-1">
@@ -116,7 +116,7 @@ export default function Overview() {
           <Mizon mood="idle" size={110} look="right" />
           <MizonSays tail="left" className="mb-8 max-w-[26rem]">
             {t('ws.over.empty')}
-            <Link to={`/w/${id}/run`} className="mt-3 flex w-fit items-center gap-2 rounded-full bg-brand px-4 py-2 text-[0.92rem] font-semibold text-ink hover:bg-brand-hover">
+            <Link to={`/w/${id}/run`} className="mt-3 flex w-fit items-center gap-2 rounded-full bg-brand px-4 py-2 text-[0.92rem] font-semibold text-on-brand hover:bg-brand-hover">
               {t('ws.over.start')}
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>

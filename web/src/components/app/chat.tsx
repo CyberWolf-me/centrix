@@ -582,7 +582,7 @@ function Conversation({
               type="submit"
               disabled={!available || waiting || text.trim() === ''}
               aria-label={t('chat.send')}
-              className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-ink shadow-cta transition-[background-color,opacity] hover:bg-brand-hover disabled:opacity-35 disabled:shadow-none"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-on-brand shadow-cta transition-[background-color,opacity] hover:bg-brand-hover disabled:opacity-35 disabled:shadow-none"
             >
               <ArrowUp className="size-5" aria-hidden="true" />
             </button>

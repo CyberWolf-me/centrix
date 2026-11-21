@@ -227,6 +227,7 @@ def test_an_example_run_in_english_writes_english(client, offline_stats):
 
     (started,) = events_of(bid, "run.started")
     assert started["steps"][0]["label"] == "Going through your numbers"
+    assert started["lang"] == "en"  # the screen may be in another language than the run
     lines = [a["text"] for a in events_of(bid, "run.activity")]
     assert "Reading the results of the calculations" in lines
     assert any(line.startswith("stat.uz: Resident population") for line in lines)

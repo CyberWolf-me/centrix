@@ -211,7 +211,7 @@ export function Brief({
           {figures && profit ? (
             <>
               <p className="text-[0.78rem] text-white/60">{figures.profit >= 0 ? t('intake.brief.profit') : t('intake.brief.loss')}</p>
-              <p className={cn('figure mt-1 text-[1.9rem] leading-none font-semibold', figures.profit >= 0 ? 'text-[#dcf78f]' : 'text-[#ff8f93]')}>
+              <p className={cn('figure mt-1 text-[1.9rem] leading-none font-semibold', figures.profit >= 0 ? 'text-[#a9c8ff]' : 'text-[#ff8f93]')}>
                 {figures.profit < 0 && '−'}
                 {profit.text}
                 <span className="ml-1.5 text-[0.85rem] font-medium tracking-normal text-white/60">{profit.unit}</span>

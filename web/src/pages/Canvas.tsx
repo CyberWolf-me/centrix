@@ -9,7 +9,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Clock, Globe, History, Lightbulb, ListChecks, Rows3, RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import { ArrowRight, Building2, Clock, FileText, Globe, History, Landmark, Lightbulb, ListChecks, type LucideIcon, Rows3, RotateCcw, Scale, Volume2, VolumeX } from 'lucide-react'
 import { AgentCursor } from '@/components/brand/cursor'
 import { Logo, Mark } from '@/components/brand/logo'
 import { Mizon, type MizonMood, MizonSays } from '@/components/brand/mizon'
@@ -27,7 +27,7 @@ import { type ReviewEvent, useBusinessEvents } from '@/lib/events'
 import { money, number, percent, tidy } from '@/lib/format'
 import { LANGUAGES, useLang } from '@/lib/i18n'
 import { moneyApi, type Proposal } from '@/lib/money'
-import { rate } from '@/lib/money-text'
+import { fits, rate } from '@/lib/money-text'
 import { cn } from '@/lib/utils'
 import { speak, stop as stopVoice, useVoice, useVoiceLevel } from '@/lib/voice'
 import i18n from 'i18next'
@@ -84,6 +84,8 @@ interface Box extends Point {
 }
 
 const TABS: WindowId[] = ['statement', 'browser', 'offers', 'figures', 'proposals', 'bank']
+/** On a phone the windows are tabs along the bottom edge, like any app's. */
+const TAB_ICONS: Record<WindowId, LucideIcon> = { statement: FileText, browser: Globe, offers: Landmark, figures: Scale, proposals: Lightbulb, bank: Building2 }
 /** What the cursors and Mizon aim at: a name, where to find it, and nothing else. */
 const ANCHORS: [name: string, selector: string][] = [
   ['row', '[data-anchor="statement-row"]'],
@@ -181,7 +183,7 @@ export default function Canvas() {
   const inBeat = player.inBeat
   const type = beat?.type
   const ended = player.ended
-  const view = useMemo(() => reviewAt(beats, shown, inBeat, still), [beats, shown, inBeat, still])
+  const view = useMemo(() => reviewAt(beats, shown, inBeat, still, wide), [beats, shown, inBeat, still, wide])
   const lastWindow =
     [...beats.slice(0, shown)]
       .reverse()
@@ -290,7 +292,7 @@ export default function Canvas() {
     }
     if (ended) return feed.status === 'done' ? t('money.end.title') : t('money.end.stopped')
     if (!beat) return t('money.say.start')
-    if (player.waiting) return t('money.say.waiting')
+    if (player.waiting) return feed.step === 'research' || feed.step === 'propose' ? t(`money.say.waiting.${feed.step}`) : t('money.say.waiting')
     const act = beat.act
     switch (act.kind) {
       case 'scan':
@@ -302,18 +304,21 @@ export default function Canvas() {
       case 'recurring':
         return t('money.say.recurring', { n: act.series.length })
       case 'search':
-        return t('money.say.search', { q: act.query })
+        // A query typed in another language stays in the browser window, out of the sentence.
+        return fits(act.query, lang) ? t('money.say.search', { q: act.query }) : t('money.say.search.plain')
       case 'read':
         return t('money.say.read', { site: act.domain })
       case 'offer': {
         const offer = act.offer
         const key = offer.source !== 'web' ? 'money.say.offerFile' : offer.flexible ? 'money.say.offerFlexible' : 'money.say.offer'
-        return t(key, { bank: offer.bank, name: offer.name, rate: rate(offer.rate) })
+        // A product named in another language is called by its bank and rate.
+        const named = key === 'money.say.offerFlexible' || fits(offer.name, lang)
+        return t(named ? key : `${key}.plain`, { bank: offer.bank, name: offer.name, rate: rate(offer.rate) })
       }
       case 'propose':
         return t('money.say.propose', { title: fix(feed.proposals.find((p) => p.id === act.proposal_id)?.title ?? act.text) })
       default:
-        return fix(act.text)
+        return act.kind === 'note' && !fits(act.text, lang) ? t('money.say.note.plain') : fix(act.text)
     }
   })()
   const mood: MizonMood = running
@@ -340,19 +345,28 @@ export default function Canvas() {
   const moodNow = useRef(mood)
   moodNow.current = mood
   // A line that counts (lines read, share sorted) is said once, without its changing figure.
-  const spoken =
-    !running && !flash && !ended && beat && !player.waiting && (type === 'scan' || type === 'classify') ? t(`money.say.${type}.voice`) : say
+  // The research is one calm sentence aloud, however many pages and rates pass on screen; a
+  // pause for thought is silent; and nothing in another language's script is read out.
+  const spoken = ((): string => {
+    if (running || flash || ended || !beat) return say
+    if (player.waiting) return ''
+    if (type === 'scan' || type === 'classify') return t(`money.say.${type}.voice`)
+    if (type === 'search' || type === 'read' || type === 'offer' || (type === 'note' && beat.step === 'research')) return t('money.say.research.voice')
+    return say
+  })()
+  const speakable = spoken !== '' && fits(spoken, lang)
   useEffect(() => {
-    if (!voice.available || !voice.on || silent) return
+    if (!voice.available || !voice.on || silent || !speakable) return
     speak(spoken, lang, moodNow.current)
-  }, [spoken, lang, voice.available, voice.on, silent])
+  }, [spoken, speakable, lang, voice.available, voice.on, silent])
   useEffect(() => () => stopVoice(), [])
 
   // ---------------------------------------------------------------- positions on the canvas
 
   const canvas = useRef<HTMLDivElement>(null)
   const [spots, setSpots] = useState<Record<string, Box>>({})
-  const flying = type === 'offer' && !still && beat?.act.kind === 'offer' && beat.act.offer.source === 'web'
+  // A rate flies from the page to the table only where both are in sight (not on a phone).
+  const flying = wide && type === 'offer' && !still && beat?.act.kind === 'offer' && beat.act.offer.source === 'web'
   const landed = !flying || inBeat >= FLY_LANDS
   const opened = type !== 'read' || still || inBeat >= PAGE_OPENS
   const measureKey = [player.index, landed, opened, wide, bankOpen, view.rows.length, view.freshRow, ended, runningId, running?.at, flash?.id, openId, proposals.length].join(':')
@@ -431,9 +445,9 @@ export default function Canvas() {
     // In the bank: under its corner, so the steps and the receipt stay in full view.
     if ((acting || flash) && bankOpen && bank) return { x: bank.x + bank.w - 8, y: bank.y + bank.h - 14, flip: true }
     const w = active ?? 'statement'
-    // Research: over the still empty figures. Counting: over the still empty proposals.
-    if (w === 'browser' || w === 'offers') return { x: figures.x + 12, y: figures.y + 48 }
-    if (w === 'figures') return { x: desk.x + 12, y: desk.y + 48 }
+    // Research and counting: over the proposals window, which is still empty then (the first
+    // figures are already on the desk when the research starts).
+    if (w === 'browser' || w === 'offers' || w === 'figures') return { x: desk.x + 12, y: desk.y + 48 }
     // Proposing: at the corner of the page it has finished with, the bubble opening over it.
     if (w === 'proposals') return { x: browser.x + browser.w - 8, y: browser.y + browser.h - 92, flip: true }
     return { x: statement.x + statement.w + 4, y: figures.y + figures.h - 100 }
@@ -648,24 +662,9 @@ export default function Canvas() {
           <p className="pointer-events-none absolute right-5 bottom-0.5 text-[0.64rem] text-quiet/90">{footnote}</p>
         </main>
       ) : (
-        <main ref={canvas} className="dotgrid flex min-w-0 flex-1 flex-col gap-3 px-3 pt-3 pb-6">
-          <div ref={tabs} className="relative flex shrink-0 gap-1 overflow-x-auto rounded-full bg-white p-1 ring-1 ring-line [scrollbar-width:none]">
-            {tabList.map((w) => (
-              <button
-                key={w}
-                type="button"
-                data-tab={w}
-                onClick={() => setPinned(pinned === w ? null : w)}
-                aria-pressed={phoneWindow === w}
-                className={cn('relative shrink-0 rounded-full px-3 py-1.5 text-[0.75rem] font-medium whitespace-nowrap', phoneWindow === w ? 'bg-ink text-white' : 'text-quiet')}
-              >
-                {t(w === 'browser' ? 'money.win.browser' : `money.win.${w}`)}
-                {active === w && phoneWindow !== w && <span className="absolute top-1 right-1 size-1.5 rounded-full bg-violet" />}
-              </button>
-            ))}
-          </div>
+        <main ref={canvas} className="dotgrid flex min-w-0 flex-1 flex-col gap-3 px-3 pt-3 pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
           {pinned && (
-            <button type="button" onClick={() => setPinned(null)} className="self-start text-[0.75rem] font-medium text-violet-ink">
+            <button type="button" onClick={() => setPinned(null)} className="self-start rounded-full bg-violet-wash px-3 py-1.5 text-[0.78rem] font-semibold text-violet-ink">
               {t('run.follow')}
             </button>
           )}
@@ -682,6 +681,41 @@ export default function Canvas() {
             {windows[phoneWindow](phoneWindow === 'proposals' ? 'min-h-[40svh]' : 'h-full')}
           </div>
           <p className="text-[0.66rem] text-quiet">{footnote}</p>
+          <nav
+            ref={tabs}
+            aria-label={t('money.win.tabs')}
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
+          >
+            <ul className="mx-auto flex max-w-[32rem]">
+              {tabList.map((w) => {
+                const Icon = TAB_ICONS[w]
+                const on = phoneWindow === w
+                return (
+                  <li key={w} className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      data-tab={w}
+                      onClick={() => setPinned(pinned === w ? null : w)}
+                      aria-pressed={on}
+                      className={cn('flex h-[3.75rem] w-full flex-col items-center justify-center gap-0.5 px-0.5', on ? 'text-brand-ink' : 'text-quiet')}
+                    >
+                      <span className={cn('relative grid h-7 w-11 place-items-center rounded-full transition-colors', on && 'bg-brand-wash')}>
+                        <Icon className="size-[1.25rem]" strokeWidth={on ? 2 : 1.75} aria-hidden="true" />
+                        {/* Where Mizon is working now, when another window is in sight. */}
+                        {active === w && !on && <span className="absolute top-0 right-1 size-2 rounded-full bg-violet ring-2 ring-white" />}
+                        {w === 'proposals' && proposals.length > 0 && (
+                          <span className="figure absolute -top-1 -right-0.5 grid min-w-[1.05rem] place-items-center rounded-full bg-brand px-1 text-[0.64rem] leading-[1.05rem] font-semibold text-on-brand">
+                            {proposals.length}
+                          </span>
+                        )}
+                      </span>
+                      <span className={cn('max-w-full truncate text-[0.66rem] leading-[1.25]', on ? 'font-semibold' : 'font-medium')}>{t(`money.tab.${w}`)}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
         </main>
       )}
 
@@ -705,7 +739,7 @@ export default function Canvas() {
                   type="button"
                   onClick={() => start.mutate()}
                   disabled={start.isPending}
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-ink shadow-cta hover:bg-brand-hover disabled:opacity-60"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-on-brand shadow-cta hover:bg-brand-hover disabled:opacity-60"
                 >
                   {t('money.idle.start')}
                   <ArrowRight className="size-4" aria-hidden="true" />

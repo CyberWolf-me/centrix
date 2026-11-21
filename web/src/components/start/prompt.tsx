@@ -154,7 +154,7 @@ export function Hero() {
                       <span
                         className={cn(
                           'grid size-7 place-items-center rounded-full transition-colors',
-                          active ? 'bg-brand text-ink' : 'bg-white text-quiet',
+                          active ? 'bg-brand text-on-brand' : 'bg-white text-quiet',
                         )}
                       >
                         {active ? <Check className="size-4" aria-hidden="true" /> : <TypeIcon type={item.key} className="size-4" />}
@@ -177,7 +177,7 @@ export function Hero() {
                       custom ? 'border-brand bg-brand-wash text-ink' : 'border-dashed border-ink/25 bg-white text-ink hover:border-ink/40',
                     )}
                   >
-                    <span className={cn('grid size-7 place-items-center rounded-full transition-colors', custom ? 'bg-brand text-ink' : 'bg-cloud text-quiet')}>
+                    <span className={cn('grid size-7 place-items-center rounded-full transition-colors', custom ? 'bg-brand text-on-brand' : 'bg-cloud text-quiet')}>
                       {custom ? <Check className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
                     </span>
                     {t('intake.custom.chip')}
@@ -240,7 +240,7 @@ export function Hero() {
                 onPointerLeave={() => setHoverGo(false)}
                 onFocus={() => setHoverGo(true)}
                 onBlur={() => setHoverGo(false)}
-                className="group inline-flex h-12 min-w-0 flex-1 shrink-0 items-center justify-center gap-2 rounded-full bg-brand pr-2 pl-5 whitespace-nowrap sm:flex-none text-[1rem] font-semibold text-ink shadow-cta transition-[background-color,transform] hover:bg-brand-hover active:scale-[0.98]"
+                className="group inline-flex h-12 min-w-0 flex-1 shrink-0 items-center justify-center gap-2 rounded-full bg-brand pr-2 pl-5 whitespace-nowrap sm:flex-none text-[1rem] font-semibold text-on-brand shadow-cta transition-[background-color,transform] hover:bg-brand-hover active:scale-[0.98]"
               >
                 {t('start.go')}
                 <span className="grid size-8 place-items-center rounded-full bg-ink text-white transition-transform group-hover:translate-x-0.5">
@@ -278,7 +278,7 @@ export function Hero() {
       {/* Mizon beside the card on wide screens. */}
       <div className="relative hidden lg:block" aria-hidden="true">
         <div className="sticky top-24 flex flex-col items-center pt-40">
-          <div className="pointer-events-none absolute top-44 size-72 rounded-full bg-[radial-gradient(circle,rgb(255_138_31/0.22),transparent_65%)]" />
+          <div className="pointer-events-none absolute top-44 size-72 rounded-full bg-[radial-gradient(circle,rgb(79_143_255/0.2),transparent_65%)]" />
           <Bubble line={line} tail="bottom" className="relative mb-3 -ml-10 w-[16.5rem]" />
           <Mizon mood={mood} size={248} look="follow" className="relative" />
         </div>

@@ -27,19 +27,24 @@ watches the Bank window carry it out. Everything else is quieter and disciplined
 | ink | `#0d1b2a` | text; dark windows; primary buttons |
 | quiet | `#5a6878` | secondary text (AA on white and frost) |
 | line | `#dde3ea` | borders, hairlines |
-| **brand** | `#c2f03a` | **fills only**: Mizon, the main action, active pills. Text on it is ink |
-| brand-ink | `#4a6400` | brand-coloured text on white (6.8:1) |
-| brand-strong | `#5f8200` | brand-coloured lines, icons, focus ring, large headings (4.5:1) |
-| brand-wash | `#f5fbdd` | soft tint: active nav pill, tips |
+| **brand** | `#1463ff` | **the blue**: Mizon, the main action, active pills. Text on it is `on-brand` (white, 4.9:1) |
+| brand-ink | `#0a47c2` | brand-coloured text on white and on the wash (7.8:1) |
+| brand-strong | `#0f58e6` | brand-coloured lines, icons, focus ring, large headings (5.8:1) |
+| brand-bright | `#4f8fff` | the brand on ink: `text-brand` resolves to it (5.5:1 on ink) |
+| brand-wash | `#e8f0ff` | soft tint: active nav pill, tips |
 | **violet** | `#7c5cff` | **the AI at work**: Analyst cursor, live states, "thinking" |
-| sky | `#2e90fa` | Scout cursor, links in data |
+| teal | `#0e9f9a` | Scout cursor, shops on the map |
+| sky | `#2e90fa` | links in data, notes |
 | rose | `#f0477e` | Tax cursor |
 | profit / loss / gold | `#12a150` / `#e5484d` / `#e2b203` | meanings only; gold always with an icon |
 
 Rules:
-- **Lime is a fill, never a line or text on white** (it disappears). Use `brand-strong` for
-  lines and icons, `brand-ink` for text.
-- The brand values live in `:root` (`--brand…`); `/brand` shows three options side by side.
+- **On a brand fill the text is `text-on-brand`**, never ink (a rule in `index.css` enforces it).
+  On white use `brand-ink` for text and `brand-strong` for lines and icons; on ink use
+  `text-brand` (the bright blue).
+- Blue is Mizon and the main action; violet stays the AI at work. In charts the brand pairs
+  with rose, not violet (blue and violet are one colour to many eyes).
+- The brand values live in `:root` (`--brand…`); `/brand` shows the palette and the character.
 - Never a raw hex in a component. If it is not a token, it does not exist.
 
 Type: **Geologica** for headings and big figures (`.figure`), **Golos Text** for UI (`.num` for
@@ -48,7 +53,7 @@ numbers, timings (`.mono`). All three cover Cyrillic and Uzbek Latin. Figures ar
 
 Shapes: windows have radius 14–18 px, a 1 px `line` border, `shadow-window` and a slim title bar
 (icon, title, status), no traffic lights. Buttons are pills: primary is ink; the brand action
-(start, approve) is lime with ink text and `shadow-cta`. Soft, long shadows.
+(start, approve) is blue with white text and `shadow-cta`. Soft, long shadows.
 
 Motion: one orchestrated moment per screen, and motion answers what the agent does (a cursor
 travels, a figure flies, a row lands in its lane). No decorative fade-up on every section.
@@ -65,12 +70,14 @@ actions run in is called the **practice bank**, plainly.
 ## The character
 
 `src/components/brand/mizon.tsx` exports `Mizon({ mood, size, look, voice })` and the bubble
-`MizonSays`. A round coin with a face and a two-leaf sprout, two floating hands, a prop per mood.
+`MizonSays`. A soft blue figure whose head rises in two rounded peaks (the "M" of its name),
+white eyes with ink pupils, and two floating hands that are the pans of a scale ("mizon" means
+scales): level at rest, one up and one down while it weighs something. A prop per mood.
 Moods: idle, listen (sound arcs), search (lens), read (page), think (rising dots), count
 (calculator), write (pen), happy (sparkles), celebrate (confetti), sleep (z). While it speaks,
 the mouth follows the voice level. Colours come from the tokens.
 
-Cursors: `AgentCursor({ role, x, y, label })`, roles **Analyst** (violet), **Scout** (sky),
+Cursors: `AgentCursor({ role, x, y, label })`, roles **Analyst** (violet), **Scout** (teal),
 **Tax** (rose), **Writer** (ink, in the "open a business" path).
 
 ## Information architecture
@@ -94,7 +101,7 @@ Cursors: `AgentCursor({ role, x, y, label })`, roles **Analyst** (violet), **Sco
 
 Title, lane chip, impact ("+66 700 so'm a month") → four numbered rows (Analysis, Understanding,
 Decision, Action) → evidence chips (transactions, web sources with date) → risks in one line →
-**Hold to approve** (lime, fills while held), Edit, Not now. After approval: the Bank window
+**Hold to approve** (blue, fills while held), Edit, Not now. After approval: the Bank window
 shows each step, then a receipt with "Undo" and a countdown. The mandate (what Mizon may do
 alone, up to how much) sits in Actions; a proposal under the mandate says so on the card.
 

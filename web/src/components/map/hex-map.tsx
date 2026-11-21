@@ -2,7 +2,7 @@
 // `HexMap` from '@/components/map' (a lazy wrapper), not this file. See index.ts for the props.
 //
 // Layers, bottom to top: the calm basemap, residents per hexagon (sequential brand), the walking
-// rings (5 and 10 minutes), the analysis circle, shops that bring customers (small sky dots),
+// rings (5 and 10 minutes), the analysis circle, shops that bring customers (small teal dots),
 // anchors (ink letter badges), competitors (loss-red shapes, one per category) and the owner's
 // spot (an ink pin with a pulsing brand ring).
 
@@ -23,7 +23,7 @@ import { number } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { circle, EMPTY, reducedMotion, ringBox, ringPoints, setUpMaps } from './core'
 import { HexMapLegend } from './legend'
-import { anchorImage, BRAND_INK, HEX_RAMP, INK, rivalImage, SHAPES, SKY, VIOLET } from './shapes'
+import { anchorImage, BRAND_INK, HEX_RAMP, INK, rivalImage, SHAPES, TEAL, VIOLET } from './shapes'
 import { mapStyle } from './style'
 import { ALL_LAYERS, type HexMapProps, type MapLayer } from './types'
 
@@ -95,7 +95,7 @@ function makePin(): HTMLDivElement {
     '<span class="hexmap-pin-pulse"></span><span class="hexmap-pin-pulse hexmap-pin-pulse-late"></span>' +
     '<svg class="hexmap-pin-body" width="30" height="40" viewBox="0 0 30 40" aria-hidden="true">' +
     `<path d="M15 39c0 0 13-13.4 13-23.6C28 7.9 22.2 2 15 2S2 7.9 2 15.4C2 25.6 15 39 15 39z" fill="${INK}" stroke="#fff" stroke-width="2.4"/>` +
-    '<circle cx="15" cy="15.2" r="5.2" fill="#c2f03a" stroke="#fff" stroke-width="1.6"/></svg>'
+    '<circle cx="15" cy="15.2" r="5.2" fill="#4f8fff" stroke="#fff" stroke-width="1.6"/></svg>'
   return element
 }
 
@@ -271,7 +271,7 @@ export default function HexMap(props: HexMapProps) {
         id: 'ring-fill',
         type: 'fill',
         source: 'ring',
-        paint: { 'fill-color': '#c2f03a', 'fill-opacity': 0.05 },
+        paint: { 'fill-color': '#1463ff', 'fill-opacity': 0.05 },
       })
       instance.addLayer({
         id: 'ring',
@@ -285,7 +285,7 @@ export default function HexMap(props: HexMapProps) {
         source: 'helpers',
         paint: {
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 2.5, 16, 4.5],
-          'circle-color': SKY,
+          'circle-color': TEAL,
           'circle-stroke-color': '#ffffff',
           'circle-stroke-width': 1.2,
           'circle-opacity': 0.9,

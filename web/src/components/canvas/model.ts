@@ -162,13 +162,14 @@ export function dwell(beat: Beat): number {
     case 'read':
       return 3000
     case 'offer':
-      return 3200
+      // A rate read on a page flies into the table; one from the saved list just appears.
+      return act.offer.source === 'web' ? 3200 : 1400
     case 'calc':
       return 2300
     case 'tax':
       return 3000
     case 'propose':
-      return 3400
+      return 4000
     case 'note':
       return Math.min(3600, 1400 + act.text.length * 22)
   }
@@ -180,6 +181,28 @@ export function pace(backlog: number): number {
   if (backlog > 12) return 0.4
   if (backlog > 6) return 0.65
   return 1
+}
+
+/** How much of its time a beat gets when others wait behind it. The work may hurry; a result
+ * (a figure, a tax, a question, a proposal) always gets its full moment, and a rate enough of
+ * it to be seen landing in the table. */
+export function tempo(beat: Beat, backlog: number): number {
+  const hurry = pace(backlog)
+  switch (beat.type) {
+    case 'calc':
+    case 'tax':
+    case 'ask':
+    case 'recurring':
+    case 'propose':
+      return 1
+    case 'offer':
+      return Math.max(hurry, 0.7)
+    case 'read':
+    case 'search':
+      return Math.max(hurry, 0.5)
+    default:
+      return hurry
+  }
 }
 
 // ---------------------------------------------------------------- the player
@@ -244,10 +267,13 @@ export function usePlayer(beats: Beat[], status: Feed['status'], openAtEnd: bool
     if (index < beats.length - 1) {
       const current = index >= 0 ? beats[index] : null
       const backlog = beats.length - 1 - index
-      const need = current ? (dwell(current) * pace(backlog)) / speed : 400
+      const need = current ? (dwell(current) * tempo(current, backlog)) / speed : 400
       const held = hold && current !== null && backlog <= 6 && t - since < need + HOLD_MAX
       if (t - since >= need && !held) {
-        setIndex(index + 1)
+        // A remark made in passing is shown only when nothing newer waits behind it.
+        let next = index + 1
+        while (next < beats.length - 1 && beats[next].type === 'note') next++
+        setIndex(next)
         setSince(t)
         if (first === null) setFirst(t)
       }
@@ -389,7 +415,7 @@ export function rateInQuote(quote: string, rate: number): string | null {
  * rows arrive one by one, its page loads before it shows, its rate lands when the flight ends.
  * `still`: no staging (reduced motion).
  */
-export function reviewAt(beats: Beat[], shown: number, inBeat: number, still: boolean): ReviewState {
+export function reviewAt(beats: Beat[], shown: number, inBeat: number, still: boolean, fly = true): ReviewState {
   const rows = new Map<number, StatementRow>()
   const state: ReviewState = {
     rows: [],
@@ -521,7 +547,7 @@ export function reviewAt(beats: Beat[], shown: number, inBeat: number, still: bo
           }
           state.browserFor = current ? inBeat : 99_999
         }
-        const flying = staged && offer.source === 'web'
+        const flying = staged && fly && offer.source === 'web'
         if (!flying || inBeat >= FLY_LANDS) {
           state.offers = [...state.offers.filter((o) => o.id !== offer.id), { ...offer, key: beat.key, quote: act.quote }]
           if (current) state.freshOffer = beat.key

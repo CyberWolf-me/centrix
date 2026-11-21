@@ -7,7 +7,8 @@ import { useTranslation } from 'react-i18next'
 import { ArrowUpRight, Check, Landmark, Lock } from 'lucide-react'
 import { Favicon } from '@/components/run/browser'
 import { number } from '@/lib/format'
-import { fullDate, rate } from '@/lib/money-text'
+import { useLang } from '@/lib/i18n'
+import { fullDate, productName, rate } from '@/lib/money-text'
 import { cn } from '@/lib/utils'
 import { bestFlexible, host, type OfferRow } from './model'
 import { Empty, Window } from './window'
@@ -24,6 +25,7 @@ export function OffersWindow({
   className?: string
 }) {
   const { t } = useTranslation()
+  const lang = useLang()
   const still = useReducedMotion() ?? false
   const best = bestFlexible(offers)
   const head = 'border-b border-line px-2 py-2 text-left text-[0.68rem] font-medium whitespace-nowrap text-quiet first:pl-3.5 last:pr-3.5'
@@ -55,7 +57,7 @@ export function OffersWindow({
                     <Favicon domain={domain || offer.bank} size={16} />
                   </span>
                   <p className="min-w-0 flex-1 text-[0.84rem] leading-tight text-quiet">
-                    <span className="font-semibold text-ink">{offer.bank}</span> · {offer.name}
+                    <span className="font-semibold text-ink">{offer.bank}</span> · {productName(offer, lang)}
                   </p>
                   <span className="figure shrink-0 text-[1rem] leading-none font-semibold text-ink">{rate(offer.rate)}</span>
                 </div>
@@ -135,7 +137,7 @@ export function OffersWindow({
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-[0.82rem] leading-tight text-quiet">
-                          <span className="font-semibold text-ink">{offer.bank}</span> · {offer.name}
+                          <span className="font-semibold text-ink">{offer.bank}</span> · {productName(offer, lang)}
                         </p>
                         {best?.id === offer.id && (
                           <p className="mt-1.5 inline-flex max-w-full items-center gap-1 rounded-full bg-brand-wash px-1.5 py-[2px] text-[0.64rem] leading-none font-medium text-brand-ink">

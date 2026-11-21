@@ -14,10 +14,10 @@
     --line: #dde3ea;
     --frost: #eef1f5;
     --cloud: #f7f9fb;
-    --brand: #c2f03a;
-    --brand-ink: #4a6400;
-    --brand-wash: #f5fbdd;
-    --brand-glow: #dcf78f;
+    --brand: #1463ff;
+    --brand-ink: #0a47c2;
+    --brand-wash: #e8f0ff;
+    --brand-glow: #a9c8ff;
     --violet: #7c5cff;
     --violet-ink: #5b3fe0;
     --violet-wash: #efebff;
@@ -41,7 +41,7 @@
       content: {{ running.head_left }};
       vertical-align: bottom; padding: 0 0 4mm 6.4mm;
       font: 600 7.4pt var(--sans); color: var(--ink);
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='3' width='28' height='28' rx='10' fill='%23c2f03a'/%3E%3Crect x='5' y='12' width='20' height='11' rx='5.5' fill='%230d1b2a'/%3E%3Ccircle cx='11.2' cy='17.5' r='1.9' fill='%23dcf78f'/%3E%3Ccircle cx='18.8' cy='17.5' r='1.9' fill='%23dcf78f'/%3E%3Ccircle cx='27' cy='4.6' r='3.4' fill='%237c5cff' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat left bottom 3.6mm / 4mm 4mm;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='translate%28-6 -7.2%29 scale%280.275%29'%3E%3Cpath d='M32 96 C32 74 33 62 37 52 C39 40 47 31 56 32 C64 33 69 41 72 49 C77 51.5 83 51.5 88 49 C91 41 96 33 104 32 C113 31 121 40 123 52 C127 62 128 74 128 96 C128 124 112 137 80 137 C48 137 32 124 32 96 Z' fill='%231463ff'/%3E%3Cellipse cx='61' cy='88' rx='12' ry='13.5' fill='%23fff'/%3E%3Cellipse cx='99' cy='88' rx='12' ry='13.5' fill='%23fff'/%3E%3Ccircle cx='62.5' cy='89.5' r='7' fill='%230d1b2a'/%3E%3Ccircle cx='100.5' cy='89.5' r='7' fill='%230d1b2a'/%3E%3C/g%3E%3C/svg%3E") no-repeat left bottom 3.6mm / 4mm 4mm;
     }
     @top-right {
       content: {{ running.head_right }};
@@ -264,11 +264,11 @@
 </style>
 </head>
 <body>
-{% set mark %}<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8.5 C13 8.5 10.6 6.6 10.4 3.4 C13.6 3.4 16 5.4 16 8.5 Z" fill="#5f8200"/><path d="M16 8 C16 5 18 3 21.2 2.6 C21.6 5.8 19.4 8 16 8 Z" fill="#8fbf12"/><circle cx="16" cy="19" r="12" fill="#c2f03a"/><ellipse cx="11.8" cy="18" rx="1.9" ry="2.7" fill="#0d1b2a"/><ellipse cx="20.2" cy="18" rx="1.9" ry="2.7" fill="#0d1b2a"/><path d="M13.2 23 Q16 25.6 18.8 23" fill="none" stroke="#0d1b2a" stroke-width="1.5" stroke-linecap="round"/></svg>{% endset %}
+{% set mark %}<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="translate(-6 -7.2) scale(0.275)"><path d="M32 96 C32 74 33 62 37 52 C39 40 47 31 56 32 C64 33 69 41 72 49 C77 51.5 83 51.5 88 49 C91 41 96 33 104 32 C113 31 121 40 123 52 C127 62 128 74 128 96 C128 124 112 137 80 137 C48 137 32 124 32 96 Z" fill="#1463ff"/><ellipse cx="61" cy="88" rx="12" ry="13.5" fill="#fff"/><ellipse cx="99" cy="88" rx="12" ry="13.5" fill="#fff"/><circle cx="62.5" cy="89.5" r="7" fill="#0d1b2a"/><circle cx="100.5" cy="89.5" r="7" fill="#0d1b2a"/><path d="M72 112 Q80 119 88 112" fill="none" stroke="#07111c" stroke-width="5" stroke-linecap="round"/></g></svg>{% endset %}
 {% set icon_warn %}<svg viewBox="0 0 24 24" fill="none" stroke="#7a5d00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4.5"/><path d="M12 17.5h.01"/></svg>{% endset %}
 {% set icon_danger %}<svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>{% endset %}
 {% set icon_info %}<svg viewBox="0 0 24 24" fill="none" stroke="#5b3fe0" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5V11"/><path d="M12 7.5h.01"/></svg>{% endset %}
-{% set icon_check %}<svg viewBox="0 0 24 24" fill="none" stroke="#4a6400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10v-6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>{% endset %}
+{% set icon_check %}<svg viewBox="0 0 24 24" fill="none" stroke="#0a47c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10v-6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>{% endset %}
 
 {% macro sources() %}
   <h3>{{ t("doc.sources_title") }}</h3>
@@ -287,9 +287,9 @@
   <div class="dots"></div>
   <svg class="bigmark" viewBox="0 0 160 160" aria-hidden="true">
     <circle cx="80" cy="80" r="76" fill="#fff" fill-opacity=".55" stroke="#0d1b2a" stroke-width=".9"/>
-    <circle cx="80" cy="80" r="52" fill="none" stroke="#c2f03a" stroke-width="1.1" stroke-dasharray="2.2 3"/>
-    <circle cx="80" cy="80" r="28" fill="#c2f03a" fill-opacity=".14" stroke="#c2f03a" stroke-width="1.1"/>
-    <circle cx="80" cy="80" r="11" fill="#c2f03a"/>
+    <circle cx="80" cy="80" r="52" fill="none" stroke="#1463ff" stroke-width="1.1" stroke-dasharray="2.2 3"/>
+    <circle cx="80" cy="80" r="28" fill="#1463ff" fill-opacity=".14" stroke="#1463ff" stroke-width="1.1"/>
+    <circle cx="80" cy="80" r="11" fill="#1463ff"/>
     <circle cx="80" cy="80" r="4.4" fill="#0d1b2a"/>
     <circle cx="44" cy="58" r="3" fill="#e5484d"/><rect x="113" y="47" width="5.6" height="5.6" rx="1" fill="#e5484d"/>
     <path d="M60 118 l3.4 -6 3.4 6 Z" fill="#e5484d"/><circle cx="121" cy="106" r="3" fill="#e5484d"/>

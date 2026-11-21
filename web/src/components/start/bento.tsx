@@ -44,7 +44,7 @@ function MapArt({ hot }: { hot: boolean }) {
   return (
     <svg viewBox="-200 -80 400 160" className="h-full w-full" aria-hidden="true">
       {cells.map(([x, y, v], i) => (
-        <path key={i} d={HEX} transform={`translate(${x} ${y})`} fill="#c2f03a" opacity={v * 0.75} />
+        <path key={i} d={HEX} transform={`translate(${x} ${y})`} fill="#1463ff" opacity={v * 0.75} />
       ))}
       <circle r="58" fill="none" stroke="#0d1b2a" strokeOpacity="0.35" strokeDasharray="3 4" />
       <motion.circle
@@ -82,9 +82,9 @@ function MapArt({ hot }: { hot: boolean }) {
           </text>
         </g>
       ))}
-      <circle r="13" fill="#c2f03a" opacity="0.3" />
+      <circle r="13" fill="#1463ff" opacity="0.3" />
       <path d="M0 3 C -8 -6 -10 -10 -10 -15 a10 10 0 0 1 20 0 c0 5 -2 9 -10 18 Z" fill="#0d1b2a" stroke="#fff" strokeWidth="2" />
-      <circle cy="-15" r="3.8" fill="#dcf78f" />
+      <circle cy="-15" r="3.8" fill="#a9c8ff" />
     </svg>
   )
 }

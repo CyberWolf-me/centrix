@@ -160,11 +160,27 @@ function next() {
     })
 }
 
+const CYRILLIC = /[\u0400-\u04FF]/
+const ADDRESS = /[a-z0-9-]+\.[a-z]{2,}/i
+
+/** Text in another alphabet than `lang` is written in: Cyrillic words in an Uzbek or English
+ * line (a Russian search query, a page title, a product's name). */
+export function otherScript(text: string, lang: Lang): boolean {
+  return lang !== 'ru' && CYRILLIC.test(text)
+}
+
+/** Whether a line reads well aloud in `lang`: all of it in that language's alphabet, and no
+ * web address in it (a voice spells those out). Screens use it to pick a plainer line. */
+export function speakable(text: string, lang: Lang): boolean {
+  return !otherScript(text, lang) && !ADDRESS.test(text)
+}
+
 /** Says `text` in the tone of `mood`, now or right after the line that is playing (replacing
- * any line waiting). */
+ * any line waiting). A line with words in another alphabet is not said at all: each language
+ * has its own voice, and it would read them as gibberish. */
 export function speak(text: string, lang: Lang, mood: MizonMood = 'listen') {
   const clean = text.replace(/\s+/g, ' ').trim()
-  if (!state.available || !state.on || !clean || clean.length > MAX_SPOKEN) return
+  if (!state.available || !state.on || !clean || clean.length > MAX_SPOKEN || otherScript(clean, lang)) return
   const line = { text: clean, lang, mood }
   if (current && current.line.text === clean && current.line.lang === lang) return
   pending = line

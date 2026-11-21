@@ -9,9 +9,8 @@ import { scenario } from '@/lib/business'
 import { compactParts } from '@/lib/format'
 import { useLang } from '@/lib/i18n'
 
-// Checked with the dataviz palette validator on white: both pass CVD and contrast.
-const LAPIS = '#c2f03a' // brand; with violet it passes the palette validator (CVD, normal vision)
-const SECOND = '#7c5cff'
+const LAPIS = '#1463ff' // brand
+const SECOND = '#f0477e' // rose: apart from the blue by hue and lightness, also without red or green vision
 const INK = '#0d1b2a'
 const LINE = '#dde3ea'
 const SCENARIOS: ScenarioName[] = ['bad', 'expected', 'good']

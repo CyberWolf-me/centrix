@@ -154,7 +154,7 @@ export type ServerEvent =
   | { type: 'plan.section_saved'; id: number; data: { section: string; language: string; author: string; checked: number } }
   | { type: 'plan.section_rejected'; id: number; data: { section: string } }
   | { type: 'fact.recorded'; id: number; data: { id: number; label: string; value: number; unit: string; source_url: string } }
-  | { type: 'run.started'; id: number; data: { run_id: number; kind: 'plan' | 'chat' | 'review'; mode: 'ai' | 'example'; steps: RunStep[]; replay?: boolean } }
+  | { type: 'run.started'; id: number; data: { run_id: number; kind: 'plan' | 'chat' | 'review'; mode: 'ai' | 'example'; steps: RunStep[]; replay?: boolean; /** The language the run's lines are written in. */ lang?: 'uz' | 'ru' | 'en' } }
   | { type: 'run.step'; id: number; data: { run_id: number; step: string } }
   | {
       type: 'run.activity'

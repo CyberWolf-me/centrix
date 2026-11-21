@@ -1,28 +1,36 @@
 import { useId } from 'react'
 import { cn } from '@/lib/utils'
 
+// Mizon's outline (two soft peaks over a rounded body), in the character's own units.
+const SHAPE =
+  'M32 96 C32 74 33 62 37 52 C39 40 47 31 56 32 C64 33 69 41 72 49 C77 51.5 83 51.5 88 49 C91 41 96 33 104 32 C113 31 121 40 123 52 C127 62 128 74 128 96 C128 124 112 137 80 137 C48 137 32 124 32 96 Z'
+
 /**
- * The mark: Mizon's face, a coin with a sprout. Reads at 16 px and holds up on ink.
+ * The mark: Mizon's head, the two peaks of its "M" and its eyes. Reads at 16 px and holds up on ink.
  */
 export function Mark({ className, tone = 'light' }: { className?: string; tone?: 'light' | 'dark' }) {
   // Each mark has its own gradient: a shared id would point at a copy that may be hidden
-  // (the desktop sidebar on a phone), and the coin would lose its fill.
+  // (the desktop sidebar on a phone), and the mark would lose its fill.
   const fill = `mizon-mark-fill-${useId().replace(/:/g, '')}`
-  const leaf = tone === 'dark' ? '#dcf78f' : '#5f8200'
+  // On ink the blue is lifted a step so the mark does not sink into the surface.
+  const [top, middle, bottom] = tone === 'dark' ? ['#8bb8ff', '#3f84ff', '#2468f5'] : ['#4f8fff', '#1463ff', '#0b52e0']
   return (
     <svg viewBox="0 0 32 32" className={cn('size-7', className)} aria-hidden="true">
       <defs>
-        <linearGradient id={fill} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#d0f462" />
-          <stop offset="1" stopColor="#a9d91f" />
+        <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={top} />
+          <stop offset="0.6" stopColor={middle} />
+          <stop offset="1" stopColor={bottom} />
         </linearGradient>
       </defs>
-      <path d="M16 8.5 C13 8.5 10.6 6.6 10.4 3.4 C13.6 3.4 16 5.4 16 8.5 Z" fill={leaf} />
-      <path d="M16 8 C16 5 18 3 21.2 2.6 C21.6 5.8 19.4 8 16 8 Z" fill={leaf} opacity="0.7" />
-      <circle cx="16" cy="19" r="12" fill={`url(#${fill})`} />
-      <ellipse cx="11.8" cy="18" rx="1.9" ry="2.7" fill="#0d1b2a" />
-      <ellipse cx="20.2" cy="18" rx="1.9" ry="2.7" fill="#0d1b2a" />
-      <path d="M13.2 23 Q16 25.6 18.8 23" fill="none" stroke="#0d1b2a" strokeWidth="1.5" strokeLinecap="round" />
+      <g transform="translate(-6 -7.2) scale(0.275)">
+        <path d={SHAPE} fill={`url(#${fill})`} />
+        <ellipse cx="61" cy="88" rx="12" ry="13.5" fill="#fff"/>
+        <ellipse cx="99" cy="88" rx="12" ry="13.5" fill="#fff"/>
+        <circle cx="62.5" cy="89.5" r="7" fill="#0d1b2a"/>
+        <circle cx="100.5" cy="89.5" r="7" fill="#0d1b2a"/>
+        <path d="M72 112 Q80 119 88 112" fill="none" stroke="#07111c" strokeWidth="5" strokeLinecap="round"/>
+      </g>
     </svg>
   )
 }

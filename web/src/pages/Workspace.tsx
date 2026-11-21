@@ -2,14 +2,18 @@
 // /w/:id is the overview; /w/:id/spending, /savings, /loans, /taxes, /ledger, /cashflow,
 // /actions are the other views.
 
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { Languages } from 'lucide-react'
 import { lazy, Suspense, type ComponentType } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate, Outlet, useLocation, useParams } from 'react-router-dom'
+import { Link, Navigate, Outlet, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Notice, PageError, PageLoading } from '@/components/app/parts'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AskBar } from '@/components/workspace/ask'
 import { WorkspaceMobileBar, WorkspaceSidebar } from '@/components/workspace/nav'
 import { ApiError } from '@/lib/api'
+import { useLang } from '@/lib/i18n'
+import { moneyApi } from '@/lib/money'
 import { useLiveWorkspace, useWorkspace, useWorkspaceData, useWorkspaceId, viewsOf, type WorkspaceView } from '@/lib/workspace'
 
 const VIEWS: Record<WorkspaceView, ComponentType> = {
@@ -37,6 +41,37 @@ export function WorkspaceSection() {
   return <View />
 }
 
+/** The review's words stay in the language it was made in. When the screen is in another one,
+ * say so in one line and offer to make the review again in the screen's language. */
+function LanguageNote({ id, written }: { id: string; written: 'uz' | 'ru' | 'en' }) {
+  const { t } = useTranslation()
+  const lang = useLang()
+  const navigate = useNavigate()
+  const client = useQueryClient()
+  const redo = useMutation({
+    mutationFn: () => moneyApi.startRun(id, lang, true),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ['workspace', id] })
+      void navigate(`/w/${id}/run`)
+    },
+  })
+  if (written === lang) return null
+  return (
+    <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[14px] border border-line bg-white px-4 py-2.5 text-[0.88rem] text-quiet shadow-card">
+      <Languages className="size-4 shrink-0 text-violet-ink" aria-hidden="true" />
+      <span className="min-w-0 flex-1 basis-48">{t('ws.lang.note', { in: t(`ws.lang.in.${written}`) })}</span>
+      <button
+        type="button"
+        onClick={() => redo.mutate()}
+        disabled={redo.isPending}
+        className="inline-flex h-9 items-center rounded-full bg-ink px-3.5 text-[0.84rem] font-semibold text-white transition-colors first-letter:uppercase hover:bg-ink-soft disabled:opacity-60"
+      >
+        {t('ws.lang.redo', { in: t(`ws.lang.in.${lang}`) })}
+      </button>
+    </p>
+  )
+}
+
 export default function Workspace() {
   const { t } = useTranslation()
   const id = useWorkspaceId()
@@ -59,9 +94,10 @@ export default function Workspace() {
 
         <div className="relative min-w-0 flex-1">
           <div aria-hidden="true" className="dotgrid pointer-events-none absolute inset-x-0 top-0 h-[30rem] [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
-          <main id="main" className="@container relative mx-auto w-full max-w-[76rem] px-4 pt-6 pb-40 sm:px-8 sm:pt-8 lg:px-10 lg:pt-10">
+          <main id="main" className="@container relative mx-auto w-full max-w-[76rem] px-4 pt-5 pb-44 sm:px-8 sm:pt-8 lg:px-10 lg:pt-10 lg:pb-40">
             {workspace ? (
               <Suspense fallback={<PageLoading />}>
+                {workspace.run && workspace.run.status !== 'running' && workspace.proposals.length > 0 && <LanguageNote id={id} written={workspace.run.language ?? workspace.language} />}
                 <Outlet context={workspace} />
               </Suspense>
             ) : missing ? (

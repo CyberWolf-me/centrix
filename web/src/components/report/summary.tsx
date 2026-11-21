@@ -326,12 +326,12 @@ function LoanTile({ view }: { view: BusinessView }) {
           <figure className="min-w-0">
             <figcaption className="mb-2 text-[0.8rem] text-quiet">{t('report.tile.loanShare')}</figcaption>
             <div className="flex h-2.5 gap-[3px] overflow-hidden rounded-full bg-frost" aria-hidden="true">
-              <div className="h-full rounded-l-full bg-violet" style={{ width: `${share * 100}%` }} />
+              <div className="h-full rounded-l-full bg-rose" style={{ width: `${share * 100}%` }} />
               {share < 1 && <div className="h-full flex-1 rounded-r-full bg-brand" />}
             </div>
             <div className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 text-[0.78rem] text-quiet">
               <span className="flex items-center gap-1.5">
-                <span className="size-2 rounded-[2px] bg-violet" aria-hidden="true" />
+                <span className="size-2 rounded-[2px] bg-rose" aria-hidden="true" />
                 {t('loanpage.split.payment')} <b className="num font-semibold text-ink">{percent(share)}</b>
               </span>
               <span className="flex items-center gap-1.5">

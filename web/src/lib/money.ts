@@ -247,6 +247,8 @@ export interface ReviewRun {
   id: number
   kind: 'review'
   status: 'running' | 'done' | 'failed' | 'stopped'
+  /** The language the review was written in. */
+  language?: Lang
   steps?: RunStep[]
   replay?: boolean
 }

@@ -6,10 +6,10 @@ import type { MapShape } from '@/lib/api'
 
 export const LOSS = '#e5484d'
 export const INK = '#0d1b2a'
-export const BRAND = '#c2f03a'
-export const BRAND_INK = '#4a6400'
-export const BRAND_DEEP = '#2c3d00'
-export const SKY = '#2e90fa'
+export const BRAND = '#1463ff'
+export const BRAND_INK = '#0a47c2'
+export const BRAND_DEEP = '#0a2463'
+export const TEAL = '#0e9f9a'
 export const VIOLET = '#7c5cff'
 
 export const SHAPES: MapShape[] = ['circle', 'square', 'triangle', 'diamond']
@@ -117,8 +117,8 @@ export function AnchorBadge({ letter, size = 16 }: { letter: string; size?: numb
 /** The hexagon colour ramp: residents, light to dark brand. */
 export const HEX_RAMP: [number, string][] = [
   [0, 'rgba(255,246,236,0)'],
-  [0.06, '#f5fbdd'],
-  [0.35, '#eefac8'],
-  [0.7, '#dcf78f'],
-  [1, '#d0f462'],
+  [0.06, '#e8f0ff'],
+  [0.35, '#cfdfff'],
+  [0.7, '#a9c8ff'],
+  [1, '#7aa9ff'],
 ]

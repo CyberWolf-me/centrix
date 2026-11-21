@@ -91,6 +91,8 @@ class RunLog:
             {
                 "kind": self.run.kind,
                 "mode": self.run.mode,
+                # The language the run's lines are written in: the screen may be in another.
+                "lang": lang,
                 "replay": (self.run.detail or "").startswith("replay="),
                 "steps": [
                     {"id": step, "label": pick(lang, *words)} for step, words in self.steps.items()
@@ -152,6 +154,21 @@ class RunLog:
                 "seconds": round(seconds, 1),
             },
         )
+
+
+INTERRUPTED = "interrupted: the server restarted during this run"
+
+
+def close_interrupted(db: Session) -> int:
+    """Close the runs a process that is gone left "running" (the server restarted mid-run).
+
+    Each is marked stopped and its screen is told, so no screen keeps waiting on a run nobody
+    is doing. Called once, when the server starts and before it accepts any run.
+    """
+    runs = list(db.scalars(select(AgentRun).where(AgentRun.status == "running")))
+    for run in runs:
+        RunLog(db, run).finish("stopped", INTERRUPTED)
+    return len(runs)
 
 
 def run_view(run: AgentRun) -> dict:

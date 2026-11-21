@@ -167,7 +167,7 @@ function BusinessTaxes({ tax }: { tax: Business }) {
               <li key={row.regime} className={cn('rounded-[14px] border p-4', row.regime === tax.regime ? 'border-brand-strong bg-brand-wash' : 'border-line bg-white', !row.available && 'opacity-60')}>
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[0.95rem] font-semibold text-ink">{row.label}</p>
-                  {row.regime === tax.regime && <span className="rounded-full bg-brand px-2 py-0.5 text-[0.7rem] font-semibold text-brand-ink">{t('ws.tax.biz.yours')}</span>}
+                  {row.regime === tax.regime && <span className="rounded-full bg-brand px-2 py-0.5 text-[0.7rem] font-semibold text-on-brand">{t('ws.tax.biz.yours')}</span>}
                 </div>
                 <p className="figure mt-2 text-[1.3rem] font-semibold text-ink">{money(row.total, lang)}</p>
                 <p className="text-[0.76rem] text-quiet">{t(row.complete ? 'ws.tax.biz.year' : 'ws.tax.biz.year.partial')}</p>

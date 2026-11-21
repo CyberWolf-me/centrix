@@ -59,7 +59,7 @@ export function SiteSketch({ site, size = 280, className, label }: { site: Site;
           <path
             d={`M${(hex * Math.sqrt(3)) / 2},0 l${(hex * Math.sqrt(3)) / 2},${hex / 2} v${hex} l${-(hex * Math.sqrt(3)) / 2},${hex / 2} l${-(hex * Math.sqrt(3)) / 2},${-hex / 2} v${-hex} Z M${(hex * Math.sqrt(3)) / 2},${hex * 2} v${hex}`}
             fill="none"
-            stroke="#c2f03a"
+            stroke="#1463ff"
             strokeOpacity="0.22"
             strokeWidth="1"
           />
@@ -70,7 +70,7 @@ export function SiteSketch({ site, size = 280, className, label }: { site: Site;
         </radialGradient>
       </defs>
       <rect width={size} height={size} fill="#f7f9fb" />
-      <circle cx={half} cy={half} r={half * 0.84} fill="#f5fbdd" fillOpacity="0.7" />
+      <circle cx={half} cy={half} r={half * 0.84} fill="#e8f0ff" fillOpacity="0.7" />
       <rect width={size} height={size} fill={`url(#hex-${id})`} />
       <rect width={size} height={size} fill={`url(#fade-${id})`} />
       <circle cx={half} cy={half} r={half * 0.84} fill="none" stroke="#0d1b2a" strokeOpacity="0.35" strokeDasharray="3 4" />
@@ -95,15 +95,15 @@ export function SiteSketch({ site, size = 280, className, label }: { site: Site;
         )
       })}
 
-      <circle cx={half} cy={half} r={15} fill="#c2f03a" fillOpacity="0.18" className="motion-safe:animate-ping [transform-box:fill-box] [transform-origin:center]" />
-      <circle cx={half} cy={half} r={10} fill="#c2f03a" fillOpacity="0.3" />
+      <circle cx={half} cy={half} r={15} fill="#1463ff" fillOpacity="0.18" className="motion-safe:animate-ping [transform-box:fill-box] [transform-origin:center]" />
+      <circle cx={half} cy={half} r={10} fill="#1463ff" fillOpacity="0.3" />
       <path
         d={`M${half},${half + 2} c-1,-4 -7,-7.5 -7,-12.5 a7,7 0 1 1 14,0 c0,5 -6,8.5 -7,12.5 Z`}
         fill="#0d1b2a"
         stroke="#fff"
         strokeWidth="1.6"
       />
-      <circle cx={half} cy={half - 10.5} r={2.6} fill="#c2f03a" />
+      <circle cx={half} cy={half - 10.5} r={2.6} fill="#1463ff" />
     </svg>
   )
 }

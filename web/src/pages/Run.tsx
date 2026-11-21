@@ -1,8 +1,10 @@
 // The research screen (Mizon v2): Mizon's canvas. Five windows (the map, a browser, the console,
 // the findings board and the plan) and Mizon with its three cursors moving between them, all
 // driven by the real run's events. The player (components/run/model.ts) only sets the pace:
-// each step stays long enough to read, a backlog plays faster, and when the run is quiet the
-// screen shows Mizon thinking, never made-up work. A finished run opens on its end.
+// each step stays long enough to read, a backlog plays faster, and when the run is quiet (the
+// model is thinking) Mizon says what it is thinking over, from what is already on screen, in a
+// line that changes every few seconds; it never shows a step that did not happen. Aloud it
+// says only clean sentences in the screen's language. A finished run opens on its end.
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
@@ -29,17 +31,19 @@ import {
   windowOf,
 } from '@/components/run/model'
 import { ConsoleWindow, FindingsWindow, type PlanRow, PlanWindow } from '@/components/run/windows'
-import { api, type LatLon, pick } from '@/lib/api'
+import { api, type Lang, type LatLon, pick } from '@/lib/api'
 import { useBusiness, useBusinessId, usePlan, useSite } from '@/lib/business'
 import { useBusinessEvents } from '@/lib/events'
 import { compactParts, count, number, tidy } from '@/lib/format'
 import { LANGUAGES, useLang } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { speak, stop as stopVoice, useVoice, useVoiceLevel } from '@/lib/voice'
+import { speak, speakable, stop as stopVoice, useVoice, useVoiceLevel } from '@/lib/voice'
 import i18n from 'i18next'
 
 const RADIUS = 500
 const MAX_COUNTED = 14
+/** While Mizon thinks, its line changes this often, in ms. */
+const WAIT_TURN = 6000
 
 function useWide(): boolean {
   const query = '(min-width: 1024px)'
@@ -131,6 +135,10 @@ export default function Run() {
   // While Mizon says a line, its beat stays on screen (a little longer at most).
   const player = usePlayer(beats, run.status, competitors, openAtEnd, voice.on && voice.speaking)
   const replay = run.replay || Boolean(known?.replay && known.id === followed)
+  // The run's own lines are in the language it was started in. On a screen in another
+  // language Mizon uses its own words for them instead, and never reads them aloud.
+  const runLang: Lang = run.lang ?? (known && known.id === followed ? known.language : lang)
+  const foreign = run.runId !== null && runLang !== lang
 
   const start = useMutation({
     mutationFn: () => api.startRun(id, lang),
@@ -193,16 +201,28 @@ export default function Run() {
 
   // What Mizon says, and how it looks.
   const businessName = view.data ? fix(pick(view.data.business.place, lang)).split(',')[0] : ''
+  // While the model thinks, Mizon says what it is thinking over (from what is on screen), and
+  // the line changes every few seconds: never one "still thinking" on repeat.
+  const waitLines = ((): string[] => {
+    const counts = { sources: number(sources), figures: number(board.length), done: number(savedNow.size), total: number(rows.length) }
+    const type = beat?.type
+    if (beat?.step === 'write' || type === 'write' || type === 'saved')
+      return [t('run.wait.draft.1'), ...(rows.length ? [t('run.wait.draft.2', counts)] : []), t('run.wait.draft.3')]
+    if (type === 'open' || type === 'page' || type === 'failed') return [t('run.wait.page.1'), t('run.wait.page.2')]
+    if (type === 'search' || type === 'results') return [t('run.wait.results.1'), t('run.wait.results.2')]
+    return [t('run.wait.think.1'), ...(sources + board.length ? [t('run.wait.think.2', counts)] : []), t('run.wait.think.3')]
+  })()
+  const waitTurn = Math.floor(player.waited / WAIT_TURN)
   const say = ((): string => {
     if (player.ended) return run.status === 'done' ? t('run.say.done') : t('run.say.stopped')
     if (!beat) return t('run.say.start')
-    if (player.waiting) return beat.step === 'check' ? t('run.say.finishing') : t('run.say.waiting')
+    if (player.waiting) return beat.step === 'check' ? t('run.say.finishing') : waitLines[waitTurn % waitLines.length]
     const act = beat.act
     switch (beat.type) {
       case 'site':
       case 'note':
       case 'calc':
-        return fix(act!.text)
+        return foreign ? t(`run.say.${beat.type}.any`) : fix(act!.text)
       case 'search':
         return t('run.say.search', { q: act!.query ?? act!.text })
       case 'results':
@@ -211,14 +231,17 @@ export default function Run() {
         return t('run.say.open', { site: act!.domain ?? host(act!.url) })
       case 'page':
         return t('run.say.page', { site: act!.domain ?? host(act!.url) })
-      case 'stat':
-        return t('run.say.stat', { place: fix((act!.figures?.[0] as { place?: string } | undefined)?.place ?? businessName) })
+      case 'stat': {
+        const place = foreign ? undefined : (act!.figures?.[0] as { place?: string } | undefined)?.place
+        return t('run.say.stat', { place: fix(place ?? businessName) })
+      }
       case 'fact':
-        return t('run.say.fact', { label: fix(act!.fact?.label ?? act!.text) })
+        return foreign ? t('run.voice.fact') : t('run.say.fact', { label: fix(act!.fact?.label ?? act!.text) })
       case 'failed':
         return t('run.say.failed')
       case 'write': {
-        const title = fix(act!.title ?? act!.section ?? '')
+        // The section's title in the screen's language (the plan), else as the run named it.
+        const title = rows.find((r) => r.id === act!.section)?.title ?? (foreign ? '' : fix(act!.title ?? act!.section ?? ''))
         return title ? t('run.say.write', { title }) : t('run.say.finishing')
       }
       case 'saved': {
@@ -346,13 +369,36 @@ export default function Run() {
   // newer one replaces it (lib/voice.ts), so the voice never runs far behind the screen.
   // A finished run opens on its end: no greeting while its events are still arriving.
   const silent = loading || idle || (openAtEnd && beats.length === 0) || player.opening
+  // Aloud, Mizon says less than its bubble shows, and only clean sentences in the screen's
+  // language: a search query or a site's address is never read out (a plain line stands in),
+  // small steps pass in silence, and a line just said is not said again.
+  const spoken = ((): string => {
+    if (finale || !beat) return say
+    if (player.waiting) return beat.step === 'check' || waitTurn % 2 === 0 ? say : ''
+    switch (beat.type) {
+      case 'search':
+        return t('run.voice.search')
+      case 'page':
+        return t('run.voice.page')
+      case 'results':
+      case 'open':
+      case 'saved':
+        return ''
+      case 'fact':
+        return speakable(say, lang) ? say : t('run.voice.fact')
+      default:
+        return speakable(say, lang) ? say : ''
+    }
+  })()
   // The tone follows Mizon's mood; a new line is spoken only when the words change.
   const moodNow = useRef(mood)
   moodNow.current = mood
+  const lastSpoken = useRef('')
   useEffect(() => {
-    if (!voice.available || !voice.on || silent) return
-    speak(say, lang, moodNow.current)
-  }, [say, lang, voice.available, voice.on, silent])
+    if (!voice.available || !voice.on || silent || !spoken || spoken === lastSpoken.current) return
+    lastSpoken.current = spoken
+    speak(spoken, lang, moodNow.current)
+  }, [spoken, lang, voice.available, voice.on, silent])
   useEffect(() => () => stopVoice(), [])
 
   const windows = {
@@ -379,6 +425,8 @@ export default function Run() {
         steps={run.steps}
         step={stepAt}
         waiting={player.waiting}
+        waited={player.waited}
+        titles={Object.fromEntries(rows.map((row) => [row.id, row.title]))}
         finished={finale && run.status === 'done'}
         active={active === 'console'}
         className={cls}
@@ -419,6 +467,11 @@ export default function Run() {
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-violet-wash px-2.5 py-1 text-[0.72rem] font-medium text-violet-ink">
               <span className="size-1.5 animate-pulse rounded-full bg-violet" />
               {t('run.live')}
+            </span>
+          )}
+          {foreign && (
+            <span className="inline-flex shrink-0 items-center rounded-full bg-cloud px-2.5 py-1 text-[0.72rem] text-quiet ring-1 ring-line">
+              {t('run.otherLang', { language: LANGUAGES.find(([code]) => code === runLang)?.[1] ?? runLang })}
             </span>
           )}
         </div>
@@ -526,6 +579,8 @@ export default function Run() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.25 }}
                   className="mb-10 w-max max-w-[19rem]"
+                  data-say={say}
+                  data-spoken={spoken}
                 >
                   <MizonSays tail="left" className="text-[0.84rem]">
                     {say}
@@ -563,7 +618,7 @@ export default function Run() {
           )}
           <div className="flex h-[52svh] min-h-[320px] flex-col">{windows[phoneWindow]('h-full', true)}</div>
           {!idle && !finale && (
-            <div className="flex items-start gap-2">
+            <div className="flex items-start gap-2" data-say={say} data-spoken={spoken}>
               <VoicedMizon mood={mood} size={52} label="Mizon" className="shrink-0" />
               <MizonSays tail="left" className="text-[0.85rem]">
                 {say}
@@ -596,7 +651,7 @@ export default function Run() {
               type="button"
               onClick={() => start.mutate()}
               disabled={start.isPending}
-              className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-ink shadow-cta hover:bg-brand-hover disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-on-brand shadow-cta hover:bg-brand-hover disabled:opacity-60"
             >
               {t('run.idle.start')}
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -716,7 +771,7 @@ function Finale({
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Link
           to={`/b/${businessId}`}
-          className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-ink shadow-cta hover:bg-brand-hover"
+          className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 font-semibold text-on-brand shadow-cta hover:bg-brand-hover"
         >
           {t('run.done.open')}
           <ArrowRight className="size-4" aria-hidden="true" />

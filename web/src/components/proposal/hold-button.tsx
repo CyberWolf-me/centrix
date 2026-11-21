@@ -144,7 +144,7 @@ export function HoldButton({
         onContextMenu={(event) => event.preventDefault()}
         style={{ WebkitTouchCallout: 'none' }}
         className={cn(
-          'relative isolate inline-flex h-11 shrink-0 touch-none items-center justify-center gap-2 overflow-hidden rounded-full bg-brand pr-5 pl-3.5 text-[0.9rem] font-semibold text-ink shadow-cta transition-transform duration-200 select-none',
+          'relative isolate inline-flex h-11 shrink-0 touch-none items-center justify-center gap-2 overflow-hidden rounded-full bg-brand pr-5 pl-3.5 text-[0.9rem] font-semibold text-on-brand shadow-cta transition-transform duration-200 select-none',
           'hover:bg-brand-hover active:scale-[0.985] disabled:opacity-60',
           phase === 'confirm' && 'ring-2 ring-brand-strong ring-offset-2 ring-offset-white',
           className,

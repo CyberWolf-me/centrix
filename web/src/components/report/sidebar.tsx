@@ -171,7 +171,7 @@ function Pill() {
     <motion.span
       layoutId="nav-pill"
       transition={still ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }}
-      className="absolute inset-0 rounded-[10px] bg-brand-wash shadow-[inset_0_0_0_1px_rgb(255_138_31/0.16)]"
+      className="absolute inset-0 rounded-[10px] bg-brand-wash shadow-[inset_0_0_0_1px_rgb(20_99_255/0.16)]"
       aria-hidden="true"
     />
   )

@@ -32,8 +32,8 @@ _markdown = MarkdownIt("commonmark", {"html": False}).enable("table")
 INK = "#0d1b2a"
 QUIET = "#5a6878"
 LINE = "#dde3ea"
-LAPIS = "#c2f03a"  # brand, chart-1
-SECOND = "#7c5cff"  # violet, chart-2; the pair passes the palette validator on white
+LAPIS = "#1463ff"  # brand, chart-1
+SECOND = "#f0477e"  # rose, chart-2: apart from the blue by hue and lightness
 
 # The subsets the fonts are split into, with the characters each one covers (as fontsource ships them).
 _LATIN = (

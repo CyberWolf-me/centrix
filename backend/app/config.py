@@ -85,6 +85,8 @@ class Settings(BaseSettings):
     # Multiplies the speed each mood sets (app/voice.py MOOD_STYLE).
     voicelab_speed: float = Field(default=1.0, alias="VOICELAB_SPEED")
     voicelab_timeout_seconds: float = Field(default=20, alias="VOICELAB_TIMEOUT_SECONDS")
+    # 1 switches the voice off entirely (speech and dictation): nothing is sent to VoiceLab.
+    voice_off: bool = Field(default=False, alias="APP_VOICE_OFF")
     # Spoken lines are kept here as WAV files, so a line is generated once.
     voice_cache_dir: Path = Field(default=DATA_DIR / "voice", alias="APP_VOICE_CACHE_DIR")
     # Development only: 1 answers every line with a short generated tone instead of calling

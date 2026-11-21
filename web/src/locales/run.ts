@@ -5,6 +5,7 @@ const run: Record<string, [string, string, string]> = {
   'run.heading': ['Mizon biznesingizni o‘rganyapti', 'Mizon изучает ваш бизнес', 'Mizon is researching your business'],
   'run.language': ['Til', 'Язык', 'Language'],
   'run.live': ['Jonli', 'В эфире', 'Live'],
+  'run.otherLang': ['Ish tili: {language}', 'Язык запуска: {language}', 'Run language: {language}'],
   'run.replay': ['Haqiqiy ishning yozuvi', 'Запись реального запуска', 'Replay of a real run'],
   'run.replay.title': [
     'Mizon’ning haqiqiy ishi yozib olingan: o‘sha qadamlar, manbalar va vaqt.',
@@ -42,7 +43,7 @@ const run: Record<string, [string, string, string]> = {
   'run.map.none': ['Xaritada joy belgilanmagan', 'Место на карте не отмечено', 'No spot marked on the map'],
 
   'run.browser.newtab': ['Yangi oyna', 'Новая вкладка', 'New tab'],
-  'run.browser.ready': ['Mizon ishga tayyor', 'Mizon готова к работе', 'Mizon is ready'],
+  'run.browser.ready': ['Mizon ishga tayyor', 'Mizon готов к работе', 'Mizon is ready'],
   'run.browser.searching': ['Qidiryapman…', 'Ищу…', 'Searching…'],
   'run.browser.results': ['{n} ta natija', 'Результатов: {n}', '{n} results'],
   'run.browser.noresults': ['Hech narsa topilmadi', 'Ничего не нашлось', 'Nothing found'],
@@ -65,7 +66,7 @@ const run: Record<string, [string, string, string]> = {
   'run.browser.stat.period': ['Davr', 'Период', 'Period'],
   'run.browser.stat.value': ['Qiymat', 'Значение', 'Value'],
 
-  'run.console.waiting': ['keyingi qadamni kutyapman', 'жду следующего шага', 'waiting for the next step'],
+  'run.console.thinking': ['o‘ylayapman · {n} s', 'думаю · {n} с', 'thinking · {n} s'],
   'run.console.kind.search': ['qidiruv', 'поиск', 'search'],
   'run.console.kind.read': ['o‘qish', 'чтение', 'read'],
   'run.console.kind.calc': ['hisob', 'расчёт', 'calc'],
@@ -141,10 +142,48 @@ const run: Record<string, [string, string, string]> = {
     '«{title}» готов, проверено цифр: {n}.',
     '“{title}” done, {n} figures checked.',
   ],
-  'run.say.waiting': [
-    'Hali o‘ylayapman, bir daqiqa…',
-    'Ещё думаю, минутку…',
-    'Still thinking, give me a moment…',
+  // The run's own lines, in Mizon's words, when the screen is in another language than the run.
+  'run.say.site.any': ['Joyingiz atrofini xaritada ko‘ryapman.', 'Смотрю на карте, что вокруг вашего места.', 'I’m looking at the map around your spot.'],
+  'run.say.note.any': ['Keyingi qadamni rejalashtiryapman.', 'Планирую следующий шаг.', 'Planning the next step.'],
+  'run.say.calc.any': ['Hisob-kitoblarga qarayapman.', 'Сверяюсь с расчётами.', 'Checking the calculations.'],
+  // Said aloud in place of a line with a search query or a site's address in it.
+  'run.voice.search': ['Internetdan qidiryapman.', 'Ищу в интернете.', 'Searching the web.'],
+  'run.voice.page': ['Topilgan sahifani o‘qiyapman.', 'Читаю найденную страницу.', 'Reading the page I found.'],
+  'run.voice.fact': [
+    'Topdim! Raqamni manbasi bilan yozib qo‘ydim.',
+    'Есть! Записал цифру вместе с источником.',
+    'Got it! A figure, noted with its source.',
+  ],
+  // While the model thinks: what it is thinking over. The line changes every few seconds.
+  'run.wait.page.1': ['Sahifani ko‘zdan kechiryapman, raqamlarni izlayapman…', 'Просматриваю страницу, ищу цифры…', 'Going through the page, looking for figures…'],
+  'run.wait.page.2': [
+    'Qaysi raqamning manbasi aniq ekanini tekshiryapman…',
+    'Проверяю, у каких цифр есть ясный источник…',
+    'Checking which figures come with a clear source…',
+  ],
+  'run.wait.results.1': ['Qaysi natijalarni ochishni tanlayapman…', 'Выбираю, какие результаты открыть…', 'Choosing which results to open…'],
+  'run.wait.results.2': ['Ishonchli saytlarni birinchi o‘ringa qo‘yyapman…', 'Сначала беру проверенные сайты…', 'Putting trusted sites first…'],
+  'run.wait.think.1': [
+    'Topganlarimni hisob-kitoblar bilan solishtiryapman…',
+    'Сравниваю найденное с расчётами…',
+    'Comparing what I found with the calculations…',
+  ],
+  'run.wait.think.2': [
+    'Hozircha manbalar: {sources} ta, raqamlar: {figures} ta. Keyingi qadamni tanlayapman…',
+    'Пока источников: {sources}, цифр: {figures}. Выбираю следующий шаг…',
+    'So far: {sources} sources, {figures} figures. Choosing the next step…',
+  ],
+  'run.wait.think.3': ['Yozishdan oldin hammasini bir joyga yig‘yapman…', 'Собираю всё вместе перед тем, как писать…', 'Putting it all together before writing…'],
+  'run.wait.draft.1': ['Keyingi bo‘limni yozyapman…', 'Пишу следующий раздел…', 'Drafting the next section…'],
+  'run.wait.draft.2': [
+    'Yozilgan va tekshirilgan bo‘limlar: {total} tadan {done} tasi…',
+    'Разделов написано и проверено: {done} из {total}…',
+    '{done} of {total} sections written and checked…',
+  ],
+  'run.wait.draft.3': [
+    'Matndagi har bir raqamni hisob-kitoblar bilan solishtiryapman…',
+    'Сверяю каждую цифру в тексте с расчётами…',
+    'Checking every figure in the text against the calculations…',
   ],
   'run.say.finishing': [
     'Oz qoldi, har bir raqamni tekshiryapman…',
@@ -161,7 +200,7 @@ const run: Record<string, [string, string, string]> = {
   'run.done.title': ['Hisobotingiz tayyor', 'Ваш отчёт готов', 'Your report is ready'],
   'run.done.lead': [
     '{sources} ta manbani o‘qidim va {figures} ta raqamni tekshirdim. Har bir raqam kalkulyatordan yoki ochib ko‘rsa bo‘ladigan manbadan.',
-    'Я прочитала источников: {sources} и проверила цифр: {figures}. Каждая цифра — из калькулятора или из источника, который можно открыть.',
+    'Я прочитал источников: {sources} и проверил цифр: {figures}. Каждая цифра — из калькулятора или из источника, который можно открыть.',
     'I read {sources} sources and checked {figures} figures. Every number comes from a calculator or a source you can open.',
   ],
   'run.done.open': ['Hisobotni ochish', 'Открыть отчёт', 'Open the report'],

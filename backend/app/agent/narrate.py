@@ -116,6 +116,21 @@ def line(lang: str, key: str, **params) -> str:
     return pick(lang, *_LINES[key]).format(**params)
 
 
+_CYRILLIC = re.compile(r"[\u0400-\u04FF]")
+_LETTER = re.compile(r"[^\W\d_]", re.UNICODE)
+
+
+def in_language(text: str, lang: str) -> bool:
+    """Whether `text` is written in the script of `lang`: Cyrillic for Russian, Latin for
+    Uzbek and English. A site's name or a short quote in the other script passes (the test
+    is the share of letters); a sentence the model wrote in the wrong language does not."""
+    letters = _LETTER.findall(str(text or ""))
+    if len(letters) < 8:
+        return True
+    share = len(_CYRILLIC.findall(text)) / len(letters)
+    return share >= 0.5 if lang == "ru" else share <= 0.35
+
+
 def _clean(text: str, limit: int) -> str:
     text = redact(" ".join(str(text or "").split()))
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"

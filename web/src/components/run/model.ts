@@ -25,6 +25,8 @@ export interface RunState {
   runId: number | null
   mode: 'ai' | 'example' | null
   replay: boolean
+  /** The language the run's own lines are written in (the screen may be in another). */
+  lang: 'uz' | 'ru' | 'en' | null
   steps: RunStep[]
   step: string | null
   acts: Act[]
@@ -39,6 +41,7 @@ export const EMPTY: RunState = {
   runId: null,
   mode: null,
   replay: false,
+  lang: null,
   steps: [],
   step: null,
   acts: [],
@@ -59,6 +62,7 @@ export function reduce(state: RunState, event: ServerEvent): RunState {
         runId: event.data.run_id,
         mode: event.data.mode,
         replay: Boolean(event.data.replay),
+        lang: event.data.lang ?? null,
         steps: event.data.steps,
         status: 'running',
       }
@@ -217,8 +221,10 @@ export interface Player {
   inBeat: number
   /** ms since the first beat appeared (frozen at the end). */
   elapsed: number
-  /** Everything reported so far is on screen, and the run is still going. */
+  /** Everything reported so far has been on screen for a while, and the run is still going. */
   waiting: boolean
+  /** ms the screen has had nothing new to show (0 while a beat is still being shown). */
+  waited: number
   /** The run is over and everything has been shown. */
   ended: boolean
   /** A finished run is opening on its end while its events still arrive. */
@@ -229,6 +235,8 @@ export interface Player {
 
 /** The longest a beat waits for Mizon to finish saying its line, in ms. */
 export const HOLD_MAX = 7000
+/** A pause this short between two steps is not worth a "thinking" line, in ms. */
+export const WAIT_GRACE = 1200
 
 /**
  * `hold`: Mizon is still saying the line of the beat on screen. The beat then stays until the
@@ -299,11 +307,14 @@ export function usePlayer(
   }, [now, index, beats, since, first, over, competitors, ended, hold])
 
   const t = stopped ?? now
+  const waited =
+    !over && index >= beats.length - 1 && index >= 0 ? Math.max(0, now - since - (beats[index] ? dwell(beats[index], competitors) : 0)) : 0
   return {
     index,
     inBeat: Math.max(0, t - since),
     elapsed: first === null ? 0 : Math.max(0, t - first),
-    waiting: !over && index >= beats.length - 1 && index >= 0 && now - since >= (beats[index] ? dwell(beats[index], competitors) : 0),
+    waiting: waited > WAIT_GRACE,
+    waited,
     ended,
     opening: opening && !ended,
     restart: () => {

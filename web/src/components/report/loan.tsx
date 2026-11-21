@@ -131,14 +131,14 @@ function LoanLead({ schedule, expected, bad }: { schedule: LoanSchedule; expecte
             <figcaption className="sr-only">{t('loanpage.split.label')}</figcaption>
             <div className="flex h-3 gap-[3px] overflow-hidden rounded-full bg-white/10">
               <div
-                className="h-full rounded-l-full bg-[#a08bff] transition-[width] duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
+                className="h-full rounded-l-full bg-[#ff8fb4] transition-[width] duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
                 style={{ width: `${share * 100}%` }}
               />
-              {share < 1 && <div className="h-full flex-1 rounded-r-full bg-brand" />}
+              {share < 1 && <div className="h-full flex-1 rounded-r-full bg-brand-bright" />}
             </div>
             <div className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[0.86rem]">
               <span className="flex items-center gap-2 text-white/65">
-                <span className="size-2.5 rounded-[3px] bg-[#a08bff]" aria-hidden="true" />
+                <span className="size-2.5 rounded-[3px] bg-[#ff8fb4]" aria-hidden="true" />
                 {t('loanpage.split.payment')}
                 <span className="num font-medium text-white">
                   {compact(expected.loan_payment, lang)} · {percent(share)}
@@ -146,7 +146,7 @@ function LoanLead({ schedule, expected, bad }: { schedule: LoanSchedule; expecte
               </span>
               {expected.profit_after_loan > 0 && (
                 <span className="flex items-center gap-2 text-white/65">
-                  <span className="size-2.5 rounded-[3px] bg-brand" aria-hidden="true" />
+                  <span className="size-2.5 rounded-[3px] bg-brand-bright" aria-hidden="true" />
                   {t('loanpage.split.left')}
                   <span className="num font-medium text-white">{compact(expected.profit_after_loan, lang)}</span>
                 </span>

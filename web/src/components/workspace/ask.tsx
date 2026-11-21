@@ -6,7 +6,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { Mic, SendHorizontal, Square, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { Mizon, type MizonMood } from '@/components/brand/mizon'
@@ -52,6 +52,9 @@ export function AskBar({ id, kind }: { id: string; kind: 'personal' | 'business'
   const [failed, setFailed] = useState(false)
   // The ready-made questions show only while the box has the focus, so the bar stays small.
   const [focused, setFocused] = useState(false)
+  // On a phone the bar is one round button above the tabs until it is asked for.
+  const [opened, setOpened] = useState(false)
+  const field = useRef<HTMLInputElement>(null)
 
   const ask = useMutation({
     mutationFn: async (input: string | Blob) => {
@@ -89,9 +92,29 @@ export function AskBar({ id, kind }: { id: string; kind: 'personal' | 'business'
   const status = recording ? t('ws.ask.listening') : busy ? t('ws.ask.thinking') : failed ? t('ws.ask.failed') : ''
   const suggestions = [1, 2, 3].map((n) => t(`ws.ask.try.${kind}.${n}`))
 
+  const active = opened || recording || busy || shown !== null || failed
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-3 sm:px-6 sm:pb-5 lg:left-66">
-      <div className="pointer-events-auto mx-auto w-full max-w-[44rem]">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-30 px-3 pb-3 sm:px-6 sm:pb-5 lg:bottom-0 lg:left-66">
+      {/* A tap anywhere else puts the bar away again (phones only). */}
+      {opened && !recording && !busy && (
+        <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => setOpened(false)} className="pointer-events-auto fixed inset-0 -z-10 cursor-default lg:hidden" />
+      )}
+      {!active && (
+        <button
+          type="button"
+          onClick={() => {
+            setOpened(true)
+            window.setTimeout(() => field.current?.focus(), 50)
+          }}
+          aria-label={t('ws.ask.open')}
+          title={t('ws.ask.open')}
+          className="pointer-events-auto ml-auto flex h-14 items-center gap-2 rounded-full border border-line bg-white py-1 pr-4 pl-1.5 text-[0.9rem] font-semibold text-ink shadow-window lg:hidden"
+        >
+          <Mizon mood="idle" size={44} look="right" />
+          {t('ws.ask.open')}
+        </button>
+      )}
+      <div className={cn('pointer-events-auto mx-auto w-full max-w-[44rem]', !active && 'hidden lg:block')}>
         <AnimatePresence>
           {(shown || status) && (
             <motion.div
@@ -180,6 +203,7 @@ export function AskBar({ id, kind }: { id: string; kind: 'personal' | 'business'
           <label className="min-w-0 flex-1">
             <span className="sr-only">{t('ws.ask.label')}</span>
             <input
+              ref={field}
               value={text}
               onChange={(event) => setText(event.target.value)}
               onFocus={() => setFocused(true)}
@@ -194,7 +218,7 @@ export function AskBar({ id, kind }: { id: string; kind: 'personal' | 'business'
             disabled={!text.trim() || busy}
             aria-label={t('ws.ask.send')}
             title={t('ws.ask.send')}
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-ink transition-colors hover:bg-brand-hover disabled:opacity-40"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-brand text-on-brand transition-colors hover:bg-brand-hover disabled:opacity-40"
           >
             <SendHorizontal className="size-5" aria-hidden="true" />
           </button>

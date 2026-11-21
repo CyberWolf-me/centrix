@@ -1,5 +1,7 @@
-// Mizon, the agent: a round coin with a face and a two-leaf sprout (money that grows). Two small
-// floating hands hold what it is working with; the eyes, mouth and sprout change with the mood.
+// Mizon, the agent: a soft blue figure whose head rises in two rounded peaks, the "M" of its
+// name. "Mizon" means scales, so its two small floating hands are the pans: level at rest, one up
+// and one down while it weighs something. The hands hold what it is working with; the eyes, the
+// mouth and the peaks change with the mood.
 // Everything is one SVG, coloured from the tokens (--brand...), so a recolour is a token change.
 // Motion is CSS (the `mizon` block in index.css) and stops when the visitor prefers reduced motion.
 
@@ -23,9 +25,15 @@ export type MizonLook = 'left' | 'right' | 'up' | 'down' | 'center' | 'follow' |
 type Point = [number, number]
 
 const INK = 'var(--color-ink)'
+const FACE = 'var(--color-ink-deep)' // the mouth: the darkest ink, so it holds on the blue
 const BRAND = 'var(--brand)'
 const BRAND_STRONG = 'var(--brand-strong)'
-const BRAND_DEEP = 'var(--brand-deep)'
+const BRAND_BRIGHT = 'var(--brand-bright)'
+const BRAND_HOVER = 'var(--brand-hover)'
+
+// The body under the peaks, and one peak (the left; the right is its mirror).
+const BODY = 'M32 96 C32 76 33 64 37 56 C46 51 64 52.5 80 52.5 C96 52.5 114 51 123 56 C127 64 128 76 128 96 C128 124 112 137 80 137 C48 137 32 124 32 96 Z'
+const PEAK = 'M34 68 C34 48 42 32 55 32 C67 32 73 46 76 66 Z'
 
 // Where the two hands rest per mood: [left, right], in SVG units.
 const HANDS: Record<MizonMood, [Point, Point]> = {
@@ -76,40 +84,44 @@ function useFollow(enabled: boolean, ref: React.RefObject<SVGSVGElement | null>)
   return at
 }
 
-function Eye({ x, mood }: { x: number; mood: MizonMood }) {
+function Eye({ x, mood, look }: { x: number; mood: MizonMood; look: Point }) {
   if (mood === 'happy' || mood === 'celebrate') {
-    return <path d={`M${x - 7} 85 Q${x} 74 ${x + 7} 85`} fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+    return <path d={`M${x - 9} 90 Q${x} 75 ${x + 9} 90`} fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" />
   }
   if (mood === 'sleep') {
-    return <path d={`M${x - 7} 84 Q${x} 90 ${x + 7} 84`} fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+    return <path d={`M${x - 8} 86 Q${x} 93 ${x + 8} 86`} fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" />
   }
-  const tall = mood === 'listen' ? 9.5 : mood === 'read' || mood === 'write' || mood === 'count' ? 6.5 : 8
+  const tall = mood === 'listen' ? 13 : mood === 'read' || mood === 'write' || mood === 'count' ? 10 : 11.5
   return (
     <g className="mizon-eye">
-      <ellipse cx={x} cy="84" rx="6" ry={tall} fill={INK} />
-      <circle cx={x - 2} cy={84 - tall * 0.4} r="2" fill="#fff" />
+      <ellipse cx={x} cy="86" rx="10" ry={tall} fill="#fff" />
+      {/* The pupil turns towards what Mizon looks at. */}
+      <g className="mizon-move" style={{ transform: `translate(${look[0] * 3.4}px, ${look[1] * 3.6}px)` }}>
+        <circle cx={x} cy="87" r="5.8" fill={INK} />
+        <circle cx={x - 2} cy="84.6" r="2" fill="#fff" />
+      </g>
     </g>
   )
 }
 
 function Mouth({ mood, voice }: { mood: MizonMood; voice?: number }) {
   if (voice !== undefined && voice > 0) {
-    return <ellipse cx="80" cy="104" rx="6.5" ry={2 + Math.min(1, voice) * 7} fill={INK} />
+    return <ellipse cx="80" cy="106" rx="6.5" ry={2 + Math.min(1, voice) * 6} fill={FACE} />
   }
   if (mood === 'happy' || mood === 'celebrate') {
-    return <path d="M69 100 Q80 116 91 100 Z" fill={INK} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+    return <path d="M70 102 Q80 117 90 102 Z" fill={FACE} stroke={FACE} strokeWidth="2" strokeLinejoin="round" />
   }
-  if (mood === 'sleep' || mood === 'listen') return <circle cx="80" cy="104" r="3" fill={INK} />
-  if (mood === 'think') return <path d="M75 104 H86" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
-  return <path d="M73 101 Q80 108 87 101" fill="none" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+  if (mood === 'sleep' || mood === 'listen') return <circle cx="80" cy="106" r="3.2" fill={FACE} />
+  if (mood === 'think') return <path d="M75 106 H86" stroke={FACE} strokeWidth="3.6" strokeLinecap="round" />
+  return <path d="M73 103 Q80 110 87 103" fill="none" stroke={FACE} strokeWidth="3.6" strokeLinecap="round" />
 }
 
 function Hand({ at, side, className }: { at: Point; side: 'l' | 'r'; className?: string }) {
   return (
     <g className="mizon-move" style={{ transform: `translate(${at[0]}px, ${at[1]}px)` }}>
       <g className={cn(side === 'l' ? 'mizon-hand-l' : 'mizon-hand-r', className)}>
-        <circle r="9.5" fill={BRAND} stroke={BRAND_STRONG} strokeOpacity="0.55" strokeWidth="1.5" />
-        <circle cx="-2.5" cy="-3" r="3" fill="#fff" opacity="0.45" />
+        <circle r="9.5" fill={BRAND_BRIGHT} stroke={BRAND_STRONG} strokeOpacity="0.6" strokeWidth="1.5" />
+        <circle cx="-2.5" cy="-3" r="3" fill="#fff" opacity="0.55" />
       </g>
     </g>
   )
@@ -150,7 +162,7 @@ function Prop({ mood }: { mood: MizonMood }) {
     return (
       <g>
         <rect x="56" y="110" width="48" height="44" rx="7" fill={INK} />
-        <rect x="61" y="115" width="38" height="11" rx="3" fill={BRAND} />
+        <rect x="61" y="115" width="38" height="11" rx="3" fill={BRAND_BRIGHT} />
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <rect
             key={i}
@@ -208,11 +220,11 @@ function Prop({ mood }: { mood: MizonMood }) {
     const bits: [number, number, string, number][] = [
       [30, 26, 'var(--color-violet)', 0],
       [52, 12, 'var(--color-gold)', 0.2],
-      [80, 6, 'var(--color-sky)', 0.45],
+      [80, 6, 'var(--color-teal)', 0.45],
       [108, 12, 'var(--color-rose)', 0.1],
       [132, 26, 'var(--color-violet)', 0.35],
       [146, 46, 'var(--color-gold)', 0.55],
-      [14, 46, 'var(--color-sky)', 0.3],
+      [14, 46, 'var(--color-teal)', 0.3],
     ]
     return (
       <g>
@@ -259,13 +271,16 @@ export function Mizon({
 }) {
   const raw = useId()
   const id = raw.replace(/[^a-zA-Z0-9_-]/g, '')
-  const ids = { light: `ml${id}`, shade: `ms${id}` }
+  const ids = { body: `mb${id}`, light: `ml${id}` }
   const svg = useRef<SVGSVGElement>(null)
   const follow = useFollow(look === 'follow', svg)
   const busy = mood === 'read' || mood === 'write' || mood === 'count'
-  const [dx, dy] = busy ? [0, 0.9] : mood === 'think' ? [0.7, -0.9] : mood === 'search' ? [0.9, -0.4] : look === 'follow' ? follow : lookOffset(look)
+  const gaze: Point = busy ? [0, 0.9] : mood === 'think' ? [0.7, -0.9] : mood === 'search' ? [0.9, -0.4] : look === 'follow' ? follow : lookOffset(look)
+  const [dx, dy] = gaze
   const [left, right] = HANDS[mood]
   const hop = mood === 'happy' || mood === 'celebrate'
+  // The peaks: up when things go well, drooping asleep, one cocked while it listens or thinks.
+  const tilt: [number, number] = mood === 'sleep' ? [-24, 24] : hop ? [5, -5] : mood === 'listen' ? [-12, 0] : mood === 'think' ? [0, 10] : [0, 0]
 
   return (
     <svg
@@ -280,39 +295,40 @@ export function Mizon({
       className={cn('mizon shrink-0 overflow-visible select-none', className)}
     >
       <defs>
-        <radialGradient id={ids.light} cx="32%" cy="22%" r="70%">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.75" />
-          <stop offset="0.55" stopColor="#fff" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={ids.shade} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.5" stopColor="#0d1b2a" stopOpacity="0" />
-          <stop offset="1" stopColor="#0d1b2a" stopOpacity="0.16" />
+        {/* One gradient in drawing units, so the peaks and the body read as one shape. */}
+        <linearGradient id={ids.body} x1="0" y1="30" x2="0" y2="138" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={BRAND_BRIGHT} />
+          <stop offset="0.55" stopColor={BRAND} />
+          <stop offset="1" stopColor={BRAND_HOVER} />
         </linearGradient>
+        <radialGradient id={ids.light} cx="54" cy="52" r="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.5" />
+          <stop offset="0.62" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
       <ellipse className="mizon-shadow" cx="80" cy="150" rx="30" ry="4.5" fill="#0d1b2a" opacity="0.14" />
 
       <g className={hop ? 'mizon-hop' : mood === 'sleep' ? 'mizon-slow' : 'mizon-float'}>
-        {/* The sprout: droops asleep, stands up when things go well. */}
-        <g className="mizon-sprout" style={{ transform: mood === 'sleep' ? 'rotate(28deg)' : hop ? 'rotate(-6deg)' : undefined }}>
-          <path d="M80 44 Q79 34 80 26" fill="none" stroke={BRAND_DEEP} strokeWidth="3.4" strokeLinecap="round" />
-          <path d="M80 28 C70 28 63 22 62 12 C73 12 80 18 80 28 Z" fill={BRAND_STRONG} />
-          <path d="M80 26 C80 17 86 11 96 10 C97 20 90 26 80 26 Z" fill={BRAND} stroke={BRAND_STRONG} strokeWidth="1.5" strokeLinejoin="round" />
+        {/* The two peaks, behind the body so they can tilt. */}
+        <g className="mizon-peak" style={{ transform: `rotate(${tilt[0]}deg)` }}>
+          <path d={PEAK} fill={`url(#${ids.body})`} />
+          <path d={PEAK} fill={`url(#${ids.light})`} />
+        </g>
+        <g transform="translate(160 0) scale(-1 1)">
+          <path className="mizon-peak" d={PEAK} fill={`url(#${ids.body})`} style={{ transform: `rotate(${-tilt[1]}deg)` }} />
         </g>
 
-        {/* The coin. */}
-        <circle cx="80" cy="88" r="46" fill={BRAND} />
-        <circle cx="80" cy="88" r="46" fill={`url(#${ids.shade})`} />
-        <circle cx="80" cy="88" r="46" fill={`url(#${ids.light})`} />
-        <circle cx="80" cy="88" r="45.2" fill="none" stroke={BRAND_STRONG} strokeOpacity="0.55" strokeWidth="1.6" />
-        <circle cx="80" cy="88" r="39" fill="none" stroke={BRAND_STRONG} strokeOpacity="0.28" strokeWidth="1.4" strokeDasharray="1.5 5" strokeLinecap="round" />
+        {/* The body, lit softly from the upper left. */}
+        <path d={BODY} fill={`url(#${ids.body})`} />
+        <path d={BODY} fill={`url(#${ids.light})`} />
 
-        {/* The face follows the look. */}
-        <g className="mizon-move" style={{ transform: `translate(${dx * 4}px, ${dy * 3.2}px)` }}>
-          <circle cx="56" cy="99" r="6.5" fill="var(--color-rose)" opacity="0.28" />
-          <circle cx="104" cy="99" r="6.5" fill="var(--color-rose)" opacity="0.28" />
-          <Eye x={64} mood={mood} />
-          <Eye x={96} mood={mood} />
+        {/* The face leans a little towards what Mizon looks at; the pupils go further. */}
+        <g className="mizon-move" style={{ transform: `translate(${dx * 2}px, ${dy * 1.6}px)` }}>
+          <ellipse cx="47" cy="103" rx="7" ry="5" fill="#ff9ec4" opacity="0.7" />
+          <ellipse cx="113" cy="103" rx="7" ry="5" fill="#ff9ec4" opacity="0.7" />
+          <Eye x={62} mood={mood} look={gaze} />
+          <Eye x={98} mood={mood} look={gaze} />
           <Mouth mood={mood} voice={voice} />
         </g>
 

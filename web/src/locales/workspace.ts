@@ -11,6 +11,21 @@ const workspace: Record<string, [string, string, string]> = {
   'ws.kind.business': ['Biznes', 'Бизнес', 'Business'],
   'ws.missing': ['Bunday sahifa topilmadi.', 'Такая страница не найдена.', 'This page was not found.'],
 
+  // The review was written in one language, the screen is in another.
+  'ws.lang.note': ['Bu tahlil {in} yozilgan.', 'Этот разбор написан {in}.', 'This review was written {in}.'],
+  'ws.lang.redo': ['{in} qayta tahlil qilish', 'Повторить {in}', 'Redo it {in}'],
+  'ws.lang.in.uz': ['o‘zbek tilida', 'на узбекском', 'in Uzbek'],
+  'ws.lang.in.ru': ['rus tilida', 'на русском', 'in Russian'],
+  'ws.lang.in.en': ['ingliz tilida', 'на английском', 'in English'],
+  // Short names for the phone's bottom tabs.
+  'ws.tab.overview': ['Asosiy', 'Главная', 'Home'],
+  'ws.tab.spending': ['Xarajat', 'Расходы', 'Spending'],
+  'ws.tab.savings': ['Jamg‘arma', 'Вклады', 'Savings'],
+  'ws.tab.cashflow': ['Pul oqimi', 'Потоки', 'Cash flow'],
+  'ws.tab.ledger': ['Daftar', 'Журнал', 'Ledger'],
+  'ws.tab.actions': ['Harakat', 'Действия', 'Actions'],
+  'ws.tab.more': ['Yana', 'Ещё', 'More'],
+  'ws.ask.open': ['Mizondan so‘rash', 'Спросить Mizon', 'Ask Mizon'],
   'ws.view.overview': ['Umumiy ko‘rinish', 'Обзор', 'Overview'],
   'ws.view.spending': ['Xarajatlar', 'Расходы', 'Spending'],
   'ws.view.savings': ['Jamg‘arma', 'Сбережения', 'Savings'],

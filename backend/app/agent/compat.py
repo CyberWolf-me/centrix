@@ -691,7 +691,9 @@ def _converse(conv: Conversation, log: RunLog, ctx: ToolContext, max_rounds: int
 
         if text:
             turn.texts.append(text)
-            if conv.narrate:
+            # The model's own words go on screen (and are read aloud) only in the run's
+            # language: a sentence that drifted into another one is left out.
+            if conv.narrate and narrate.in_language(text, ctx.lang):
                 log.activity("note", text)
         if not calls:
             turn.stop = "length" if choices[0].get("finish_reason") == "length" else "end"

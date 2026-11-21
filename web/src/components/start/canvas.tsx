@@ -170,7 +170,7 @@ function Win({
           dark ? 'border-white/10 text-white/80' : 'border-line bg-cloud text-ink',
         )}
       >
-        <span className={cn('shrink-0', dark ? 'text-[#dcf78f]' : 'text-quiet')}>{icon}</span>
+        <span className={cn('shrink-0', dark ? 'text-[#a9c8ff]' : 'text-quiet')}>{icon}</span>
         <span className="min-w-0 flex-1 truncate">{title}</span>
         <span
           className={cn(
@@ -250,7 +250,7 @@ function MapBody({ on, phase, compactView }: { on: boolean; phase: Phase; compac
               key={i}
               d={HEX_PATH}
               transform={`translate(${hex.x} ${hex.y})`}
-              fill="#c2f03a"
+              fill="#1463ff"
               style={{
                 opacity: lit && on ? 0.12 + hex.v * 0.55 : lit ? 0.1 + hex.v * 0.45 : 0,
                 transition: `opacity 0.6s ease ${on ? hex.d * 6 : 0}ms`,
@@ -287,9 +287,9 @@ function MapBody({ on, phase, compactView }: { on: boolean; phase: Phase; compac
           </motion.g>
         ))}
         {/* the spot */}
-        <circle r="10" fill="#c2f03a" opacity="0.25" className="animate-ping" style={{ transformBox: 'fill-box', transformOrigin: 'center' }} />
+        <circle r="10" fill="#1463ff" opacity="0.25" className="animate-ping" style={{ transformBox: 'fill-box', transformOrigin: 'center' }} />
         <path d="M0 2 C -7 -6 -9 -10 -9 -14 a9 9 0 0 1 18 0 c0 4 -2 8 -9 16 Z" fill="#0d1b2a" stroke="#fff" strokeWidth="1.6" />
-        <circle cy="-14" r="3.4" fill="#dcf78f" />
+        <circle cy="-14" r="3.4" fill="#a9c8ff" />
       </svg>
       <div className="absolute bottom-2.5 left-2.5 flex items-center gap-2 rounded-full bg-white/95 py-1 pr-3 pl-1 text-[11px] font-semibold text-ink shadow-card">
         <span className="grid h-5 min-w-5 place-items-center rounded-full bg-loss px-1 text-white">
@@ -379,8 +379,8 @@ function CalcBody({ on, done, compactView }: { on: boolean; done: boolean; compa
   const shownProfit = useCountUp(profit, on, 2300)
   const visible = on || done
   const rows: [string, number, string][] = [
-    ['start.canvas.sales', shownSales, 'text-[#eefac8]'],
-    ['start.canvas.costs', -shownCosts, 'text-[#eefac8]'],
+    ['start.canvas.sales', shownSales, 'text-[#cfdfff]'],
+    ['start.canvas.costs', -shownCosts, 'text-[#cfdfff]'],
   ]
   return (
     <div className="absolute inset-0 flex flex-col justify-between p-3">
@@ -394,7 +394,7 @@ function CalcBody({ on, done, compactView }: { on: boolean; done: boolean; compa
       </div>
       <div className="rounded-lg bg-white/[0.06] p-2 ring-1 ring-white/10">
         <p className="text-[10px] text-white/60">{t('start.canvas.profit')}</p>
-        <p className={cn('figure leading-none font-semibold text-[#dcf78f]', compactView ? 'text-[15px]' : 'text-[22px]')}>
+        <p className={cn('figure leading-none font-semibold text-[#a9c8ff]', compactView ? 'text-[15px]' : 'text-[22px]')}>
           {visible && expected ? compact(shownProfit, lang) : '—'}
         </p>
       </div>

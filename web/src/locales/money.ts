@@ -34,6 +34,14 @@ const money: Record<string, [string, string, string]> = {
   'money.stat.step': ['{n}/{total} · {name}', '{n}/{total} · {name}', '{n}/{total} · {name}'],
 
   // Windows.
+  // Short names for the phone's bottom tabs.
+  'money.win.tabs': ['Oynalar', 'Окна', 'Windows'],
+  'money.tab.statement': ['Ko‘chirma', 'Выписка', 'Statement'],
+  'money.tab.browser': ['Brauzer', 'Браузер', 'Browser'],
+  'money.tab.offers': ['Banklar', 'Банки', 'Banks'],
+  'money.tab.figures': ['Raqamlar', 'Цифры', 'Figures'],
+  'money.tab.proposals': ['Takliflar', 'Советы', 'Proposals'],
+  'money.tab.bank': ['Bank', 'Банк', 'Bank'],
   'money.win.statement': ['Ko‘chirma', 'Выписка', 'Statement'],
   'money.win.browser': ['Brauzer', 'Браузер', 'Browser'],
   'money.win.offers': ['Takliflar bozori', 'Предложения банков', 'Offers'],
@@ -58,7 +66,7 @@ const money: Record<string, [string, string, string]> = {
     'The window shows {n} of the {total} lines I read.',
   ],
   'money.statement.repeats': ['Har oy takrorlanadi · {n} marta', 'Повторяется каждый месяц · {n} раза', 'Repeats every month · {n} times'],
-  'money.statement.answered': ['Yozib oldim', 'Записала', 'Noted'],
+  'money.statement.answered': ['Yozib oldim', 'Записал', 'Noted'],
   'money.statement.unsure': ['Aniqlash kerak', 'Нужно уточнить', 'Needs a look'],
 
   // Category names, when the workspace has not sent its own (ids from the server's categories file).
@@ -191,7 +199,7 @@ const money: Record<string, [string, string, string]> = {
   'money.card.state.approved': ['Boshlayapman…', 'Начинаю…', 'Starting…'],
   'money.card.state.executing': ['Mashq bankida bajaryapman', 'Выполняю в учебном банке', 'Doing it in the practice bank'],
   'money.card.state.done': ['Bajarildi', 'Сделано', 'Done'],
-  'money.card.state.declined': ['Hozir emas. «Harakatlar»da saqlab qo‘ydim.', 'Не сейчас. Сохранила в «Действиях».', 'Not now. I keep it in Actions.'],
+  'money.card.state.declined': ['Hozir emas. «Harakatlar»da saqlab qo‘ydim.', 'Не сейчас. Сохранил в «Действиях».', 'Not now. I keep it in Actions.'],
   'money.card.state.undone': ['Bekor qilindi. Hammasi avvalgidek.', 'Отменено. Всё как было.', 'Undone. Everything is back as it was.'],
   'money.card.state.failed': ['Bu amalga oshmadi. Hech narsa o‘zgarmadi.', 'Не получилось. Ничего не изменилось.', 'This did not go through. Nothing changed.'],
   'money.card.problem': ['Bu o‘tmadi. Yana urinib ko‘ring.', 'Не прошло. Попробуйте ещё раз.', 'That did not go through. Try again.'],
@@ -223,7 +231,7 @@ const money: Record<string, [string, string, string]> = {
     'Читаю вашу выписку: {n} из {total} строк.',
     'I’m reading your statement: {n} of {total} lines.',
   ],
-  'money.say.scanDone': ['Ko‘chirmangizni o‘qib chiqdim: {total} qator.', 'Я прочитала вашу выписку: {total} строк.', 'I’ve read your statement: {total} lines.'],
+  'money.say.scanDone': ['Ko‘chirmangizni o‘qib chiqdim: {total} qator.', 'Я прочитал вашу выписку: {total} строк.', 'I’ve read your statement: {total} lines.'],
   'money.say.classify': [
     'Har bir qatorni o‘z toifasiga qo‘yyapman: {p} saralandi.',
     'Раскладываю каждую строку по категориям: разобрано {p}.',
@@ -233,9 +241,24 @@ const money: Record<string, [string, string, string]> = {
   'money.say.classify.voice': ['Har bir qatorni o‘z toifasiga qo‘yyapman.', 'Раскладываю каждую строку по категориям.', 'I’m putting each line in its category.'],
   'money.say.recurring': [
     'Har oy takrorlanadigan {n} ta to‘lovni topdim.',
-    'Нашла платежи, которые повторяются каждый месяц: {n}.',
+    'Нашёл платежи, которые повторяются каждый месяц: {n}.',
     'I found {n} payments that repeat every month.',
   ],
+  'money.kind.deposit': ['Omonat', 'Вклад', 'Deposit'],
+  'money.kind.loan': ['Kredit', 'Кредит', 'Loan'],
+  'money.kind.cashback': ['Keshbek karta', 'Карта с кешбэком', 'Cashback card'],
+  'money.kind.plan': ['Tarif', 'Тариф', 'Plan'],
+  'money.say.search.plain': ['Banklarning bugungi shartlarini qidiryapman.', 'Ищу сегодняшние условия банков.', 'I’m looking up banks’ terms today.'],
+  'money.say.offer.plain': ['{bank} sahifasida yozilgan: yillik {rate}.', 'На странице {bank} написано: {rate} годовых.', '{bank}’s page says {rate} a year.'],
+  'money.say.offerFile.plain': ['{bank}: yillik {rate}.', '{bank}: {rate} годовых.', '{bank}: {rate} a year.'],
+  'money.say.note.plain': ['Topganlarimni solishtiryapman.', 'Сверяю то, что нашёл.', 'I’m checking what I found.'],
+  'money.say.research.voice': [
+    'Banklarning o‘z sahifalaridan bugungi stavkalarni o‘qiyapman.',
+    'Читаю сегодняшние ставки на страницах самих банков.',
+    'I’m reading today’s rates on the banks’ own pages.',
+  ],
+  'money.say.waiting.research': ['Banklar sahifalarini o‘qiyapman.', 'Читаю страницы банков.', 'I’m reading the banks’ pages.'],
+  'money.say.waiting.propose': ['Topganlarimni takliflarga aylantiryapman.', 'Превращаю найденное в предложения.', 'I’m turning what I found into proposals.'],
   'money.say.search': ['Qidiryapman: {q}', 'Ищу: {q}', 'I’m searching: {q}'],
   'money.say.read': ['{site} sahifasini o‘qiyapman.', 'Читаю страницу {site}.', 'I’m reading the page on {site}.'],
   'money.say.offer': [
@@ -254,11 +277,11 @@ const money: Record<string, [string, string, string]> = {
   'money.say.action': ['Mashq bankida bajaryapman: {step}', 'Делаю в учебном банке: {step}', 'I’m doing it in the practice bank: {step}'],
   'money.say.actionStart': ['Mashq bankini ochyapman.', 'Открываю учебный банк.', 'I’m opening the practice bank.'],
   'money.say.actionDone': ['Tayyor: {title}.', 'Готово: {title}.', 'Done: {title}.'],
-  'money.say.actionUndone': ['Bekor qildim. Hammasi avvalgidek.', 'Отменила. Всё как было.', 'I undid it. Everything is back as it was.'],
+  'money.say.actionUndone': ['Bekor qildim. Hammasi avvalgidek.', 'Отменил. Всё как было.', 'I undid it. Everything is back as it was.'],
   'money.say.actionFailed': ['Buni bajara olmadim. Hech narsa o‘zgarmadi.', 'Не получилось это сделать. Ничего не изменилось.', 'I could not do it. Nothing changed.'],
 
   // The end of the review, and before it starts.
-  'money.end.title': ['Ko‘rib chiqdim. Mana nimalarni topdim.', 'Я всё посмотрела. Вот что нашлось.', 'I’m done. Here is what I found.'],
+  'money.end.title': ['Ko‘rib chiqdim. Mana nimalarni topdim.', 'Я всё посмотрел. Вот что нашлось.', 'I’m done. Here is what I found.'],
   'money.end.proposals': ['Takliflar', 'Предложения', 'Proposals'],
   'money.end.monthly': ['Birgalikda, oyiga', 'Вместе, в месяц', 'Together, a month'],
   'money.end.yearly': ['Birinchi yilda', 'За первый год', 'In the first year'],

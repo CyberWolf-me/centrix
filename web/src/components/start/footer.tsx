@@ -19,7 +19,7 @@ export function Footer() {
         onPointerEnter={() => setAwake(true)}
         onPointerLeave={() => setAwake(false)}
       >
-        <div className="pointer-events-none absolute -right-24 -bottom-32 size-96 rounded-full bg-[radial-gradient(circle,rgb(255_138_31/0.35),transparent_65%)]" />
+        <div className="pointer-events-none absolute -right-24 -bottom-32 size-96 rounded-full bg-[radial-gradient(circle,rgb(79_143_255/0.4),transparent_65%)]" />
         <div className="relative grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
           <div>
             <h2 className="max-w-[20ch] text-[clamp(1.8rem,3.6vw,2.8rem)] leading-[1.05] font-semibold text-white">
@@ -29,7 +29,7 @@ export function Footer() {
               to="/start"
               onFocus={() => setAwake(true)}
               onBlur={() => setAwake(false)}
-              className="group mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-brand pr-2 pl-5 font-semibold text-ink shadow-cta transition-colors hover:bg-brand-hover"
+              className="group mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-brand pr-2 pl-5 font-semibold text-on-brand shadow-cta transition-colors hover:bg-brand-hover"
             >
               {t('start.go')}
               <span className="grid size-8 place-items-center rounded-full bg-ink text-white transition-transform group-hover:translate-x-0.5">
