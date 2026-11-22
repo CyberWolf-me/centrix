@@ -118,10 +118,8 @@ export default function Ledger() {
     if (out.say && out.entries.length) speak(out.say, lang, 'happy')
     if (out.question)
       void askCentrix(id, out.question, lang)
-        .then((reply) => {
-          setAnswer(reply)
-          if (!out.entries.length) speak(reply.answer, lang, 'happy')
-        })
+        // The answer to a question is shown, not read aloud.
+        .then((reply) => setAnswer(reply))
         .catch(() => setAnswer(null))
   }
   const read = useMutation({

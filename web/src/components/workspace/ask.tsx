@@ -13,7 +13,7 @@ import { Centrix, type CentrixMood } from '@/components/brand/centrix'
 import { call, json, type Lang } from '@/lib/api'
 import { useLang } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { speak, useRecorder } from '@/lib/voice'
+import { useRecorder } from '@/lib/voice'
 import { viewPath } from './nav'
 
 export interface Answer {
@@ -76,8 +76,8 @@ export function AskBar({ id, kind }: { id: string; kind: 'personal' | 'business'
         void navigate(viewPath(id, 'ledger'), { state: { heard: out } })
         return
       }
+      // The answer is shown, not read aloud: a question asked here is answered on screen.
       setShown(out)
-      speak(out.answer, lang, 'happy')
     },
     onError: () => setFailed(true),
   })
