@@ -132,7 +132,7 @@
   --shadow-panel: 0 40px 80px -32px rgb(7 17 28 / 0.55);
   --shadow-bubble: 0 1px 1px rgb(13 27 42 / 0.04), 0 10px 28px -10px rgb(13 27 42 / 0.22);
   --shadow-card: 0 1px 2px rgb(13 27 42 / 0.04), 0 6px 20px -12px rgb(13 27 42 / 0.14);
-  --shadow-cta: 0 10px 24px -10px rgb(20 99 255 / 0.55);
+  --shadow-cta: 0 10px 24px -10px rgb(255 138 31 / 0.6);
   --shadow-window: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 1px 2px rgb(13 27 42 / 0.06), 0 24px 48px -24px rgb(13 27 42 / 0.28);
 
   --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
@@ -190,14 +190,14 @@
 }
 
 :root {
-  --brand: #1463ff;        /* fills: buttons, the character; text on it is --on-brand (4.9:1) */
-  --on-brand: #ffffff;
-  --brand-hover: #0b52e0;
-  --brand-ink: #0a47c2;    /* brand-coloured text on white and on the wash */
-  --brand-strong: #0f58e6; /* lines, icons, large headings */
-  --brand-bright: #4f8fff; /* the brand on ink */
-  --brand-wash: #e8f0ff;
-  --brand-deep: #0a2463;
+  --brand: #ff8a1f;        /* fills: buttons, the character; text on it is --on-brand (4.9:1) */
+  --on-brand: #0d1b2a;
+  --brand-hover: #ff7a0a;
+  --brand-ink: #b34a00;    /* brand-coloured text on white and on the wash */
+  --brand-strong: #e06400; /* lines, icons, large headings */
+  --brand-bright: #ff9f45; /* the brand on ink */
+  --brand-wash: #fff6ec;
+  --brand-deep: #7a3300;
   --background: #eef1f5;
   --foreground: #0d1b2a;
   --card: #ffffff;
@@ -645,12 +645,12 @@
 
 /* ---------------------------------------------------------------- the voice orb (kit.tsx) */
 .orb {
-  filter: drop-shadow(0 10px 24px rgb(20 99 255 / 0.35));
+  filter: drop-shadow(0 10px 24px rgb(255 138 31 / 0.4));
 }
 .orb-core {
   background:
     radial-gradient(circle at 30% 28%, #ffffff 0%, rgb(255 255 255 / 0) 34%),
-    conic-gradient(from 0deg, #4f8fff, #a78bfa, #22d3ee, #7dd3fc, #f0abfc, #4f8fff);
+    conic-gradient(from 0deg, #ff8a1f, #ffbd70, #a78bfa, #ff9f45, #f0abfc, #ff8a1f);
   animation: orb-turn 9s linear infinite;
 }
 .orb-shine {
@@ -677,14 +677,153 @@
 /* ---------------------------------------------------------------- the hero card (month.tsx) */
 .hero-blue {
   background:
-    radial-gradient(120% 90% at 100% 0%, rgb(125 211 252 / 0.45) 0%, rgb(125 211 252 / 0) 55%),
-    radial-gradient(90% 80% at 0% 100%, rgb(167 139 250 / 0.45) 0%, rgb(167 139 250 / 0) 60%),
-    linear-gradient(150deg, #1d6bff 0%, #0f4fe0 55%, #0a3fc0 100%);
+    radial-gradient(120% 90% at 100% 0%, rgb(255 214 153 / 0.55) 0%, rgb(255 214 153 / 0) 55%),
+    radial-gradient(90% 80% at 0% 100%, rgb(124 92 255 / 0.35) 0%, rgb(124 92 255 / 0) 60%),
+    linear-gradient(150deg, #ff9a3c 0%, #f4710d 55%, #d95a00 100%);
 }
 .mesh-soft {
   background:
-    radial-gradient(60% 50% at 10% 0%, rgb(20 99 255 / 0.12), transparent 70%),
+    radial-gradient(60% 50% at 10% 0%, rgb(255 138 31 / 0.14), transparent 70%),
     radial-gradient(50% 45% at 95% 10%, rgb(124 92 255 / 0.12), transparent 70%),
     radial-gradient(60% 50% at 50% 100%, rgb(34 211 238 / 0.1), transparent 70%),
     #f4f6fb;
 }
+
+/* ---------------------------------------------------------------- local: the apricot character */
+/* --- agent A --- */
+/* Centrix, the character (components/brand/centrix.tsx). Units are SVG user units. */
+.pal .pal-move {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pal .pal-float {
+  animation: pal-bob 3.4s ease-in-out infinite;
+}
+.pal .pal-shadow {
+  transform-origin: 80px 143px;
+  animation: pal-shadow 3.4s ease-in-out infinite;
+}
+.pal .pal-slow {
+  animation-duration: 5.6s;
+}
+.pal .pal-hop {
+  animation: pal-hop 0.9s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+}
+.pal .pal-hand-l {
+  animation: pal-hand 3.4s ease-in-out -0.5s infinite;
+}
+.pal .pal-hand-r {
+  animation: pal-hand 3.4s ease-in-out -1.6s infinite;
+}
+.pal .pal-lens {
+  animation: pal-lens 2.6s ease-in-out infinite;
+}
+.pal .pal-pen {
+  animation: pal-pen 1.3s ease-in-out infinite;
+}
+.pal .pal-tap {
+  animation: pal-tap 0.5s ease-in-out infinite;
+}
+.pal .pal-wave-l {
+  animation: pal-wave-l 0.9s ease-in-out infinite;
+}
+.pal .pal-wave-r {
+  animation: pal-wave-r 0.9s ease-in-out infinite;
+}
+.pal .pal-key {
+  animation: pal-key 1s steps(1) infinite;
+}
+.pal .pal-readline {
+  animation: pal-readline 1.68s steps(4) infinite;
+}
+.pal .pal-scribble {
+  stroke-dasharray: 90;
+  animation: pal-scribble 2.6s linear infinite;
+}
+.pal .pal-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pal-ping 1.4s ease-out infinite;
+}
+.pal .pal-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pal-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.pal .pal-z {
+  animation: pal-z 2.8s ease-in-out infinite;
+}
+.pal .pal-z2 {
+  animation-delay: -1.4s;
+}
+.pal .pal-confetti {
+  animation: pal-confetti 1.5s ease-in-out infinite;
+}
+@keyframes pal-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes pal-shadow {
+  0%, 100% { transform: scale(1); opacity: 0.13; }
+  50% { transform: scale(0.84); opacity: 0.08; }
+}
+@keyframes pal-hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+}
+@keyframes pal-hand {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
+}
+@keyframes pal-lens {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-5px, 3px); }
+  65% { transform: translate(3px, -4px); }
+}
+@keyframes pal-pen {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-6px, 1px); }
+  50% { transform: translate(-11px, 0); }
+  75% { transform: translate(-5px, 2px); }
+}
+@keyframes pal-tap {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+@keyframes pal-wave-l {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-4px, -6px); }
+}
+@keyframes pal-wave-r {
+  0%, 100% { transform: translate(0, -6px); }
+  50% { transform: translate(4px, 0); }
+}
+@keyframes pal-key {
+  0%, 49% { fill: #2a3d52; }
+  50%, 100% { fill: #ffbd70; }
+}
+@keyframes pal-readline {
+  from { transform: translateY(0); }
+  to { transform: translateY(24px); }
+}
+@keyframes pal-scribble {
+  0% { stroke-dashoffset: 90; }
+  70%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes pal-ping {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes pal-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes pal-z {
+  0% { transform: translate(0, 4px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(6px, -10px); opacity: 0; }
+}
+@keyframes pal-confetti {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(160deg); }
+}
+

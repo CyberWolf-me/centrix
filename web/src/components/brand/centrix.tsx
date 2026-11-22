@@ -1,9 +1,7 @@
-// Centrix, the agent: a soft blue figure whose head rises in two rounded peaks, the "M" of its
-// name. "Centrix" means scales, so its two small floating hands are the pans: level at rest, one up
-// and one down while it weighs something. The hands hold what it is working with; the eyes, the
-// mouth and the peaks change with the mood.
-// Everything is one SVG, coloured from the tokens (--brand...), so a recolour is a token change.
-// Motion is CSS (the `centrix` block in index.css) and stops when the visitor prefers reduced motion.
+// Centrix, the agent: a small floating apricot companion with a dark glass visor. Its eyes are a
+// dot-matrix of LEDs that change with the mood; two floating hands hold what it is working with.
+// Everything is one SVG. Motion is CSS (see the `agent A` block in index.css) plus a light
+// ticker for the LEDs; both stop when the visitor prefers reduced motion.
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
@@ -22,231 +20,376 @@ export type CentrixMood =
 
 export type CentrixLook = 'left' | 'right' | 'up' | 'down' | 'center' | 'follow' | { x: number; y: number }
 
+// ---------------------------------------------------------------- the LED field
+
+const COLS = 19
+const ROWS = 9
+const PITCH = 3.25
+const GX = 80 - ((COLS - 1) / 2) * PITCH
+const GY = 70 - ((ROWS - 1) / 2) * PITCH
+
+type Cells = Float32Array
+
+const EYE = {
+  open: ['.###.', '#####', '#####', '#####', '#####', '.###.'],
+  big: ['.###.', '#####', '#####', '#####', '#####', '#####', '.###.'],
+  line: ['#####'],
+  half: ['#####', '#####', '.###.'],
+  happy: ['.###.', '#...#', '#...#'],
+  closed: ['#...#', '.###.'],
+}
+
+const DOT = ['.#.', '###', '.#.']
+
+const DIGITS = [
+  ['###', '#.#', '#.#', '#.#', '###'],
+  ['.#.', '##.', '.#.', '.#.', '###'],
+  ['###', '..#', '###', '#..', '###'],
+  ['###', '..#', '.##', '..#', '###'],
+  ['#.#', '#.#', '###', '..#', '..#'],
+  ['###', '#..', '###', '..#', '###'],
+  ['###', '#..', '###', '#.#', '###'],
+  ['###', '..#', '..#', '.#.', '.#.'],
+  ['###', '#.#', '###', '#.#', '###'],
+  ['###', '#.#', '###', '..#', '###'],
+]
+
+function stamp(cells: Cells, pattern: string[], col: number, row: number, level = 1, rows: [number, number] = [0, ROWS - 1]) {
+  pattern.forEach((line, r) => {
+    const y = row + r
+    if (y < rows[0] || y > rows[1]) return
+    for (let c = 0; c < line.length; c++) {
+      const x = col + c
+      if (line[c] !== '#' || x < 0 || x >= COLS) continue
+      const i = y * COLS + x
+      cells[i] = Math.max(cells[i], level)
+    }
+  })
+}
+
+function eyes(cells: Cells, pattern: string[], dx: number, dy: number, row: number, level = 1) {
+  stamp(cells, pattern, 3 + dx, row + dy, level)
+  stamp(cells, pattern, 11 + dx, row + dy, level)
+}
+
+/** What the visor shows at time `t` (ms). `dx`/`dy` is where Centrix looks; `seed` staggers blinks. */
+function frame(mood: CentrixMood, t: number, dx: number, dy: number, seed: number): Cells {
+  const cells = new Float32Array(COLS * ROWS)
+  const period = 3400 + seed * 1900
+  const blinking = (t + seed * 997) % period < 150
+
+  switch (mood) {
+    case 'idle': {
+      // Now and then a glance to one side, when nothing else steers the eyes.
+      const glance =
+        dx === 0 && dy === 0 && Math.floor((t + seed * 3000) / 2600) % 5 === 3 ? (seed > 0.5 ? 2 : -2) : 0
+      if (blinking) eyes(cells, EYE.line, dx + glance, dy, 4)
+      else eyes(cells, EYE.open, dx + glance, dy, 1)
+      break
+    }
+    case 'listen':
+      if (blinking) eyes(cells, EYE.line, dx, dy, 4)
+      else eyes(cells, EYE.big, dx, dy, 1)
+      break
+    case 'search': {
+      // The eyes sweep side to side with a fading trail: scanning.
+      const phase = (t % 1500) / 1500
+      const tri = phase < 0.5 ? phase * 2 : 2 - phase * 2
+      const pos = Math.round(tri * 6 - 3)
+      const back = phase < 0.5 ? -1 : 1
+      eyes(cells, EYE.half, pos + back * 2, 0, 3, 0.14)
+      eyes(cells, EYE.half, pos + back, 0, 3, 0.36)
+      eyes(cells, EYE.half, pos, 0, 3, 1)
+      break
+    }
+    case 'read': {
+      // Line by line: three steps to the right, then back to the start of the next line.
+      const step = Math.floor(t / 420) % 4
+      const x = step === 3 ? -1 : step - 1
+      if (blinking) eyes(cells, EYE.line, x, 0, 5)
+      else eyes(cells, EYE.half, x, 0, 4)
+      break
+    }
+    case 'write': {
+      const x = Math.round(Math.sin(t / 380)) + 1
+      if (blinking) eyes(cells, EYE.line, x, 0, 5)
+      else eyes(cells, EYE.half, x, 0, 4)
+      break
+    }
+    case 'think': {
+      // Three dots that rise one after another.
+      const beat = Math.floor(t / 260) % 5
+      ;[4, 8, 12].forEach((col, i) => {
+        const up = beat === i ? 1 : 0
+        stamp(cells, DOT, col, 3 - up, up ? 1 : 0.5)
+      })
+      break
+    }
+    case 'count': {
+      // An odometer: the right digit runs fastest, each rolls up into the next.
+      const speeds = [0.35, 1.6, 6.5]
+      ;[3, 8, 13].forEach((col, i) => {
+        const p = (t / 1000) * speeds[i] + seed * 7 + i * 3
+        const value = Math.floor(p) % 10
+        const f = p - Math.floor(p)
+        const roll = Math.round(Math.max(0, (f - 0.55) / 0.45) * 6)
+        stamp(cells, DIGITS[value], col, 2 - roll, 1, [2, 6])
+        stamp(cells, DIGITS[(value + 1) % 10], col, 8 - roll, 1, [2, 6])
+      })
+      break
+    }
+    case 'happy':
+      eyes(cells, EYE.happy, dx, 0, 2)
+      stamp(cells, ['#...#', '.###.'], 7, 6, 0.85)
+      break
+    case 'celebrate': {
+      eyes(cells, EYE.happy, 0, 0, 1)
+      stamp(cells, ['#####', '.###.'], 7, 5, 1)
+      // Sparkles in the corners of the visor.
+      const twinkle = Math.floor(t / 180)
+      ;[
+        [0, 0],
+        [18, 0],
+        [0, 8],
+        [18, 8],
+        [9, 0],
+        [1, 4],
+        [17, 4],
+      ].forEach(([c, r], i) => {
+        if ((twinkle + i * 2) % 4 === 0) cells[r * COLS + c] = 0.9
+      })
+      break
+    }
+    case 'sleep': {
+      const breathe = 0.3 + 0.2 * (0.5 + 0.5 * Math.sin(t / 900))
+      eyes(cells, EYE.closed, 0, 0, 4, breathe)
+      break
+    }
+  }
+  return cells
+}
+
+// While Centrix speaks: a small equaliser mouth under the eyes, in the same LEDs.
+const MOUTH = [0.45, 0.75, 0.95, 1, 0.95, 0.75, 0.45]
+const MOUTH_COL = 6
+
+function mouth(cells: Cells, voice: number, t: number, still: boolean) {
+  for (let r = ROWS - 2; r < ROWS; r++) for (let c = MOUTH_COL - 1; c <= MOUTH_COL + MOUTH.length; c++) cells[r * COLS + c] = 0
+  MOUTH.forEach((shape, i) => {
+    const col = MOUTH_COL + i
+    if (still) {
+      if (i > 0 && i < MOUTH.length - 1) cells[(ROWS - 1) * COLS + col] = 0.8
+      return
+    }
+    const wobble = 0.62 + 0.38 * Math.sin(t / 70 + i * 1.9)
+    const height = Math.min(1, voice * 1.6) * shape * wobble
+    cells[(ROWS - 1) * COLS + col] = Math.min(1, 0.45 + height)
+    if (height > 0.36) cells[(ROWS - 2) * COLS + col] = Math.min(1, 0.25 + height)
+  })
+}
+
+// ---------------------------------------------------------------- pose: hands and props
+
 type Point = [number, number]
 
-const INK = 'var(--color-ink)'
-const FACE = 'var(--color-ink-deep)' // the mouth: the darkest ink, so it holds on the blue
-const BRAND = 'var(--brand)'
-const BRAND_STRONG = 'var(--brand-strong)'
-const BRAND_BRIGHT = 'var(--brand-bright)'
-const BRAND_HOVER = 'var(--brand-hover)'
-
-// The body under the peaks, and one peak (the left; the right is its mirror).
-const BODY = 'M32 96 C32 76 33 64 37 56 C46 51 64 52.5 80 52.5 C96 52.5 114 51 123 56 C127 64 128 76 128 96 C128 124 112 137 80 137 C48 137 32 124 32 96 Z'
-const PEAK = 'M34 68 C34 48 42 32 55 32 C67 32 73 46 76 66 Z'
-
-// Where the two hands rest per mood: [left, right], in SVG units.
 const HANDS: Record<CentrixMood, [Point, Point]> = {
-  idle: [[26, 104], [134, 104]],
-  listen: [[30, 78], [134, 106]],
-  search: [[28, 106], [126, 84]],
-  read: [[50, 126], [110, 126]],
-  think: [[28, 108], [118, 116]],
-  count: [[52, 128], [112, 122]],
-  write: [[30, 108], [116, 122]],
-  happy: [[24, 92], [136, 92]],
-  celebrate: [[22, 58], [138, 58]],
-  sleep: [[34, 118], [126, 118]],
+  idle: [
+    [25, 104],
+    [135, 104],
+  ],
+  listen: [
+    [25, 106],
+    [139, 64],
+  ],
+  search: [
+    [25, 106],
+    [124, 112],
+  ],
+  read: [
+    [50, 126],
+    [110, 122],
+  ],
+  think: [
+    [25, 106],
+    [106, 118],
+  ],
+  count: [
+    [55, 130],
+    [103, 114],
+  ],
+  write: [
+    [40, 128],
+    [104, 116],
+  ],
+  happy: [
+    [21, 94],
+    [139, 94],
+  ],
+  celebrate: [
+    [19, 54],
+    [141, 54],
+  ],
+  sleep: [
+    [34, 120],
+    [126, 120],
+  ],
 }
 
-function lookOffset(look: CentrixLook | undefined): Point {
+const WORKING: CentrixMood[] = ['search', 'read', 'think', 'count', 'write']
+const FAST: CentrixMood[] = ['count', 'search', 'think', 'celebrate']
+
+function lookOffset(look: CentrixLook | undefined): [number, number] {
   if (!look || look === 'center' || look === 'follow') return [0, 0]
-  if (look === 'left') return [-1, 0]
-  if (look === 'right') return [1, 0]
+  if (look === 'left') return [-2, 0]
+  if (look === 'right') return [2, 0]
   if (look === 'up') return [0, -1]
   if (look === 'down') return [0, 1]
-  return [Math.max(-1, Math.min(1, look.x)), Math.max(-1, Math.min(1, look.y))]
+  const clamp = (v: number) => Math.max(-1, Math.min(1, v))
+  return [Math.round(clamp(look.x) * 2), Math.round(clamp(look.y))]
 }
 
-/** The eyes turn towards the pointer. Off while the visitor prefers reduced motion. */
-function useFollow(enabled: boolean, ref: React.RefObject<SVGSVGElement | null>): Point {
-  const [at, setAt] = useState<Point>([0, 0])
+function prefersStill(): boolean {
+  return typeof window !== 'undefined' && (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false)
+}
+
+/** Milliseconds since mount, ticking only while there is something to animate. */
+function useTicker(interval: number): number {
+  const [t, setT] = useState(0)
   useEffect(() => {
-    if (!enabled || typeof window === 'undefined') return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let frame = 0
-    const move = (event: PointerEvent) => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
+    if (prefersStill()) return
+    const start = performance.now()
+    const timer = window.setInterval(() => setT(performance.now() - start), interval)
+    return () => window.clearInterval(timer)
+  }, [interval])
+  return t
+}
+
+/** Where the pointer is, relative to the element, in whole LED steps. */
+function useFollow(enabled: boolean, ref: React.RefObject<SVGSVGElement | null>): [number, number] {
+  const [at, setAt] = useState<[number, number]>([0, 0])
+  useEffect(() => {
+    if (!enabled || prefersStill()) return
+    let frameId = 0
+    const onMove = (event: PointerEvent) => {
+      cancelAnimationFrame(frameId)
+      frameId = requestAnimationFrame(() => {
         const box = ref.current?.getBoundingClientRect()
         if (!box) return
-        const dx = (event.clientX - (box.left + box.width / 2)) / 260
-        const dy = (event.clientY - (box.top + box.height / 2)) / 260
-        setAt([Math.max(-1, Math.min(1, dx)), Math.max(-1, Math.min(1, dy))])
+        const vx = event.clientX - (box.left + box.width / 2)
+        const vy = event.clientY - (box.top + box.height * 0.42)
+        const step = (v: number, near: number, far: number) =>
+          Math.abs(v) < near ? 0 : Math.sign(v) * (Math.abs(v) < far ? 1 : 2)
+        const next: [number, number] = [step(vx, box.width * 0.35, box.width * 1.6), Math.max(-1, Math.min(1, step(vy, box.height * 0.4, 1e9)))]
+        setAt((prev) => (prev[0] === next[0] && prev[1] === next[1] ? prev : next))
       })
     }
-    window.addEventListener('pointermove', move, { passive: true })
+    window.addEventListener('pointermove', onMove, { passive: true })
     return () => {
-      window.removeEventListener('pointermove', move)
-      cancelAnimationFrame(frame)
+      cancelAnimationFrame(frameId)
+      window.removeEventListener('pointermove', onMove)
     }
   }, [enabled, ref])
   return at
 }
 
-function Eye({ x, mood, look }: { x: number; mood: CentrixMood; look: Point }) {
-  if (mood === 'happy' || mood === 'celebrate') {
-    return <path d={`M${x - 9} 90 Q${x} 75 ${x + 9} 90`} fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" />
-  }
-  if (mood === 'sleep') {
-    return <path d={`M${x - 8} 86 Q${x} 93 ${x + 8} 86`} fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" />
-  }
-  const tall = mood === 'listen' ? 13 : mood === 'read' || mood === 'write' || mood === 'count' ? 10 : 11.5
+function Hand({ at, fill, side, className }: { at: Point; fill: string; side: 'l' | 'r'; className?: string }) {
   return (
-    <g className="centrix-eye">
-      <ellipse cx={x} cy="86" rx="10" ry={tall} fill="#fff" />
-      {/* The pupil turns towards what Centrix looks at. */}
-      <g className="centrix-move" style={{ transform: `translate(${look[0] * 3.4}px, ${look[1] * 3.6}px)` }}>
-        <circle cx={x} cy="87" r="5.8" fill={INK} />
-        <circle cx={x - 2} cy="84.6" r="2" fill="#fff" />
+    <g className="pal-move" style={{ transform: `translate(${at[0]}px, ${at[1]}px)` }}>
+      <g className={cn(side === 'l' ? 'pal-hand-l' : 'pal-hand-r', className)}>
+        <circle r="10" fill={fill} />
+        <circle r="10" fill="none" stroke="#7a3300" strokeOpacity="0.22" strokeWidth="1" />
+        <ellipse cx="-3" cy="-4" rx="4" ry="2.6" fill="#fff" opacity="0.4" />
       </g>
     </g>
   )
 }
 
-function Mouth({ mood, voice }: { mood: CentrixMood; voice?: number }) {
-  if (voice !== undefined && voice > 0) {
-    return <ellipse cx="80" cy="106" rx="6.5" ry={2 + Math.min(1, voice) * 6} fill={FACE} />
+/** The prop for the mood, drawn under the hands so the hands seem to hold it. */
+function Prop({ mood, ids }: { mood: CentrixMood; ids: { glass: string } }) {
+  switch (mood) {
+    case 'search':
+      return (
+        <g className="pal-pop">
+          <g className="pal-lens">
+            <line x1="124" y1="112" x2="134" y2="96" stroke="#0d1b2a" strokeWidth="5" strokeLinecap="round" />
+            <circle cx="140" cy="84" r="14" fill={`url(#${ids.glass})`} stroke="#0d1b2a" strokeWidth="3.5" />
+            <path d="M131 79 a10 10 0 0 1 8 -5" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" opacity="0.9" />
+          </g>
+        </g>
+      )
+    case 'read':
+      return (
+        <g className="pal-pop">
+          <g transform="rotate(-5 80 116)">
+            <rect x="50" y="94" width="60" height="44" rx="5" fill="#fff" stroke="#dde3ea" />
+            <rect x="57" y="101" width="26" height="3.4" rx="1.7" fill="#0d1b2a" />
+            {[109, 115, 121, 127].map((y, i) => (
+              <rect key={y} x="57" y={y} width={i === 3 ? 30 : 46} height="2.6" rx="1.3" fill="#c9d2dc" />
+            ))}
+            <rect className="pal-readline" x="55" y="107.6" width="50" height="5.4" rx="2.7" fill="#ff8a1f" opacity="0.28" />
+          </g>
+        </g>
+      )
+    case 'count':
+      return (
+        <g className="pal-pop">
+          <rect x="57" y="96" width="46" height="44" rx="7" fill="#0d1b2a" />
+          <rect x="62" y="101" width="36" height="10" rx="2.5" fill="#3e200c" />
+          <text x="96" y="109" textAnchor="end" fontSize="7.5" fontFamily="JetBrains Mono Variable, monospace" fill="#ffbd70">
+            16.4
+          </text>
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2].map((c) => (
+              <rect
+                key={`${r}${c}`}
+                x={63 + c * 12}
+                y={115 + r * 8}
+                width="9"
+                height="5.5"
+                rx="1.8"
+                fill={r === 2 && c === 2 ? '#ff8a1f' : '#2a3d52'}
+                className={r === 1 && c === 2 ? 'pal-key' : undefined}
+              />
+            )),
+          )}
+        </g>
+      )
+    case 'write':
+      return (
+        <g className="pal-pop">
+          <g transform="rotate(-7 66 116)">
+            <rect x="40" y="96" width="52" height="40" rx="5" fill="#fff" stroke="#dde3ea" />
+            <rect x="46" y="102" width="22" height="3.2" rx="1.6" fill="#0d1b2a" />
+            <rect x="46" y="109" width="38" height="2.4" rx="1.2" fill="#c9d2dc" />
+            <path
+              className="pal-scribble"
+              d="M46 120 q4 -5 8 0 t8 0 t8 0 t8 0 M46 128 q4 -5 8 0 t8 0 t6 0"
+              fill="none"
+              stroke="#7c5cff"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </g>
+        </g>
+      )
+    default:
+      return null
   }
-  if (mood === 'happy' || mood === 'celebrate') {
-    return <path d="M70 102 Q80 117 90 102 Z" fill={FACE} stroke={FACE} strokeWidth="2" strokeLinejoin="round" />
-  }
-  if (mood === 'sleep' || mood === 'listen') return <circle cx="80" cy="106" r="3.2" fill={FACE} />
-  if (mood === 'think') return <path d="M75 106 H86" stroke={FACE} strokeWidth="3.6" strokeLinecap="round" />
-  return <path d="M73 103 Q80 110 87 103" fill="none" stroke={FACE} strokeWidth="3.6" strokeLinecap="round" />
 }
 
-function Hand({ at, side, className }: { at: Point; side: 'l' | 'r'; className?: string }) {
+/** The pen sits over the hand that holds it. */
+function Pen() {
   return (
-    <g className="centrix-move" style={{ transform: `translate(${at[0]}px, ${at[1]}px)` }}>
-      <g className={cn(side === 'l' ? 'centrix-hand-l' : 'centrix-hand-r', className)}>
-        <circle r="9.5" fill={BRAND_BRIGHT} stroke={BRAND_STRONG} strokeOpacity="0.6" strokeWidth="1.5" />
-        <circle cx="-2.5" cy="-3" r="3" fill="#fff" opacity="0.55" />
-      </g>
-    </g>
-  )
-}
-
-/** What Centrix holds or shows for a mood. Drawn over the body, under the hands. */
-function Prop({ mood }: { mood: CentrixMood }) {
-  if (mood === 'search') {
-    return (
-      <g className="centrix-lens">
-        <line x1="136" y1="78" x2="147" y2="92" stroke={INK} strokeWidth="5" strokeLinecap="round" />
-        <circle cx="126" cy="64" r="15" fill="#fff" fillOpacity="0.55" stroke={INK} strokeWidth="4.5" />
-        <path d="M117 60 Q121 53 128 53" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-      </g>
-    )
-  }
-  if (mood === 'read') {
-    return (
-      <g>
-        <rect x="54" y="112" width="52" height="40" rx="6" fill="#fff" stroke="var(--color-line)" strokeWidth="1.5" />
-        <rect className="centrix-readline" x="60" y="119" width="40" height="6" rx="3" fill="var(--color-violet)" opacity="0.28" />
-        {[122, 130, 138, 146].map((y, i) => (
-          <line key={y} x1="61" x2={i === 3 ? 84 : 99} y1={y} y2={y} stroke={INK} strokeOpacity="0.5" strokeWidth="2.4" strokeLinecap="round" />
-        ))}
-      </g>
-    )
-  }
-  if (mood === 'think') {
-    return (
-      <g fill="var(--color-violet)">
-        <circle className="centrix-ping" cx="122" cy="44" r="4" />
-        <circle className="centrix-ping" cx="133" cy="31" r="5.5" style={{ animationDelay: '0.25s' }} />
-        <circle className="centrix-ping" cx="146" cy="15" r="7" style={{ animationDelay: '0.5s' }} />
-      </g>
-    )
-  }
-  if (mood === 'count') {
-    return (
-      <g>
-        <rect x="56" y="110" width="48" height="44" rx="7" fill={INK} />
-        <rect x="61" y="115" width="38" height="11" rx="3" fill={BRAND_BRIGHT} />
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <rect
-            key={i}
-            className={i === 1 || i === 3 ? 'centrix-key' : undefined}
-            style={i === 3 ? { animationDelay: '0.5s' } : undefined}
-            x={62 + (i % 3) * 13}
-            y={131 + Math.floor(i / 3) * 10}
-            width="10"
-            height="7"
-            rx="2"
-            fill="#fff"
-            opacity="0.85"
-          />
-        ))}
-      </g>
-    )
-  }
-  if (mood === 'write') {
-    return (
-      <g>
-        <rect x="60" y="118" width="46" height="34" rx="6" fill="#fff" stroke="var(--color-line)" strokeWidth="1.5" />
-        <path
-          className="centrix-scribble"
-          d="M66 130 q5 -7 10 0 t10 0 t10 0 M66 142 q5 -7 10 0 t10 0"
-          fill="none"
-          stroke="var(--color-violet)"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          pathLength="100"
-        />
-        <g className="centrix-pen">
-          <path d="M102 132 L124 108 L130 114 L108 138 Z" fill={INK} />
-          <path d="M102 132 L108 138 L100 141 Z" fill="var(--color-gold)" />
+    <g className="pal-pop">
+      <g className="pal-pen">
+        <g transform="translate(104 116) rotate(38)">
+          <rect x="-3.2" y="-22" width="6.4" height="24" rx="3" fill="#0d1b2a" />
+          <rect x="-3.2" y="-22" width="6.4" height="6" rx="3" fill="#ff8a1f" />
+          <path d="M-3.2 2 L0 8 L3.2 2 Z" fill="#0d1b2a" />
         </g>
       </g>
-    )
-  }
-  if (mood === 'listen') {
-    return (
-      <g fill="none" stroke="var(--color-violet)" strokeWidth="3.5" strokeLinecap="round">
-        <path className="centrix-ping" d="M22 66 Q16 78 22 90" />
-        <path className="centrix-ping" d="M13 58 Q3 78 13 98" style={{ animationDelay: '0.3s' }} />
-      </g>
-    )
-  }
-  if (mood === 'happy') {
-    return (
-      <g fill="var(--color-gold)">
-        <path className="centrix-pop" d="M136 44 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" />
-        <path className="centrix-pop" d="M24 50 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" style={{ animationDelay: '0.15s' }} />
-      </g>
-    )
-  }
-  if (mood === 'celebrate') {
-    const bits: [number, number, string, number][] = [
-      [30, 26, 'var(--color-violet)', 0],
-      [52, 12, 'var(--color-gold)', 0.2],
-      [80, 6, 'var(--color-teal)', 0.45],
-      [108, 12, 'var(--color-rose)', 0.1],
-      [132, 26, 'var(--color-violet)', 0.35],
-      [146, 46, 'var(--color-gold)', 0.55],
-      [14, 46, 'var(--color-teal)', 0.3],
-    ]
-    return (
-      <g>
-        {bits.map(([x, y, fill, delay], i) =>
-          i % 2 ? (
-            <circle key={i} className="centrix-confetti" cx={x} cy={y} r="3.4" fill={fill} style={{ animationDelay: `${delay}s` }} />
-          ) : (
-            <rect key={i} className="centrix-confetti" x={x - 3} y={y - 3} width="6.5" height="6.5" rx="1.5" fill={fill} style={{ animationDelay: `${delay}s` }} />
-          ),
-        )}
-      </g>
-    )
-  }
-  if (mood === 'sleep') {
-    return (
-      <g fill="var(--color-quiet)" fontFamily="var(--font-display)" fontWeight="700">
-        <text className="centrix-z" x="118" y="46" fontSize="15">z</text>
-        <text className="centrix-z centrix-z2" x="131" y="29" fontSize="20">z</text>
-      </g>
-    )
-  }
-  return null
+    </g>
+  )
 }
 
 /**
@@ -266,76 +409,193 @@ export function Centrix({
   look?: CentrixLook
   className?: string
   label?: string
-  /** While Centrix speaks: the voice level, 0..1. Above 0 the mouth opens with it. */
+  /** While Centrix speaks: the voice level, 0..1. Above 0 the visor shows an LED mouth. */
   voice?: number
 }) {
   const raw = useId()
   const id = raw.replace(/[^a-zA-Z0-9_-]/g, '')
-  const ids = { body: `mb${id}`, light: `ml${id}` }
+  const ids = {
+    body: `cb${id}`,
+    shade: `cs${id}`,
+    visor: `cv${id}`,
+    glow: `cg${id}`,
+    hand: `ch${id}`,
+    glass: `cl${id}`,
+  }
   const svg = useRef<SVGSVGElement>(null)
+  const [seed] = useState(() => Math.random())
+  const t = useTicker(FAST.includes(mood) ? 60 : 90)
   const follow = useFollow(look === 'follow', svg)
-  const busy = mood === 'read' || mood === 'write' || mood === 'count'
-  const gaze: Point = busy ? [0, 0.9] : mood === 'think' ? [0.7, -0.9] : mood === 'search' ? [0.9, -0.4] : look === 'follow' ? follow : lookOffset(look)
-  const [dx, dy] = gaze
+  const [dx, dy] = look === 'follow' ? follow : lookOffset(look)
+  const cells = frame(mood, t, dx, dy, seed)
+  if (voice !== undefined && voice > 0) mouth(cells, voice, t, prefersStill())
+  const working = WORKING.includes(mood)
   const [left, right] = HANDS[mood]
-  const hop = mood === 'happy' || mood === 'celebrate'
-  // The peaks: up when things go well, drooping asleep, one cocked while it listens or thinks.
-  const tilt: [number, number] = mood === 'sleep' ? [-24, 24] : hop ? [5, -5] : mood === 'listen' ? [-12, 0] : mood === 'think' ? [0, 10] : [0, 0]
+  const face = mood === 'read' || mood === 'write' || mood === 'count' ? [0, 1.6] : [dx * 1.3, dy * 1.4]
 
   return (
     <svg
       ref={svg}
-      viewBox="0 0 160 160"
+      // A little larger than its box (about an eighth): the drawing has air around it, and the
+      // box keeps its size, so nothing around the robot moves.
+      viewBox="9 9 142 142"
       width={size}
       height={size}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
       data-mood={mood}
-      className={cn('centrix shrink-0 overflow-visible select-none', className)}
+      className={cn('pal shrink-0 overflow-visible select-none', className)}
     >
       <defs>
-        {/* One gradient in drawing units, so the peaks and the body read as one shape. */}
-        <linearGradient id={ids.body} x1="0" y1="30" x2="0" y2="138" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor={BRAND_BRIGHT} />
-          <stop offset="0.55" stopColor={BRAND} />
-          <stop offset="1" stopColor={BRAND_HOVER} />
-        </linearGradient>
-        <radialGradient id={ids.light} cx="54" cy="52" r="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.5" />
-          <stop offset="0.62" stopColor="#fff" stopOpacity="0" />
+        <radialGradient id={ids.body} cx="34%" cy="24%" r="85%">
+          <stop offset="0" stopColor="#ffcf9f" />
+          <stop offset="0.42" stopColor="#ff9e4a" />
+          <stop offset="1" stopColor="#ee650a" />
         </radialGradient>
+        <linearGradient id={ids.shade} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.55" stopColor="#7a3300" stopOpacity="0" />
+          <stop offset="1" stopColor="#7a3300" stopOpacity="0.28" />
+        </linearGradient>
+        <radialGradient id={ids.hand} cx="35%" cy="30%" r="80%">
+          <stop offset="0" stopColor="#ffc68a" />
+          <stop offset="1" stopColor="#ff7d15" />
+        </radialGradient>
+        <linearGradient id={ids.visor} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1d3248" />
+          <stop offset="1" stopColor="#060f19" />
+        </linearGradient>
+        <radialGradient id={ids.glass} cx="40%" cy="35%" r="70%">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#ffe7cd" stopOpacity="0.55" />
+        </radialGradient>
+        <filter id={ids.glow} x="-20%" y="-40%" width="140%" height="180%">
+          <feGaussianBlur stdDeviation="1.25" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
 
-      <ellipse className="centrix-shadow" cx="80" cy="150" rx="30" ry="4.5" fill="#0d1b2a" opacity="0.14" />
+      {/* The shadow on the ground breathes with the float. */}
+      <ellipse
+        className={cn('pal-shadow', mood === 'sleep' && 'pal-slow')}
+        cx="80"
+        cy="143"
+        rx="27"
+        ry="4"
+        fill="#0d1b2a"
+        opacity="0.13"
+      />
 
-      <g className={hop ? 'centrix-hop' : mood === 'sleep' ? 'centrix-slow' : 'centrix-float'}>
-        {/* The two peaks, behind the body so they can tilt. */}
-        <g className="centrix-peak" style={{ transform: `rotate(${tilt[0]}deg)` }}>
-          <path d={PEAK} fill={`url(#${ids.body})`} />
-          <path d={PEAK} fill={`url(#${ids.light})`} />
+      <g className={cn('pal-float', mood === 'sleep' && 'pal-slow', mood === 'celebrate' && 'pal-hop')}>
+        <g className="pal-move" style={{ transform: `translate(0px, ${mood === 'sleep' ? 5 : 0}px)` }}>
+          {/* Antenna: violet and pulsing while Centrix works. */}
+          <path d="M86 31 Q 90 20 98 15" fill="none" stroke="#ee650a" strokeWidth="3.2" strokeLinecap="round" />
+          {working && <circle className="pal-ping" cx="99" cy="14" r="5" fill="none" stroke="#7c5cff" strokeWidth="1.6" />}
+          <circle
+            cx="99"
+            cy="14"
+            r="5"
+            fill={working ? '#7c5cff' : mood === 'sleep' ? '#e2ae83' : '#ffbd70'}
+            stroke={working ? '#5b3fe0' : '#ee650a'}
+            strokeWidth="1.4"
+            style={{ transition: 'fill .3s' }}
+          />
+
+          {/* Ear pods. */}
+          <rect x="22" y="58" width="12" height="24" rx="6" fill="#ee650a" />
+          <rect x="126" y="58" width="12" height="24" rx="6" fill="#ee650a" />
+          <rect x="24.5" y="64" width="3" height="12" rx="1.5" fill="#ffbd70" opacity={mood === 'sleep' ? 0.25 : 0.7} />
+          <rect x="132.5" y="64" width="3" height="12" rx="1.5" fill="#ffbd70" opacity={mood === 'sleep' ? 0.25 : 0.7} />
+
+          {/* Body. */}
+          <path
+            d="M80 28 C 114 28 131 45 131 76 C 131 108 112 126 80 126 C 48 126 29 108 29 76 C 29 45 46 28 80 28 Z"
+            fill={`url(#${ids.body})`}
+          />
+          <path
+            d="M80 28 C 114 28 131 45 131 76 C 131 108 112 126 80 126 C 48 126 29 108 29 76 C 29 45 46 28 80 28 Z"
+            fill={`url(#${ids.shade})`}
+          />
+          <ellipse cx="57" cy="41" rx="13" ry="6" fill="#fff" opacity="0.42" transform="rotate(-24 57 41)" />
+          <ellipse cx="80" cy="112" rx="24" ry="5" fill="#fff" opacity="0.1" />
+
+          {/* Visor and its LEDs; the face leans a little towards where Centrix looks. */}
+          <g className="pal-move" style={{ transform: `translate(${face[0]}px, ${face[1]}px)` }}>
+            <rect x="39" y="49" width="82" height="42" rx="21" fill={`url(#${ids.visor})`} />
+            <rect x="39.75" y="49.75" width="80.5" height="40.5" rx="20.25" fill="none" stroke="#ffc07f" strokeOpacity="0.28" strokeWidth="1.5" />
+            <g filter={`url(#${ids.glow})`}>
+              {Array.from(cells, (level, i) => {
+                const c = i % COLS
+                const r = Math.floor(i / COLS)
+                return (
+                  <circle
+                    key={i}
+                    cx={GX + c * PITCH}
+                    cy={GY + r * PITCH}
+                    r={level > 0 ? 1.35 : 0.95}
+                    fill={level > 0 ? '#ffbd70' : '#ffffff'}
+                    opacity={level > 0 ? level : 0.08}
+                  />
+                )
+              })}
+            </g>
+            <path d="M50 55 Q 62 51 76 51.5" fill="none" stroke="#fff" strokeOpacity="0.22" strokeWidth="2.4" strokeLinecap="round" />
+          </g>
         </g>
-        <g transform="translate(160 0) scale(-1 1)">
-          <path className="centrix-peak" d={PEAK} fill={`url(#${ids.body})`} style={{ transform: `rotate(${-tilt[1]}deg)` }} />
-        </g>
 
-        {/* The body, lit softly from the upper left. */}
-        <path d={BODY} fill={`url(#${ids.body})`} />
-        <path d={BODY} fill={`url(#${ids.light})`} />
-
-        {/* The face leans a little towards what Centrix looks at; the pupils go further. */}
-        <g className="centrix-move" style={{ transform: `translate(${dx * 2}px, ${dy * 1.6}px)` }}>
-          <ellipse cx="47" cy="103" rx="7" ry="5" fill="#ff9ec4" opacity="0.7" />
-          <ellipse cx="113" cy="103" rx="7" ry="5" fill="#ff9ec4" opacity="0.7" />
-          <Eye x={62} mood={mood} look={gaze} />
-          <Eye x={98} mood={mood} look={gaze} />
-          <Mouth mood={mood} voice={voice} />
-        </g>
-
-        <Prop mood={mood} />
-        <Hand at={left} side="l" className={mood === 'celebrate' ? 'centrix-wave-l' : mood === 'count' ? 'centrix-tap' : undefined} />
-        <Hand at={right} side="r" className={mood === 'celebrate' ? 'centrix-wave-r' : mood === 'count' ? 'centrix-tap' : undefined} />
+        <Prop mood={mood} ids={ids} />
+        <Hand at={left} fill={`url(#${ids.hand})`} side="l" className={mood === 'celebrate' ? 'pal-wave-l' : undefined} />
+        <Hand
+          at={right}
+          fill={`url(#${ids.hand})`}
+          side="r"
+          className={cn(
+            mood === 'celebrate' && 'pal-wave-r',
+            mood === 'count' && 'pal-tap',
+            mood === 'write' && 'pal-pen',
+            mood === 'search' && 'pal-lens',
+          )}
+        />
+        {mood === 'write' && <Pen />}
       </g>
+
+      {mood === 'sleep' && (
+        <g fill="#5a6878" fontFamily="Geologica Variable, system-ui, sans-serif" fontWeight="700">
+          <text className="pal-z" x="114" y="36" fontSize="19">
+            z
+          </text>
+          <text className="pal-z pal-z2" x="130" y="20" fontSize="13">
+            z
+          </text>
+        </g>
+      )}
+      {mood === 'celebrate' && (
+        <g>
+          {[
+            [30, 30, '#7c5cff', 0],
+            [128, 24, '#2e90fa', 1],
+            [14, 82, '#e2b203', 2],
+            [148, 88, '#ff8a1f', 3],
+            [50, 12, '#ff8a1f', 4],
+            [112, 8, '#e2b203', 5],
+          ].map(([x, y, color, i]) => (
+            <rect
+              key={i as number}
+              className="pal-confetti"
+              style={{ animationDelay: `${(i as number) * -0.37}s`, transformOrigin: `${x}px ${y}px` }}
+              x={(x as number) - 2.5}
+              y={(y as number) - 1.4}
+              width="5"
+              height="2.8"
+              rx="1"
+              fill={color as string}
+            />
+          ))}
+        </g>
+      )}
     </svg>
   )
 }
