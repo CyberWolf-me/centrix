@@ -8,6 +8,7 @@ from sqlalchemy import select
 
 from app import db as database
 from app.agent import compat, review, review_replay, runs
+from app.api.money import PERSONAS
 from app.config import get_settings
 from app.db import Business, Event
 from app.money import personas, rules
@@ -259,7 +260,9 @@ def test_the_shipped_recordings_fit_the_sample_personas_and_their_words_still_pa
     get_settings.cache_clear()
     found = review_replay.recordings()
     assert {path.stem for path, _ in found} == {
-        f"{persona}-{lang}" for persona in ("sardor", "shirin") for lang in ("uz", "ru", "en")
+        f"{persona}-{lang}"
+        for persona in ("sardor", "shirin", "aziza")
+        for lang in ("uz", "ru", "en")
     }
     for path, recording in found:
         meta = recording["meta"]
@@ -267,7 +270,7 @@ def test_the_shipped_recordings_fit_the_sample_personas_and_their_words_still_pa
         with database.session() as db:
             business = Business(
                 kind=meta["kind"],
-                business_type="personal" if meta["kind"] == "personal" else "confectionery",
+                business_type=PERSONAS[meta["persona"]][1],
                 language=meta["lang"],
             )
             db.add(business)

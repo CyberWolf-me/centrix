@@ -240,7 +240,9 @@ export default function Canvas() {
       const { run: latest } = await moneyApi.latestRun(id)
       if (!latest) await moneyApi.startRun(id, lang)
       await moneyApi.skipRun(id)
-      for (let i = 0; i < 40; i++) {
+      // A recorded review is over at once; a live one still has the model's work to do (up to
+      // a minute and a half), and the app must not open before its suggestions are in.
+      for (let i = 0; i < 300; i++) {
         const { run } = await moneyApi.latestRun(id)
         if (!run || run.status !== 'running') break
         await new Promise((resolve) => setTimeout(resolve, 400))

@@ -44,3 +44,13 @@ def offline_stats(no_statistics_network):
     for f in FIXTURES.glob("*.json"):
         (no_statistics_network / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
     return no_statistics_network
+
+
+@pytest.fixture(autouse=True)
+def no_model_sorting(monkeypatch):
+    """An upload asks the model about rows the rules do not know: never from a test (the
+    developer's own keys in `.env` must not be spent, and the answer would not be the same
+    twice). A test of that step puts its own answer in place."""
+    from app.money import categories
+
+    monkeypatch.setattr(categories, "classify_with_model", lambda *args, **kwargs: [])

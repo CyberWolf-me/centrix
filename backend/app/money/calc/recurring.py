@@ -8,6 +8,7 @@ of all the payments to that counterparty (a shop visited twenty times is not a s
 
 from __future__ import annotations
 
+import re
 from collections import defaultdict
 from itertools import pairwise
 
@@ -101,6 +102,21 @@ def detect(txns) -> list[dict]:
     return sorted(found, key=lambda s: (s["direction"] != "in", -s["amount"], s["key"]))
 
 
+def service_name(counterparty: str, merchant) -> str:
+    """The service's own name, where a statement wraps it in the bank's words or capitals:
+    "Оплата услуг: YouTube Premium" is YouTube Premium, "NETFLIX.COM" is Netflix."""
+    text = f" {plain(counterparty)} "
+    found = max(
+        (plain(p) for p in merchant.patterns if f" {plain(p)} " in text), key=len, default=""
+    )
+    if not found or found == plain(merchant.name):
+        return merchant.name
+    said = re.search(
+        r"\W+".join(re.escape(word) for word in found.split()), counterparty, re.IGNORECASE
+    )
+    return said.group(0) if said else merchant.name
+
+
 def overlaps(recurring: list[dict], catalog: MerchantRules) -> list[dict]:
     """Groups of subscriptions that cover the same thing (music, video).
 
@@ -117,7 +133,7 @@ def overlaps(recurring: list[dict], catalog: MerchantRules) -> list[dict]:
             members[thing].append(
                 {
                     "key": item["key"],
-                    "counterparty": item["counterparty"],
+                    "counterparty": service_name(item["counterparty"], merchant),
                     "amount": item["amount"],
                     "covers": list(things),
                 }

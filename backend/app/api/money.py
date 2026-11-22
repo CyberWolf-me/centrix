@@ -204,6 +204,8 @@ def upload_statement(workspace_id: str, file: UploadFile, db: Db) -> dict:
     except ValueError as error:
         raise HTTPException(422, str(error)) from error
     result = ingest.store(db, business, rows, "statement")
+    # Shops and companies the rules do not know: the model names their category.
+    result["sorted_by_model"] = ingest.sort_unknown(db, business, normal(business.language))
     bank.sync_card(db, business)  # a workspace without a card gets one at the closing balance
     db.commit()
     return result

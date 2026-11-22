@@ -1,0 +1,352 @@
+{
+ "meta": {
+  "persona": "aziza",
+  "kind": "business",
+  "lang": "ru",
+  "fingerprint": "a991be04f26ac7a096faf7ad",
+  "recorded_on": "2026-11-22",
+  "seconds": 40.5
+ },
+ "timeline": [
+  {
+   "t": 0.0,
+   "do": "say",
+   "kind": "note",
+   "text": "Сначала проверю страницы NBU с депозитами для физлиц.",
+   "url": null
+  },
+  {
+   "t": 0.01,
+   "do": "say",
+   "kind": "read",
+   "text": "Читаю: nbu.uz",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "phase": "start",
+   "domain": "nbu.uz"
+  },
+  {
+   "t": 1.08,
+   "do": "say",
+   "kind": "read",
+   "text": "Прочитал: Вклад «Для всех»",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "phase": "done",
+   "domain": "nbu.uz",
+   "title": "Вклад «Для всех»",
+   "excerpt": "…78 148-00-10, 1344 Раздел 1. Основные условия вклада 1. Наименование вклада Для всех 2. Валюта вклада variable 3. Годовая процентная ставка по вкладу (в случае дифференцированной ставки или зависимости от способа оформления указывается отдельно) 1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9…",
+   "trusted": true
+  },
+  {
+   "t": 1.08,
+   "do": "say",
+   "kind": "read",
+   "text": "Читаю: nbu.uz",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/vozmozno-vse",
+   "phase": "start",
+   "domain": "nbu.uz"
+  },
+  {
+   "t": 2.15,
+   "do": "say",
+   "kind": "read",
+   "text": "Прочитал: Вклад «Возможно всё»",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/vozmozno-vse",
+   "phase": "done",
+   "domain": "nbu.uz",
+   "title": "Вклад «Возможно всё»",
+   "excerpt": "…и по другим вопросам, которые вам непонятны. В случае наличия жалоб вы можете направить своё обращение по телефону (998-78-148-00-10), по почтовому адресу (100084, Республика Узбекистан,Ташкент, проспект Амира Темура, 101) или на электронную почту (…@…). ДОСТОВЕРНОСТЬ И ПОДЛИННОСТЬ…",
+   "trusted": true
+  },
+  {
+   "t": 5.16,
+   "do": "say",
+   "kind": "note",
+   "text": "Записываю подходящие условия NBU: вклад с частичным снятием и короткие сроки.",
+   "url": null
+  },
+  {
+   "t": 5.19,
+   "do": "offer",
+   "offer": 0,
+   "quote": "3. Годовая процентная ставка по вкладу (в случае дифференцированной ставки или зависимости от способа оформления указывается отдельно) 15%"
+  },
+  {
+   "t": 5.22,
+   "do": "offer",
+   "offer": 1,
+   "quote": "Процентные ставки вклада по срокам 1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%"
+  },
+  {
+   "t": 5.23,
+   "do": "offer",
+   "offer": 2,
+   "quote": "Процентные ставки вклада по срокам 1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%"
+  },
+  {
+   "t": 6.34,
+   "do": "say",
+   "kind": "note",
+   "text": "Теперь посмотрю депозиты TBC Bank и Hamkorbank.",
+   "url": null
+  },
+  {
+   "t": 6.35,
+   "do": "say",
+   "kind": "read",
+   "text": "Читаю: tbcbank.uz",
+   "url": "https://tbcbank.uz/ru/product/depozity/",
+   "phase": "start",
+   "domain": "tbcbank.uz"
+  },
+  {
+   "t": 6.61,
+   "do": "say",
+   "kind": "read",
+   "text": "Прочитал: Вклады в Узбекистане — сумовые и валютные депозиты | TBCBANK.UZ",
+   "url": "https://tbcbank.uz/ru/product/depozity/",
+   "phase": "done",
+   "domain": "tbcbank.uz",
+   "title": "Вклады в Узбекистане — сумовые и валютные депозиты | TBCBANK.UZ",
+   "excerpt": "…условиями #### Срок #### Не ограничен #### Cтавка #### 13% #### Частичное снятие #### Без ограничений Открыть вкладПодробнее 17,2% годовых, если оставлять проценты Если вы откроете На срок И пополните его на Макс. 5,000,000,000 То в конце срока сумма вклада будет 104 345 076UZS* *Примерный расчёт…",
+   "trusted": true
+  },
+  {
+   "t": 6.61,
+   "do": "say",
+   "kind": "read",
+   "text": "Читаю: hamkorbank.uz",
+   "url": "https://hamkorbank.uz/physical/deposits/omad/",
+   "phase": "start",
+   "domain": "hamkorbank.uz"
+  },
+  {
+   "t": 6.98,
+   "do": "say",
+   "kind": "read",
+   "text": "Прочитал: Вклад Omad | Hamkorbank",
+   "url": "https://hamkorbank.uz/physical/deposits/omad/",
+   "phase": "done",
+   "domain": "hamkorbank.uz",
+   "title": "Вклад Omad | Hamkorbank",
+   "excerpt": "…онлайн или в офисе банка Подробнее от 100 000 сум Сумма вклада 16% Годовая процентная ставка 12 месяца Срок вклада ежемесячно Выплаты по вкладу ## Рассчитать вклад Сумма вклада 100 тыс сум250.1 млн сум500 млн сум Срок вклада 1 мес7 мес12 мес Ежемесячный доход 0 сум Сумма сбережений за срок вклада 0…",
+   "trusted": true
+  },
+  {
+   "t": 9.42,
+   "do": "say",
+   "kind": "note",
+   "text": "Записываю вклад Odat от TBC с частичным снятием и проверю Anorbank.",
+   "url": null
+  },
+  {
+   "t": 9.44,
+   "do": "offer",
+   "offer": 3,
+   "quote": "#### 13%"
+  },
+  {
+   "t": 9.45,
+   "do": "say",
+   "kind": "read",
+   "text": "Читаю: anorbank.uz",
+   "url": "https://anorbank.uz/deposit/milliy-har-kunlik/",
+   "phase": "start",
+   "domain": "anorbank.uz"
+  },
+  {
+   "t": 9.81,
+   "do": "say",
+   "kind": "read",
+   "text": "Прочитал: Milliy Har-Kunlik — ежедневный депозит, условия | ANORBANK | ANORBANK",
+   "url": "https://anorbank.uz/deposit/milliy-har-kunlik/",
+   "phase": "done",
+   "domain": "anorbank.uz",
+   "title": "Milliy Har-Kunlik — ежедневный депозит, условия | ANORBANK | ANORBANK",
+   "excerpt": "…рабочих дней с даты принятия решения о ликвидации (закрытии) банка. - с 1 января 2026 года — в течение 15 рабочих дней; - с 1 января 2027 года — в течение 7 рабочих дней. Вклад MILLIY HAR KUNLIK - Срок вклада 24 месяца - Процентная ставка 20% - Минимальная сумма вклада от 1 000 000 сум ### Ответы…",
+   "trusted": true
+  },
+  {
+   "t": 13.36,
+   "do": "say",
+   "kind": "note",
+   "text": "Записываю вклад Anorbank с частичным снятием — он тоже подходит для отложенной суммы.",
+   "url": null
+  },
+  {
+   "t": 13.38,
+   "do": "offer",
+   "offer": 4,
+   "quote": "Вклад MILLIY HAR KUNLIK - Срок вклада 24 месяца - Процентная ставка 20% - Минимальная сумма вклада от 1 000 000 сум"
+  },
+  {
+   "t": 15.46,
+   "do": "say",
+   "kind": "note",
+   "text": "Проверю ещё один вариант в ABB Davr Bank на случай более удобного свободного снятия.",
+   "url": null
+  },
+  {
+   "t": 15.46,
+   "do": "say",
+   "kind": "read",
+   "text": "Читаю: abbdavr-bank.uz",
+   "url": "https://abbdavr-bank.uz/ru/deposits/individual-reliable-savings",
+   "phase": "start",
+   "domain": "abbdavr-bank.uz"
+  },
+  {
+   "t": 16.11,
+   "do": "say",
+   "kind": "read",
+   "text": "Прочитал: НАДЁЖНЫЕ СБЕРЕЖЕНИЯ",
+   "url": "https://abbdavr-bank.uz/ru/deposits/individual-reliable-savings",
+   "phase": "done",
+   "domain": "abbdavr-bank.uz",
+   "title": "НАДЁЖНЫЕ СБЕРЕЖЕНИЯ",
+   "excerpt": "…ставка 17% годовых Периодичность выплат по вкладу Один раз в месяц Срок вклада Неограничен Возможность частичного вывода средств Возможно Тип вклада До востребования (бессрочный) Оформление вклада Через мобильного приложение Davr Mobile 2.0 Минимальная сумма 1 000 Дополнительные условия…",
+   "trusted": true
+  },
+  {
+   "t": 17.92,
+   "do": "say",
+   "kind": "note",
+   "text": "Записываю вклад «Надёжные сбережения» с возможностью частичного вывода.",
+   "url": null
+  },
+  {
+   "t": 17.93,
+   "do": "offer",
+   "offer": 5,
+   "quote": "Процентная ставка 17% годовых"
+  },
+  {
+   "t": 20.27,
+   "do": "say",
+   "kind": "note",
+   "text": "Нашёл достаточно вариантов: деньги под налоги можно держать на вкладах с частичным снятием — «Odat» в TBC (13%), «Возможно всё» в NBU (15%), «Milliy Har Kunlik» в Anorbank (20%) и «Надёжные сбережения» в ABB Davr (17%), а также на коротких сроках NBU «Для всех» (13% на 1 месяц, 15% на 3 месяца).",
+   "url": null
+  }
+ ],
+ "offers": [
+  {
+   "kind": "deposit",
+   "bank": "O'zbekiston Milliy banki (NBU)",
+   "name": "Возможно всё",
+   "rate": 15.0,
+   "term_months": 18,
+   "min_amount": 100000,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/vozmozno-vse",
+   "note": "3. Годовая процентная ставка по вкладу (в случае дифференцированной ставки или зависимости от способа оформления указывается отдельно) 15%",
+   "as_of": "2026-11-22"
+  },
+  {
+   "kind": "deposit",
+   "bank": "O'zbekiston Milliy banki (NBU)",
+   "name": "Для всех",
+   "rate": 13.0,
+   "term_months": 1,
+   "min_amount": 0,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "note": "Процентные ставки вклада по срокам 1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%",
+   "as_of": "2026-11-22"
+  },
+  {
+   "kind": "deposit",
+   "bank": "O'zbekiston Milliy banki (NBU)",
+   "name": "Для всех",
+   "rate": 15.0,
+   "term_months": 3,
+   "min_amount": 0,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "note": "Процентные ставки вклада по срокам 1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%",
+   "as_of": "2026-11-22"
+  },
+  {
+   "kind": "deposit",
+   "bank": "TBC Bank Uzbekistan",
+   "name": "Odat",
+   "rate": 13.0,
+   "term_months": null,
+   "min_amount": 1000,
+   "max_amount": null,
+   "flexible": true,
+   "capitalised": false,
+   "url": "https://tbcbank.uz/ru/product/depozity/",
+   "note": "#### 13%",
+   "as_of": "2026-11-22"
+  },
+  {
+   "kind": "deposit",
+   "bank": "Anorbank",
+   "name": "MILLIY HAR KUNLIK",
+   "rate": 20.0,
+   "term_months": 24,
+   "min_amount": 1000000,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://anorbank.uz/deposit/milliy-har-kunlik/",
+   "note": "Вклад MILLIY HAR KUNLIK - Срок вклада 24 месяца - Процентная ставка 20% - Минимальная сумма вклада от 1 000 000 сум",
+   "as_of": "2026-11-22"
+  },
+  {
+   "kind": "deposit",
+   "bank": "ABB Davr Bank",
+   "name": "Надёжные сбережения",
+   "rate": 17.0,
+   "term_months": null,
+   "min_amount": 1000,
+   "max_amount": null,
+   "flexible": true,
+   "capitalised": false,
+   "url": "https://abbdavr-bank.uz/ru/deposits/individual-reliable-savings",
+   "note": "Процентная ставка 17% годовых",
+   "as_of": "2026-11-22"
+  }
+ ],
+ "words": [
+  {
+   "kind": "overdue_receivable",
+   "match": "{\"params\": {\"obligation_id\": [\"Kamola Usmonova\", 800000]}, \"type\": \"send_reminder\"}",
+   "title": "Напомнить Kamola Usmonova об оплате 800 000 сум",
+   "analysis": "Kamola Usmonova должна была заплатить вам 800 000 сум за ноябрьские занятия. Срок был 10.11.2026, с тех пор прошло 10 дн.",
+   "understanding": "Это ваши деньги за уже проведённые уроки: пока они не пришли, материалы и свои обычные расходы вы закрываете из своего. Одна ученица — не повод для неловкости, а просто незакрытый счёт.",
+   "decision": "Отправляем сегодня вежливое напоминание со счётом, суммой и сроком — так деньги возвращаются к вам без ссоры.",
+   "risks": [
+    "Напоминание может задеть отношения, поэтому текст вежливый и точный, без упрёков."
+   ]
+  },
+  {
+   "kind": "tax_setaside",
+   "match": "{\"params\": {\"monthly\": 83000, \"percent\": 1.0, \"pot\": \"На налоги\"}, \"type\": \"set_setaside\"}",
+   "title": "Откладывать 1% с каждого поступления на налог — около 83 000 сум в месяц",
+   "analysis": "Ваша выручка в среднем 8 300 000 сум в месяц. Как самозанятый вы платите 1% с оборота — около 83 000 сум в месяц, плюс 440 000 сум социального налога каждый месяц.",
+   "understanding": "Налог платится позже, а деньги приходят сегодня и сразу уходят на материалы и текущие дела. То, что лежит отдельно, не тратится.",
+   "decision": "Переводим 1% с каждого поступления в отдельную копилку «На налоги»: к сроку деньги на налог уже лежат.",
+   "risks": [
+    "Ставка 1% на 2026 год взята из профессионального издания и ещё не подтверждена официальным источником — проверьте перед отчётом.",
+    "На карте будет примерно на 83 000 сум в месяц меньше свободных денег."
+   ]
+  },
+  {
+   "kind": "report_pack",
+   "match": "{\"params\": {\"kind\": \"turnover\", \"year\": 2026}, \"type\": \"prepare_declaration\"}",
+   "title": "Подготовить данные для отчёта по налогу с оборота за 01.09.2026–20.11.2026",
+   "analysis": "С 01.09.2026 по 20.11.2026 у вас 25 поступлений на 21 700 000 сум. Расходы тоже разложены по видам.",
+   "understanding": "Для отчёта нужна выручка по месяцам, а у вас 100% строк разложены автоматически — сводить вручную не придётся. Это экономит вам вечер, который можно отдать ученикам.",
+   "decision": "Собираем пакет: выручка по месяцам, итог и предварительный налог 217 000 сум — вам останется проверить и подать.",
+   "risks": [
+    "Наличные продажи, названные голосом, учтены; нигде не записанной наличности здесь нет."
+   ]
+  }
+ ]
+}

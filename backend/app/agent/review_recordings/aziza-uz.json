@@ -1,0 +1,325 @@
+{
+ "meta": {
+  "persona": "aziza",
+  "kind": "business",
+  "lang": "uz",
+  "fingerprint": "a991be04f26ac7a096faf7ad",
+  "recorded_on": "2026-11-22",
+  "seconds": 42.2
+ },
+ "timeline": [
+  {
+   "t": 0.0,
+   "do": "say",
+   "kind": "note",
+   "text": "Milliy bankning ikki omonat sahifasini ochib, foiz stavkalari va muddatlarini ko'raman.",
+   "url": null
+  },
+  {
+   "t": 0.0,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qiyapman: nbu.uz",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "phase": "start",
+   "domain": "nbu.uz"
+  },
+  {
+   "t": 1.13,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qidim: Вклад «Для всех»",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "phase": "done",
+   "domain": "nbu.uz",
+   "title": "Вклад «Для всех»",
+   "excerpt": "…78 148-00-10, 1344 Раздел 1. Основные условия вклада 1. Наименование вклада Для всех 2. Валюта вклада variable 3. Годовая процентная ставка по вкладу (в случае дифференцированной ставки или зависимости от способа оформления указывается отдельно) 1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9…",
+   "trusted": true
+  },
+  {
+   "t": 1.14,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qiyapman: nbu.uz",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/vozmozno-vse",
+   "phase": "start",
+   "domain": "nbu.uz"
+  },
+  {
+   "t": 4.51,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qidim: Вклад «Возможно всё»",
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/vozmozno-vse",
+   "phase": "done",
+   "domain": "nbu.uz",
+   "title": "Вклад «Возможно всё»",
+   "excerpt": "…и по другим вопросам, которые вам непонятны. В случае наличия жалоб вы можете направить своё обращение по телефону (998-78-148-00-10), по почтовому адресу (100084, Республика Узбекистан,Ташкент, проспект Амира Темура, 101) или на электронную почту (…@…). ДОСТОВЕРНОСТЬ И ПОДЛИННОСТЬ…",
+   "trusted": true
+  },
+  {
+   "t": 7.6,
+   "do": "say",
+   "kind": "note",
+   "text": "NBU omonatlarini yozib, keyin boshqa banklarning sahifalarini ochaman.",
+   "url": null
+  },
+  {
+   "t": 7.63,
+   "do": "offer",
+   "offer": 0,
+   "quote": "Процентная ставка при открытии в приложении Milliy 15%"
+  },
+  {
+   "t": 7.65,
+   "do": "offer",
+   "offer": 1,
+   "quote": "1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%"
+  },
+  {
+   "t": 10.84,
+   "do": "say",
+   "kind": "note",
+   "text": "TBC bank va Hamkorbank omonat sahifalarini o'qiyman.",
+   "url": null
+  },
+  {
+   "t": 10.84,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qiyapman: tbcbank.uz",
+   "url": "https://tbcbank.uz/uz/product/depozity/",
+   "phase": "start",
+   "domain": "tbcbank.uz"
+  },
+  {
+   "t": 11.25,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qidim: Omonat — so'm va valyuta depozitlari | TBCBANK.UZ",
+   "url": "https://tbcbank.uz/product/depozity/",
+   "phase": "done",
+   "domain": "tbcbank.uz",
+   "title": "Omonat — so'm va valyuta depozitlari | TBCBANK.UZ",
+   "excerpt": "…#### 13% #### Qisman pul yechish #### Cheklanmagan Omonat ochishBatafsil 17,2% yillik daromad — foizlar omonatda qoldirilsa Omonatni tanlang Omonat muddatini belgilang Summangizni kiriting Maks. 5,000,000,000 Foizlar bilan jami summa 104 345 076UZS* *Muddat oxirida omonatning taxminiy summasi. Aniq…",
+   "trusted": true
+  },
+  {
+   "t": 11.25,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qiyapman: hamkorbank.uz",
+   "url": "https://hamkorbank.uz/physical/deposits/omad/",
+   "phase": "start",
+   "domain": "hamkorbank.uz"
+  },
+  {
+   "t": 11.7,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qidim: Вклад Omad | Hamkorbank",
+   "url": "https://hamkorbank.uz/physical/deposits/omad/",
+   "phase": "done",
+   "domain": "hamkorbank.uz",
+   "title": "Вклад Omad | Hamkorbank",
+   "excerpt": "…онлайн или в офисе банка Подробнее от 100 000 сум Сумма вклада 16% Годовая процентная ставка 12 месяца Срок вклада ежемесячно Выплаты по вкладу ## Рассчитать вклад Сумма вклада 100 тыс сум250.1 млн сум500 млн сум Срок вклада 1 мес7 мес12 мес Ежемесячный доход 0 сум Сумма сбережений за срок вклада 0…",
+   "trusted": true
+  },
+  {
+   "t": 13.86,
+   "do": "say",
+   "kind": "note",
+   "text": "TBC'ning muddatsiz \"Odat\" omonatini yozib, Anorbank va Ipak Yo'li sahifalarini ko'raman.",
+   "url": null
+  },
+  {
+   "t": 13.88,
+   "do": "offer",
+   "offer": 2,
+   "quote": "#### 13%"
+  },
+  {
+   "t": 13.88,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qiyapman: anorbank.uz",
+   "url": "https://anorbank.uz/deposit/milliy-har-kunlik/",
+   "phase": "start",
+   "domain": "anorbank.uz"
+  },
+  {
+   "t": 14.2,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qidim: Milliy Har-Kunlik — ежедневный депозит, условия | ANORBANK | ANORBANK",
+   "url": "https://anorbank.uz/deposit/milliy-har-kunlik/",
+   "phase": "done",
+   "domain": "anorbank.uz",
+   "title": "Milliy Har-Kunlik — ежедневный депозит, условия | ANORBANK | ANORBANK",
+   "excerpt": "…рабочих дней с даты принятия решения о ликвидации (закрытии) банка. - с 1 января 2026 года — в течение 15 рабочих дней; - с 1 января 2027 года — в течение 7 рабочих дней. Вклад MILLIY HAR KUNLIK - Срок вклада 24 месяца - Процентная ставка 20% - Минимальная сумма вклада от 1 000 000 сум ### Ответы…",
+   "trusted": true
+  },
+  {
+   "t": 16.17,
+   "do": "say",
+   "kind": "note",
+   "text": "Anorbank omonatini yozib, Ipak Yo'li bankining sahifasini ochaman.",
+   "url": null
+  },
+  {
+   "t": 16.19,
+   "do": "offer",
+   "offer": 3,
+   "quote": "Получайте 20% годовых"
+  },
+  {
+   "t": 16.2,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qiyapman: ipakyulibank.uz",
+   "url": "https://ipakyulibank.uz/physical/omonatlar/somli-omonatlar/kelajak-16-omonati",
+   "phase": "start",
+   "domain": "ipakyulibank.uz"
+  },
+  {
+   "t": 17.44,
+   "do": "say",
+   "kind": "read",
+   "text": "O'qidim: Ipak Yuli Bank",
+   "url": "https://ipakyulibank.uz/physical/omonatlar/somli-omonatlar/kelajak-16-omonati",
+   "phase": "done",
+   "domain": "ipakyulibank.uz",
+   "title": "Ipak Yuli Bank",
+   "excerpt": "…onlayn yoki bank filialida rasmiylashtiriladi. Omonat muddati — 18 oy. Foizlar har oy to‘lanadi. Hisoblangan foizlar kapitalizatsiya qilinmaydi (asosiy summaga qo‘shilmaydi). Minimal summa — 1 000 000 so‘m. Maksimal summa — 10 000 000 000 so‘m. Yo‘q. Qo‘shimcha mablag‘ kiritish imkoniyati mavjud…",
+   "trusted": true
+  },
+  {
+   "t": 21.09,
+   "do": "say",
+   "kind": "note",
+   "text": "Qisqa muddatli variant uchun NBU «Для всех» omonatining 3 oylik shartini ham yozaman.",
+   "url": null
+  },
+  {
+   "t": 21.11,
+   "do": "offer",
+   "offer": 4,
+   "quote": "1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%"
+  },
+  {
+   "t": 23.29,
+   "do": "say",
+   "kind": "note",
+   "text": "To'rt variant yozildi: NBU «Возможно всё» (18 oy, 15%, qisman yechish bilan), NBU «Для всех» 3 oylik (15%), TBC «Odat» muddatsiz (13%, cheklovsiz yechish) va Anorbank «Milliy Har Kunlik» (24 oy, 20%, qisman yechish bilan, kamida 1 mln so'm qoldirib).",
+   "url": null
+  }
+ ],
+ "offers": [
+  {
+   "kind": "deposit",
+   "bank": "O'zbekiston Milliy banki (NBU)",
+   "name": "Возможно всё",
+   "rate": 15.0,
+   "term_months": 18,
+   "min_amount": 100000,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/vozmozno-vse",
+   "note": "Процентная ставка при открытии в приложении Milliy 15%",
+   "as_of": "2026-11-22"
+  },
+  {
+   "kind": "deposit",
+   "bank": "O'zbekiston Milliy banki (NBU)",
+   "name": "Для всех",
+   "rate": 13.0,
+   "term_months": 1,
+   "min_amount": 0,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "note": "1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%",
+   "as_of": "2026-11-22"
+  },
+  {
+   "kind": "deposit",
+   "bank": "TBC Bank Uzbekistan",
+   "name": "Odat",
+   "rate": 13.0,
+   "term_months": null,
+   "min_amount": 1000,
+   "max_amount": null,
+   "flexible": true,
+   "capitalised": false,
+   "url": "https://tbcbank.uz/product/depozity/",
+   "note": "#### 13%",
+   "as_of": "2026-11-22"
+  },
+  {
+   "kind": "deposit",
+   "bank": "Anorbank",
+   "name": "MILLIY HAR KUNLIK",
+   "rate": 20.0,
+   "term_months": 24,
+   "min_amount": 1000000,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://anorbank.uz/deposit/milliy-har-kunlik/",
+   "note": "Получайте 20% годовых",
+   "as_of": "2026-11-22"
+  },
+  {
+   "kind": "deposit",
+   "bank": "O'zbekiston Milliy banki (NBU)",
+   "name": "Для всех (3 месяца)",
+   "rate": 15.0,
+   "term_months": 3,
+   "min_amount": 0,
+   "max_amount": null,
+   "flexible": false,
+   "capitalised": false,
+   "url": "https://nbu.uz/ru/fizicheskim-litsam-vklady/dlya-vseh",
+   "note": "1 месяц - 13%, 3 месяца - 15%, 6 месяцев - 16%, 9 месяцев - 17%, 13 месяцев - 18%; 18 месяцев - 17%",
+   "as_of": "2026-11-22"
+  }
+ ],
+ "words": [
+  {
+   "kind": "overdue_receivable",
+   "match": "{\"params\": {\"obligation_id\": [\"Kamola Usmonova\", 800000]}, \"type\": \"send_reminder\"}",
+   "title": "Kamola Usmonovaga eslatma yuboring: 800 000 so'm 10 kundan beri to'lanmagan",
+   "analysis": "Kamola Usmonova noyabr oyidagi darslar uchun 800 000 so'm to'lashi kerak edi, muddat 10.11.2026 edi va 10 kun o'tdi.",
+   "understanding": "Bu sizning pulingiz: u kelmaguncha darslar uchun sarf-xarajatni o'z hisobingizdan qoplasiz.",
+   "decision": "Bugun muloyim eslatma yuboramiz — hisob-faktura, summa va muddat ko'rsatilgan holda.",
+   "risks": [
+    "Eslatma munosabatga ta'sir qilishi mumkin; shuning uchun matn muloyim va aniq bo'ladi."
+   ]
+  },
+  {
+   "kind": "tax_setaside",
+   "match": "{\"params\": {\"monthly\": 83000, \"percent\": 1.0, \"pot\": \"Soliq uchun\"}, \"type\": \"set_setaside\"}",
+   "title": "Har bir tushumning 1% ini soliq uchun ajratib qo'ying",
+   "analysis": "Tushumingiz oyiga o'rtacha 8 300 000 so'm. O'zini o'zi band qilgan sifatida aylanmadan 1% soliq to'laysiz — oyiga taxminan 83 000 so'm, ustiga har oy 440 000 so'm ijtimoiy soliq.",
+   "understanding": "Soliq keyinroq to'lanadi, pul esa bugun keladi va dars xarajatlariga ketib qoladi. Alohida turgan pul esa sarflanmaydi.",
+   "decision": "Har bir kelgan to'lovning 1% ini alohida «Soliq uchun» idishiga o'tkazamiz, shunda muddat kelganda soliq puli tayyor turadi.",
+   "risks": [
+    "2026-yil uchun 1% stavka kasbiy nashrdan olingan, rasmiy manbada hali tasdiqlanmagan — hisobot topshirishdan oldin tekshiring.",
+    "Kartada kundalik pul oyiga taxminan 83 000 so'mga kamayadi."
+   ]
+  },
+  {
+   "kind": "report_pack",
+   "match": "{\"params\": {\"kind\": \"turnover\", \"year\": 2026}, \"type\": \"prepare_declaration\"}",
+   "title": "Aylanma solig'i hisoboti uchun ma'lumotlarni tayyorlang",
+   "analysis": "01.09.2026 dan 20.11.2026 gacha 25 ta tushum bor, jami 21 700 000 so'm, xarajatlar ham turlari bo'yicha ajratilgan.",
+   "understanding": "Hisobotga oylar bo'yicha tushum kerak — ko'chirmada bu bor va qatorlar avtomatik saralangan.",
+   "decision": "To'plam tuzamiz: oylar bo'yicha tushum, jami summa va soliqning oldindan hisobi 217 000 so'm.",
+   "risks": [
+    "Ovoz bilan aytilgan naqd savdo hisobga kirgan; hech qayerga yozilmagan naqd pul esa yo'q."
+   ]
+  }
+ ]
+}

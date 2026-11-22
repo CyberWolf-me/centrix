@@ -39,41 +39,61 @@ def _words(*phrases: str) -> re.Pattern:
 
 
 _SALARY = _words(
-    "ish haqi", "oylik", "maosh", "avans", "зарплата", "заработная плата", "аванс", "salary"
-)
+    "ish haqi", "oylik", "maosh", "avans", "зарплата", "заработная плата", "аванс", "salary",
+    # the way a bank's statement declines them
+    "зарплаты", "зарплату", "заработной платы", "заработную плату", "аванса", "wages", "payroll",
+)  # fmt: skip
 _RENT = _words(
-    "ijara", "ijaraga", "ijarasi", "аренда", "аренду", "аренды", "rent", "kvartira uchun"
-)
+    "ijara", "ijaraga", "ijarasi", "аренда", "аренду", "аренды", "rent", "kvartira uchun",
+    "арендная плата", "арендной платы", "арендную плату", "rental",
+)  # fmt: skip
 _REFUND = _words("возврат", "возврат покупки", "qaytarish", "qaytarildi", "qaytarilgan",
                  "refund", "refunded", "vozvrat")  # fmt: skip
 # One's own money put on the card: a cash-in machine, a top-up from one's own account.
 _TOPUP = _words("пополнение", "пополнение счёта", "пополнение счета", "cash in", "cashin",
                 "o z kartamdan", "o z hisobimdan", "to ldirish", "hisobni to ldirish",
                 "между своими", "own account", "top up", "topup")  # fmt: skip
-_COMPANY = _words("mchj", "aj", "xk", "ooo", "ооо", "мчж", "ао", "llc", "ltd", "чп", "yatt")
+_COMPANY = _words("mchj", "aj", "xk", "ooo", "ооо", "мчж", "ао", "llc", "ltd", "чп", "yatt",
+                  "ип", "якка тартибдаги тадбиркор", "atb", "акб")  # fmt: skip
 _FAMILY = _words(
     "onam", "otam", "dadam", "oyim", "ayam", "akam", "ukam", "opam", "singlim", "buvim", "oila",
     "oilaga", "мама", "маме", "папа", "папе", "брат", "брату", "сестра", "сестре", "mama", "papa",
+    "ota onam", "родителям", "parents", "mother", "father", "mom", "dad",
 )  # fmt: skip
 _SALES = _words(
     "terminal", "pos", "qr", "tushum", "tushumi", "savdo", "выручка", "эквайринг", "acquiring",
-    "inkassatsiya", "sales",
+    "inkassatsiya", "sales", "выручки", "выручку", "терминал", "терминалу", "терминала",
+    "uzcard", "humo",
 )  # fmt: skip
 _CLIENT = _words(
     "uchun to lov", "hisob faktura", "sh f", "shartnoma", "buyurtma", "оплата по", "за товар",
     "счет фактура", "счёт фактура", "договор", "заказ", "invoice", "order",
+    # "for something": money paid in to a business for a thing or a service
+    "uchun", "avans", "оплата за", "за услуги", "счет фактуре", "счёт фактуре", "договору",
+    "накладной", "payment for",
 )  # fmt: skip
-_TAXES = _words("soliq", "soliqlar", "налог", "налоги", "dsq", "гни", "byudjet", "бюджет", "tax")
+# The same words on money going out to a company: a supplier paid by invoice.
+_INVOICE = _words(
+    "uchun to lov", "hisob faktura", "shartnoma", "оплата за", "счет фактуре", "счёт фактуре",
+    "счет фактура", "счёт фактура", "договору", "накладной", "invoice",
+)  # fmt: skip
+_TAXES = _words("soliq", "soliqlar", "налог", "налоги", "dsq", "гни", "byudjet", "бюджет", "tax",
+                "налога", "налогов", "налоговый", "ндфл", "ндс", "инпс", "taxes")  # fmt: skip
 _EQUIPMENT = _words(
     "uskuna", "uskunalar", "оборудование", "pech", "печь", "mikser", "миксер", "muzlatgich",
-    "холодильник", "texnika", "техника", "equipment",
+    "холодильник", "texnika", "техника", "equipment", "оборудования", "стеллажи", "asbob",
+    "obyektiv", "obyektivi", "fotoapparat", "kamera", "noutbuk", "kompyuter", "ноутбук",
+    "компьютер",
 )  # fmt: skip
-_MARKETING = _words("reklama", "реклама", "instagram", "target", "smm", "banner", "marketing")
+_MARKETING = _words("reklama", "реклама", "instagram", "target", "smm", "banner", "marketing",
+                    "рекламные", "рекламных", "рекламу", "рекламы", "advertising")  # fmt: skip
 _SUPPLIES = _words(
     "xomashyo", "mahsulot", "mahsulotlar", "tovar", "un", "shakar", "qaymoq", "sut", "tuxum",
     "yog", "qadoq", "quti", "qutilar", "yetkazib berish", "сырье", "сырьё", "товар", "товары",
     "поставка", "мука", "сахар", "сливки", "упаковка", "коробки", "supplies", "flour",
     "darslik", "darsliklar", "kitob", "kitoblar", "учебник", "учебники", "книги", "textbooks",
+    "материалы", "материалов", "стройматериалы", "запчасти", "ehtiyot qism", "ehtiyot qismlar",
+    "goods", "materials", "parts",
 )  # fmt: skip
 
 
@@ -121,6 +141,8 @@ def _guess(t: Tx, kind: str, regular: set[str]) -> tuple[str, float, str] | None
                 return category, 0.85, f"{category} words"
         if _FAMILY.search(text):
             return "family", 0.8, "family words"
+        if _INVOICE.search(text) and _COMPANY.search(party):
+            return "supplies", 0.7, "a supplier paid by invoice"
         return None
     if t.direction == "in":
         if _SALARY.search(text):
@@ -160,6 +182,12 @@ def classify(txns, kind: str = "personal") -> list[Classified]:
     result = []
     for index, t in enumerate(rows):
         merchant = merchants.match(f"{t.counterparty} {t.note}", t.direction)
+        # An advertising bill names the network it ran on: that is not a subscription.
+        advert = kind == "business" and _MARKETING.search(
+            f" {plain(t.counterparty)} {plain(t.note)} "
+        )
+        if merchant and merchant.category == "subscriptions" and advert:
+            merchant = None
         if merchant and merchant.category in allowed:
             category, confidence, reason = merchant.category, 1.0, f"merchant: {merchant.name}"
         else:
@@ -228,7 +256,11 @@ def classify_with_model(unknown_rows, lang: str = "uz", kind: str = "personal") 
         language=_LANGUAGE.get(lang, _LANGUAGE["uz"]),
     )
     try:
-        answer = ask_json(system, json.dumps(list(asked.values()), ensure_ascii=False))
+        answer = ask_json(
+            system,
+            json.dumps(list(asked.values()), ensure_ascii=False),
+            max_tokens=min(4000, 300 + 45 * len(asked)),
+        )
     except ExtractUnavailable:
         return []
     found, seen = [], set()

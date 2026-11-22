@@ -89,7 +89,11 @@ microphone and the voice toggle are simply not shown.
    map, the research and the plan.
 
 To see a live review of your own file, choose **My own statement**; sample statements (CSV,
-XLSX) can be downloaded right there.
+XLSX) can be downloaded right there. `demo-statements/` holds six more files to upload, laid out
+the way banks and payment apps really export (a payment app's history, a card statement as PDF,
+an English CSV, a company's account statement, a sole trader's, a self-employed person's): three
+personal, three of running businesses, every name in them made up. A live review takes about a
+minute.
 
 ## Layout
 

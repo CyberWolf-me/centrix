@@ -107,7 +107,9 @@ def engine(monkeypatch):
     fakes = {
         "app.money.personas": SimpleNamespace(seed=seed),
         "app.money.view": SimpleNamespace(overview=overview, transactions=transactions),
-        "app.money.ingest": SimpleNamespace(parse_statement=parse_statement, store=store),
+        "app.money.ingest": SimpleNamespace(
+            parse_statement=parse_statement, store=store, sort_unknown=lambda db, b, lang: 0
+        ),
         "app.money.calc.deposit": SimpleNamespace(project=project),
     }
     for name, module in fakes.items():
@@ -490,7 +492,13 @@ def test_a_statement_goes_through_the_ingest_and_a_card_appears(client, engine):
         files={"file": ("statement.csv", b"date,amount\n2026-11-01,5", "text/csv")},
     )
     assert upload.status_code == 200
-    assert upload.json() == {"added": 12, "skipped": 1, "from": "2026-09-01", "to": "2026-11-20"}
+    assert upload.json() == {
+        "added": 12,
+        "skipped": 1,
+        "from": "2026-09-01",
+        "to": "2026-11-20",
+        "sorted_by_model": 0,
+    }
     assert engine.stored == [(plain, [{"filename": "statement.csv", "size": 24}], "statement")]
     assert [a["kind"] for a in workspace(client, plain)["accounts"]] == ["card"]
 

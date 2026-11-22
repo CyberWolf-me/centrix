@@ -13,6 +13,11 @@ step to web/.shots/money-<persona>-<lang>-<width>-*.png and reports every proble
 Usage (from backend/):
     uv run python ../web/scripts/walk_money.py [base-url] [--lang uz|ru|en]
         [--persona sardor|shirin|aziza] [--width 1440|390] [--live] [--voice]
+    uv run python ../web/scripts/walk_money.py [base-url] --file <statement> --who
+        personal|self_employed|yatt|llc [--salary 9200000] [--lang ...] [--width ...]
+
+--file uploads a statement of your own through the landing's upload button instead of taking
+the sample (the files in demo-statements/ are made for this): the review is then a live one.
 
 --live asks for a fresh review instead of the recorded one (slower; needs the keys).
 --voice turns Centrix's voice on with the speech answered by the walk itself (a moment of
@@ -46,9 +51,16 @@ persona = arg("--persona", "sardor")
 width = int(arg("--width", "1440"))
 live = "--live" in sys.argv
 voiced = "--voice" in sys.argv
-if lang not in ("uz", "ru", "en") or persona not in ("sardor", "shirin", "aziza"):
+upload = arg("--file", "")
+who = arg("--who", "")
+salary = arg("--salary", "14500000")
+if upload:
+    if who not in ("personal", "self_employed", "yatt", "llc") or not Path(upload).is_file():
+        sys.exit("usage: --file <statement> --who personal|self_employed|yatt|llc")
+    persona = Path(upload).stem
+elif lang not in ("uz", "ru", "en") or persona not in ("sardor", "shirin", "aziza"):
     sys.exit("usage: --lang uz|ru|en --persona sardor|shirin|aziza")
-business = persona in ("shirin", "aziza")
+business = who != "personal" if upload else persona in ("shirin", "aziza")
 height = 900 if width >= 700 else 844
 web = Path(__file__).resolve().parent.parent
 shots = web / ".shots"
@@ -71,13 +83,17 @@ ENTRY = {
     "en": "Today I spent 900 thousand soums in cash at the bazaar",
 }[lang]
 # What must never reach the screen: an unfilled placeholder or a locale key instead of its text.
-RAW = re.compile(r"\{\{?[a-z_]+\}?\}|\b(?:ws|money|home|run|start|report)\.[a-z_]+(?:\.[a-z_0-9]+)+\b")
+RAW = re.compile(
+    r"\{\{?[a-z_]+\}?\}|\b(?:ws|money|home|run|start|report)\.[a-z_]+(?:\.[a-z_0-9]+)+\b"
+)
 
 
 def label(key: str) -> str:
     """The text of a locale key in this language, read from web/src/locales/*.ts."""
     pattern = re.compile(
-        r"'" + re.escape(key) + r"':\s*\[\s*'((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)'"
+        r"'"
+        + re.escape(key)
+        + r"':\s*\[\s*'((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)'"
     )
     for file in sorted((web / "src" / "locales").glob("*.ts")):
         match = pattern.search(file.read_text(encoding="utf-8"))
@@ -87,7 +103,10 @@ def label(key: str) -> str:
 
 
 WHO = label("home.who.business" if business else "home.who.personal")
-REGIME = label("home.regime.self_employed" if persona == "aziza" else "home.regime.yatt")
+REGIME = label(
+    f"home.regime.{who if upload and business else 'self_employed' if persona == 'aziza' else 'yatt'}"
+)
+SKIP = label("money.skip.run")
 NEXT = label("home.next")
 GO = label("home.go.review")
 START = label("money.idle.start")
@@ -126,10 +145,13 @@ def workspace(page, wid: str) -> dict:
 
 
 def bank(data: dict) -> dict:
-    return {f"{a['kind']}:{a['name']}": a["balance"] for a in data["accounts"] if a["status"] == "open"}
+    return {
+        f"{a['kind']}:{a['name']}": a["balance"] for a in data["accounts"] if a["status"] == "open"
+    }
 
 
 mixed: set[str] = set()
+
 
 def one_language(page, where: str) -> None:
     """Every line on screen is in the screen's language (names and quoted pages aside). A line
@@ -170,7 +192,10 @@ def voice_on(page) -> None:
                 problem(f"voice: another language ({', '.join(hits[:5])}): {line[:140]}")
         route.fulfill(status=200, content_type="audio/wav", body=quiet)
 
-    page.route("**/api/meta/voice", lambda route: route.fulfill(json={"available": True, "languages": list(LANGS)}))
+    page.route(
+        "**/api/meta/voice",
+        lambda route: route.fulfill(json={"available": True, "languages": list(LANGS)}),
+    )
     page.route("**/api/voice", say)
 
 
@@ -212,7 +237,12 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": width, "height": height})
     page.on("console", lambda m: problem(f"console: {m.text[:200]}") if m.type == "error" else None)
     page.on("pageerror", lambda e: problem(f"page error: {str(e)[:200]}"))
-    page.on("response", lambda r: problem(f"{r.status} from {r.url.replace(base, '')[:120]}") if r.status >= 500 else None)
+    page.on(
+        "response",
+        lambda r: (
+            problem(f"{r.status} from {r.url.replace(base, '')[:120]}") if r.status >= 500 else None
+        ),
+    )
     page.add_init_script(f"localStorage.setItem('lang', '{lang}')")
     # The walk never spends speech credits: the voice stays off, or is answered by the walk.
     page.add_init_script(f"localStorage.setItem('centrix.voice', '{'on' if voiced else 'off'}')")
@@ -226,8 +256,13 @@ with sync_playwright() as p:
     if business:  # how the business works picks the sample: self-employed is Aziza
         page.get_by_role("button", name=REGIME, exact=True).first.click()
     else:  # a person gives the salary; the sample keeps its own
-        page.locator("input[inputmode=numeric]").fill("14500000")
+        page.locator("input[inputmode=numeric]").fill(salary)
     page.get_by_role("button", name=NEXT, exact=True).click()
+    if upload:  # the statement goes in through the upload button, as a person's own would
+        page.locator("input[type=file]").set_input_files(upload)
+        page.wait_for_timeout(400)
+        if Path(upload).name not in page.inner_text("body"):
+            problem("the chosen file's name is not shown on the landing")
     look(page, "landing")
     shot(page, "1-landing")
     page.get_by_role("button", name=GO).click()
@@ -240,14 +275,24 @@ with sync_playwright() as p:
     if live:
         page.get_by_role("button", name=LIVE).click(timeout=20000)
     # While it works, what it shows and says is read every second and a half.
-    for _ in range(280):
+    skipped = False
+    for tick in range(280):
         if page.get_by_text(OPEN).count():
             break
         one_language(page, "desk")
+        if upload and tick == 12:
+            # A live review is long: after a look, Skip. The app opens only once the review
+            # is over, with its suggestions in place.
+            shot(page, "2-desk")
+            page.get_by_role("button", name=SKIP).click()
+            page.wait_for_url(re.compile(rf"/w/{wid}/?$"), timeout=150000)
+            skipped = True
+            break
         page.wait_for_timeout(1500)
-    page.get_by_text(OPEN).first.wait_for(timeout=10000)
-    page.wait_for_timeout(1500)
-    look(page, "desk")
+    if not skipped:
+        page.get_by_text(OPEN).first.wait_for(timeout=10000)
+        page.wait_for_timeout(1500)
+        look(page, "desk")
     shot(page, "2-desk-end")
     before = workspace(page, wid)
     waiting = [x for x in before["proposals"] if x["status"] == "proposed" and x["tier"] != "never"]
@@ -267,14 +312,23 @@ with sync_playwright() as p:
     if buttons.count() != 1:
         problem(f"{buttons.count()} approve buttons are shown, expected the open card's one")
     # A deposit when there is one (money moves, so the amounts can be checked), else the first.
-    target = next((x for x in waiting if (x.get("action") or {}).get("type") == "open_deposit"), waiting[0])
+    target = next(
+        (x for x in waiting if (x.get("action") or {}).get("type") == "open_deposit"), waiting[0]
+    )
     card = page.locator(f"#p{target['id']}")
     if card.get_by_role("button", name=HOLD).count() == 0:
         card.locator("button[aria-expanded]").first.click()
     hold(page, card.get_by_role("button", name=HOLD))
     done = wait_for(
         page,
-        lambda: next((a for a in workspace(page, wid)["actions"] if a["status"] == "done" and a["proposal_id"] == target["id"]), None),
+        lambda: next(
+            (
+                a
+                for a in workspace(page, wid)["actions"]
+                if a["status"] == "done" and a["proposal_id"] == target["id"]
+            ),
+            None,
+        ),
         30,
     )
     shot(page, "3-approved")
@@ -298,18 +352,26 @@ with sync_playwright() as p:
             undo.first.click()
             undone = wait_for(
                 page,
-                lambda: any(a["id"] == done["id"] and a["status"] == "undone" for a in workspace(page, wid)["actions"]),
+                lambda: any(
+                    a["id"] == done["id"] and a["status"] == "undone"
+                    for a in workspace(page, wid)["actions"]
+                ),
                 20,
             )
             if not undone:
                 problem("Undo did not undo the action")
             elif bank(workspace(page, wid)) != bank(before):
-                problem(f"after Undo the bank is {bank(workspace(page, wid))}, before it was {bank(before)}")
+                problem(
+                    f"after Undo the bank is {bank(workspace(page, wid))}, before it was {bank(before)}"
+                )
             shot(page, "4-undone")
 
     # 5. Each view by its own address.
     for view in VIEWS:
-        page.goto(f"{base}/w/{wid}/{view}" if view != "overview" else f"{base}/w/{wid}", wait_until="domcontentloaded")
+        page.goto(
+            f"{base}/w/{wid}/{view}" if view != "overview" else f"{base}/w/{wid}",
+            wait_until="domcontentloaded",
+        )
         page.locator("main h1, main h2").first.wait_for(timeout=30000)
         page.wait_for_timeout(900)
         look(page, view)
@@ -325,7 +387,13 @@ with sync_playwright() as p:
     box.wait_for(timeout=30000)
     box.fill(QUESTION)
     box.press("Enter")
-    answered = wait_for(page, lambda: page.get_by_text("“" + QUESTION[:16]).count() or page.get_by_text(QUESTION).count() > 0, 60)
+    answered = wait_for(
+        page,
+        lambda: (
+            page.get_by_text("“" + QUESTION[:16]).count() or page.get_by_text(QUESTION).count() > 0
+        ),
+        60,
+    )
     page.wait_for_timeout(1200)
     if not answered:
         problem("no answer to the question")
@@ -334,7 +402,9 @@ with sync_playwright() as p:
 
     # 7. The ledger: words in, an entry out, written down.
     page.goto(f"{base}/w/{wid}/ledger", wait_until="domcontentloaded")
-    rows_before = page.request.get(f"{base}/api/workspaces/{wid}/transactions?lang={lang}&limit=1").json()["total"]
+    rows_before = page.request.get(
+        f"{base}/api/workspaces/{wid}/transactions?lang={lang}&limit=1"
+    ).json()["total"]
     field = page.get_by_placeholder(FIELD)
     field.wait_for(timeout=30000)
     field.fill(ENTRY)
@@ -347,7 +417,9 @@ with sync_playwright() as p:
             problem("the entry read from the words does not show 900 000")
         confirm.click()
         page.get_by_text(SAVED).first.wait_for(timeout=20000)
-        rows_after = page.request.get(f"{base}/api/workspaces/{wid}/transactions?lang={lang}&limit=1").json()["total"]
+        rows_after = page.request.get(
+            f"{base}/api/workspaces/{wid}/transactions?lang={lang}&limit=1"
+        ).json()["total"]
         if rows_after != rows_before + 1:
             problem(f"the ledger had {rows_before} rows, now {rows_after}")
     except Exception as error:  # noqa: BLE001 - the walk goes on and reports it
@@ -358,6 +430,8 @@ with sync_playwright() as p:
 
 if voiced:
     print(f"  Centrix said {len(spoken)} lines", flush=True)
-    (shots / f"money-{persona}-{lang}-{width}-said.txt").write_text("\n".join(f"[{l}] {t}" for t, l in spoken), encoding="utf-8")
+    (shots / f"money-{persona}-{lang}-{width}-said.txt").write_text(
+        "\n".join(f"[{l}] {t}" for t, l in spoken), encoding="utf-8"
+    )
 print(f"{persona} / {lang} / {width}: {len(problems)} problems", flush=True)
 sys.exit(1 if problems else 0)

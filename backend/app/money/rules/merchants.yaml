@@ -54,12 +54,12 @@ merchants:
   # entertainment
   - {id: entertainment, name: Ko'ngilochar, category: entertainment, patterns: [kinoteatr, кинотеатр, cinema, magic cinema, compass cinema, magic city, bowling, steam, playstation]}
   # utilities
-  - {id: utilities, name: Kommunal to'lovlar, category: utilities, patterns: [kommunal, коммунал, hududgaz, худудгаз, hududiy elektr, elektr energiya, электроэнерг, suvsoz, suv ta minoti, toshissiqquvvati, veolia, maxsustrans, issiq suv, gaz uchun, svet]}
+  - {id: utilities, name: Kommunal to'lovlar, category: utilities, patterns: [kommunal, коммунал, hududgaz, худудгаз, hududiy elektr, elektr energiya, электроэнерг, suvsoz, suv ta minoti, toshissiqquvvati, veolia, maxsustrans, issiq suv, gaz uchun, svet, электроэнергия, электроэнергию, электроэнергии, электрические сети, коммунальные услуги, коммунальных услуг, utilities, electricity]}
   # wallets, cash, fees, loans
   - {id: wallet_topup, name: Hamyonni to'ldirish, category: other, patterns: [payme, click, paynet, apelsin, oson]}
   - {id: atm, name: Bankomat, category: cash_out, direction: out, patterns: [bankomat, банкомат, atm, naqd pul, наличные, snyatie, снятие]}
   - {id: fee, name: Komissiya, category: fees, direction: out, patterns: [komissiya, комиссия, commission, xizmat haqi, sms xabarnoma, sms inform]}
-  - {id: loan, name: Kredit, category: loans, direction: out, patterns: [kredit, кредит, credit, mikroqarz, микрозайм, ipoteka, ипотека]}
+  - {id: loan, name: Kredit, category: loans, direction: out, patterns: [kredit, кредит, credit, mikroqarz, микрозайм, ipoteka, ипотека, кредита, кредиту, ипотечного кредита, ипотеки, loan, loan repayment, mortgage]}
 
 # Which subscriptions cover the same thing. A service listed under two things is a bundle.
 bundles:

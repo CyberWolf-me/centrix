@@ -1,0 +1,62 @@
+{
+ "personal-payment-app-uz.xlsx": {
+  "kind": "personal",
+  "salary": 9200000,
+  "rows": 151,
+  "money_in": 28978400,
+  "money_out": 34187600,
+  "first": "2026-09-01",
+  "last": "2026-11-21",
+  "left_out": 0
+ },
+ "personal-bank-card-ru.pdf": {
+  "kind": "personal",
+  "salary": 17000000,
+  "rows": 147,
+  "money_in": 62400000,
+  "money_out": 34430400,
+  "first": "2026-09-01",
+  "last": "2026-11-20",
+  "left_out": 0
+ },
+ "personal-bank-card-en.csv": {
+  "kind": "personal",
+  "salary": 21000000,
+  "rows": 145,
+  "money_in": 63000000,
+  "money_out": 39463000,
+  "first": "2026-09-01",
+  "last": "2026-11-21",
+  "left_out": 0
+ },
+ "business-llc-account-ru.xlsx": {
+  "kind": "business",
+  "regime": "llc",
+  "rows": 201,
+  "money_in": 188992000,
+  "money_out": 194741000,
+  "first": "2026-09-01",
+  "last": "2026-11-21",
+  "left_out": 0
+ },
+ "business-sole-trader-uz.csv": {
+  "kind": "business",
+  "regime": "yatt",
+  "rows": 200,
+  "money_in": 126339000,
+  "money_out": 127646000,
+  "first": "2026-09-01",
+  "last": "2026-11-21",
+  "left_out": 0
+ },
+ "business-self-employed-uz.xlsx": {
+  "kind": "business",
+  "regime": "self_employed",
+  "rows": 164,
+  "money_in": 33800000,
+  "money_out": 25621400,
+  "first": "2026-09-01",
+  "last": "2026-11-21",
+  "left_out": 1
+ }
+}
